@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="he" dir="rtl">
-<head><meta name="ksh-ver" content="7bb6078b1429"><script>(function () {
+<head><meta name="ksh-ver" content="04f7f0b0f298"><script>(function () {
   var EXEC = 'https://script.google.com/macros/s/AKfycbwTfpoil9lWq372tN0cw8tndmPNp2o3q2SHFYN1ZDMYSRdO222LdOoSZGD5rB-Nu_w2GQ/exec', bad = 0, okOnce = 0;
   var Q = [], T = 0, BATCH = 1;
   function send(body) {
@@ -5269,6 +5269,7 @@ document.addEventListener('click', e => {
 .evf.lvk span{font-size:12.5px;color:var(--mute,#5B6B70);display:inline-flex;align-items:center;gap:6px;padding:6px 0}.evf.lvk i{width:22px;height:9px;border-radius:5px;background:#C9893F;display:inline-block}
 .evg .wk.lvw{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));min-height:104px;row-gap:3px}
 .evg .wk.lvw .dc{min-height:0}
+.evg .lvb.ed{cursor:pointer}.evg .lvb.ed:hover{filter:brightness(1.08)}
 .evg .lvb{z-index:1;align-self:stretch;margin:0 3px;background:#C9893F;color:#fff;border-radius:7px;font-size:12px;font-weight:800;display:flex;align-items:center;gap:6px;padding:0 8px;white-space:nowrap;overflow:hidden;cursor:pointer;min-width:0;box-shadow:0 1px 2px rgba(12,42,53,.15)}
 .evg .lvb b{overflow:hidden;text-overflow:ellipsis;min-width:0}.evg .lvb i{font-style:normal;font-weight:600;font-size:11px;opacity:.85;flex:none}
 .evg .lvb.cl{border-start-start-radius:0;border-end-start-radius:0;margin-inline-start:0}.evg .lvb.cr{border-start-end-radius:0;border-end-end-radius:0;margin-inline-end:0}
@@ -5419,7 +5420,7 @@ function evDraw(m) {
     + (D.edit ? '<button class="btn sm" id="evAddDay" style="margin-top:8px">＋ אירוע ביום הזה</button>' : '') + '</aside>';
   const lvGrid = '<div class="evg evg-lv"><div class="evhd">' + ['א׳', 'ב׳', 'ג׳', 'ד׳', 'ה׳', 'ו׳', 'ש׳'].map(x => '<b>' + x + '</b>').join('') + '</div>' + evLvWeeks(a, b, mo).map(W => { const rows = Math.max(1, W.lanes) + 1;
       return '<div class="wk lvw" style="grid-template-rows:26px repeat(' + (rows - 1) + ',24px) 1fr">' + [0, 1, 2, 3, 4, 5, 6].map(i => { const d = evAddDay(W.w, i); return '<div class="dc' + (d.slice(0, 7) !== mo ? ' out' : '') + (i >= 5 ? ' wkd' : '') + (d === t0 ? ' td' : '') + (d === sel ? ' sel' : '') + '" data-evd="' + d + '" style="grid-column:' + (i + 1) + ';grid-row:1/-1"><div class="n"><span>' + +d.slice(8) + '</span></div></div>'; }).join('')
-        + W.segs.map(g => '<div class="lvb' + (g.cl ? ' cl' : '') + (g.cr ? ' cr' : '') + '" data-evd="' + g.f + '" style="grid-column:' + (g.c + 1) + ' / span ' + g.n + ';grid-row:' + (g.ln + 2) + '" title="' + evEsc(g.x.name + ' · ' + (g.x.w || 'חופשה') + ' · ' + (g.x.f === g.x.t ? evShort(g.x.f) : evShort(g.x.f) + '–' + evShort(g.x.t))) + '"><b>' + evEsc(g.x.name) + '</b>' + (g.n > 1 && !g.cl ? '<i dir="ltr">' + (g.x.f === g.x.t ? '' : evShort(g.x.f) + '–' + evShort(g.x.t)) + '</i>' : '') + '</div>').join('') + '</div>'; }).join('') + '</div>';
+        + W.segs.map(g => '<div class="lvb' + (g.cl ? ' cl' : '') + (g.cr ? ' cr' : '') + '" data-evd="' + g.f + '"' + (g.x.pid ? ' data-evlv="' + evEsc(g.x.pid + '|' + g.x.f + '|' + g.x.t) + '"' : '') + ' style="grid-column:' + (g.c + 1) + ' / span ' + g.n + ';grid-row:' + (g.ln + 2) + '" title="' + evEsc(g.x.name + ' · ' + (g.x.w || 'חופשה') + ' · ' + (g.x.f === g.x.t ? evShort(g.x.f) : evShort(g.x.f) + '–' + evShort(g.x.t))) + '"><b>' + evEsc(g.x.name) + '</b>' + (g.n > 1 && !g.cl ? '<i dir="ltr">' + (g.x.f === g.x.t ? '' : evShort(g.x.f) + '–' + evShort(g.x.t)) + '</i>' : '') + '</div>').join('') + '</div>'; }).join('') + '</div>';
   const SM = evLvSum(mo), lsum = '<aside class="evday lvs"><h3>🏖️ חופשות ב' + EV_MN[+mo.slice(5) - 1] + (SM.length ? ' <small>' + SM.length + ' אנשים · ' + SM.reduce((s, o) => s + o.n, 0) + ' ימים</small>' : '') + '</h3>'
     + (SM.length ? SM.map(o => '<div class="lvr"><b>' + evEsc(o.name) + '</b><span>' + o.r.map(r => '<bdi dir="ltr">' + r.d + '</bdi>' + (r.w ? ' ' + evEsc(r.w) : '')).join(' · ') + '</span><em>' + (o.n === 1 ? 'יום אחד' : o.n + ' ימים') + '</em></div>').join('') : '<p class="emp">אין חופשות החודש</p>') + '</aside>';
   if (!EVB.ph) EVB.ph = evLs('ev_cal_ph') === 'lv' ? 'lv' : 'ev';
@@ -5435,6 +5436,9 @@ function evDraw(m) {
     + '<section class="evcol lv"><div class="evch"><h3 class="evct">🏖️ לוח החופשות <small>' + (lvN ? lvN + ' בחופשה החודש' : 'אין חופשות החודש') + '</small></h3></div>' + lvGrid + lsum + '</section></div></div>';
   m.querySelectorAll('[data-evph]').forEach(b => b.onclick = () => { EVB.ph = b.dataset.evph; evLs('ev_cal_ph', EVB.ph); evDraw(m); });
   m.querySelectorAll('[data-evd]').forEach(c => c.onclick = () => { EVB.sel = c.dataset.evd; if (EVB.sel.slice(0, 7) !== EVB.mo) { EVB.mo = EVB.sel.slice(0, 7); evGo(m); } else evDraw(m); });
+  // 29/11/2026 (Dr. Gozani): a manager edits a leave from its bar here too (lvEdit in Index: dates, reason, delete); the others keep the day panel
+  m.querySelectorAll('[data-evlv]').forEach(c => { const [pid, f, t] = c.dataset.evlv.split('|'), p = typeof P === 'function' ? P(pid) : null; if (!p || typeof lvCanEd !== 'function' || !lvCanEd(p)) return; c.classList.add('ed');
+    c.onclick = e => { e.stopPropagation(); const i = (p.leaves || []).findIndex(l => l.f === f && (l.t || l.f) === t); if (i < 0) return toast('החופשה השתנתה, מרעננים'); lvEdit(pid, i, () => evGo(m)); }; });
   m.querySelectorAll('[data-evm]').forEach(b => b.onclick = () => { const y = +EVB.mo.slice(0, 4), n = +EVB.mo.slice(5) - 1 + +b.dataset.evm, d = new Date(y, n, 1); EVB.mo = d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0'); EVB.sel = null; evGo(m); });
   if (m.querySelector('#evNow')) m.querySelector('#evNow').onclick = () => { EVB.mo = t0.slice(0, 7); EVB.sel = t0; evGo(m); };
   m.querySelectorAll('[data-evf]').forEach(b => b.onclick = () => { const k = b.dataset.evf; let F = evF().slice();
@@ -7700,6 +7704,10 @@ html .rbbar .rbt button.on{background:#152334;color:#fff;border-color:#152334;bo
 html .rbbar .mvbtn,html .rbbar .calbtn{all:unset;box-sizing:border-box;cursor:pointer;flex:1 1 140px;text-align:center;padding:9px 12px;border-radius:11px;font-weight:800;font-size:14px;white-space:nowrap}
 html .rbbar .mvbtn{background:#B8863B;color:#fff}html .rbbar .calbtn{background:#256D44;color:#fff}
 @media (max-width:420px){html .rbbar .rbt button{font-size:13px;padding:10px 3px}.rbbar{padding:8px}}
+/* 28/11/2026: on a 320 screen the top bar (with the messages button, v454) was 5px too wide: no pull-to-refresh hint, tighter gaps (the pull still works) */
+@media (max-width:340px){.atb .ptrh{display:none!important}html .atb{gap:4px!important;padding-inline:6px!important}}
+/* 28/11/2026: four boards (with תורנות שליש) on a 320 screen: the labels wrap to two lines instead of pushing the page sideways */
+@media (max-width:360px){html .rbbar .rbt button{white-space:normal;font-size:12.5px;padding:8px 2px}}
 @media (min-width:900px){.ph .phin>.rbbar{order:3;flex:1 1 100%;flex-direction:row;align-items:center;flex-wrap:wrap;gap:10px}.rbbar .rbt{flex:1 1 420px}html .rbbar .mvbtn,html .rbbar .calbtn{flex:0 0 auto}.ph .phin>.rsum{order:4}}
 .mvbg{position:fixed;inset:0;z-index:300;background:rgba(8,20,26,.86);display:flex;flex-direction:column}
 .mvtb{display:flex;align-items:center;gap:8px;padding:calc(8px + env(safe-area-inset-top,0px)) 12px 8px;color:#fff}.mvtb .spacer{flex:1}

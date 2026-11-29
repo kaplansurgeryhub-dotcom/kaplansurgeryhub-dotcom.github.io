@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="he" dir="rtl">
-<head><meta name="ksh-ver" content="7bb6078b1429"><script>(function () {
+<head><meta name="ksh-ver" content="04f7f0b0f298"><script>(function () {
   var EXEC = 'https://script.google.com/macros/s/AKfycbwTfpoil9lWq372tN0cw8tndmPNp2o3q2SHFYN1ZDMYSRdO222LdOoSZGD5rB-Nu_w2GQ/exec', bad = 0, okOnce = 0;
   var Q = [], T = 0, BATCH = 1;
   function send(body) {
@@ -1880,7 +1880,7 @@ function ackSheet() {
     catch (e) { go.disabled = false; go.textContent = 'נסו שוב'; toast(e.message || 'לא נשמר'); } };
 }
 // on every open, until it is done (after the photo window, never over another window)
-function ackNag(n) { n = n || 0; if (PV || !ackLeft().length || n > 20) return; if (document.querySelector('.shbg,#phgate,.wkl')) return setTimeout(() => ackNag(n + 1), 1500); ackSheet(); }
+function ackNag(n) { n = n || 0; if (PV || window.__noAck || !ackLeft().length || n > 20) return; if (document.querySelector('.shbg,#phgate,.wkl')) return setTimeout(() => ackNag(n + 1), 1500); ackSheet(); }
 document.addEventListener('click', e => { const b = e.target.closest && e.target.closest('[data-ack]'); if (b) ackSheet(); });
 function rulesCard() {
   const R = [];
