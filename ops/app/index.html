@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="he" dir="rtl">
-<head><meta name="ksh-ver" content="1aeaea8beeb3"><script>(function () {
+<head><meta name="ksh-ver" content="6da981e09f06"><script>(function () {
   var EXEC = 'https://script.google.com/macros/s/AKfycbwTfpoil9lWq372tN0cw8tndmPNp2o3q2SHFYN1ZDMYSRdO222LdOoSZGD5rB-Nu_w2GQ/exec', bad = 0, okOnce = 0;
   var Q = [], T = 0, BATCH = 1;
   function send(body) {
@@ -3822,7 +3822,7 @@ const can = k => { if (S.me && S.me.role === 'chief' && /^week(:[0-9-]+)?$/.test
 const PV_BLOCK = /^ops_(ns(Save|VacSet|SwapSet)|addNurseHead|sbSave|sbDel|inbSeen|pa(Save|Cfg|Add|BookSave|FbSave)|prefManual|rosterSw|caseNote|gear(Ack|Close|Clr|Post|Prep|ProtSave|Save|Seen|Send)|orRoomSave|oraSave|orTerm(Add|Set)|spSave|equipPhoto|acadDecide|acadPub|acadRevAct|scNoteDone|tosOk|food(Do|Push)|set|leaves|leaveReq(?!s$)|leaveDecide|leaveReqDel|notify|notifDel|save|person|photo(Save|Me|Mine)|pushReg|pushOff|devToken|devForget|devClear|profileMe|profileMine)/;
 // a call that may change something forgets the reads remembered by call1 (the final board's extra rows, the food, the log)
 // 14/11/2026 (night review): ops_pubState reads only; it was missing here, so every visit to the final board emptied CALL1 and the board waited for the server again
-const CALL_READ = /^ops_(?:inbox|fbCount|fbMine|devLogin|tokenLogin|perf|leaveReqs|paBoot|resAll|get|boot|food|log|interns|intFinal|paFinal|hrGet|tos|tosList|gearBoot|prefsAll|resAll|intBoot|intMonitor|activity|newsFresh|newsList|needsSetup|invInfo|archIndex|archGet|pubState|oraBoot|orLive|ownerBox|intTeam|intTeamPhotos|sysNight)$/;
+const CALL_READ = /^ops_(?:inbox|fbCount|fbMine|devLogin|tokenLogin|perf|leaveReqs|paBoot|resAll|get|boot|food|log|interns|intFinal|paFinal|hrGet|finGet|finPreview|finXlsx|tos|tosList|gearBoot|prefsAll|resAll|intBoot|intMonitor|activity|newsFresh|newsList|needsSetup|invInfo|archIndex|archGet|pubState|oraBoot|orLive|ownerBox|intTeam|intTeamPhotos|sysNight)$/;
 // 13/11/2026 (speed): calls the first screen does not need wait until it is drawn (or 7 s at most), so the sign-in and the home's own data
 // are not queued behind them on a phone right after opening
 const CALL_LATER = /^ops_(?:food|log|tos|gearBoot|fbMine|newsFresh|newsList|activity)$/; let CALL_GATE = 0; const CALL_GQ = [];
@@ -3833,7 +3833,7 @@ async function call(fn, ...a) { if (!CALL_GATE && CALL_LATER.test(fn)) { await n
 // ---------- load on demand (13/11/2026, speed, Dr. Gozani): the big features are not in the page any more. The OR (gear), the interns (int),
 // the academy and the residents (acad) and the PAs (pa) come from the server (ops_mods in Lazy.js) when a screen first needs them, or quietly
 // a few seconds after the home is up. A phone keeps them in IndexedDB by version (MOD_VER), so the next opening does not ask again
-const KL = { v: (() => { const v = '1aeaea8beeb3'; return v && v.indexOf('<' + '?') !== 0 ? v : 'dev'; })(), have: {}, p: {}, q: {}, db: null, err: [] };
+const KL = { v: (() => { const v = '6da981e09f06'; return v && v.indexOf('<' + '?') !== 0 ? v : 'dev'; })(), have: {}, p: {}, q: {}, db: null, err: [] };
 const KL_VIEW = { gear: /^(gplan|gday|gweek|gprep|gcards|gequip|gor|gmsg|gpack|orplan)$/, int: /^(inhome|inppl|induty|bint|inweek|inlog|innote|inlearn|inmon|intalk)$/, acad: /^(achall|achome|acdeck|acscrub|acjc|acres|acrev|acroom|acint|acsem|acbook|rwhome|rwp|rwsyl|rwcrs|rwedu|rwext|sclib|rwbook|inlearn)$/, pa: /^(bpa|pa|pab2|pahome|pafb|pateam|pas|auto)$/, nurse: /^(nurse|carestaff)$/ };
 const klOf = v => Object.keys(KL_VIEW).filter(g => KL_VIEW[g].test(String(v || '')));
 function klDb() { if (KL.db) return KL.db; KL.db = new Promise(res => { let done = 0; const fin = x => { if (!done) { done = 1; res(x); } }; setTimeout(() => fin(null), 1500);
@@ -10087,6 +10087,49 @@ async function hrCard(m) {
   q('#hrNow').onclick = async () => { const to = q('#hrTo').value.trim(); if (!to) return toast('קודם כתובת מייל'); if (!confirmOnce('hrnow', 'ללחוץ שוב: שליחת הדוח של ' + monthName(q('#hrM').value) + ' ל-' + to)) return; q('#hrNow').disabled = true; try { const r = await call('ops_hrSendNow', S.code, q('#hrM').value, to); toast(`✓ נשלח ל-${r.n} נמענים · ${r.changes} שינויים`); q('#hrSt').textContent = `נשלח לאחרונה: ${monthName(q('#hrM').value)} · ${new Date().toLocaleDateString('he-IL')} · ${S.me.name}`; } catch (e) { toast(e.message); } q('#hrNow').disabled = false; };
 }
 { const vf0 = vFinal; vFinal = async function (m) { const r = await vf0.apply(this, arguments); try { await hrCard(m); } catch (e) {} return r; }; }
+// ---------- the final board by mail (Final.js, 30/11/2026): the owner sets who gets it, when, the greeting; sees what went; a preview, the Excel file and a send now ----------
+async function finCard(m) {
+  if (S.preview || S.me.role !== 'owner') return;
+  let g; try { g = await call('ops_finGet', S.code); } catch (e) { return; }
+  const old = document.getElementById('finCard'); if (old) old.remove();
+  const c = g.cfg, L = c.lil, H = c.hr, box = document.createElement('div'); box.className = 'card'; box.id = 'finCard'; box.style.marginTop = '16px';
+  const hrs = (v, a, b) => [...Array(b - a + 1)].map((_, i) => `<option value="${a + i}"${v === a + i ? ' selected' : ''}>${String(a + i).padStart(2, '0')}:00</option>`).join('');
+  const when = x => !x ? '<span style="color:#8A96A0">—</span>' : x === 'before' ? '<span style="color:#8A96A0">לפני ההפעלה</span>' : '✓ <bdi>' + esc(new Date(x).toLocaleString('he-IL', { day: 'numeric', month: 'numeric', hour: '2-digit', minute: '2-digit' })) + '</bdi>';
+  const sec = 'border:1px solid var(--line,#E3E7EA);border-radius:12px;padding:12px 14px;margin-top:12px', row = 'display:flex;gap:8px;align-items:center;flex-wrap:wrap', two = 'display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px;margin-top:8px';
+  const MS = [...new Set([].concat(Object.keys(g.lil), Object.keys(g.hr20), Object.keys(g.hrEnd), g.months.map(x => x.m)))].sort().reverse().slice(0, 6);
+  const errs = Object.keys(g.err || {});
+  box.innerHTML = `<div style="${row}"><b style="font-family:var(--serif);font-size:19px">📧 הלוח הסופי במייל · אוטומטי</b><span class="spacer"></span><span class="cap">🔒 רק לבעלים</span></div>
+   <details class="hintx"><summary>ℹ️ איך זה עובד</summary><p>שני מיילים יוצאים לבד מחשבון המערכת, כל אחד עם קובץ אקסל של הלוח הסופי של החודש: כל תאריך, כל עמדה ומי בה. המערכת בודקת פעם בשעה. כאן קובעים למי, מתי ומה כתוב בשורת הפתיחה, רואים מה כבר נשלח, ואפשר לראות את המייל והאקסל לפני ששולחים.</p></details>
+   <div style="${sec}"><label style="${row};font-weight:700"><input type="checkbox" id="fnLilOn" ${L.on ? 'checked' : ''}> ללילך · מזכירות צפון</label>
+    <div class="cap" style="margin-top:4px">יוצא ברגע שכל ארבעת הלוחות של חודש פורסמו: תורנויות, כוננויות, סטאז׳רים ועוזרי רופא.</div>
+    <div style="${two}"><div><label class="f">למי (אפשר כמה כתובות, עם פסיק)</label><input class="in ltr" id="fnLilTo" value="${esc(L.to)}" placeholder="${esc(g.lilAuto || 'name@clalit.org.il')}"><div class="cap">${g.lilAuto ? 'ריק = מהפרופיל של לילך: <bdi>' + esc(g.lilAuto) + '</bdi>' : '⚠️ אין מייל ללילך בפרופיל'}</div></div>
+     <div><label class="f">שורת הפתיחה</label><input class="in" id="fnLilHi" value="${esc(L.hi)}" placeholder="שלום לילך,"></div></div></div>
+   <div style="${sec}"><b>משאבי אנוש</b>
+    <div style="${two}"><div><label class="f">למי (אפשר כמה כתובות, עם פסיק)</label><input class="in ltr" id="fnHrTo" value="${esc(H.to)}"></div>
+     <div><label class="f">שורת הפתיחה</label><input class="in" id="fnHrHi" value="${esc(H.hi)}" placeholder="שלום רב,"></div></div>
+    <div style="${row};margin-top:10px"><label style="${row};font-weight:700"><input type="checkbox" id="fnOn20" ${H.on20 ? 'checked' : ''}> הלוח המלא של החודש</label><span>ב-</span><select class="in" id="fnDay" style="width:auto">${[...Array(28)].map((_, i) => `<option value="${i + 1}"${H.day === i + 1 ? ' selected' : ''}>${i + 1}</option>`).join('')}</select><span>לחודש, משעה</span><select class="in" id="fnHour" style="width:auto">${hrs(H.hour, 5, 22)}</select></div>
+    <div style="${row};margin-top:8px"><label style="${row};font-weight:700"><input type="checkbox" id="fnOnEnd" ${H.onEnd ? 'checked' : ''}> עדכון בסוף החודש עם השינויים</label><span>ביום האחרון, משעה</span><select class="in" id="fnEndHour" style="width:auto">${hrs(H.endHour, 5, 22)}</select></div></div>
+   <div style="${row};margin-top:12px"><button class="btn primary" id="fnSave">💾 שמירה</button><span class="cap" id="fnSt"></span></div>
+   <div style="${sec}"><b>תצוגה מקדימה ושליחה ידנית</b>
+    <div style="${row};margin-top:8px"><select class="in" id="fnKind" style="width:auto"><option value="lil">ללילך</option><option value="hr20">למשאבי אנוש · הלוח המלא</option><option value="hrEnd">למשאבי אנוש · סוף החודש עם השינויים</option></select>
+     <select class="in" id="fnM" style="width:auto">${g.months.map(x => `<option value="${x.m}"${x.m === monthOf(today) ? ' selected' : ''}>${esc(monthName(x.m))}${x.pub ? ' · ✓ הכול פורסם' : ' · עוד לא הכול פורסם'}</option>`).join('')}</select></div>
+    <div style="${row};margin-top:8px"><button class="btn" id="fnPv">👁 המייל</button><button class="btn" id="fnXl">⬇️ האקסל</button><button class="btn" id="fnNow">📧 לשלוח עכשיו</button></div></div>
+   <div style="${sec}"><b>מה נשלח</b><div style="overflow-x:auto"><table style="width:100%;border-collapse:collapse;margin-top:6px;font-size:14px"><tr style="text-align:right;color:#6B7B80"><th style="padding:4px 6px">חודש</th><th style="padding:4px 6px">ללילך</th><th style="padding:4px 6px">הלוח המלא</th><th style="padding:4px 6px">סוף החודש</th></tr>${MS.map(x => `<tr style="border-top:1px solid var(--line,#E3E7EA)"><td style="padding:5px 6px;white-space:nowrap"><b>${esc(monthName(x))}</b></td><td style="padding:5px 6px">${when(g.lil[x])}</td><td style="padding:5px 6px">${when(g.hr20[x])}</td><td style="padding:5px 6px">${when(g.hrEnd[x])}</td></tr>`).join('')}</table></div>
+    ${errs.length ? `<div style="margin-top:8px;color:#B3261E;font-size:13px">${errs.map(k => '⚠️ ניסיון שלא יצא (' + esc(k) + '): ' + esc(String(g.err[k]).split(' · ')[0])).join('<br>')}</div>` : ''}<div class="cap" style="margin-top:6px">נשארו היום <bdi>${g.quota}</bdi> מיילים במכסה.</div></div>`;
+  m.appendChild(box);
+  const q = s2 => box.querySelector(s2), kind = () => q('#fnKind').value, mo = () => q('#fnM').value, kn = () => q('#fnKind').selectedOptions[0].textContent;
+  q('#fnSave').onclick = async () => { q('#fnSave').disabled = true; try {
+      await call('ops_finSave', S.code, { lil: { on: q('#fnLilOn').checked, to: q('#fnLilTo').value, hi: q('#fnLilHi').value }, hr: { on20: q('#fnOn20').checked, onEnd: q('#fnOnEnd').checked, to: q('#fnHrTo').value, hi: q('#fnHrHi').value, day: +q('#fnDay').value, hour: +q('#fnHour').value, endHour: +q('#fnEndHour').value } });
+      toast('✓ נשמר'); finCard(m); } catch (e) { toast(e.message); q('#fnSave').disabled = false; } };
+  q('#fnPv').onclick = async () => { q('#fnPv').disabled = true; try { const r = await call('ops_finPreview', S.code, kind(), mo()); const bg = document.createElement('div'); bg.className = 'mbg';
+      bg.innerHTML = `<div class="modal" style="width:min(820px,100%)"><div class="mh"><div><b>${esc(r.subj)}</b><br><small>אל: <bdi>${esc(r.to.join(', ') || 'אין כתובת')}</bdi> · מצורף: ${esc(r.file)}</small></div><span class="spacer"></span><button class="btn sm" id="fnX">סגירה</button></div><div class="mb" style="background:#fff">${r.html}</div></div>`;
+      document.body.appendChild(bg); bg.querySelector('#fnX').onclick = () => bg.remove(); bg.onclick = e => { if (e.target === bg) bg.remove(); }; } catch (e) { toast(e.message); } q('#fnPv').disabled = false; };
+  q('#fnXl').onclick = async () => { q('#fnXl').disabled = true; try { const r = await call('ops_finXlsx', S.code, kind(), mo()), bin = atob(r.b64), u8 = new Uint8Array(bin.length); for (let i = 0; i < bin.length; i++) u8[i] = bin.charCodeAt(i);
+      const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([u8], { type: 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet' })); a.download = r.name; document.body.appendChild(a); a.click(); setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 4000); } catch (e) { toast(e.message); } q('#fnXl').disabled = false; };
+  q('#fnNow').onclick = async () => { if (!confirmOnce('finnow', 'ללחוץ שוב: שליחה עכשיו · ' + kn() + ' · ' + monthName(mo()))) return; q('#fnNow').disabled = true;
+    try { const r = await call('ops_finSendNow', S.code, kind(), mo()); toast(`✓ נשלח ל-${r.to} נמענים` + (r.changes != null ? ` · ${r.changes} שינויים` : '')); finCard(m); } catch (e) { toast(e.message); q('#fnNow').disabled = false; } };
+}
+{ const vf1 = vFinal; vFinal = async function (m) { const r = await vf1.apply(this, arguments); try { await finCard(m); } catch (e) {} return r; }; }
 
 // ---------- clinics as entries: a time, the type of clinic, the doctors, and who leaves early (D.clin). D.clinic stays the flat list for counts and fairness ----------
 const CLIN_TYPES = ['כירורגיה כללית', 'הפטוביליארית (HPB)', 'פרוקטולוגיה', 'קולורקטלית', 'שד', 'בריאטרית', 'אנדוקרינית', 'בקעים ודופן הבטן', 'כלי דם', 'טרום ניתוח'];
