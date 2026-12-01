@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="he" dir="rtl">
-<head><meta name="ksh-ver" content="898f99e01d56"><script>(function () {
+<head><meta name="ksh-ver" content="2e17bdeb2567"><script>(function () {
   var EXEC = 'https://script.google.com/macros/s/AKfycbwTfpoil9lWq372tN0cw8tndmPNp2o3q2SHFYN1ZDMYSRdO222LdOoSZGD5rB-Nu_w2GQ/exec', bad = 0, okOnce = 0;
   var Q = [], T = 0, BATCH = 1;
   function send(body) {
@@ -2046,7 +2046,8 @@ const pad = n => String(n).padStart(2, '0');
 const WM = 'https:' + '/' + '/upload.wikimedia.org/wikipedia/commons/thumb/';
 const ANAT = `<img class="anat" src="https:/${'/'}kaplansurgeryhub-dotcom.github.io/ops/art/organs.webp" alt="" referrerpolicy="no-referrer" onerror="this.remove()">`;
 const ECG = '';
-const now = new Date(); let ym = (() => { const d = new Date(now.getFullYear(), now.getMonth() + 1, 1); return d.getFullYear() + '-' + pad(d.getMonth() + 1); })();
+// the month after this one, by the same day as TODAY (?today in the tests; the real date otherwise)
+const now = (() => { const q = new URLSearchParams(QS_).get('today'); return q && /^\d{4}-\d{2}-\d{2}$/.test(q) ? new Date(q + 'T12:00:00') : new Date(); })(); let ym = (() => { const d = new Date(now.getFullYear(), now.getMonth() + 1, 1); return d.getFullYear() + '-' + pad(d.getMonth() + 1); })();
 // the absence card on the home (10/11/2026, Dr. Gozani): one tap opens the requests tab on "time off / absence"
 // the absence card opens the leave calendar on the month of next week (10/11/2026): the weekly requests are mostly for next week, not for next month's boards
 document.addEventListener('click', e => { if (!e.target.closest || !e.target.closest('[data-goabs]')) return; LMODE = true; goTab('req');
