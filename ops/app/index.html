@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="he" dir="rtl">
-<head><meta name="ksh-ver" content="8993ff03e603"><script>(function () {
+<head><meta name="ksh-ver" content="459b2561c296"><script>(function () {
   var EXEC = 'https://script.google.com/macros/s/AKfycbwTfpoil9lWq372tN0cw8tndmPNp2o3q2SHFYN1ZDMYSRdO222LdOoSZGD5rB-Nu_w2GQ/exec', bad = 0, okOnce = 0;
   var Q = [], T = 0, BATCH = 1;
   function send(body) {
@@ -3840,7 +3840,7 @@ async function call(fn, ...a) { if (!CALL_GATE && CALL_LATER.test(fn)) { await n
 // ---------- load on demand (13/11/2026, speed, Dr. Gozani): the big features are not in the page any more. The OR (gear), the interns (int),
 // the academy and the residents (acad) and the PAs (pa) come from the server (ops_mods in Lazy.js) when a screen first needs them, or quietly
 // a few seconds after the home is up. A phone keeps them in IndexedDB by version (MOD_VER), so the next opening does not ask again
-const KL = { v: (() => { const v = '8993ff03e603'; return v && v.indexOf('<' + '?') !== 0 ? v : 'dev'; })(), have: {}, p: {}, q: {}, db: null, err: [] };
+const KL = { v: (() => { const v = '459b2561c296'; return v && v.indexOf('<' + '?') !== 0 ? v : 'dev'; })(), have: {}, p: {}, q: {}, db: null, err: [] };
 const KL_VIEW = { gear: /^(gplan|gday|gweek|gprep|gcards|gequip|gor|gmsg|gpack|orplan)$/, int: /^(inhome|inppl|induty|bint|inweek|inlog|innote|inlearn|inmon|intalk)$/, acad: /^(achall|achome|acdeck|acscrub|acjc|acres|acrev|acroom|acint|acsem|acbook|rwboard|rwhome|rwp|rwsyl|rwcrs|rwedu|rwext|sclib|rwbook|inlearn)$/, pa: /^(bpa|pa|pab2|pahome|pafb|pateam|pas|auto)$/, nurse: /^(nurse|carestaff)$/ };
 const klOf = v => Object.keys(KL_VIEW).filter(g => KL_VIEW[g].test(String(v || '')));
 function klDb() { if (KL.db) return KL.db; KL.db = new Promise(res => { let done = 0; const fin = x => { if (!done) { done = 1; res(x); } }; setTimeout(() => fin(null), 1500);
@@ -8739,6 +8739,8 @@ async function vLeaves(m, who) {
   const r = S.me.role, mo = LV.mo || monthOf(today), isDir = r === 'director', direct = isDir, isCh = !direct, boss = ['owner', 'director'].indexOf(r) >= 0, seer = true;
   LV.grp = LV.grp || (r === 'chief' || who === 'chief' ? 'res' : 'all');
   let Q = []; try { Q = await callS(120000, 'ops_leaveReqs', S.code); } catch (e) {}
+  // 2/12/2026 (Dr. Gozani): an open return-day request shows at once whether it is earned: the duty boards around its date are loaded first
+  try { await Promise.all(Q.filter(q => q && !q.hid && q.f && (q.st === 'wait' || q.st === 'rev') && isRetW(q.w)).map(q => retLoad(q.f))); } catch (e) {}
   const inG = p => LV.grp === 'all' ? ['senior', 'resident', 'house'].indexOf(p.role) >= 0 : LV.grp === 'sen' ? p.role === 'senior' : RESG.indexOf(p.role) >= 0;
   const L = people().filter(inG), mine = p => boss || direct || r === 'deputy' || r === 'secretary' || (r === 'chief' && RESG.indexOf(p.role) >= 0);
   const dates = monthDates(mo), first = pd(dates[0]).getDay();
@@ -8754,6 +8756,7 @@ async function vLeaves(m, who) {
   const yr = today.slice(0, 4), yDays = id => { const S0 = {}; (P(id).leaves || []).forEach(l => { for (let d = l.f; d <= (l.t || l.f); d = add(d, 1)) if (d.slice(0, 4) === yr && pd(d).getDay() < 5) S0[d] = 1; }); return Object.keys(S0).length; };
   const also = q => { const o = {}; for (let d = q.f; d <= (q.t || q.f); d = add(d, 1)) { people().forEach(p => { if (p.id !== q.pid && leaveOf(p.id, d)) o[p.id] = (o[p.id] || 0) + 1; }); Q.forEach(y => { if (lqOpen(y) && y.id !== q.id && y.pid !== q.pid && d >= y.f && d <= y.t) o[y.pid] = o[y.pid] || 'w'; }); } return Object.keys(o).map(id => P(id).name + (o[id] === 'w' ? ' (ממתין)' : '')); };
   const qRow = q => { const k = lvKind(q.w), a = lqOpen(q) ? also(q) : []; return `<div class="lvq ${q.st}"><div class="lvqh">${av(P(q.pid))}<b>${esc(P(q.pid).name)}</b><em class="lvy" style="--pc:${pcol(q.pid)}" title="ימי חופש שאושרו השנה (א׳–ה׳)">${yDays(q.pid)} ימי חופש ב-${yr}</em>${q.f ? `<span>⁦${dm(q.f)}${q.t !== q.f ? '–' + dm(q.t) : ''}⁩</span>` : ''}</div><p>${q.hid ? '<i class="lvk">🔒 הסוג והפרטים אצל ד״ר בר זכאי</i>' : `<i class="lvk lvk-${k[2]}">${k[0]} ${esc(k[1])}</i>${q.w && q.w !== k[1] ? ' ' + esc(q.w) : ''}`}</p>${lqOpen(q) ? `<small class="lvalso${a.length ? ' some' : ''}">${a.length ? 'באותם ימים לא נמצאים גם: ' + a.map(esc).join(', ') : 'באותם ימים אף אחד אחר לא בחופשה'}</small>` : ''}<small>ביקש/ה ${esc(q.by)} · ${ago(q.at)}</small>
+     ${lqOpen(q) && !q.hid && isRetW(q.w) ? retBannerOf(q.pid, q.f, q.w) : ''}
      ${lqOpen(q) ? `<div class="ofx-go">${ofxLeave(q).views.map(v => `<button class="btn sm ghost" data-ofx="${q.id}|${v[0]}">${v[1]}</button>`).join('')}</div>` : ''}
      ${q.st === 'rev' ? '<em class="inbst r">⏳ בבדיקה</em>' : ''}${lqOpen(q) && isDir ? `<textarea class="in" data-qn="${q.id}" placeholder="הערה, ובדחייה בכמה מילים למה (נשלח במייל)"></textarea><div class="lvqa"><button class="btn sm primary" data-qa="${q.id}|1">✓ אישור</button>${q.st === 'wait' ? `<button class="btn sm inbrev" data-qa="${q.id}|rev">⏳ בבדיקה</button>` : ''}<button class="btn sm" data-qa="${q.id}|0">✕ דחייה</button></div>` : lqOpen(q) ? `<em class="w">${q.st === 'rev' ? '⏳ בבדיקה אצל מנהל המערך' : '⏳ ממתין לאישור מנהל המערך'}</em>${q.by === S.me.name ? `<button class="btn sm ghost" data-qx="${q.id}">ביטול</button>` : ''}` : `<em class="${q.st}">${q.st === 'ok' ? '✓ אושר' : '✕ לא אושר'} · ${esc(q.dby || '')}</em>${q.note ? `<p class="nt">${esc(q.note)}</p>` : ''}`}</div>`; };
   const desk = seer && wait.length ? `<section class="lvdesk"><div class="lvdh"><b>🗂 ${isDir ? 'בקשות היעדרות לאישור' : 'בקשות היעדרות · מאשר ד״ר בר זכאי'}</b><span>${wait.length}</span><small>חופשה, יום החזר, מחלה, מילואים, קורס או כנס. לכל בקשה רואים מי עוד לא נמצא באותם ימים, ו"בלוח החופשות" מסמן אותה בלוח</small></div><div class="lvdg">${wait.map(qRow).join('')}</div></section>` : '';
