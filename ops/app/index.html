@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="he" dir="rtl">
-<head><meta name="ksh-ver" content="2faddc473203"><script>(function () {
+<head><meta name="ksh-ver" content="8d9fe83b01b9"><script>(function () {
   var EXEC = 'https://script.google.com/macros/s/AKfycbwTfpoil9lWq372tN0cw8tndmPNp2o3q2SHFYN1ZDMYSRdO222LdOoSZGD5rB-Nu_w2GQ/exec', bad = 0, okOnce = 0;
   var Q = [], T = 0, BATCH = 1;
   function send(body) {
@@ -3840,7 +3840,7 @@ async function call(fn, ...a) { if (!CALL_GATE && CALL_LATER.test(fn)) { await n
 // ---------- load on demand (13/11/2026, speed, Dr. Gozani): the big features are not in the page any more. The OR (gear), the interns (int),
 // the academy and the residents (acad) and the PAs (pa) come from the server (ops_mods in Lazy.js) when a screen first needs them, or quietly
 // a few seconds after the home is up. A phone keeps them in IndexedDB by version (MOD_VER), so the next opening does not ask again
-const KL = { v: (() => { const v = '2faddc473203'; return v && v.indexOf('<' + '?') !== 0 ? v : 'dev'; })(), have: {}, p: {}, q: {}, db: null, err: [] };
+const KL = { v: (() => { const v = '8d9fe83b01b9'; return v && v.indexOf('<' + '?') !== 0 ? v : 'dev'; })(), have: {}, p: {}, q: {}, db: null, err: [] };
 const KL_VIEW = { gear: /^(gplan|gday|gweek|gprep|gcards|gequip|gor|gmsg|gpack|orplan)$/, int: /^(inhome|inppl|induty|bint|inweek|inlog|innote|inlearn|inmon|intalk)$/, acad: /^(achall|achome|acdeck|acscrub|acjc|acres|acrev|acroom|acint|acsem|acbook|rwboard|rwhome|rwp|rwsyl|rwcrs|rwedu|rwext|sclib|rwbook|inlearn)$/, pa: /^(bpa|pa|pab2|pahome|pafb|pateam|pas|auto)$/, nurse: /^(nurse|carestaff)$/ };
 const klOf = v => Object.keys(KL_VIEW).filter(g => KL_VIEW[g].test(String(v || '')));
 function klDb() { if (KL.db) return KL.db; KL.db = new Promise(res => { let done = 0; const fin = x => { if (!done) { done = 1; res(x); } }; setTimeout(() => fin(null), 1500);
@@ -14711,7 +14711,8 @@ function hdkBind(root, cards, open) {
 </script>
 
 <!-- "הלילה במערך" (2/12/2026, Dr. Gozani): one night card, the same in every app (the portal, the doctors', the residents', the physician assistants' and the interns' apps).
-     The duty row (ER 1, ER 2, the ward, minor trauma and the intern on duty), the on-call row below; every name with the same phone button.
+     The duty row (ER 1, ER 2, the ward, minor trauma), the interns' row, the on-call row; every name the same banner with the same phone button
+     (since 2/12/2026, Dr. Gozani: the intern no longer wider than the rest, a row of their own with its label).
      The rules came here from TodayUi.html; ui2 (dev/theme/manual.css) gives them the cream look on every page -->
 <style>
 .td4-night{margin-top:8px;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.08);border-radius:16px;padding:9px 10px 10px}
@@ -14726,8 +14727,13 @@ function hdkBind(root, cards, open) {
 @media (max-width:760px),(max-height:500px) and (max-width:1000px){.td4-n{flex:0 0 auto;min-width:0}.td4-nr{display:grid;grid-template-columns:40px repeat(2,minmax(0,1fr));overflow:visible;gap:6px}.td4-nl{grid-row:span 3;width:auto!important}.td4-n b{max-width:none;text-overflow:clip}.td4-n a{width:22px;height:22px}}
 .td4-nr+.td4-nr{margin-top:6px}.td4-nl{flex:none;align-self:center;font-size:10.5px;font-weight:700;color:#8FB3B0;width:44px;letter-spacing:.03em}
 .td4-nh{display:flex;align-items:center;gap:7px;font-size:13px;font-weight:800}.td4-em{width:22px;height:22px;border-radius:50%;object-fit:cover;flex:none;box-shadow:0 0 0 1.5px rgba(159,217,194,.5)}
-.td4-nlm{display:flex;flex-direction:column;align-items:center;gap:2px;font-size:12.5px;font-weight:800;color:#CDEBDD}.td4-mo{display:grid;place-items:center;width:24px;height:24px;border-radius:50%;background:rgba(159,217,194,.14);color:#F5D57A}.td4-mo svg{width:15px;height:15px}.td4-n{padding:4px 7px;border-radius:10px}.td4-n .av{width:26px;height:26px;font-size:11px}.td4-n b{font-size:13px}.td4-n small{font-size:10px}.td4-nr.n2 .td4-n{flex:0 1 210px}@media (max-width:760px),(max-height:500px) and (max-width:1000px){.td4-nr .td4-n,.td4-nr.n2 .td4-n{min-width:0}}
+.td4-nlm{display:flex;flex-direction:column;align-items:center;gap:2px;font-size:12.5px;font-weight:800;color:#CDEBDD}.td4-mo{display:grid;place-items:center;width:24px;height:24px;border-radius:50%;background:rgba(159,217,194,.14);color:#F5D57A}.td4-mo svg{width:15px;height:15px}.td4-n{padding:4px 7px;border-radius:10px}.td4-n .av{width:26px;height:26px;font-size:11px}.td4-n b{font-size:13px}.td4-n small{font-size:10px}.td4-nr.n2 .td4-n{flex:0 0 calc((100% - 84px) / 4)}@media (max-width:760px),(max-height:500px) and (max-width:1000px){.td4-nr .td4-n,.td4-nr.n2 .td4-n{min-width:0}}
 @media (max-width:760px),(max-height:500px) and (max-width:1000px){.td4-nl{width:38px}}
+/* the interns' row label is the longest word: the label column takes it (2/12/2026) */
+.td4-nl{width:52px}
+/* every banner the same size (Dr. Gozani, 2/12/2026): four slots a row on a wide screen, whatever the row holds */
+.td4-nr>.td4-n{flex:0 0 calc((100% - 84px) / 4);min-width:0}
+@media (max-width:760px),(max-height:500px) and (max-width:1000px){.td4-nr{grid-template-columns:50px repeat(2,minmax(0,1fr))}.td4-nl{width:auto;font-size:10px;letter-spacing:0}}
 .td4-night{margin-top:2px;padding:6px 9px 7px;border-radius:14px}.td4-nh{margin:0 2px 5px;font-size:11.5px}
 @media (max-width:760px),(max-height:500px) and (max-width:1000px){.td4-n small{overflow:hidden;text-overflow:ellipsis}}
 .td4-n a.td4-tel{width:24px;height:24px;border-radius:50%;background:rgba(46,196,140,.2);box-shadow:inset 0 0 0 1px rgba(159,217,194,.5);color:#BFF0DA;transition:background .15s,transform .15s}.td4-n a.td4-tel svg{width:13px;height:13px;fill:currentColor}.td4-n a.td4-tel:hover,.td4-n a.td4-tel:focus-visible{background:rgba(46,196,140,.42);color:#fff;transform:scale(1.06)}
@@ -14737,8 +14743,6 @@ function hdkBind(root, cards, open) {
 .td4-n .nc-av{background:var(--c)!important;color:#fff}
 .nc-sec{margin:0 0 12px}.nc-sec .td4-night{margin-top:0}
 .td4-n.me{box-shadow:0 0 0 2px #C9A257}
-.td4-nr .td4-n.nc-in{flex-grow:1.4}
-@media (max-width:760px),(max-height:500px) and (max-width:1000px){.td4-nr .td4-n.nc-in{grid-column:2/-1}}
 </style>
 <script>
 const NC_N1 = [['er1', 'מיון 1', '#E2574C'], ['er2', 'מיון 2', '#E2574C'], ['dept', 'מחלקה', '#3D7FD8'], ['minor', 'מיינור', '#E0A021']];
@@ -14752,12 +14756,12 @@ function ncPill(x) {
 }
 // the interns on duty that night, from the server (nightInts_): { n, full, tel, s 'dept'|'er', g 'זכר'|'נקבה' }
 function ncInts(L) {
-  return (L || []).map(x => ncPill({ c: NC_IC, k: 'nc-in', l: (x.g === 'נקבה' ? 'סטאז׳רית תורנית' : x.g === 'זכר' ? 'סטאז׳ר תורן' : 'סטאז׳ר/ית תורן/ית') + (x.s === 'er' ? ' · מיון' : ''), n: x.n, t: x.full, tel: x.tel,
+  return (L || []).map(x => ncPill({ c: NC_IC, k: 'nc-in', l: x.s === 'er' ? 'מיון' : 'מחלקה', n: x.n, t: x.full, tel: x.tel,
     av: `<i class="av nc-av" style="--rc:${NC_IC}">${esc(String(x.n || '?').trim().charAt(0))}</i>` })).join('');
 }
-// the card: the title, the duty row (n1 html), the on-call row (n2 html)
-function ncCard(title, n1, n2, emb) {
-  return `<div class="td4-night"><div class="td4-nh">${emb ? `<img class="td4-em" src="${emb}" alt="">` : ''}${esc(title)}</div>${n1 || n2 ? `${n1 ? `<div class="td4-nr"><span class="td4-nl td4-nlm"><i class="td4-mo">${NC_MOON}</i>תורנים</span>${n1}</div>` : ''}${n2 ? `<div class="td4-nr n2"><span class="td4-nl">כוננים</span>${n2}</div>` : ''}` : '<span class="td4-0">הלוחות עוד לא מולאו</span>'}</div>`;
+// the card: the title, the duty row (n1 html), the interns' row (n3 html), the on-call row (n2 html)
+function ncCard(title, n1, n2, emb, n3) {
+  return `<div class="td4-night"><div class="td4-nh">${emb ? `<img class="td4-em" src="${emb}" alt="">` : ''}${esc(title)}</div>${n1 || n2 || n3 ? `${n1 ? `<div class="td4-nr"><span class="td4-nl td4-nlm"><i class="td4-mo">${NC_MOON}</i>תורנים</span>${n1}</div>` : ''}${n3 ? `<div class="td4-nr n3"><span class="td4-nl">סטאז׳רים</span>${n3}</div>` : ''}${n2 ? `<div class="td4-nr n2"><span class="td4-nl">כוננים</span>${n2}</div>` : ''}` : '<span class="td4-0">הלוחות עוד לא מולאו</span>'}</div>`;
 }
 // a long name never gets cut: its text shrinks until the whole name fits in the pill (Dr. Gozani, 31/10/2026)
 function ncFit(m) { const L = Array.from((m || document).querySelectorAll('.td4-n b')); if (!L.length) return; L.forEach(b => { b.style.fontSize = ''; });
@@ -15357,7 +15361,7 @@ async function vToday(m, who, keep) {
   const evRow = (e, i, nI) => { const past = pT && td3Min(e.t) < nowM - 15 && i !== nI; const nx = i === nI; const dm2 = td3Min(e.t) - nowM; return `<div class="td3-ev${past ? ' past' : ''}${nx ? ' nx' : ''}" style="--k:${TD5K[e.k][1]}"><time>${esc(e.t)}</time><i class="dot"></i><span>${nx ? '<b>' : ''}${esc(e.s)}${nx ? '</b>' : ''}<em class="hb5-kt">${TD5K[e.k][0]}</em>${nx && pT ? `<small>${dm2 <= 0 ? 'עכשיו' : dm2 < 60 ? 'בעוד ' + dm2 + ' דק׳' : 'הבא'}</small>` : ''}</span></div>`; };
   const evHtml = (evs.length ? evs.map((e, i) => evRow(e, i, nxI)).join('') : '<p class="hb5-0">אין אירועים ואין הוראה</p>') + (hubWait ? '<p class="hb5-0" id="td4Int">🩺 הסמינרים של הסטאז׳רים נטענים…</p>' : '');
   const kName = id => { const p = id ? P(id) : null; return p && p.name !== '?' ? esc(p.name) : '—'; };
-  const N1 = TD4_N1.filter(([k]) => y[k]).map(([k, l, col]) => td4Pill(y[k], l, col)).join('') + ncInts((((S.data || {}).nInt) || {})[nd]), N2 = TD4_N2.filter(([k]) => c[k]).map(([k, l, col]) => td4Pill(c[k], l, col)).join('');
+  const N1 = TD4_N1.filter(([k]) => y[k]).map(([k, l, col]) => td4Pill(y[k], l, col)).join(''), N3 = ncInts((((S.data || {}).nInt) || {})[nd]), N2 = TD4_N2.filter(([k]) => c[k]).map(([k, l, col]) => td4Pill(c[k], l, col)).join('');
   const nTitle = pd(nd).getDay() >= 5 ? 'בתורנות ובכוננות · ' + DAYS[pd(nd).getDay()] : isT ? 'הלילה במערך' : 'מחר בלילה';
   // the running strip: the day at a glance (not the night: it is right above)
   const nx = evs[nxI], TK = [];
@@ -15382,7 +15386,7 @@ async function vToday(m, who, keep) {
      <div class="td4-top"><img class="kemb" src="${ARTB}emblem.webp" alt="" aria-hidden="true"><div class="td4-id"><h1 class="td4-hi">${hiNow()}, ${esc(nm)}</h1>
        <p class="td4-sub">${esc(S.data.roles[S.me.role] || '')}${nx ? ` · <b>${pT ? 'הבא' : td5Lab(pdy)}: ${esc(nx.t)} ${esc(nx.s)}</b>` : ''}</p></div>
        <div class="td4-ctl"><div class="td4-when"><span class="td4-live"><i></i>LIVE</span><b>${td4Date(today)}</b><time class="td4-clk">${td4Clock()}</time></div><span class="td3-wg ${wn === 'צפון' ? 'n' : 's'}">אגף ${esc(wn)} בקבלה</span></div><div class="kxd" id="tdInb" hidden></div></div>
-     ${ncCard(nTitle, N1, N2, typeof EMBLEM !== 'undefined' ? EMBLEM : '')}</div>
+     ${ncCard(nTitle, N1, N2, typeof EMBLEM !== 'undefined' ? EMBLEM : '', N3)}</div>
      <div class="td3-tk" role="region" aria-label="עדכונים רצים"><b>📣 ${isT ? 'היום' : 'מחר'}</b><div class="td3-tkw"><div class="td3-tkr" style="animation-duration:${Math.max(18, TK.length * 7)}s">${tkRow}${tkRow}</div></div></div></section>
    ${skip}
    ${typeof kzbMgr === 'function' ? kzbMgr() : ''}
