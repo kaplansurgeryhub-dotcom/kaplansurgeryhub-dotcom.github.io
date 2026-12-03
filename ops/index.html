@@ -46,7 +46,8 @@ iframe{position:fixed;top:0;left:0;width:100vw;height:100vh;height:100lvh;border
 .stc{position:fixed;left:0;right:0;top:0;height:12px;background-color:#1D3047;z-index:6;pointer-events:none;display:none}
 /* the try with an invisible strip (background-clip:text) did not stop the blur on the phone (Dr. Gozani, 17:07). In the installed app only: a real 12px header-coloured bar
    on top of the TOP document, and the app frame starts below it, so nothing is hidden. This is the fix the write-up verified on an iPhone (a fixed, full width, opaque bar) */
-@media (display-mode: standalone){.stc{display:block}iframe{top:12px;height:calc(100vh - 12px);height:calc(100lvh - 12px)}}
+/* 3/12 evening (Dr. Gozani: "it moved down and looks better, take it all the way down"): 30px instead of 12, and fit() takes the bar off the frame height so the bottom bar is not cut */
+@media (display-mode: standalone){.stc{display:block;height:30px}iframe{top:30px;height:calc(100vh - 30px);height:calc(100lvh - 30px)}}
 [hidden]{display:none!important}
 .lock{position:fixed;inset:0;z-index:20;display:grid;place-items:center;background:radial-gradient(120% 90% at 50% 0%,#174a5a 0%,var(--navy) 60%);color:#fff;text-align:center;padding:24px}
 .lock img{width:112px;height:112px;border-radius:26px;box-shadow:0 10px 40px rgba(0,0,0,.35)}
@@ -76,7 +77,7 @@ iframe{position:fixed;top:0;left:0;width:100vw;height:100vh;height:100lvh;border
 </style>
 </head>
 <body>
-<iframe id="app" title="Kaplan Surgical Hub" allow="clipboard-write; fullscreen; camera" allowfullscreen></iframe><i class="sap" id="sap"></i><i class="sat" id="sat"></i><i class="stb" aria-hidden="true"></i><i class="stc" aria-hidden="true"></i>
+<iframe id="app" title="Kaplan Surgical Hub" allow="clipboard-write; fullscreen; camera" allowfullscreen></iframe><i class="sap" id="sap"></i><i class="sat" id="sat"></i><i class="stb" aria-hidden="true"></i><i class="stc" id="stc" aria-hidden="true"></i>
 
 <div class="lock" id="lock" hidden>
   <div>
@@ -280,7 +281,7 @@ iframe{position:fixed;top:0;left:0;width:100vw;height:100vh;height:100lvh;border
     if (topIn > 0) ls.set('sat_seen', String(topIn));
     var under = topIn > 0 || +(ls.get('sat_seen') || 0) > 0 || !FIT_SETTLED;
     if (IOS && STANDALONE && under && screen && screen.height) { var land = window.matchMedia && matchMedia('(orientation: landscape)').matches; h = Math.max(h, land ? Math.min(screen.width, screen.height) : Math.max(screen.width, screen.height)); }
-    f.style.height = h + 'px'; document.documentElement.style.height = document.body.style.height = h + 'px';
+    var bar = ($("stc") || {}).offsetHeight || 0; f.style.height = (h - bar) + 'px'; document.documentElement.style.height = document.body.style.height = h + 'px';
   }
   var FIT_SETTLED = false;
   fit(); addEventListener('resize', fit); addEventListener('orientationchange', function () { setTimeout(fit, 250); });
