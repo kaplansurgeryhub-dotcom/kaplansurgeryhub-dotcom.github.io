@@ -43,7 +43,10 @@ iframe{position:fixed;top:0;left:0;width:100vw;height:100vh;height:100lvh;border
 /* 4/12/2026: iOS 26 blurs the top of a Home Screen app unless the TOP document has a fixed, full-width, opaque box over its top centre
    (WebKit fixedContainerEdges: hit test 4px down, width at least 90%, more than 10px tall, its background-color is the fill). The header is inside the iframe,
    which that test does not read, so this 12px strip stands in for it: the header colour, painted only through text (there is none), so it shows nothing */
-.stc{position:fixed;left:0;right:0;top:0;height:12px;background-color:#1D3047;-webkit-background-clip:text;background-clip:text;color:transparent;z-index:6;pointer-events:none}
+.stc{position:fixed;left:0;right:0;top:0;height:12px;background-color:#1D3047;z-index:6;pointer-events:none;display:none}
+/* the try with an invisible strip (background-clip:text) did not stop the blur on the phone (Dr. Gozani, 17:07). In the installed app only: a real 12px header-coloured bar
+   on top of the TOP document, and the app frame starts below it, so nothing is hidden. This is the fix the write-up verified on an iPhone (a fixed, full width, opaque bar) */
+@media (display-mode: standalone){.stc{display:block}iframe{top:12px;height:calc(100vh - 12px);height:calc(100lvh - 12px)}}
 [hidden]{display:none!important}
 .lock{position:fixed;inset:0;z-index:20;display:grid;place-items:center;background:radial-gradient(120% 90% at 50% 0%,#174a5a 0%,var(--navy) 60%);color:#fff;text-align:center;padding:24px}
 .lock img{width:112px;height:112px;border-radius:26px;box-shadow:0 10px 40px rgba(0,0,0,.35)}
