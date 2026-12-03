@@ -36,6 +36,9 @@ html,body{margin:0;height:100%;background:#16243A;font-family:'Heebo','Assistant
 /* full screen: the app inside handles the notch and the home bar itself (iOS passes the safe areas into the frame) */
 iframe{position:fixed;top:0;left:0;width:100vw;height:100vh;height:100lvh;border:0;display:block}
 .sap{position:fixed;left:0;bottom:0;width:1px;height:env(safe-area-inset-bottom);visibility:hidden;pointer-events:none}.sat{position:fixed;left:0;top:0;width:1px;height:env(safe-area-inset-top);visibility:hidden;pointer-events:none}
+/* 3/12/2026 (Dr. Gozani: "the top of the screen looks smeared"): iOS 26 Safari lays a soft blur over the top edge when it finds no solid bar there;
+   the app's own top bar is inside the frame, out of Safari's sight. A solid strip in the top bar's colour over the status bar lets Safari tint instead of blur */
+.stb{position:fixed;left:0;right:0;top:0;height:env(safe-area-inset-top);background:#1D3047;z-index:5;pointer-events:none}
 [hidden]{display:none!important}
 .lock{position:fixed;inset:0;z-index:20;display:grid;place-items:center;background:radial-gradient(120% 90% at 50% 0%,#174a5a 0%,var(--navy) 60%);color:#fff;text-align:center;padding:24px}
 .lock img{width:112px;height:112px;border-radius:26px;box-shadow:0 10px 40px rgba(0,0,0,.35)}
@@ -65,7 +68,7 @@ iframe{position:fixed;top:0;left:0;width:100vw;height:100vh;height:100lvh;border
 </style>
 </head>
 <body>
-<iframe id="app" title="Kaplan Surgical Hub" allow="clipboard-write; fullscreen; camera" allowfullscreen></iframe><i class="sap" id="sap"></i><i class="sat" id="sat"></i>
+<iframe id="app" title="Kaplan Surgical Hub" allow="clipboard-write; fullscreen; camera" allowfullscreen></iframe><i class="sap" id="sap"></i><i class="sat" id="sat"></i><i class="stb" aria-hidden="true"></i>
 
 <div class="lock" id="lock" hidden>
   <div>
