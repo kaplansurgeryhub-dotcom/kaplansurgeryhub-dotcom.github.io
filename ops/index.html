@@ -287,6 +287,10 @@ iframe{position:fixed;top:0;left:0;width:100vw;height:100vh;height:100lvh;border
   var FIT_SETTLED = false;
   fit(); addEventListener('resize', fit); addEventListener('orientationchange', function () { setTimeout(fit, 250); });
   [80, 400, 1200].forEach(function (t) { setTimeout(fit, t); }); setTimeout(function () { FIT_SETTLED = true; fit(); }, 2500);
+  // 3/12/2026 (Dr. Gozani: the keyboard hid the chat's text box): iOS does not shrink the frame for the on-screen keyboard, so this page measures how much of
+  // the frame the keyboard covers (b, bottom) and how far iOS slid the page up (t, top) and tells the app, which lifts its panels above the keyboard
+  if (window.visualViewport) { var kbLast = ''; var kbSend = function () { var f = $('app'), vv = window.visualViewport; if (!f) return; var r = f.getBoundingClientRect(), b = Math.max(0, Math.round(r.bottom - (vv.offsetTop + vv.height))), t = Math.max(0, Math.round(vv.offsetTop - r.top)); if (b < 120) { b = 0; t = 0; } var k = b + ',' + t; if (k === kbLast) return; kbLast = k; toFrame({ kop: 1, ev: 'kb', b: b, t: t }); };
+    window.visualViewport.addEventListener('resize', kbSend); window.visualViewport.addEventListener('scroll', kbSend); }
   addEventListener('pageshow', function () { setTimeout(fit, 60); });
   document.addEventListener('visibilitychange', function () { if (!document.hidden) { setTimeout(fit, 60); setTimeout(fit, 600); } });
   if (UNKNOWN) {
