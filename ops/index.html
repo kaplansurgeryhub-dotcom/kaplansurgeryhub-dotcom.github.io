@@ -253,6 +253,7 @@ iframe{position:fixed;top:0;left:0;width:100vw;height:100vh;height:100lvh;border
     frame = e.source; frameOrigin = e.origin;
     var reply = function (o) { o.kop = 1; o.id = m.id; try { e.source.postMessage(o, e.origin); } catch (x) {} };
     if (m.op === 'env') return bioAvail().then(function (b) { var st0 = ($('sat') || {}).offsetHeight || (IOS && STANDALONE && screen && matchMedia('(orientation: portrait)').matches ? Math.max(0, Math.min(60, Math.max(screen.width, screen.height) - innerHeight)) : 0); reply({ v: { sab: ($('sap') || {}).offsetHeight || 0, sat: st0 + (IOS && STANDALONE && st0 > 0 ? 20 : 0), standalone: STANDALONE, ios: IOS, push: pushState(), ptok: ls.get('ptok') || '', bio: BIO, bioAvail: !!b, bioOn: bioOn(), personal: PERSONAL } }); });
+    if (m.op === 'kbq') { var vq = window.visualViewport || {}, rq = $('app').getBoundingClientRect(); toFrame({ kop: 1, ev: 'kbraw', v: { ih: innerHeight, sy: Math.round(scrollY), vvh: Math.round(vq.height || 0), vvo: Math.round(vq.offsetTop || 0), rt: Math.round(rq.top), rb: Math.round(rq.bottom) } }); return; }
     if (m.op === 'perf') return reply({ v: { src: PF.src, load: PF.load, retry: PF.retry, fast: PF.fast } });
     if (m.op === 'sheet') { sheet(); return reply({ v: 1 }); }
     if (m.op === 'fs') { var de = document.documentElement; if (!document.fullscreenElement && de.requestFullscreen) de.requestFullscreen().then(function () { reply({ v: 1 }); }).catch(function () { reply({ v: 0 }); }); else reply({ v: 0 }); return; }
