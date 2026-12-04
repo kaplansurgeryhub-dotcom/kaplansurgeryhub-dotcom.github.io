@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="he" dir="rtl">
-<head><meta name="ksh-ver" content="2f39e67fb75f"><script>(function () {
+<head><meta name="ksh-ver" content="c8f2e60b7db0"><script>(function () {
   var EXEC = 'https://script.google.com/macros/s/AKfycbwTfpoil9lWq372tN0cw8tndmPNp2o3q2SHFYN1ZDMYSRdO222LdOoSZGD5rB-Nu_w2GQ/exec', bad = 0, okOnce = 0;
   var Q = [], T = 0, BATCH = 1;
   function send(body) {
@@ -496,6 +496,10 @@ function present() { const v = S.live; S.solo = 0; $('sShow').classList.remove('
   $('hudCode').textContent = v.code; qr($('hudQr'), v.url); apply(v); poll(); }
 // the deck's own position comes from the bridge inside the deck (dev/scrub-drafts/build.py adds it); without it the keys still work in the frame
 function deckGo(m) { const f = $('frame'); try { f.contentWindow.postMessage(Object.assign({ ksh: 'hall' }, m), '*'); } catch (e) {} }
+addEventListener('message', e => { const d = e.data || {}, f = $('frame'); if (d.ksh !== 'hallpoll' || !f || e.source !== f.contentWindow || !S.key || !S.live) return;
+  const op = { open: 'poll', close: 'close', reveal: 'reveal' }[d.op]; if (!op) return;
+  const P = S.live.poll, i = Math.max(0, +d.i || 0); if (op !== 'poll' && !(P && P.src === 'deck' && P.i === i)) return;
+  cmd(op, op === 'poll' ? { src: 'deck', i: i } : {}); });
 addEventListener('message', e => { const d = e.data || {}; if (d.ksh !== 'hallpos') return; S.bridge = true; const i = Math.max(0, +d.i || 0), n = Math.max(0, +d.n || 0); if (i !== S.pos.i || n !== S.pos.n) { S.pos = { i: i, n: n }; posPaint(); rtPos(); posSend(); } });
 function posPaint() { $('pg').textContent = S.pos.n ? (S.pos.i + 1) + ' / ' + S.pos.n : ''; $('prog').style.width = S.pos.n ? Math.round((S.pos.i + 1) / S.pos.n * 100) + '%' : '0'; }
 let posT = 0; function posSend() { clearTimeout(posT); posT = setTimeout(() => { if (S.key && S.live) run('ops_hallTick', S.key, K, S.pos).then(r => { if (r && r.id) { S.live = r; apply(r); } }).catch(() => {}); }, 600); }
@@ -516,6 +520,7 @@ function apply(v) {
   $('rc').innerHTML = v.cmd && v.cmd.seq ? '<i></i>השלט: הטלפון של המרצה' : ''; $('pst').textContent = v.joined + ' הצטרפו'; posPaint();
   const P = v.poll, box = $('pollBox'); if (P && P.id && !(S.pseen || (S.pseen = {}))[P.id]) { S.pseen[P.id] = 1; S.polls = (S.polls || 0) + 1; }
   if (!P) box.innerHTML = '';
+  else if (P.src === 'deck' && S.bridge) { box.innerHTML = ''; deckGo({ op: 'poll', p: P, j: v.joined }); }
   else if (P.k === 'cloud') { const mx = Math.max(1, ...P.words.map(x => x[1])); box.innerHTML = `<div class="poll"><div class="pk">${P.on ? '<span class="ld"></span>' : ''}ענן מילים · ${P.tot} מילים</div><h4>${esc(P.q)}</h4><div class="cloud">${P.words.map(x => `<span style="font-size:${22 + Math.round(x[1] / mx * 52)}px">${esc(x[0])}</span>`).join('') || '<span style="font-size:22px;color:#B8C4D2">מחכים למילה הראשונה…</span>'}</div></div>`; }
   else { const tot = Math.max(1, P.tot); box.innerHTML = `<div class="poll"><div class="pk">${P.on ? '<span class="ld"></span>הצבעה חיה' : P.rv ? 'התשובה' : 'ההצבעה נסגרה'} · ${P.tot} ענו</div><h4>${esc(P.q)}</h4>${P.o.map((o, i) => `<div class="bar${P.rv && P.a === i ? ' ok' : P.rv && P.a != null ? ' no' : ''}"><i style="width:${Math.round((P.n[i] || 0) / tot * 100)}%"></i><span>${esc(o)}</span><em>${P.n[i] || 0}</em></div>`).join('')}<div class="pf"><span>${P.on ? 'עונים מהאפליקציה או מהקוד ' + esc(v.code) : ''}</span><span>אנונימי</span></div></div>`; }
   $('qBox').innerHTML = (v.q || []).slice(-2).map(x => `<div><small>שאלה מהקהל · אנונימי</small>${esc(x.t)}</div>`).join(''); }
