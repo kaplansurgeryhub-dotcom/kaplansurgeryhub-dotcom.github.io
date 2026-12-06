@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="he" dir="rtl">
-<head><meta name="ksh-ver" content="8393d93d4de1"><script>(function () {
+<head><meta name="ksh-ver" content="29276cc4cb94"><script>(function () {
   var EXEC = 'https://script.google.com/macros/s/AKfycbwTfpoil9lWq372tN0cw8tndmPNp2o3q2SHFYN1ZDMYSRdO222LdOoSZGD5rB-Nu_w2GQ/exec', bad = 0, okOnce = 0;
   var Q = [], T = 0, BATCH = 1;
   function send(body) {
@@ -1706,10 +1706,12 @@ function missing() { const out = []; for (let k = 1; k <= 5; k++) { const d = ad
 // a Thursday reported as a day but without its weekly summary (within the five days the server still accepts)
 function missWeek() { for (let k = 0; k <= 5; k++) { const d = add(TODAY(), -k); if (dow(d) === 4 && workday(d) && dayLog(d) && !weekLog(add(d, -4))) return d; } return ''; }
 function streak() { let n = 0, d = dayLog(TODAY()) ? TODAY() : add(TODAY(), -1); for (let k = 0; k < 60 && d >= START(); k++) { if (dow(d) <= 4) { if (dayLog(d)) n++; else if (!autoWhy(d)) break; } d = add(d, -1); } return n; }
+// a study day (an exam, studies, an orientation day, a course): a justified absence, never counted (Dr. Gozani, 6/12/2026)
+const eduDay = d => { const g = (LG().days || {})[d], r = autoWhy(d); return !(g && g.p) && /מבחן|לימוד|בחינ|אוריינטציה|קורס|כנס|השתלמ/.test(String(r || '') + ' ' + String((g && g.why) || '')); };
 function stats() {
   const t = TODAY(), st = START(), last = END(), days = LG().days || {}, work = [];
   for (let d = st; d <= t && d <= last; d = add(d, 1)) if (dow(d) <= 4) work.push(d);
-  const due = work.filter(d => !(d === t && !days[d]) && !(autoWhy(d) === 'אחרי תורנות' && !days[d]));
+  const due = work.filter(d => !(d === t && !days[d]) && !(autoWhy(d) === 'אחרי תורנות' && !days[d]) && !eduDay(d));
   const pres = work.filter(d => days[d] && days[d].p).length, filed = work.filter(d => days[d] || autoWhy(d)).length, slots = work.filter(d => !(d === t && !days[d] && !autoWhy(d))).length;
   const tasks = {}; work.forEach(d => { const g = days[d]; if (g && g.p) (g.tasks || []).forEach(k => { tasks[k] = (tasks[k] || 0) + 1; }); });
   const wk = Object.keys(LG().weeks || {}).sort().map(w => Object.assign({ w: w }, LG().weeks[w]));
