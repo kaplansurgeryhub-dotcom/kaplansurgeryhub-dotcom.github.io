@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="he" dir="rtl">
-<head><meta name="ksh-ver" content="29276cc4cb94"><script>(function () {
+<head><meta name="ksh-ver" content="9ab3fff8c3f1"><script>(function () {
   var EXEC = 'https://script.google.com/macros/s/AKfycbwTfpoil9lWq372tN0cw8tndmPNp2o3q2SHFYN1ZDMYSRdO222LdOoSZGD5rB-Nu_w2GQ/exec', bad = 0, okOnce = 0;
   var Q = [], T = 0, BATCH = 1;
   function send(body) {
@@ -3928,7 +3928,7 @@ async function call(fn, ...a) { if (!CALL_GATE && CALL_LATER.test(fn)) { await n
 // ---------- load on demand (13/11/2026, speed, Dr. Gozani): the big features are not in the page any more. The OR (gear), the interns (int),
 // the academy and the residents (acad) and the PAs (pa) come from the server (ops_mods in Lazy.js) when a screen first needs them, or quietly
 // a few seconds after the home is up. A phone keeps them in IndexedDB by version (MOD_VER), so the next opening does not ask again
-const KL = { v: (() => { const v = '29276cc4cb94'; return v && v.indexOf('<' + '?') !== 0 ? v : 'dev'; })(), have: {}, p: {}, q: {}, db: null, err: [] };
+const KL = { v: (() => { const v = '9ab3fff8c3f1'; return v && v.indexOf('<' + '?') !== 0 ? v : 'dev'; })(), have: {}, p: {}, q: {}, db: null, err: [] };
 const KL_VIEW = { gear: /^(gplan|gday|gweek|gprep|gcards|gequip|gor|gmsg|gpack|orplan)$/, int: /^(inhome|inppl|induty|bint|inweek|inlog|innote|inlearn|inmon|intalk)$/, acad: /^(achall|achome|acdeck|acscrub|acjc|acres|acrev|acroom|acint|acsem|acbook|rwboard|rwmen|rwhome|rwp|rwsyl|rwcrs|rwsim|rwrot|rwedu|rwext|sclib|rwbook|inlearn)$/, pa: /^(bpa|pa|pab2|pahome|pafb|pateam|pas|auto)$/, cal: /^(scplan|lpick)$/, nurse: /^(nurse|carestaff)$/ };
 const klOf = v => Object.keys(KL_VIEW).filter(g => KL_VIEW[g].test(String(v || '')));
 function klDb() { if (KL.db) return KL.db; KL.db = new Promise(res => { let done = 0; const fin = x => { if (!done) { done = 1; res(x); } }; setTimeout(() => fin(null), 1500);
@@ -4794,7 +4794,7 @@ async function render() {
   if (S.view === 'home' || S.view === 'mehome') try { ixStrip(m); } catch (e) {}
   if (S.view === 'homeOld') foodHome(m);
   if (S.view === 'set') tosAdmin(m);
-  if (S.view === 'auto' && S.me.role === 'owner') { remCard(m); if (typeof wmCard === 'function') wmCard(m); }
+  if (S.view === 'auto' && S.me.role === 'owner') kNeed(['pa']).then(() => { remCard(m); if (typeof wmCard === 'function') wmCard(m); }).catch(() => {});
   setTimeout(fitWeek, 60); setTimeout(fitWeek, 900); setTimeout(toToday, 140);
   // 13/11/2026 (Dr. Gozani): a new screen always opens at the top of the page; only a redraw of the same screen keeps its place
   if (!same && scrollY > 0) scrollTo(0, 0);
@@ -9304,7 +9304,7 @@ async function vComm(m) {
     m.querySelectorAll('[data-cmt]').forEach(b => b.onclick = () => { CM.t = b.dataset.cmt; try { localStorage.setItem('ops_comm_t', CM.t); } catch (e) {} draw(); sub(); });
   };
   const sub = async () => { const box = m.querySelector('#cmB'); if (!box) return;
-    try { if (CM.t === 'inv') await vInvites(box); else if (CM.t === 'lists') await vDlists(box); else if (CM.t === 'phones') await vPhones(box); else { await vAuto(box); if (CM.t === 'auto' && S.me.role === 'owner') { if (typeof remCard === 'function') remCard(box); if (typeof wmCard === 'function') wmCard(box); } } }
+    try { if (CM.t === 'inv') await vInvites(box); else if (CM.t === 'lists') await vDlists(box); else if (CM.t === 'phones') await vPhones(box); else { await vAuto(box); if (CM.t === 'auto' && S.me.role === 'owner') { try { await kNeed(['pa']); } catch (e) {} if (typeof remCard === 'function') remCard(box); if (typeof wmCard === 'function') wmCard(box); } } }
     catch (e) { box.innerHTML = `<div class="card" style="color:var(--red)">${esc(e.message)}</div>`; } };
   draw(); sub();
   // the counts on the steps: what waits to be sent, and who has not had an invite yet
