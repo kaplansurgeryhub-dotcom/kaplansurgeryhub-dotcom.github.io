@@ -3,6 +3,9 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<!-- 6/12/2026 (Dr. Gozani: "the whole screen moves like a picture, left and right, and the menu bar moves"): iOS zooms the top page when a small text field
+     is tapped and leaves it zoomed. maximum-scale=1 stops that zoom on iPhone and iPad only (iOS still lets a person pinch to zoom; Android keeps its pinch) -->
+<script>(function () { var ua = navigator.userAgent, ios = /iP(hone|ad|od)/.test(ua) || (/Macintosh/.test(ua) && navigator.maxTouchPoints > 1), m = document.querySelector('meta[name="viewport"]'); if (ios && m) m.setAttribute('content', 'width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover'); })();</script>
 <title>Kaplan Surgical Hub</title>
 <meta name="description" content="המערך הכירורגי · המרכז הרפואי קפלן">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -33,7 +36,7 @@
 <link rel="icon" type="image/png" sizes="64x64" href="favicon-64.png"><link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
 <style>
 :root{--navy:#1D3047;--navy2:#133F4E;--green:#2F6A47;--green2:#00A87A;--lime:#9DB36A;--ink:#1D3047;--muted:#6E5A45}
-html,body{margin:0;height:100%;background:#16243A;font-family:'Heebo','Assistant',-apple-system,'Segoe UI',Arial,sans-serif}
+html,body{margin:0;height:100%;overflow:hidden;overscroll-behavior:none;background:#16243A;font-family:'Heebo','Assistant',-apple-system,'Segoe UI',Arial,sans-serif}
 /* full screen: the app inside handles the notch and the home bar itself (iOS passes the safe areas into the frame) */
 iframe{position:fixed;top:0;left:0;width:100vw;height:100vh;height:100lvh;border:0;display:block}
 .sap{position:fixed;left:0;bottom:0;width:1px;height:env(safe-area-inset-bottom);visibility:hidden;pointer-events:none}.sat{position:fixed;left:0;top:0;width:1px;height:env(safe-area-inset-top);visibility:hidden;pointer-events:none}
