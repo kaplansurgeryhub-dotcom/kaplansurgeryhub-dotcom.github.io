@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="he" dir="rtl">
-<head><meta name="ksh-ver" content="856d3af7b6ff"><script>(function () {
+<head><meta name="ksh-ver" content="1f48761cb46d"><script>(function () {
   var EXEC = 'https://script.google.com/macros/s/AKfycbwTfpoil9lWq372tN0cw8tndmPNp2o3q2SHFYN1ZDMYSRdO222LdOoSZGD5rB-Nu_w2GQ/exec', bad = 0, okOnce = 0;
   var Q = [], T = 0, BATCH = 1;
   function send(body) {
@@ -50,7 +50,7 @@
   function bar() {
     if (shown) return; shown = 1;
     var b = document.createElement('button'); b.type = 'button'; b.textContent = '✨ גרסה חדשה מוכנה · לחיצה לעדכון';
-    b.setAttribute('style', 'position:fixed;z-index:2147483000;left:50%;transform:translateX(-50%);bottom:calc(14px + env(safe-area-inset-bottom,0px));background:#0C2A35;color:#fff;border:1.5px solid #3DC08C;border-radius:999px;padding:10px 18px;font:700 15px Heebo,Assistant,system-ui,sans-serif;box-shadow:0 6px 22px rgba(0,0,0,.25);cursor:pointer;direction:rtl');
+    b.setAttribute('style', 'position:fixed;z-index:2147483000;left:50%;transform:translateX(-50%);top:calc(10px + env(safe-area-inset-top,0px));background:#0C2A35;color:#fff;border:1.5px solid #3DC08C;border-radius:999px;padding:10px 18px;font:700 15px Heebo,Assistant,system-ui,sans-serif;box-shadow:0 6px 22px rgba(0,0,0,.25);cursor:pointer;direction:rtl');
     b.onclick = function () { location.reload(); };
     document.body.appendChild(b);
   }
@@ -1620,7 +1620,7 @@ main{padding:16px 20px 40px}
 .topbar .nav button{flex:1 1 0;min-width:0;flex-direction:column;gap:1px;padding:3px 0 1px!important;border-radius:9px;font-size:9px;font-weight:500;letter-spacing:.01em;line-height:1.1;opacity:.85}.topbar .nav button.on{opacity:1}.topbar .nav button span{display:none}.topbar .nav button em{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
 .topbar .nav button svg{width:18px;height:18px;stroke-width:1.6}.topbar .nav button.on{background:rgba(111,211,168,.16)!important;color:#A9E6C9!important;box-shadow:none!important;border:0!important}.topbar .nav button.on svg{filter:drop-shadow(0 0 6px rgba(169,230,201,.5))}
 main{padding-bottom:calc(84px + var(--sb))!important}
-.toast,.pask{bottom:calc(58px + var(--sb))}
+.toast,.pask{bottom:calc(var(--navh,58px) + 8px)}html:has(.ksd .kw-dock) .toast,html:has(.ksd .kw-dock) .pask{bottom:calc(var(--navh,58px) + 74px)}
 }
 /* mobile */
 .mtop{display:none}
@@ -3927,7 +3927,7 @@ async function call(fn, ...a) { if (!CALL_GATE && CALL_LATER.test(fn)) { await n
 // ---------- load on demand (13/11/2026, speed, Dr. Gozani): the big features are not in the page any more. The OR (gear), the interns (int),
 // the academy and the residents (acad) and the PAs (pa) come from the server (ops_mods in Lazy.js) when a screen first needs them, or quietly
 // a few seconds after the home is up. A phone keeps them in IndexedDB by version (MOD_VER), so the next opening does not ask again
-const KL = { v: (() => { const v = '856d3af7b6ff'; return v && v.indexOf('<' + '?') !== 0 ? v : 'dev'; })(), have: {}, p: {}, q: {}, db: null, err: [] };
+const KL = { v: (() => { const v = '1f48761cb46d'; return v && v.indexOf('<' + '?') !== 0 ? v : 'dev'; })(), have: {}, p: {}, q: {}, db: null, err: [] };
 const KL_VIEW = { gear: /^(gplan|gday|gweek|gprep|gcards|gequip|gor|gmsg|gpack|orplan)$/, int: /^(inhome|inppl|induty|bint|inweek|inlog|innote|inlearn|inmon|intalk)$/, acad: /^(achall|achome|acdeck|acscrub|acjc|acres|acrev|acroom|acint|acsem|acbook|rwboard|rwmen|rwhome|rwp|rwsyl|rwcrs|rwsim|rwrot|rwedu|rwext|sclib|rwbook|inlearn)$/, pa: /^(bpa|pa|pab2|pahome|pafb|pateam|pas|auto)$/, cal: /^(scplan|lpick)$/, nurse: /^(nurse|carestaff)$/ };
 const klOf = v => Object.keys(KL_VIEW).filter(g => KL_VIEW[g].test(String(v || '')));
 function klDb() { if (KL.db) return KL.db; KL.db = new Promise(res => { let done = 0; const fin = x => { if (!done) { done = 1; res(x); } }; setTimeout(() => fin(null), 1500);
@@ -4395,6 +4395,11 @@ const BIGNAV = { scrubw: 'הסבב בכירורגיה · סטודנטים שנה
 const LP_SEC = [['achome'], ['acres', ['acres', 'curr', 'acroom', 'acrev'], ['🩺', 'לימודי מתמחים', 'שלב א׳, שלב ב׳ ותוכנית ההרצאות']], ['acbook', ['acbook'], ['📘', 'ספרון כיס', 'גיידליינס למשמרת בטבלאות קצרות']], ['acint', ['acint'], ['🩻', 'לימודי סטאז׳רים', 'סמינרי הסבב, הספרון והמצגת']], ['acdeck', ['acdeck', 'acjc'], ['📚', 'מאגר הלימודים', 'כל המצגות, הג׳ורנלים והמאמרים']], ['acsem'], ['achall', ['achall'], ['🎤', 'חדר ההרצאות', 'מי הצטרף, ההצבעות והמשוב']]];
 const lpSecs = () => LP_SEC.map(s => [s, (s[1] || [s[0]]).filter(seeView)]).filter(x => x[1].length);
 const lpLast = {};
+// 6/12/2026 (Dr. Gozani, the interns' toolbar covered the bottom bar): what floats above the bottom bar sits on its real height (--navh), not on a guess
+let kNavRo = null, kNavEl = null;
+function kNavH() { const n = document.querySelector('.topbar .nav'); const h = n && getComputedStyle(n).position === 'fixed' && n.offsetWidth ? Math.round(n.getBoundingClientRect().height) : 0; document.documentElement.style.setProperty('--navh', h + 'px');
+  if (n && n !== kNavEl && window.ResizeObserver) { kNavEl = n; if (!kNavRo) kNavRo = new ResizeObserver(() => kNavH()); kNavRo.disconnect(); kNavRo.observe(n); } }
+addEventListener('resize', () => kNavH());
 // the tabs scroll sideways on a phone (1/11/2026): a fading edge with a moving arrow says so, until the end is reached
 function bnavHint(sn) { const bn = sn && sn.querySelector('.bnav'); if (!bn) return; const w = bn.parentElement; w.classList.add('bnw', 'hasar');
   // 1/11/2026 (meeting-room screen): clickable arrows on every screen size, shown only toward the side that has more tabs
@@ -4549,6 +4554,7 @@ function shell() {
   <span class="spacer"></span><span id="saveSt" class="save"></span><button class="fbpill" id="fbBtn" title="משוב ופנייה: תקלה, הצעה או פנייה" aria-label="משוב ופנייה"><svg class="fbic" viewBox="0 0 32 32" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5.5 8.5a3 3 0 013-3h15a3 3 0 013 3v10a3 3 0 01-3 3H13l-5.5 4.5V21.5a3 3 0 01-2-3z"/><path d="M16 9.2a3.4 3.4 0 00-2 6.1v1.5h4v-1.5a3.4 3.4 0 00-2-6.1z"/><path d="M14.6 18.6h2.8"/></svg><i>משוב</i></button><button class="bell gdbtn" id="gdBtn" title="המדריך שלי" aria-label="המדריך שלי">📘</button>${cxBtnHtml()}<button class="bell" id="bell" title="התראות">🔔<u></u></button><button class="bell obtop" id="obTop" title="פניות אליי: משוב, בקשות, הודעות ועדכונים" aria-label="פניות אליי"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 13.5 6 5.5a2 2 0 0 1 1.9-1.4h8.2A2 2 0 0 1 18 5.5l2.5 8"/><path d="M3.5 13.5V18a2 2 0 0 0 2 2h13a2 2 0 0 0 2-2v-4.5h-5l-1.5 2.5h-4L8.5 13.5z"/></svg><u></u></button><div class="who2${S.me.pid ? ' lnk' : ''}" id="who2" title="${S.me.pid ? 'הפרופיל שלי' : ''}">${S.me.pid ? `<div class="who2-ph" aria-hidden="true">${av(P(S.me.pid))}<i class="who2-pen">✎</i></div>` : ''}<span><b>${esc(S.me.pid ? P(S.me.pid).name : S.me.name)}</b><small>${esc(S.data.roles[S.me.role] || '')}</small></span></div><button class="outb pwb" id="pwChg" title="שינוי הסיסמה האישית" aria-label="שינוי הסיסמה">🔐</button><button class="outb" id="out" title="יציאה">יציאה</button>
   <div class="logos2"><img src="${LOGO_K}" alt="המרכז הרפואי קפלן"><img src="${LOGO_C}" alt="כללית"></div>
   <select id="mv" class="mvsel"></select></header><div id="subnav" class="subnav noprint"></div><main id="main"></main></div>`;
+  setTimeout(kNavH, 0);
   $$('.nav button[data-v]').forEach(b => b.onclick = () => { const g = NAV.find(x => x[0] === b.dataset.v), sv = subsOf(g); go(lastSub[g[0]] && sv.indexOf(lastSub[g[0]]) >= 0 ? lastSub[g[0]] : sv[0]); });
   $$('.nav button[data-ptn]').forEach(b => b.onclick = () => { const w = deskOnly(); PT[w] = b.dataset.ptn; go(MY_DESK[S.me.role]); });
   autoHideBar(); navMore(); myPhoto();
@@ -17547,7 +17553,7 @@ function evForm(m, x) {
 .ksd .kw-t:not(.all) td.nm{width:130px}.ksd .kw-t:not(.all) td.nm .ln{display:block}.ksd .kw-t:not(.all) td.nm .fn{display:none}.ksd .kw-t:not(.all) .kw-cell{font-size:13px;min-height:44px}
 .ksd .kw-dn{font-size:10px}.ksd .kw-dn .wl{display:none}
 .ksd .kw-card{padding:8px;margin-bottom:12px}.ksd .kw-hd{margin-bottom:84px}
-.ksd .kw-dock{display:flex;position:fixed;left:8px;right:8px;bottom:calc(64px + max(0px, var(--sb,0px) - 12px));z-index:39;background:rgba(7,28,36,.95);border-radius:14px;padding:6px;gap:4px;box-shadow:0 10px 30px rgba(0,0,0,.35)}
+.ksd .kw-dock{display:flex;position:fixed;left:8px;right:8px;bottom:calc(var(--navh,74px) + 8px);z-index:39;background:rgba(7,28,36,.95);border-radius:14px;padding:6px;gap:4px;box-shadow:0 10px 30px rgba(0,0,0,.35)}
 .ksd .kw-dock button{all:unset;cursor:pointer;flex:1;display:flex;flex-direction:column;align-items:center;gap:1px;color:#DCE8E4;font-size:11px;font-weight:700;padding:4px 0;border-radius:10px}.ksd .kw-dock button span{font-size:17px;line-height:1}.ksd .kw-dock button.pri{background:var(--goldg);color:#052B22}.ksd .kw-dock button.dirty{color:#FFD58A}.ksd .kw-dock button:disabled{opacity:.4}
 }
 .ksd .kw-stl{display:flex;flex-wrap:wrap;align-items:center;gap:5px;margin:0 0 10px;font-size:12.5px}.ksd .kw-stl b{margin-inline-end:4px}.ksd .kw-stc{display:inline-flex;align-items:center;gap:4px;border:1px solid #D9E2DE;background:#fff;border-radius:999px;padding:1px 8px;font-weight:700}.ksd .kw-stc i{width:9px;height:9px;border-radius:50%}.ksd .kw-stm{font-weight:800;color:#0A6B5A}
