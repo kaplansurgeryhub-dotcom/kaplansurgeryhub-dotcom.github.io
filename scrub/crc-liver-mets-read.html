@@ -1,0 +1,739 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="theme-color" content="#0C2A35">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>חומר רקע · גרורות לכבד מסרטן המעי הגס · סטודנטים</title>
+<meta name="robots" content="noindex">
+<link rel="icon" href="../emblem.jpg">
+<link href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;500;700;800;900&family=Frank+Ruhl+Libre:wght@700;900&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+<style>
+:root{--navy:#0C2A35;--navy2:#123845;--g:#00967D;--g2:#3DC08C;--g3:#0A6B5A;--lime:#B5D96B;--red:#A3402E;--amber:#C9893F;--blue:#2F6FA8;--bg:#EDF2F0;--soft:#F3F7F5;--ink:#16262C;--muted:#5C6F73;--line:#DCE6E2}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;background:var(--navy);color:var(--ink);font-family:Heebo,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+.deck{position:fixed;inset:0;display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;overscroll-behavior-x:contain}
+.deck::-webkit-scrollbar{display:none}
+.s{flex:0 0 100%;height:100%;scroll-snap-align:start;display:flex;align-items:center;justify-content:center;padding:18px 16px 84px;overflow-y:auto;position:relative}
+.s::after{content:'';position:absolute;inset:0;background:url(../ops/art/organs.webp) no-repeat 6% 40%/auto 115%;opacity:.05;filter:invert(1);pointer-events:none}
+.card{width:min(980px,100%);background:#fff;border-radius:22px;box-shadow:0 18px 50px rgba(0,0,0,.35);padding:30px 32px 22px;position:relative;overflow:hidden;z-index:1}
+.card::before{content:'';position:absolute;inset:0 0 auto 0;height:6px;background:linear-gradient(90deg,var(--g3),var(--g),var(--g2),var(--lime))}
+.kick{display:inline-flex;align-items:center;gap:8px;font-size:13px;font-weight:800;color:var(--g);letter-spacing:.3px;margin-bottom:6px}
+.kick b{background:var(--navy);color:#fff;border-radius:999px;min-width:26px;height:26px;display:grid;place-items:center;font-size:13px;padding:0 8px}
+h1,h2{font-family:'Frank Ruhl Libre',serif;color:var(--navy);margin:0 0 10px;line-height:1.15}
+h1{font-size:clamp(34px,6.4vw,60px)}h2{font-size:clamp(25px,4.4vw,36px)}
+h3{margin:0 0 6px;font-size:17px;color:var(--navy)}
+.lead{font-size:clamp(15.5px,2.3vw,18.5px);color:var(--muted);margin:0 0 16px;line-height:1.5}
+ul.b{margin:0;padding:0;list-style:none;display:grid;gap:8px}ul.b li{position:relative;padding-inline-start:20px;font-size:16.5px;line-height:1.45}ul.b li::before{content:'';position:absolute;inset-inline-start:2px;top:.62em;width:8px;height:8px;border-radius:2px;background:var(--g);transform:rotate(45deg)}
+ul.b li b{color:var(--navy)}ul.b.sm li{font-size:15px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}.grid.g3{grid-template-columns:repeat(3,1fr)}.grid.f{grid-template-columns:1.05fr .95fr;align-items:center}
+.box{background:var(--soft);border-radius:14px;padding:13px 15px;border-inline-start:4px solid var(--g);font-size:15.5px;line-height:1.45}
+.box.r{border-color:var(--red);background:#FBEDEA}.box.a{border-color:var(--amber);background:#FFF6EA}.box.n{border-color:var(--navy)}.box.b{border-color:var(--blue);background:#EEF4FB}
+.box b.t{display:block;color:var(--navy);font-size:16px;margin-bottom:4px}
+.num{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:4px 0 14px}.num div{background:var(--soft);border-radius:14px;padding:12px 10px;text-align:center}
+.num b{display:block;font-family:'Frank Ruhl Libre',serif;font-size:clamp(26px,4vw,38px);color:var(--g3);line-height:1.05}.num span{font-size:13px;color:var(--muted);line-height:1.3;display:block;margin-top:4px}
+figure{margin:0;background:#FBFCFB;border:1px solid var(--line);border-radius:16px;padding:10px;text-align:center}figure img{max-width:100%;max-height:46vh;display:block;margin:0 auto;mix-blend-mode:multiply}
+figcaption{font-size:12px;color:var(--muted);margin-top:6px;line-height:1.35}
+.ill svg{width:100%;height:auto;max-height:50vh}
+.src{margin-top:16px;padding-top:10px;border-top:1px solid var(--line);font-size:12px;color:var(--muted);display:flex;gap:10px;justify-content:space-between;flex-wrap:wrap}
+.src b{color:var(--g3)}
+.tag{display:inline-block;font-size:12px;font-weight:800;border-radius:999px;padding:2px 10px;background:#E3F4EC;color:var(--g3);margin-inline-end:4px}
+.tag.r{background:#F8E3DE;color:var(--red)}.tag.a{background:#FFF3DF;color:#8A5A14}.tag.b{background:#E8F0FA;color:var(--blue)}
+.flow{display:grid;gap:8px}.flow div{display:grid;grid-template-columns:150px 1fr;gap:10px;align-items:center;background:var(--soft);border-radius:12px;padding:9px 12px;font-size:15.5px}.flow div b{color:var(--navy)}
+.study{border:1px solid var(--line);border-radius:14px;padding:12px 14px;background:#fff}.study .y{font-size:12px;font-weight:800;color:var(--g);letter-spacing:.3px}.study b{display:block;font-size:16px;color:var(--navy);margin:2px 0}.study p{margin:4px 0 0;font-size:14.5px;line-height:1.45}.study small{display:block;margin-top:6px;font-size:11.5px;color:var(--muted)}
+.cover{background:radial-gradient(120% 90% at 85% 0%,#164B54 0%,var(--navy) 58%)}
+.cover::after{opacity:.16;background-position:2% 50%}
+.cover .card{background:transparent;box-shadow:none;color:#fff}.cover .card::before{display:none}.cover h1{color:#fff}.cover .lead{color:#C9D6DA}.cover .kick{color:var(--g2)}
+.pill{display:inline-flex;gap:6px;align-items:center;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.18);border-radius:999px;padding:6px 12px;font-weight:700;font-size:14px;color:#fff;margin:4px}
+.logo{display:flex;align-items:center;gap:10px;margin-bottom:26px}.logo img{width:48px;height:48px;border-radius:50%;background:#fff}.logo b{color:#fff;font-weight:900}.logo small{display:block;color:#A9C9C0;font-size:12px}
+.obj{counter-reset:o;list-style:none;margin:0;padding:0;display:grid;gap:10px}.obj li{counter-increment:o;display:flex;gap:12px;align-items:flex-start;font-size:16.5px;line-height:1.45}.obj li::before{content:counter(o);flex:0 0 30px;height:30px;border-radius:50%;background:var(--g);color:#fff;font-weight:800;display:grid;place-items:center}
+.nav{position:fixed;inset:auto 0 0 0;display:flex;align-items:center;justify-content:center;gap:14px;padding:12px 16px calc(14px + env(safe-area-inset-bottom));background:linear-gradient(transparent,rgba(6,20,26,.85) 40%);z-index:5}
+.nav button{width:46px;height:46px;border-radius:50%;border:1px solid rgba(255,255,255,.25);background:rgba(255,255,255,.1);color:#fff;font-size:22px;cursor:pointer}.nav button:disabled{opacity:.3}
+.dots{display:flex;gap:5px;flex-wrap:wrap;max-width:60vw;justify-content:center}.dots i{width:7px;height:7px;border-radius:50%;background:rgba(255,255,255,.3);cursor:pointer}.dots i.on{background:var(--g2);width:20px;border-radius:5px}
+.count{color:#C9D6D9;font-size:13px;font-weight:700;min-width:44px;text-align:center}
+bdi{unicode-bidi:isolate}
+@media (max-width:760px){.grid,.grid.f,.grid.g3{grid-template-columns:1fr}.num{grid-template-columns:1fr 1fr}.card{padding:24px 18px 18px;border-radius:18px}.s{padding-top:12px}.flow div{grid-template-columns:1fr}figure img{max-height:34vh}}
+@media print{.nav{display:none}.deck{position:static;display:block;overflow:visible}.s{height:auto;page-break-after:always;padding:0;background:#fff}.s::after{display:none}.card{box-shadow:none}html,body{background:#fff}.cover{background:var(--navy)}}
+.hotw{display:grid;grid-template-columns:1.1fr .9fr;gap:14px;align-items:start}.hoti{position:relative;border:1px solid var(--line);border-radius:16px;overflow:hidden;background:#FBFCFB}.hoti img{display:block;width:100%;mix-blend-mode:multiply}.hoti svg{position:absolute;inset:0;width:100%;height:100%}
+.hz{fill:var(--c);fill-opacity:.38;stroke:var(--c);stroke-width:2;cursor:pointer;transition:fill-opacity .2s}.hz:hover,.hz.on{fill-opacity:.62}.hzl{font:900 22px Heebo,sans-serif;fill:#fff;paint-order:stroke;stroke:rgba(0,0,0,.45);stroke-width:3px;pointer-events:none;text-anchor:middle}
+.hotp .hint{background:var(--soft);border-radius:12px;padding:10px 12px;font-weight:700;color:var(--g3)}.hzi{border-inline-start:5px solid var(--c,var(--g));background:#fff;border:1px solid var(--line);border-radius:14px;padding:12px 14px;margin-top:8px;font-size:15.5px;line-height:1.45}.hzi b{display:block;font-size:17px;color:var(--navy);margin-bottom:4px}
+@media (max-width:760px){.hotw{grid-template-columns:1fr}}
+
+/* rolling cases (the last slides of the full deck): a case opens stage by stage, each answer opens on a tap */
+.cs-h{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-bottom:8px}.cs-h .tag{font-size:12.5px}
+.cs-p{background:var(--soft);border-radius:14px;padding:12px 15px;font-size:16.5px;line-height:1.5;border-inline-start:4px solid var(--navy)}
+.cs-st{display:grid;gap:8px;margin-top:10px}
+details.cs{border:1px solid var(--line);border-radius:14px;background:#fff;overflow:hidden}
+details.cs>summary{display:flex;gap:10px;align-items:center;padding:11px 14px;font-weight:800;font-size:16px;color:var(--navy)}
+details.cs>summary i{font-style:normal;flex:0 0 28px;height:28px;border-radius:50%;background:var(--g);color:#fff;display:grid;place-items:center;font-size:14px}
+details.cs[open]>summary{background:#F2F8F5;border-bottom:1px solid var(--line)}
+details.cs .ans{padding:11px 15px 13px;font-size:15.5px;line-height:1.5}
+details.cs .ans p{margin:0 0 6px}details.cs .ans ul{margin:4px 0 0;padding-inline-start:18px}details.cs .ans li{margin:3px 0}
+details.cs .cs-pv{margin-inline-start:auto;font-size:12px;font-weight:800;color:var(--g3);background:#E3F4EC;border-radius:999px;padding:2px 9px}
+details.cs .nx{margin-top:8px;background:#FFF6EA;border-radius:10px;padding:8px 11px;font-weight:700;color:#7A4E10}
+.cs-div{text-align:center}.cs-div h2{font-size:clamp(30px,5vw,46px)}.cs-div .lead{max-width:640px;margin-inline:auto}
+.cs-div .num{max-width:720px;margin-inline:auto;grid-template-columns:repeat(3,1fr)}
+/* the prep deck */
+.pv{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}.pv div{background:var(--soft);border-radius:14px;padding:13px 14px}.pv b{display:block;color:var(--navy);font-size:16px;margin-bottom:4px}.pv span{font-size:14.5px;line-height:1.45;color:var(--ink)}
+.rd{display:grid;gap:8px}.rd div{display:grid;grid-template-columns:auto 1fr auto;gap:12px;align-items:center;background:#fff;border:1px solid var(--line);border-radius:14px;padding:11px 14px}
+.rd div>b{font-family:'Frank Ruhl Libre',serif;font-size:22px;color:var(--g3);min-width:46px;text-align:center}.rd div>span{font-size:15.5px;line-height:1.4}.rd div>em{font-style:normal;font-size:12.5px;font-weight:800;border-radius:999px;padding:3px 10px;background:#E3F4EC;color:var(--g3);white-space:nowrap}
+.rd div>em.o{background:#F1F3F2;color:var(--muted)}
+@media (max-width:760px){.pv,.cs-div .num{grid-template-columns:1fr}.rd div{grid-template-columns:auto 1fr}.rd div>em{grid-column:2}}
+
+
+/* the flipped classroom: the reading deck */
+.flp-how{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:12px}.flp-how div{background:var(--soft);border-radius:14px;padding:13px 14px}
+.flp-how div>i{font-style:normal;font-size:26px;display:block}.flp-how div>b{display:block;color:var(--navy);font-size:16px;margin:4px 0}.flp-how div>span{font-size:14.5px;line-height:1.45}
+.flp-time{display:inline-flex;gap:8px;align-items:center;background:#E3F4EC;color:var(--g3);font-weight:800;border-radius:999px;padding:5px 13px;font-size:14px;margin-top:8px}
+.flp-beyond{display:inline-block;background:#FFF1DC;color:#7A4E10;border-radius:999px;padding:2px 10px;font-size:12.5px;font-weight:800;margin-inline-start:8px}
+.flp-read .src>span:first-child::before{content:'📖 ';}
+.flp-end .num{grid-template-columns:repeat(3,1fr)}.flp-end .num b{font-size:30px}
+.flp-done{margin-top:14px;background:linear-gradient(135deg,#0A6B5A,#00967D);color:#fff;border-radius:16px;padding:16px 18px;font-size:17px;font-weight:700;line-height:1.45}
+.flp-done b{font-size:22px;display:block;margin-bottom:4px}
+/* the class deck */
+.flc-flow{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}.flc-flow span{background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.25);border-radius:999px;padding:6px 12px;font-size:14px;font-weight:700}
+.flc-flow span b{font-family:'Frank Ruhl Libre',serif;margin-inline-end:5px}
+.cover .flc-flow span{background:var(--soft);border-color:var(--line);color:var(--navy)}
+.mode{display:inline-flex;gap:6px;align-items:center;border-radius:999px;padding:3px 11px;font-size:12.5px;font-weight:800;margin-inline-start:8px;vertical-align:middle;background:#EAF1FB;color:#1F4F80}
+.mode.p{background:#E3F4EC;color:var(--g3)}.mode.h{background:#FFF1DC;color:#7A4E10}.mode.t{background:#F6E7F4;color:#7A2C6E}
+.tiles3{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:10px}.tiles3 div{border-radius:16px;padding:14px 15px;border-top:5px solid var(--c);background:var(--cb)}
+.tiles3 div>b{display:block;font-size:22px;color:var(--c);margin-bottom:4px}.tiles3 div>span{font-size:15px;line-height:1.45}
+.c-g{--c:#0A6B5A;--cb:#EAF6F1}.c-b{--c:#2F6FA8;--cb:#EAF1FB}.c-r{--c:#A3402E;--cb:#FBEDEA}.c-a{--c:#A86A1E;--cb:#FFF4E5}.c-k{--c:#5A1A12;--cb:#F6E3DF}
+.flc-map{display:grid;grid-template-columns:1.1fr 1fr;gap:16px;align-items:center}.flc-map figure{margin:0}.flc-map img{width:100%;border-radius:14px}
+.flc-map .tiles3{grid-template-columns:1fr}
+.bignum{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:8px}.bignum div{background:var(--soft);border-radius:18px;padding:18px 14px;text-align:center}
+.bignum div>b{display:block;font-family:'Frank Ruhl Libre',serif;font-size:clamp(34px,5vw,52px);color:var(--g3);line-height:1.05;margin-bottom:8px}.bignum div>span{font-size:14.5px;line-height:1.4}
+.lanes{display:grid;gap:9px;margin-top:10px}.lanes div{display:grid;grid-template-columns:1fr auto 1.2fr;gap:12px;align-items:center;border-radius:14px;padding:12px 15px;background:var(--cb);border-inline-start:6px solid var(--c)}
+.lanes div>b{color:var(--c);font-size:16.5px}.lanes i{font-style:normal;color:var(--c);display:grid;place-items:center}.lanes div>span{font-size:15.5px;font-weight:600}
+.lanes svg{width:22px;height:22px}
+.qz{display:grid;gap:10px;margin-top:8px}.qz>div{border:1px solid var(--line);border-radius:14px;padding:11px 14px;background:#fff}
+.qz .qq{font-weight:800;color:var(--navy);font-size:16.5px;margin-bottom:8px;display:flex;gap:8px;align-items:flex-start}.qz .qq i{font-style:normal;flex:0 0 26px;height:26px;border-radius:50%;background:var(--g);color:#fff;display:grid;place-items:center;font-size:13px}
+.po{display:grid;grid-template-columns:repeat(4,1fr);gap:7px}.po span{border:1px solid var(--line);border-radius:10px;padding:8px 10px;font-size:14.5px;background:var(--soft);transition:background .3s,color .3s}
+.po span u{text-decoration:none;font-weight:800;color:var(--g3);margin-inline-end:6px}
+.po.on span.ok{background:#0A6B5A;color:#fff;border-color:#0A6B5A}.po.on span.ok u{color:#fff}.po.on span:not(.ok){opacity:.55}
+.why{display:none;margin-top:7px;font-size:14px;color:var(--muted)}.po.on+.why{display:block}
+.rvb{border:0;border-radius:999px;background:var(--navy);color:#fff;font:inherit;font-weight:800;font-size:13.5px;padding:7px 14px;cursor:pointer;margin-top:8px}
+.tmr{border:0;border-radius:999px;background:#FFF1DC;color:#7A4E10;font:inherit;font-weight:800;font-size:15px;padding:6px 14px;cursor:pointer;font-variant-numeric:tabular-nums}
+.tmr.run{background:#7A4E10;color:#fff}.tmr.end{background:#A3402E;color:#fff}
+.hrow{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin:-2px 0 10px}
+.imgq{display:grid;grid-template-columns:1.2fr 1fr;gap:16px;align-items:start}.imgq figure{margin:0}.imgq img{width:100%;border-radius:14px}
+.imgq ol{margin:0;padding-inline-start:20px;font-size:16px;line-height:1.6}
+details.rv{margin-top:10px;border:1px solid var(--line);border-radius:14px;overflow:hidden;background:#fff}
+details.rv>summary{padding:10px 14px;font-weight:800;color:var(--navy);cursor:pointer}details.rv[open]>summary{background:#F2F8F5;border-bottom:1px solid var(--line)}
+details.rv>div{padding:10px 15px;font-size:15.5px;line-height:1.5}details.rv ul{margin:0;padding-inline-start:18px}
+.scene{background:var(--soft);border-radius:16px;padding:16px 18px;font-size:19px;line-height:1.5;border-inline-start:5px solid var(--amber)}
+.tps{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;margin-top:12px}.tps div{border-radius:14px;padding:11px 13px;background:#fff;border:1px solid var(--line);font-size:15px}.tps div>b{display:block;font-family:'Frank Ruhl Libre',serif;font-size:26px;color:var(--amber)}
+.stn{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}.stn div{display:grid;grid-template-columns:44px 1fr;gap:10px;background:var(--soft);border-radius:14px;padding:12px 13px;align-items:start}
+.stn i{font-style:normal;font-size:28px;line-height:1}.stn div>div>b{display:block;color:var(--navy);margin-bottom:3px}.stn div>div>span{font-size:14.5px;line-height:1.45}
+.crd{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;margin-top:10px}.crd div{border:2px dashed #C9D8D2;border-radius:14px;padding:12px;font-size:15px;font-weight:600;background:#fff;display:flex;gap:9px;align-items:flex-start}
+.crd div u{text-decoration:none;flex:0 0 28px;height:28px;border-radius:8px;background:var(--navy);color:#fff;display:grid;place-items:center;font-weight:800}
+.crd.on div{border-style:solid;border-color:var(--g)}.crd div em{display:none;font-style:normal;margin-inline-start:auto;font-weight:800;color:var(--g3);font-family:'Frank Ruhl Libre',serif;font-size:22px}.crd.on div em{display:block}
+.cloudq{font-size:clamp(24px,3.4vw,34px);font-weight:800;color:var(--navy);line-height:1.3;margin:8px 0 14px}
+.words{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;padding:18px;background:var(--soft);border-radius:18px}.words span{font-weight:800;color:var(--g3)}
+.words span:nth-child(1){font-size:34px}.words span:nth-child(2){font-size:26px;color:var(--blue)}.words span:nth-child(3){font-size:30px;color:var(--red)}.words span:nth-child(4){font-size:22px}.words span:nth-child(5){font-size:28px;color:var(--amber)}
+.ext{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}.ext div{background:var(--soft);border-radius:16px;padding:16px;text-align:center}.ext i{font-style:normal;font-size:34px;display:block}.ext div>b{display:block;color:var(--navy);font-size:17px;margin:6px 0 4px}.ext div>span{font-size:14.5px}
+/* 2/12/2026 (Dr. Gozani: "דרוס, לא נראה טוב"): the seminar deck is projected, so a stage, not a card in the middle of a dark screen.
+   Every slide fills the screen, the type reads from the back row, one idea per slide and a large image on almost every one */
+body[data-flip=class] .s{padding:58px 2.2vw 80px}
+body[data-flip=class] .s>.card{width:min(1560px,100%);height:calc(100vh - 140px);min-height:520px;display:flex;flex-direction:column;padding:clamp(22px,2.4vw,40px) clamp(24px,2.8vw,48px) 16px;border-radius:26px;font-size:clamp(16px,1.32vw,23px)}
+body[data-flip=class] .s>.card>h2{font-size:clamp(30px,3.1vw,54px);margin-bottom:.35em}
+body[data-flip=class] .s>.card>.kick{font-size:clamp(13px,1.02vw,17px)}
+body[data-flip=class] .s>.card>.src{margin-top:auto;font-size:clamp(11.5px,.82vw,14px)}
+body[data-flip=class] .cover>.card{height:auto;min-height:0;background:transparent}
+.fx{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.08fr);gap:clamp(18px,2vw,34px);flex:1;min-height:0;align-items:stretch;margin-bottom:12px}
+.fx.w{grid-template-columns:minmax(0,.82fr) minmax(0,1.25fr)}.fx.n{grid-template-columns:minmax(0,1.25fr) minmax(0,.8fr)}
+.fx>.tx{display:flex;flex-direction:column;gap:.7em;min-height:0;overflow:auto;justify-content:center;justify-content:safe center}
+.ph{position:relative;margin:0;border-radius:20px;overflow:hidden;background:#fff;border:1px solid var(--line);min-height:0;display:flex;flex-direction:column}
+.ph img{flex:1;min-height:0;width:100%;object-fit:contain;display:block;padding:10px;box-sizing:border-box;mix-blend-mode:multiply;max-height:none}
+.ph.ph-f{background:#0B1F27;border:0}.ph.ph-f img{object-fit:cover;padding:0;mix-blend-mode:normal}
+.ph figcaption{font-size:clamp(11px,.78vw,13.5px);color:var(--muted);padding:7px 14px 9px;line-height:1.35;margin:0;background:#fff;border-top:1px solid var(--line)}
+.ph.ph-f figcaption{position:absolute;inset:auto 0 0 0;background:linear-gradient(transparent,rgba(5,18,24,.86) 45%);color:#E3ECEA;border:0;padding:26px 16px 10px}
+.phs{display:grid;gap:12px;min-height:0;grid-template-rows:1fr 1fr}
+.fx .po{grid-template-columns:1fr 1fr;gap:.55em}.fx .po span{font-size:1.08em;padding:.75em .9em;border-radius:14px;display:flex;align-items:center;gap:.5em;font-weight:600}
+.fx .po span u{flex:0 0 1.75em;height:1.75em;border-radius:50%;background:#fff;border:1.5px solid var(--line);display:grid;place-items:center;margin:0}
+.fx .po.on span.ok u{background:transparent;border-color:rgba(255,255,255,.6)}
+.bq{font-family:'Frank Ruhl Libre',serif;font-weight:700;color:var(--navy);font-size:1.6em;line-height:1.25;margin:0}
+.fx .why{font-size:.92em;line-height:1.45}.fx .rvb,.fx .tmr{font-size:.82em;align-self:flex-start;padding:.5em 1.1em}
+.fx .scene{font-size:1.15em}.fx .tps{grid-template-columns:1fr;gap:.45em;margin:0}.fx .tps div{font-size:.95em;display:flex;gap:.6em;align-items:center}.fx .tps div>b{font-size:1.5em}
+.fx .tiles3{grid-template-columns:1fr;gap:.6em;margin:0}.fx .tiles3 div>b{font-size:1.4em}.fx .tiles3 div>span{font-size:1em}
+.big4{display:grid;grid-template-columns:1fr 1fr;gap:.7em}.big4 div{background:var(--soft);border-radius:18px;padding:.8em 1em}
+.big4 div>b{display:block;font-family:'Frank Ruhl Libre',serif;font-size:2.6em;color:var(--g3);line-height:1;margin-bottom:.15em}.big4 div>span{font-size:.98em;line-height:1.4}
+.lanes2{display:grid;gap:.55em;flex:1;min-height:0;grid-auto-rows:1fr;margin-bottom:12px}
+.lanes2>div{display:grid;grid-template-columns:clamp(90px,9vw,150px) minmax(0,1fr) 30px minmax(0,1.25fr);gap:clamp(12px,1.4vw,22px);align-items:center;border-radius:18px;background:var(--cb);border-inline-start:7px solid var(--c);overflow:hidden;min-height:0}
+.lanes2 img{width:100%;height:100%;object-fit:cover;object-position:50% 35%;display:block;max-height:none;contain:size;align-self:stretch}.lanes2 b{color:var(--c);font-size:1.12em;line-height:1.3}.lanes2 span{font-size:1.02em;font-weight:600;line-height:1.35;padding-inline-end:1em}
+.lanes2 i{font-style:normal;color:var(--c)}.lanes2 svg{width:26px;height:26px}
+.cs3{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(12px,1.4vw,24px);flex:1;min-height:0;margin-bottom:12px}
+.cs3>div{display:flex;flex-direction:column;border-radius:20px;overflow:hidden;background:var(--soft);min-height:0}
+.cs3 img{flex:1;min-height:0;width:100%;object-fit:cover;display:block;max-height:none}.cs3 div>div{padding:.7em 1em .9em}.cs3 div>div>b{font-family:'Frank Ruhl Libre',serif;font-size:2em;color:var(--g3);line-height:1}.cs3 div>div>span{display:block;font-weight:700;font-size:1.05em;margin-top:.2em}
+.fx .cs-p{font-size:1.08em;line-height:1.5}.fx .cs-st{display:grid;gap:.45em}.fx details.cs>summary{font-size:1em;padding:.6em .9em}.fx details.cs .ans{font-size:.95em}
+.fx .stn{grid-template-columns:1fr;gap:.5em}.fx .stn>div{grid-template-columns:2em minmax(0,1fr);padding:.65em .9em}.fx .stn>div>div{display:block;padding:0;background:none}.fx .stn i{font-size:1.5em}.fx .stn>div>div>span{font-size:.93em}
+.fx .crd{grid-template-columns:1fr 1fr;gap:.55em;margin:0}.fx .crd div{font-size:.98em;padding:.7em}
+.fx .ext{grid-template-columns:1fr;gap:.55em}.fx .ext div{display:grid;grid-template-columns:2em 1fr;text-align:start;gap:.2em .7em;padding:.8em 1em}.fx .ext i{font-size:1.7em;grid-row:span 2}.fx .ext div>b{margin:0}
+.ward{display:grid;gap:.5em}.ward div{background:#fff;border:1px solid var(--line);border-radius:14px;padding:.7em 1em}.ward div>b{display:block;color:var(--g3)}.ward div>span{font-size:.95em}
+/* 6/12/2026: in "מה הייתם עושים" the three steps sit in a row, so "מה הספר אומר" is on the screen */
+.fx.w .tps{grid-template-columns:repeat(3,1fr);gap:.4em}.fx.w .tps div{padding:.45em .6em;font-size:.86em;line-height:1.3;align-items:flex-start}.fx.w .tps div>b{font-size:1.25em}
+/* 6/12/2026: the exit card (three items + three for the ward) was taller than a 720 screen: the items sit in a row, the ward lines tighter */
+.fx.n .ext{grid-template-columns:repeat(3,1fr);gap:.45em}.fx.n .ext div{grid-template-columns:1fr;text-align:center;padding:.55em .6em;gap:.1em}.fx.n .ext i{font-size:1.35em;grid-row:auto}.fx.n .ext div>b{font-size:.98em}.fx.n .ext div>span{font-size:.82em;line-height:1.3}.fx.n .ward{gap:.35em}.fx.n .ward div{padding:.4em .9em;line-height:1.35}
+body[data-flip=class] .cover>.card.cvx{display:grid;max-width:none}
+.cvx{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:clamp(20px,3vw,56px);align-items:center;width:min(1500px,100%)}
+.cvx .ph{height:min(62vh,620px);border:0;box-shadow:0 30px 80px rgba(0,0,0,.45)}
+.cvx .ph img{mix-blend-mode:normal}
+/* a vote with a reveal (2/12/2026, Dr. Gozani's sketch): the question, the options open, the vote opens (counts from the hall, anonymous), it closes (a drumroll), the right answer.
+   The lecturer clicks the button on the slide (a mouse is enough). In the hall the counts come live; outside it the steps still run, without counts */
+.vt{display:flex;flex-direction:column;gap:.5em;position:relative;margin-top:.3em}
+.vt-ops{display:grid;gap:.45em}
+.vt .op{position:relative;display:grid;grid-template-columns:2em minmax(0,1fr) auto;align-items:center;gap:.7em;border:2px solid var(--line);border-radius:16px;padding:.62em .9em;background:var(--soft);overflow:hidden;opacity:0;transform:translateY(14px);transition:opacity .45s,transform .45s,border-color .5s,background .5s,box-shadow .5s}
+.vt:not(.s0) .op{opacity:1;transform:none}.vt .op:nth-child(2){transition-delay:.1s}.vt .op:nth-child(3){transition-delay:.2s}.vt .op:nth-child(4){transition-delay:.3s}
+.vt .op u{text-decoration:none;width:1.9em;height:1.9em;border-radius:50%;background:#fff;border:2px solid var(--line);display:grid;place-items:center;font-weight:800;color:var(--g3);position:relative;z-index:1}
+.vt .op>span{font-size:1.06em;font-weight:700;line-height:1.3;position:relative;z-index:1}
+.vt .op em{font-style:normal;font-weight:800;font-size:1.08em;color:var(--navy);position:relative;z-index:1;font-variant-numeric:tabular-nums;display:flex;align-items:baseline;gap:.45em;opacity:0;transition:opacity .3s}
+.vt .op em small{font-size:.68em;color:var(--muted);font-weight:700;border-inline-start:1px solid #C9D8D2;padding-inline-start:.45em}
+.vt.hl.s2 .op em,.vt.hl.s3 .op em,.vt.hl.s4 .op em{opacity:1}
+.vt .op .bar{position:absolute;inset:0;background:linear-gradient(270deg,rgba(0,150,125,.22),rgba(0,150,125,.07));transform-origin:right;transform:scaleX(0);transition:transform .7s cubic-bezier(.2,.8,.2,1)}
+.vt.s3 .vt-ops{animation:vtdrum .5s ease-in-out 3}@keyframes vtdrum{25%{transform:translateX(-3px)}75%{transform:translateX(3px)}}
+.vt.s4 .op:not(.ok){opacity:.42;transform:scale(.98)}
+.vt.s4 .op.ok{border-color:var(--g);background:#E6F6F0;transform:scale(1.03);box-shadow:0 10px 30px rgba(0,150,125,.28)}
+.vt.s4 .op.ok u{background:var(--g);border-color:var(--g);color:#fff}
+.vt .op .tk{position:absolute;inset-inline-end:.4em;top:50%;font-size:1.45em;font-style:normal;transform:translateY(-50%) scale(0);transition:transform .5s cubic-bezier(.3,1.6,.5,1) .25s;z-index:2}
+.vt.s4 .op.ok .tk{transform:translateY(-50%) scale(1)}.vt.s4 .op.ok em{margin-inline-end:1.8em}
+.vt-bar{display:flex;align-items:center;flex-wrap:wrap;gap:.5em .8em}
+.vt-go{border:0;border-radius:999px;padding:.6em 1.4em;font:inherit;font-weight:800;font-size:.95em;cursor:pointer;background:var(--navy);color:#fff;box-shadow:0 6px 18px rgba(12,42,53,.25);transition:transform .15s}.vt-go:hover{transform:translateY(-2px)}
+.vt.s1 .vt-go{background:var(--g)}.vt.s2 .vt-go{background:var(--red)}.vt.s3 .vt-go{background:linear-gradient(135deg,#C9893F,#E0A85A);color:#2B1A05}.vt.s4 .vt-go{background:var(--soft);color:var(--navy);box-shadow:none;border:1px solid var(--line);font-size:.8em}
+.vt-m{display:none;align-items:center;gap:.45em;font-weight:800;color:var(--navy);font-size:.9em}.vt-m b{font-family:'Frank Ruhl Libre',serif;font-size:1.5em;font-variant-numeric:tabular-nums}
+.vt.s2 .vt-m,.vt.s3 .vt-m,.vt.hl.s4 .vt-m{display:inline-flex}
+.vt-live{display:none;align-items:center;gap:.45em;background:#FBEDEA;color:var(--red);border-radius:999px;padding:.2em .8em;font-weight:800;font-size:.85em}.vt-live i{width:.6em;height:.6em;border-radius:50%;background:var(--red);animation:vtp 1.2s infinite}
+@keyframes vtp{50%{opacity:.25;transform:scale(.7)}}.vt.s2 .vt-live{display:inline-flex}
+.vt-h{color:var(--muted);font-size:.78em}
+.vt-pct{display:none;background:var(--g);color:#fff;border-radius:14px;padding:.35em .8em;font-weight:800;font-size:.9em}.vt-pct b{font-family:'Frank Ruhl Libre',serif;font-size:1.4em;margin-inline-end:.25em}
+.vt.hl.s4 .vt-pct{display:inline-block;animation:vtin .5s .6s both}@keyframes vtin{from{opacity:0;transform:translateY(-6px) scale(.9)}to{opacity:1;transform:none}}
+.vt .why,.vt .vt-after{display:none}.vt.s4 .why,.vt.s4 .vt-after{display:block;animation:vtin .5s .5s both}
+.vt .why{border-inline-start:6px solid var(--g);background:var(--soft);border-radius:14px;padding:.6em .9em;font-size:.9em;line-height:1.5;color:var(--ink)}
+.vt-big{position:fixed;inset:0;display:grid;place-items:center;pointer-events:none;z-index:50}.vt-big b{font-family:'Frank Ruhl Libre',serif;font-weight:900;font-size:min(22vw,260px);color:var(--navy);opacity:0}
+.vt-big b.go{animation:vtcnt .9s ease-out forwards}@keyframes vtcnt{0%{opacity:0;transform:scale(1.6)}30%{opacity:.9;transform:scale(1)}100%{opacity:0;transform:scale(.7)}}
+.vt-cf{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:49}.vt-cf i{position:absolute;top:-20px;width:10px;height:16px;border-radius:3px;opacity:0;animation:vtfall 2.4s ease-in forwards}
+@keyframes vtfall{0%{opacity:1;transform:translateY(0) rotate(0)}100%{opacity:0;transform:translateY(105vh) rotate(540deg)}}
+.cs .ans .vt{margin:.2em 0 .6em}
+@media (max-width:760px){body[data-flip=class] .s>.card{height:auto;min-height:0;font-size:16px}.fx,.fx.w,.fx.n,.cvx,.cs3{grid-template-columns:1fr}.ph{height:42vh}.phs{grid-template-rows:auto}.lanes2>div{grid-template-columns:80px 1fr}.lanes2 i,.lanes2 span{grid-column:2}.fx .po{grid-template-columns:1fr}.cvx .ph{height:34vh}}
+@media (max-width:760px){.flp-how,.flp-end .num,.tiles3,.bignum,.po,.tps,.stn,.crd,.ext,.imgq,.flc-map{grid-template-columns:1fr}.lanes div{grid-template-columns:1fr}.lanes i{display:none}.bignum{grid-template-columns:1fr 1fr}}
+
+/*BRAND*/
+.brandbar{position:fixed;top:calc(10px + env(safe-area-inset-top));left:16px;z-index:6;display:flex;align-items:center;gap:10px;padding:5px 12px 5px 6px;border-radius:999px;background:rgba(6,22,28,.55);border:1px solid rgba(255,255,255,.12);backdrop-filter:blur(6px)}
+.brandbar img{display:block;height:26px;width:auto}.brandbar img.em{width:28px;height:28px;border-radius:50%;background:#fff}.brandbar i{width:1px;height:20px;background:rgba(255,255,255,.25)}
+.s{padding-top:58px}
+.cover .card{display:flex;flex-direction:column;gap:6px;max-width:980px}
+.cvhead{display:flex;align-items:center;gap:16px;margin-bottom:30px}.cvhead img.em{width:74px;height:74px;border-radius:50%;background:#fff;box-shadow:0 0 0 3px rgba(61,192,140,.55)}
+.cvhead b{display:block;font-family:'Frank Ruhl Libre',serif;font-size:clamp(24px,3.4vw,34px);color:#fff;line-height:1.1}.cvhead span{display:block;font-size:clamp(15px,2vw,19px);color:#A9D9C8;font-weight:700;margin-top:4px}
+.cover h1{font-size:clamp(38px,6.6vw,66px);margin:6px 0 8px}.cover .kick{font-size:14px;letter-spacing:.06em}
+.cvmeta{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.cvsrc{margin-top:16px;display:grid;gap:6px;justify-items:start}.cvsrc small{font-size:12.5px;font-weight:800;letter-spacing:.08em;color:#8FB3AA}
+.cvsrc>b{font-size:clamp(16px,2.4vw,19px);color:#fff;font-weight:700}.cvsrc>b bdi{font-weight:800}
+.cvch{display:flex;flex-wrap:wrap;gap:6px;margin-top:2px}.cvch span{display:inline-flex;align-items:center;gap:5px;background:rgba(61,192,140,.14);border:1px solid rgba(61,192,140,.45);color:#E6F5EE;border-radius:10px;padding:5px 11px;font-size:14px;font-weight:700;white-space:nowrap}.cvch bdi{font-weight:900;color:#6FD3A8}
+.cvsrc em{font-style:normal;font-size:13.5px;color:#A9C9C0}
+
+.cvlogos{display:flex;align-items:center;gap:18px;margin-top:34px;padding-top:18px;border-top:1px solid rgba(255,255,255,.14)}.cvlogos img{height:44px;width:auto}.cvlogos small{margin-inline-start:auto;color:#8FB3AA;font-size:12.5px;font-weight:700;letter-spacing:.08em}
+.cover .brandbar{display:none}
+@media (max-width:760px){.brandbar{left:10px;gap:7px;padding:4px 9px 4px 4px}.brandbar img{height:20px}.brandbar img.em{width:22px;height:22px}.s{padding-top:48px}.cvhead img.em{width:56px;height:56px}.cvlogos img{height:34px}.cvlogos small{display:none}}
+/* numbered lists: a bold word inside an item stays inline */
+.obj li,.steps li{display:block;position:relative;padding-inline-start:42px;min-height:30px}.obj li::before,.steps li::before{position:absolute;inset-inline-start:0;top:-2px;width:30px;height:30px;line-height:1;font-size:15px}.obj.sm li{padding-inline-start:36px}.obj.sm li::before{width:26px;height:26px;font-size:13px;top:-1px}
+/* bold inside a study's text stays in the sentence (only the study title is a block) */
+.study p b,.study li b,.study small b{display:inline;font-size:inherit;margin:0}
+/* an English title or a range in Hebrew text stays one clean unit instead of being split across lines */
+.card bdi{display:inline-block;max-width:100%}
+.nw{white-space:nowrap}.nw bdi{white-space:normal;display:inline}
+.grid.tight figure img{max-height:24vh}
+/* fit: a tall slide scrolls from its top (no centring cut), nothing hides under the bottom bar or the logos */
+.s{align-items:flex-start;padding-bottom:calc(96px + env(safe-area-inset-bottom))}.s>.card{margin-block:auto}
+.card{overflow-wrap:break-word}.card img,.card video,.card svg{max-width:100%}
+@media (max-width:760px),(max-height:500px) and (max-width:1000px){
+ .brandbar{left:0;right:0;top:0;border-radius:0;border:0;border-bottom:1px solid rgba(255,255,255,.1);padding:calc(6px + env(safe-area-inset-top)) 12px 6px;background:rgba(6,22,28,.94);justify-content:flex-start}
+ .s{padding:calc(50px + env(safe-area-inset-top)) 10px calc(92px + env(safe-area-inset-bottom))}
+ .card{padding:22px 16px 16px}
+ .flow.sm div,.flow div{grid-template-columns:1fr}
+ .cmp td:first-child{white-space:normal}
+ .cmp{display:block;overflow-x:auto}
+ .card div:has(> table){max-width:100%;overflow-x:auto}.card table{font-size:12.5px!important}.card td,.card th{padding:5px!important;overflow-wrap:anywhere}
+ .num{grid-template-columns:1fr 1fr}
+ .hzl{font-size:18px}
+}
+/* interactive plates, one look everywhere: precise shapes on the structure itself, a small numbered badge, a cue on top */
+.hoti{position:relative}
+.hoti::before{content:'👆 לחצו על אזור מודגש';position:absolute;top:8px;inset-inline-start:50%;transform:translateX(50%);z-index:3;background:rgba(12,42,53,.88);color:#fff;font:800 12.5px Heebo,sans-serif;padding:5px 12px;border-radius:999px;white-space:nowrap;box-shadow:0 4px 12px rgba(0,0,0,.18);pointer-events:none;transition:opacity .25s}
+.hoti:has(.hz.on)::before{opacity:0}
+.hz{fill:var(--c);fill-opacity:.2;stroke:var(--c);stroke-width:1.6;stroke-opacity:.9;stroke-linejoin:round;cursor:pointer;transition:fill-opacity .2s,stroke-width .2s,opacity .2s;vector-effect:non-scaling-stroke}
+.hz.ln{fill:none;stroke-width:var(--lw,9);stroke-opacity:var(--li,.55);stroke-linecap:round;vector-effect:none}
+.hz:hover{fill-opacity:.38}.hz.ln:hover{stroke-opacity:var(--lh,.8)}
+.hz.on{fill-opacity:.45;stroke-width:2.6;filter:drop-shadow(0 0 4px var(--c))}.hz.ln.on{stroke-opacity:var(--lo,.62);stroke-width:calc(var(--lw,9) * 1.3)}
+.hoti svg:has(.hz.on) .hz:not(.on){opacity:.3}
+.hzb{pointer-events:none}.hzb circle{fill:var(--c);stroke:#fff;stroke-width:2;vector-effect:non-scaling-stroke}.hzb text{font:900 var(--bf,13px) Heebo,sans-serif;fill:#fff;text-anchor:middle;dominant-baseline:central}
+.hotp .hint{display:none}
+/* the thick-line opacity is set per plate by brand.py (--li/--lh/--lo) */
+/* the bottom bar: forward is the left button (pointing left), back is the right one; dots still run right to left */
+.nav{direction:ltr}.nav .dots{direction:rtl}
+/* taps: no blue tap squares or focus boxes after a click or a tap; a calm ring only for the keyboard */
+html,body,*{-webkit-tap-highlight-color:transparent}
+.hoti,.hoti svg,summary,.nav button,.fsb{touch-action:manipulation}
+summary{list-style:none;cursor:pointer;-webkit-user-select:none;user-select:none}summary::-webkit-details-marker{display:none}summary::marker{content:''}
+summary:focus,.hz:focus,.hzhit:focus,svg:focus{outline:none}summary:focus-visible{outline:2px solid var(--g2);outline-offset:3px;border-radius:10px}
+.nav button:focus:not(:focus-visible),.fsb:focus:not(:focus-visible){outline:none}
+details>summary:hover{color:var(--g3)}
+/* the small tap hand beside everything that opens on a click */
+summary::after{content:'👆';display:inline-block;margin-inline-start:8px;font-size:.8em;line-height:1;opacity:.55;vertical-align:.04em;animation:tapn 3.2s ease-in-out infinite}
+details[open]>summary::after{content:none}
+@keyframes tapn{0%,72%,100%{transform:none}80%{transform:translateY(-3px)}88%{transform:translateY(1px)}}
+/* interactive plates: every zone softly coloured and breathing until one is chosen, wide invisible hit areas, a pulsing ring on the numbers */
+.hz{fill-opacity:.24}
+.hoti svg:not(:has(.hz.on)) .hz:not(.ln){animation:hzp 2.8s ease-in-out infinite}
+.hoti svg:not(:has(.hz.on)) .hz.ln{animation:hzpl 2.8s ease-in-out infinite}
+@keyframes hzp{0%,100%{fill-opacity:.18}50%{fill-opacity:.36}}
+@keyframes hzpl{0%,100%{stroke-opacity:var(--li,.55)}50%{stroke-opacity:var(--lh,.8)}}
+.hoti svg:not(:has(.hz.on)) .hz:hover,.hoti svg:not(:has(.hz.on)) .hz.hv{animation:none}
+.hz.hv{fill-opacity:.4}.hz.ln.hv{stroke-opacity:var(--lh,.8)}
+.hzhit{fill:transparent;stroke:transparent;cursor:pointer;pointer-events:all;vector-effect:non-scaling-stroke;stroke-linecap:round;stroke-linejoin:round;stroke-width:18px}
+.hzb.tap{pointer-events:auto;cursor:pointer}.hzb .hzbhit{fill:transparent!important;stroke:none!important}.hzb.tap text{pointer-events:none}
+.hzbr{fill:none;stroke:var(--c);stroke-width:2;vector-effect:non-scaling-stroke;transform-box:fill-box;transform-origin:center;opacity:0;animation:hzr 2.8s ease-out infinite}
+.hoti svg:has(.hz.on) .hzbr{animation:none;opacity:0}
+@keyframes hzr{0%{transform:scale(1);opacity:.75}70%,100%{transform:scale(1.9);opacity:0}}
+@media (prefers-reduced-motion:reduce){summary::after,.hz,.hzbr{animation:none!important}}
+/* full screen button (only where the browser can) */
+.fsb{position:fixed;top:calc(10px + env(safe-area-inset-top));right:14px;z-index:8;width:38px;height:38px;border-radius:50%;border:1px solid rgba(255,255,255,.22);background:rgba(6,22,28,.55);color:#fff;font:700 19px/1 Heebo,sans-serif;display:grid;place-items:center;cursor:pointer;backdrop-filter:blur(6px);opacity:.8;transition:opacity .2s}
+.fsb:hover{opacity:1}.fsb[hidden]{display:none}
+@media (max-width:760px),(max-height:500px) and (max-width:1000px){.fsb{right:auto;left:8px;top:calc(4px + env(safe-area-inset-top));width:32px;height:32px;font-size:16px}}
+/* backgrounds to choose from: body.bg-1 … bg-4 (or ?bg=1 … 4 in the address). Without a class the slide keeps today's look */
+body.bg-1,body.bg-3{background:#0A222B}
+body.bg-1 .s:not(.cover){background:linear-gradient(rgba(111,211,168,.05) 1px,transparent 1px) 0 0/30px 30px,linear-gradient(90deg,rgba(111,211,168,.05) 1px,transparent 1px) 0 0/30px 30px,radial-gradient(120% 90% at 88% 6%,#15434D 0%,#0B2530 58%,#081C24 100%)}
+body.bg-1 .s::after,body.bg-3 .s::after{filter:none;opacity:.2}
+body.bg-1 .s:nth-child(5n+1)::after,body.bg-2 .s:nth-child(5n+1)::after,body.bg-4 .s:nth-child(5n+1)::after{background-image:url(../ops/art/organs.webp)}
+body.bg-1 .s:nth-child(5n+2)::after,body.bg-2 .s:nth-child(5n+2)::after,body.bg-4 .s:nth-child(5n+2)::after{background-image:url(../ops/art/heart.webp);background-position:96% 60%}
+body.bg-1 .s:nth-child(5n+3)::after,body.bg-2 .s:nth-child(5n+3)::after,body.bg-4 .s:nth-child(5n+3)::after{background-image:url(../ops/art/gi.webp)}
+body.bg-1 .s:nth-child(5n+4)::after,body.bg-2 .s:nth-child(5n+4)::after,body.bg-4 .s:nth-child(5n+4)::after{background-image:url(../ops/art/vessels.webp);background-position:96% 50%}
+body.bg-1 .s:nth-child(5n)::after,body.bg-2 .s:nth-child(5n)::after,body.bg-4 .s:nth-child(5n)::after{background-image:url(../ops/art/tools.webp)}
+body.bg-2,body.bg-4{background:#E6ECE9}
+body.bg-2 .s:not(.cover){background:radial-gradient(90% 70% at 90% 0%,#FBF9F3 0%,rgba(251,249,243,0) 70%),radial-gradient(80% 70% at 0% 100%,#DCE7E1 0%,rgba(220,231,225,0) 70%),#ECEFEA}
+body.bg-4 .s:not(.cover){background:radial-gradient(rgba(12,42,53,.13) 1.1px,transparent 1.5px) 0 0/22px 22px,linear-gradient(180deg,#F5F8F6,#E2EAE6)}
+body.bg-2 .s:not(.cover)::after{filter:invert(1) sepia(.5) hue-rotate(110deg);opacity:.2;mix-blend-mode:multiply}
+body.bg-4 .s:not(.cover)::after{filter:invert(1);opacity:.13;mix-blend-mode:multiply}
+body.bg-2 .card:not(.cover .card),body.bg-4 .card:not(.cover .card){box-shadow:0 14px 40px rgba(12,42,53,.14),0 1px 0 rgba(12,42,53,.04);border:1px solid rgba(12,42,53,.07)}
+body.bg-2 .nav,body.bg-4 .nav{background:linear-gradient(rgba(230,236,233,0),rgba(230,236,233,.94) 45%)}
+body.bg-2 .nav button,body.bg-4 .nav button{color:var(--navy);background:rgba(12,42,53,.06);border-color:rgba(12,42,53,.22)}
+body.bg-2 .dots i,body.bg-4 .dots i{background:rgba(12,42,53,.22)}body.bg-2 .dots i.on,body.bg-4 .dots i.on{background:var(--g)}
+body.bg-2 .count,body.bg-4 .count{color:var(--muted)}
+body.bg-3 .s:not(.cover){background:radial-gradient(55% 45% at 6% 96%,rgba(61,192,140,.2),rgba(61,192,140,0) 70%),radial-gradient(60% 55% at 98% 2%,rgba(47,111,168,.26),rgba(47,111,168,0) 72%),linear-gradient(165deg,#113A46 0%,#0B2530 55%,#081B22 100%)}
+body.bg-3 .s:not(.cover)::after{background:url(../ops/art/organs.webp) no-repeat 97% 40%/auto 125%;opacity:.22}
+@media print{.brandbar{display:none}}
+/*/BRAND*/
+</style>
+</head>
+<body data-flip="read">
+<div class="brandbar" aria-hidden="true"><img class="em" src="brand/emblem.jpg" alt=""><i></i><img src="brand/logo_k.webp" alt=""><img src="brand/logo_c.webp" alt=""></div>
+<script>var __kgo = function (s, sm) { (window.__kgo2 = window.__kgo2 || (function(){var d=document.getElementById('deck');return function(s,sm){var i=[].indexOf.call(d.children,s);d.scrollTo({left:(getComputedStyle(d).direction==='rtl'?-1:1)*i*d.clientWidth,behavior:sm?'smooth':'auto'});};})())(s, sm); };</script>
+<main class="deck flp-read" id="deck">
+<section class="s cover"><div class="card">
+ <div class="cvhead"><img class="em" src="brand/emblem.jpg" alt=""><div><b>המערך לכירורגיה כללית</b><span>המרכז הרפואי קפלן</span></div></div>
+ <div class="kick">סטודנטים · חומר רקע לשיעור · שבוע 5</div>
+ <h1>גרורות לכבד מסרטן המעי הגס</h1>
+ <p class="lead">חומר הרקע לשיעור: קוראים בבית, בקצב שלכם. בשיעור לא חוזרים על זה: מחליטים יחד על שלושה מטופלים חדשים</p>
+ <span class="flp-time">⏱ כ-30 דקות קריאה</span>
+ <div class="cvsrc"><small>מבוסס על</small><b><bdi dir="ltr">Sabiston Textbook of Surgery</bdi> · מהדורה 22</b><div class="cvch"><span>פרק <bdi dir="ltr">90</bdi></span></div></div>
+ <div class="cvlogos"><img src="brand/logo_k.webp" alt="המרכז הרפואי קפלן"><img src="brand/logo_c.webp" alt="כללית"><small>הסבב בכירורגיה · האוניברסיטה העברית</small></div>
+</div></section>
+
+<section class="s"><div class="card">
+ <div class="kick"><b>א</b>איך קוראים</div>
+ <h2>הפרקים, העמודים ואיך זה עובד</h2>
+ <div class="rd"><div><b>90</b><span><span class="nw"><bdi dir="ltr">Secondary Tumors of the Liver</bdi></span> · למה דווקא הכבד, הסתמנות והדמיה</span><em>עמ׳ <bdi dir="ltr">1306–1308</bdi></em></div><div><b>90</b><span>שיקולים בניתוח: כריתה חוסכת, אולטרסאונד בניתוח ונפח הכבד שנשאר</span><em>עמ׳ <bdi dir="ltr">1309–1310</bdi></em></div><div><b>90</b><span>מחלה בשתי האונות, כימותרפיה ונזק לכבד מכימותרפיה</span><em>עמ׳ <bdi dir="ltr">1310–1312</bdi></em></div><div><b>90</b><span>גרורות סינכרוניות, פרוגנוזה וסמנים מולקולריים</span><em>עמ׳ <bdi dir="ltr">1313–1314</bdi></em></div><div><b>90</b><span>טיפולים מקומיים ושתי הגישות של מרכזים גדולים</span><em class="o">רשות · עמ׳ <bdi dir="ltr">1314–1317</bdi></em></div></div>
+ <div class="flp-how"><div><i>📖</i><b>קודם הספר</b><span>פרק 90 בעמודים שלמעלה. המצגת לא מחליפה אותם, היא מפה אליהם</span></div><div><i>🗂️</i><b>כל שקף עם עמוד</b><span>בתחתית כל שקף כתוב מאיזה פרק ועמוד הוא לקוח. לא הבנתם? חוזרים לעמוד</span></div><div><i>✓</i><b>בסוף מסמנים</b><span>בשקף האחרון לוחצים "✓ קראתי" באפליקציה. המרצה רואה מי מוכן ומתכנן את השיעור לפי זה</span></div></div>
+ <div class="src"><span><b>Sabiston 22</b> · <bdi dir="ltr">Sabiston Textbook of Surgery</bdi>, מהדורה 22</span><span>קריאה</span></div>
+</div></section>
+
+<section class="s"><div class="card">
+ <div class="kick"><b>1</b>מטרות הלמידה</div>
+ <h2>בסוף המפגש תדעו</h2>
+ <ol class="obj">
+  <li><span>להסביר למה <span class="nw">ה-<bdi>liver</bdi></span> הוא האתר השכיח לגרורות של סרטן המעי הגס ולמה כריתה יכולה לרפא</span></li>
+  <li><span>לבנות בירור: <span class="nw"><bdi>CEA</bdi>,</span> <bdi>CT</bdi> רב-פאזי, <bdi>MRI</bdi> בכבד שומני ומתי צריך ביופסיה</span></li>
+  <li><span>להגדיר מה נחשב נתיח ולחשב בגדול את נפח <span class="nw">ה-<bdi>liver</bdi></span> שיישאר <span class="nw">(<bdi>FLR</bdi>)</span> ואיך מגדילים אותו</span></li>
+  <li><span>להכיר את גורמי הפרוגנוזה ואת הסמנים המולקולריים: <span class="nw"><bdi>RAS</bdi>,</span> <span class="nw"><bdi>BRAF</bdi>,</span> <bdi>MSI</bdi></span></li>
+  <li><span>לתכנן את הסדר בין <span class="nw">ה-<bdi>liver</bdi></span> לגידול הראשוני ואת מקום הכימותרפיה</span></li>
+  <li><span>להכיר חלופות לכריתה: אבלציה, משאבה עורקית, הקרנה פנימית והשתלה</span></li>
+ </ol>
+ <div class="src"><span>קריאה: <b>Sabiston 22</b> · פרק 90 (עמ׳ <span class="nw"><bdi dir="ltr">1306–1317</bdi>)</span></span><span>סטודנטים · קפלן</span></div>
+</div></section>
+
+<section class="s"><div class="card">
+ <div class="kick"><b>2</b>הבעיה במספרים</div>
+ <h2><span class="nw">ה-<bdi>liver</bdi></span> <span class="nw">וה-<bdi>colon</bdi></span></h2>
+ <div class="num">
+  <div><b dir="ltr">~50%</b><span>מחולי סרטן המעי הגס יפתחו גרורות בכבד</span></div>
+  <div><b dir="ltr">1 · 4</b><span>מגיעים עם גרורות סינכרוניות. עוד רבע יפתחו אותן בהמשך</span></div>
+  <div><b dir="ltr">51–58%</b><span>הישרדות ל-5 שנים אחרי כריתה מלאה בחולים נבחרים</span></div>
+  <div><b dir="ltr">&lt;2%</b><span>תמותה היום אחרי כריתת כבד גדולה (בעבר מעל 5%)</span></div>
+ </div>
+ <div class="grid">
+  <ul class="b">
+   <li><b>למה <span class="nw">ה-<bdi>liver</bdi></span>?</b> ניקוז ורידי ישיר דרך <span class="nw">ה-<bdi>portal vein</bdi>,</span> סינוסואידים עם אנדותל מחורר וסביבה חיסונית סובלנית: "זרע וקרקע"</li>
+   <li>סרטן המעי הגס הוא המקור השכיח ביותר לגרורות בכבד. הגרורות האלה הן ההתוויה השכיחה לכריתת כבד בארה״ב</li>
+  </ul>
+  <div style="display:grid;gap:10px">
+   <div class="box a"><b class="t">החריג לכלל</b>פעם שלב <bdi>IV</bdi> פירושו טיפול לא ניתוחי בלבד. בגרורות של סרטן המעי הגס (ובגרורות נוירואנדוקריניות) כריתה יכולה לרפא</div>
+   <div class="box r"><b class="t">אבל עדיין לא מנתחים מספיק</b>במחקרי אוכלוסייה שיעור הכריתה נמוך עד 10%. כל חולה צריך דיון עם כירורג כבד</div>
+  </div>
+ </div>
+ <div class="src"><span><b>Sabiston 22</b> · פרק 90 עמ׳ <bdi dir="ltr">1306–1307, 1311</bdi></span><span>אפידמיולוגיה</span></div>
+</div></section>
+
+<section class="s"><div class="card">
+ <div class="kick"><b>3</b>הסתמנות ובירור</div>
+ <h2>לרוב <span class="nw">ה-<bdi>liver</bdi></span> שקט</h2>
+ <div class="grid f">
+  <div>
+   <ul class="b sm">
+    <li><b>התסמינים בדרך כלל מהגידול הראשוני</b> (דימום, חסימה). הגרורות עצמן שקטות, אלא אם העומס גדול: כאב, ירידה במשקל, חולשה. חסימה של דרכי המרה: צהבת</li>
+    <li><b>מעבדה:</b> ספירה, כימיה מלאה וקרישה. בילירובין <span class="nw">ו-<bdi>PT</bdi></span> עולים: חשד לתפקוד כבד ירוד. טסיות נמוכות: חשד ליתר לחץ דם פורטלי</li>
+    <li><b><span class="nw"><bdi>CEA</bdi>:</span></b> הסמן של סרטן המעי הגס. גם עישון ודלקת כרונית יכולים להעלות אותו</li>
+    <li><b>ביופסיה מהגרורה לא חובה</b> כשהגידול הראשוני ידוע והתמונה מתאימה. רקמה עוזרת לבדיקות מולקולריות ולבחירת טיפול</li>
+   </ul>
+   <div class="box b" style="margin-top:10px"><b class="t">במחלקה השבוע</b>מששו את <span class="nw">ה-<bdi>liver</bdi></span> אצל חולה עם גרורות. לרוב לא תמצאו דבר: הגרורות שקטות עד שהעומס גדול. האבחנה בהדמיה. השוו בצילום שלו את הפאזה העורקית לפורטלית</div>
+  </div>
+  <figure><img src="img/Musser1904_Glenard_liver_palpation.jpg" alt="מישוש ה-liver בשתי ידיים"><figcaption>מישוש שפת <span class="nw">ה-<bdi>liver</bdi></span> בשיטת גלנאר: יד אחת מאחור מרימה, יד שנייה ממששת מתחת <span class="nw">ל-<bdi>costal margin</bdi></span> · <bdi>Musser, Medical Diagnosis</bdi> 1904, איור 192 (נחלת הכלל)</figcaption></figure>
+ </div>
+ <div class="src"><span><b>Sabiston 22</b> · פרק 90 עמ׳ <bdi dir="ltr">1307–1308</bdi></span><span>בירור</span></div>
+</div></section>
+
+<section class="s"><div class="card">
+ <div class="kick"><b>4</b>הדמיה · כך זה נראה</div>
+ <h2>גרורה בכבד בהדמיה</h2>
+ <div class="grid">
+  <div style="display:grid;gap:10px">
+   <figure><img style="max-height:28vh" src="img/crc-liver-spleen-mets-ct.jpg" alt="CT עם גרורות ב-liver וב-spleen מסרטן ה-sigmoid"><figcaption>גרורות היפו-וסקולריות (כהות) <span class="nw">ב-<bdi>liver</bdi></span> <span class="nw">וב-<bdi>spleen</bdi></span> מאדנוקרצינומה של <span class="nw">ה-<bdi>sigmoid</bdi>,</span> <bdi>CT</bdi> צירי ועטרתי · <bdi>Hellerhoff, Wikimedia Commons, CC BY-SA 3.0</bdi></figcaption></figure>
+   <figure><img style="max-height:22vh" src="img/crc-liver-met-ceus.jpg" alt="אולטרסאונד עם חומר ניגוד של גרורה בכבד"><figcaption>גרורה מסרטן הקולון באולטרסאונד עם חומר ניגוד · <bdi>R. Badea, S. Ioanitescu, Wikimedia Commons, CC BY 3.0</bdi></figcaption></figure>
+  </div>
+  <div class="flow">
+   <div><b><bdi>CT</bdi> רב-גלאי</b><span>הבדיקה המועדפת. לפחות פאזה עורקית ופורטלית, חתכים של 5 מ״מ או פחות. לתכנון ניתוח: 4 פאזות</span></div>
+   <div><b>איך נראית גרורה</b><span>היפו-וסקולרית: <b>כהה</b> <span class="nw">מה-<bdi>liver</bdi></span> בפאזה הפורטלית. בפאזה העורקית לפעמים טבעת האדרה בשוליים</span></div>
+   <div><b><bdi>MRI</bdi></b><span>באי-ספיקת כליות, באלרגיה לחומר ניגוד ובכבד שומני. עם חומר ספציפי לכבד הגרורה כהה בפאזה ההפטוביליארית</span></div>
+   <div><b><bdi>PET</bdi></b><span>לא בשגרה. רק לנגע לא ברור שישנה את הטיפול. חיובי כוזב בדלקת, חלש מתחת ל-1 ס״מ</span></div>
+  </div>
+ </div>
+ <div class="src"><span><b>Sabiston 22</b> · פרק 90 עמ׳ <bdi dir="ltr">1307–1308</bdi></span><span>הדמיה</span></div>
+</div></section>
+
+<section class="s"><div class="card">
+ <div class="kick"><b>5</b>אנטומיה · אינטראקטיבי</div>
+ <h2>הסגמנטים ושמות הכריתות</h2>
+ <div class="hotw" style="grid-template-columns:1fr 1fr"><div class="hoti"><img src="img/couinaud-anterior.jpg" alt="סגמנטים של ה-liver לפי Couinaud, מבט קדמי"><svg viewBox="0 0 1000 1000" preserveAspectRatio="none" style="--lw:10;--bf:26px">
+  <path class="hz" data-hz="p" d="M175,289 C179.2,293.2 178.5,314 182,329 C185.5,344 190.7,362.3 196,379 C201.3,395.7 208,412.3 214,429 C220,445.7 226.7,464.5 232,479 C237.3,493.5 240.7,500.7 246,516 C251.3,531.3 257.3,553.5 264,571 C270.7,588.5 277.7,601.8 286,621 C294.3,640.2 303.7,665.2 314,686 C324.3,706.8 350.3,733 348,746 C345.7,759 316.3,757.3 300,764 C283.7,770.7 265.5,778.8 250,786 C234.5,793.2 221.3,802.3 207,807 C192.7,811.7 174.7,815.2 164,814 C153.3,812.8 148,807.2 143,800 C138,792.8 135.8,785.3 134,771 C132.2,756.7 133.2,735.3 132,714 C130.8,692.7 128.8,664.3 127,643 C125.2,621.7 123.2,605 121,586 C118.8,567 115.7,548.2 114,529 C112.3,509.8 111,490.2 111,471 C111,451.8 112,431.8 114,414 C116,396.2 118.8,378.8 123,364 C127.2,349.2 133.3,335 139,325 C144.7,315 151,310 157,304 C163,298 170.8,284.8 175,289 Z" style="--c:#A3402E"/>
+  <path class="hz" data-hz="a" d="M175,289 C176.8,278.8 182.8,274.5 193,268 C203.2,261.5 218.2,254.2 236,250 C253.8,245.8 277.5,244.5 300,243 C322.5,241.5 349.5,240.5 371,241 C392.5,241.5 408.7,243.8 429,246 C449.3,248.2 479.3,245 493,254 C506.7,263 506.8,282.8 511,300 C515.2,317.2 516.3,335.5 518,357 C519.7,378.5 520.5,406.3 521,429 C521.5,451.7 521.5,471.7 521,493 C520.5,514.3 519.7,538 518,557 C516.3,576 513.3,590.3 511,607 C508.7,623.7 506,643.3 504,657 C502,670.7 506.8,680.5 499,689 C491.2,697.5 468.7,702.5 457,708 C445.3,713.5 439.7,717.3 429,722 C418.3,726.7 406.5,732 393,736 C379.5,740 361.2,754.3 348,746 C334.8,737.7 324.3,706.8 314,686 C303.7,665.2 294.3,640.2 286,621 C277.7,601.8 270.7,588.5 264,571 C257.3,553.5 251.3,531.3 246,516 C240.7,500.7 237.3,493.5 232,479 C226.7,464.5 220,445.7 214,429 C208,412.3 201.3,395.7 196,379 C190.7,362.3 185.5,344 182,329 C178.5,314 173.2,299.2 175,289 Z" style="--c:#2F6FA8"/>
+  <path class="hz" data-hz="m" d="M493,254 C498.3,248 527.5,260.5 543,264 C558.5,267.5 573.5,272.5 586,275 C598.5,277.5 608,274.8 618,279 C628,283.2 638.8,290.5 646,300 C653.2,309.5 657.7,320.5 661,336 C664.3,351.5 665.5,371.7 666,393 C666.5,414.3 665.5,443.8 664,464 C662.5,484.2 659.2,497.3 657,514 C654.8,530.7 653.3,550.8 651,564 C648.7,577.2 646.7,584.7 643,593 C639.3,601.3 635,606.8 629,614 C623,621.2 616.7,628.8 607,636 C597.3,643.2 581.7,649.8 571,657 C560.3,664.2 552.5,673.7 543,679 C533.5,684.3 521.3,687.3 514,689 C506.7,690.7 500.7,694.3 499,689 C497.3,683.7 502,670.7 504,657 C506,643.3 508.7,623.7 511,607 C513.3,590.3 516.3,576 518,557 C519.7,538 520.5,514.3 521,493 C521.5,471.7 521.5,451.7 521,429 C520.5,406.3 519.7,378.5 518,357 C516.3,335.5 515.2,317.2 511,300 C506.8,282.8 487.7,260 493,254 Z" style="--c:#7A5BD6"/>
+  <path class="hz" data-hz="l" d="M618,279 C619.8,276 643.3,282.3 657,282 C670.7,281.7 684.5,277 700,277 C715.5,277 733.3,278.2 750,282 C766.7,285.8 784.5,292.2 800,300 C815.5,307.8 829.8,317.2 843,329 C856.2,340.8 871,355.7 879,371 C887,386.3 889.8,406.7 891,421 C892.2,435.3 888.7,448 886,457 C883.3,466 881,465.5 875,475 C869,484.5 860.2,500.3 850,514 C839.8,527.7 827.2,545.7 814,557 C800.8,568.3 785.2,575.5 771,582 C756.8,588.5 742,594.2 729,596 C716,597.8 703.8,595.3 693,593 C682.2,590.7 671,586.8 664,582 C657,577.2 652.2,575.3 651,564 C649.8,552.7 654.8,530.7 657,514 C659.2,497.3 662.5,484.2 664,464 C665.5,443.8 666.5,414.3 666,393 C665.5,371.7 664.3,351.5 661,336 C657.7,320.5 653.2,309.5 646,300 C638.8,290.5 616.2,282 618,279 Z" style="--c:#00967D"/>
+ </svg></div>
+  <div class="hotp"><p class="hint">👆 לחצו על חלק <span class="nw">ב-<bdi>liver</bdi></span> כדי לקרוא עליו</p>
+   <div class="hzi" data-hzi="p" hidden><b>סגמנטים 6 ו-7 · <bdi>right posterior sector</bdi></b><p><span class="nw">ה-<bdi>right hepatic vein</bdi></span> מפריד בינו לבין <span class="nw">ה-<bdi>right anterior sector</bdi>.</span> יחד עם 5 ו-8 הם <strong><span class="nw">ה-<bdi>right liver</bdi></span></strong>. כריתת סגמנטים 5–8 נקראת כריתת כבד ימנית <span class="nw">(<bdi>right hepatectomy</bdi>)</span></p></div>
+   <div class="hzi" data-hzi="a" hidden><b>סגמנטים 5 ו-8 · <bdi>right anterior sector</bdi></b><p>בין <span class="nw">ה-<bdi>right liver</bdi></span> <span class="nw">ל-<bdi>left liver</bdi></span> עובר <strong><span class="nw">ה-<bdi>middle hepatic vein</bdi></span></strong>, <span class="nw">ב-<bdi>Cantlie's line</bdi>:</span> <span class="nw">מה-<bdi>gallbladder bed</bdi></span> לצד השמאלי של <span class="nw">ה-<bdi>IVC</bdi>.</span> אין לגבול הזה סימן חיצוני על פני <span class="nw">ה-<bdi>liver</bdi></span></p></div>
+   <div class="hzi" data-hzi="m" hidden><b>סגמנט 4</b><p>חלק מ<strong><span class="nw">ה-<bdi>left liver</bdi></span></strong>, מימין <span class="nw">ל-<bdi>umbilical fissure</bdi>.</span> כריתת 2–4 היא כריתת כבד שמאלית. כריתת 4–8 היא כריתה ימנית מורחבת <span class="nw">(<bdi>right trisectionectomy</bdi>):</span> אז נשארים רק 1–3: כאן נפח השארית הכי קריטי</p></div>
+   <div class="hzi" data-hzi="l" hidden><b>סגמנטים 2 ו-3 · <bdi>left lateral section</bdi></b><p>כריתתם היא <span class="nw"><bdi>left lateral sectionectomy</bdi>.</span> בכריתה דו-שלבית מנקים כאן קודם את הגרורות, כי זה בדרך כלל <span class="nw">ה-<bdi>liver</bdi></span> שיישאר. אחרי תסחיף של <span class="nw">ה-<bdi>right portal vein</bdi></span> הם גדלים</p></div>
+   <div class="box" style="margin-top:10px"><b class="t">מה זה "נתיח"?</b>אפשר להוציא את כל המחלה <span class="nw">ב-<bdi>liver</bdi></span> ולשמור זרימה פנימה, ניקוז ורידי, ניקוז מרה ולפחות <b>שני סגמנטים רציפים</b> עם נפח מספיק</div>
+  </div></div>
+ <figcaption>סגמנטים של <span class="nw">ה-<bdi>liver</bdi></span> לפי <span class="nw"><bdi>Couinaud</bdi>,</span> מבט קדמי (סגמנט 1 מאחור, לא נראה) · <bdi>BodyParts3D, Database Center for Life Science (DBCLS), Wikimedia Commons, CC BY-SA 2.1 JP</bdi></figcaption>
+ <div class="src"><span><b>Sabiston 22</b> · פרק 89 עמ׳ <bdi dir="ltr">1250–1253, 1296</bdi> · פרק 90 עמ׳ <bdi dir="ltr">1309–1310</bdi></span><span>אנטומיה</span></div>
+</div></section>
+
+<section class="s"><div class="card">
+ <div class="kick"><b>6</b>כמה <bdi>liver</bdi> צריך להשאיר</div>
+ <h2>נפח <span class="nw">ה-<bdi>liver</bdi></span> שנשאר <span class="nw">(<bdi>FLR</bdi>)</span></h2>
+ <div class="num">
+  <div><b dir="ltr">20%</b><span>מינימום בכבד בריא. פחות מזה מנבא אי-ספיקה ותמותה</span></div>
+  <div><b dir="ltr">30%</b><span>אחרי פגיעה מכימותרפיה</span></div>
+  <div><b dir="ltr">40%</b><span>בשחמת</span></div>
+  <div><b dir="ltr">3–8%</b><span>אי-ספיקת כבד אחרי כריתה גדולה</span></div>
+ </div>
+ <div class="grid">
+  <ul class="b sm">
+   <li><b>מחשבים</b> <span class="nw">מ-<bdi>CT</bdi></span> או <span class="nw"><bdi>MRI</bdi>:</span> נפח <span class="nw">ה-<bdi>liver</bdi></span> שיישאר ביחס לנפח <span class="nw">ה-<bdi>liver</bdi></span> הכולל <span class="nw">(<bdi>sFLR</bdi>)</span></li>
+   <li><b>כריתה חוסכת רקמה</b> עדיפה כשאפשר: אין צורך בשוליים רחבים. בסקירה של יותר מ-2,500 חולים: שיעור <bdi>R0</bdi> והישרדות דומים לכריתה אנטומית</li>
+   <li><b>אולטרסאונד תוך-ניתוחי</b> חובה: מגדיר אנטומיה, מוצא גרורות שלא נראו ומכוון את קו החיתוך</li>
+  </ul>
+  <div class="flow">
+   <div><b>תסחיף של <span class="nw">ה-<bdi>portal vein</bdi></span> <span class="nw">(<bdi>PVE</bdi>)</span></b><span>סוגרים את הענף לצד שייכרת. הצד השני גדל בעיקר ב-3 השבועות הראשונים</span></div>
+   <div><b>קצב הגדילה</b><span>2% בשבוע ומעלה: אפס אי-ספיקה אחרי הניתוח</span></div>
+   <div><b><span class="nw">כשה-<bdi>PVE</bdi></span> לא מספיק (כ-5%)</b><span>מוסיפים תסחיף של <span class="nw">ה-<bdi>hepatic veins</bdi></span> <span class="nw">(<bdi>LVD</bdi>):</span> גדילה של 61% לעומת 29%</span></div>
+  </div>
+ </div>
+ <div class="src"><span><b>Sabiston 22</b> · פרק 90 עמ׳ <bdi dir="ltr">1309–1310</bdi></span><span>נפח הכבד</span></div>
+</div></section>
+
+<section class="s"><div class="card">
+ <div class="kick"><b>7</b>מחלה בשתי האונות</div>
+ <h2>כריתה בשני שלבים</h2>
+ <div class="flow">
+  <div><b>שלב ראשון</b><span>מנקים את הגרורות <span class="nw">מה-<bdi>liver</bdi></span> שיישאר, בדרך כלל השמאלי (כריתות ואבלציות)</span></div>
+  <div><b>בין השלבים</b><span><bdi>PVE</bdi> לפי הצורך וזמן לגדילה. אפשר כימותרפיה בזמן ההמתנה</span></div>
+  <div><b>שלב שני</b><span>כריתה ימנית או ימנית מורחבת, <bdi dir="ltr">6–8</bdi> שבועות אחרי השלב הראשון</span></div>
+  <div><b><bdi>ALPPS</bdi></b><span>קשירת <span class="nw">ה-<bdi>right portal vein</bdi></span> וחיתוך <span class="nw">ה-<bdi>liver</bdi></span> בניתוח הראשון. ההשלמה כעבור 9 ימים בממוצע (חציון). שנוי במחלוקת: תחלואה ותמותה גבוהות ותועלת לא ברורה</span></div>
+ </div>
+ <div class="box a" style="margin-top:12px"><b class="t">מבחן הביולוגיה</b>מחלה שמתקדמת בזמן ההמתנה לגדילת <span class="nw">ה-<bdi>liver</bdi></span> מעידה על ביולוגיה תוקפנית. כנראה שלא תרוויח מהשלב השני</div>
+ <div class="src"><span><b>Sabiston 22</b> · פרק 90 עמ׳ <bdi dir="ltr">1310–1311, 1316</bdi></span><span>שני שלבים</span></div>
+</div></section>
+
+<section class="s"><div class="card">
+ <div class="kick"><b>8</b>כימותרפיה</div>
+ <h2>הטיפול הסיסטמי</h2>
+ <div class="grid">
+  <div>
+   <ul class="b sm">
+    <li><b>קו ראשון:</b> <bdi>FOLFOX</bdi> או <span class="nw"><bdi>FOLFIRI</bdi>,</span> תגובה ביותר מ-50%. <bdi>bevacizumab</bdi> משפר הישרדות. נוגדי <bdi>EGFR</bdi> רק <span class="nw">כש-<bdi>KRAS</bdi></span> תקין</li>
+    <li><b>הפיכה לנתיח:</b> מתוך 1,439 חולים, 77% לא היו נתיחים. 12.5% מהם הגיבו מספיק לכריתה: הישרדות ל-5 שנים 33%, לעומת 48% בנתיחים מראש ו-16% בכימותרפיה בלבד <span class="nw">(<bdi>Adam</bdi></span> 2004)</li>
+    <li><b>כימותרפיה סביב הניתוח בנתיחים:</b> שנויה במחלוקת. <bdi>EORTC 40983</bdi> (364 חולים): שיפור בהישרדות בלי התקדמות רק בחולים שנכרתו, בלי הבדל בהישרדות הכוללת (49% לעומת 51%)</li>
+    <li><b>המחקר היפני</b> (300 חולים): כימותרפיה אחרי הכריתה שיפרה הישרדות בלי מחלה ל-5 שנים (50% לעומת 39%) אבל לא את ההישרדות הכוללת</li>
+   </ul>
+  </div>
+  <div style="display:grid;gap:10px">
+   <div class="box r"><b class="t">הכימותרפיה פוגעת <span class="nw">ב-<bdi>liver</bdi></span></b>אוקסליפלטין: פגיעה בסינוסואידים, "כבד כחול". אירינוטקן: סטאטוהפטיטיס, "כבד צהוב", קשור לתמותה אחרי כריתה</div>
+   <div class="box"><b class="t">איך מצמצמים</b>לא יותר <span class="nw">מ-<bdi dir="ltr">2–3</bdi></span> חודשים לפני הניתוח. לחכות יותר מ-4 שבועות עד הכריתה. התגובה המקסימלית <span class="nw">ב-<bdi dir="ltr">2–4</bdi></span> חודשים. <bdi>bevacizumab</bdi> מגן מפגיעת האוקסליפלטין</div>
+  </div>
+ </div>
+ <div class="src"><span><b>Sabiston 22</b> · פרק 90 עמ׳ <bdi dir="ltr">1311–1312</bdi> (טבלה <span class="nw"><bdi>90.1</bdi>)</span></span><span>כימותרפיה</span></div>
+</div></section>
+
+<section class="s"><div class="card">
+ <div class="kick"><b>9</b>גרורות סינכרוניות</div>
+ <h2>מה קודם: <span class="nw">ה-<bdi>liver</bdi></span> או <span class="nw">ה-<bdi>colon</bdi></span>?</h2>
+ <div class="grid">
+  <div class="flow">
+   <div><b>יחד באותו ניתוח</b><span>פחות ניתוחים ופחות הפסקה בכימותרפיה. במחקר אקראי (85 חולים): סיבוכים קשים 49% לעומת 46%. כריתת כבד גדולה עם כריתת מעי בסיכון גבוה: תחלואה 55%, תמותה 5%. לכן רק במרכזים גדולים</span></div>
+   <div><b><span class="nw">ה-<bdi>colon</bdi></span> קודם</b><span>גידול ראשוני שמדמם או חוסם עם מחלה מוגבלת בכבד</span></div>
+   <div><b><span class="nw">ה-<bdi>liver</bdi></span> קודם</b><span>מחלה נרחבת <span class="nw">ב-<bdi>liver</bdi>,</span> שקובעת את הפרוגנוזה. במיוחד בגידול נמוך <span class="nw">ב-<bdi>rectum</bdi>:</span> אפשר תגובה מלאה אחרי קרינה-כימו</span></div>
+  </div>
+  <div style="display:grid;gap:10px">
+   <div class="box"><b class="t">שום גישה לא הוכחה עדיפה</b>מחליטים לכל חולה בנפרד, בוועדה רב-תחומית עם כירורג כבד</div>
+   <div class="box a"><b class="t">גידול חוסם</b>סטומה מסיטה בלפרוסקופיה מאפשרת להתחיל מהר טיפול סיסטמי. דימום: עירויים לפי הצורך. בדרך כלל הוא פוחת עם הטיפול</div>
+   <div class="box n"><b class="t">לפרוסקופיה אבחנתית</b>רק בחולים נבחרים: עומס מחלה גבוה וחשש לפיזור צפקי, או כימותרפיה ממושכת</div>
+  </div>
+ </div>
+ <div class="src"><span><b>Sabiston 22</b> · פרק 90 עמ׳ <bdi dir="ltr">1312–1313</bdi></span><span>סדר הטיפול</span></div>
+</div></section>
+
+<section class="s"><div class="card">
+ <div class="kick"><b>10</b>פרוגנוזה</div>
+ <h2>מי ירוויח מהניתוח?</h2>
+ <div class="grid">
+  <div>
+   <h3>ציון הסיכון הקליני של <bdi>Fong</bdi> (1999, 1,001 חולים)</h3>
+   <ul class="b sm">
+    <li>שוליים חיוביים <span class="nw">ב-<bdi>liver</bdi></span></li>
+    <li>בלוטות חיוביות בגידול הראשוני</li>
+    <li>פחות מ-12 חודשים מהכריתה הראשונה עד הגרורות</li>
+    <li>יותר מגרורה אחת · גרורה מעל 5 ס״מ</li>
+    <li><bdi>CEA</bdi> מעל 200</li>
+    <li>מחלה מחוץ לכבד</li>
+   </ul>
+   <div class="box" style="margin-top:10px"><b class="t">שוליים</b>המטרה: <bdi>R0</bdi> עם כמה שיותר <bdi>liver</bdi> בריא. שוליים חיוביים הם בעיקר סמן לביולוגיה רעה</div>
+  </div>
+  <div style="display:grid;gap:10px">
+   <div class="box n"><b class="t"><bdi>RAS</bdi> · <span class="nw">ב-<bdi dir="ltr">40–50%</bdi></span> מהנכרתים</b>עמידות לנוגדי <span class="nw"><bdi>EGFR</bdi>.</span> הישרדות ל-3 שנים 52% לעומת 81%. יחד עם <span class="nw"><bdi>TP53</bdi>:</span> גרוע יותר</div>
+   <div class="box r"><b class="t"><bdi>BRAF V600E</bdi></b><bdi dir="ltr">8–12%</bdi> מהמחלה הגרורתית, חציון הישרדות 11 חודשים. בסדרות כריתה רק 2%: חציון 40 חודשים לעומת 81</div>
+   <div class="box"><b class="t"><bdi>MSI-H</bdi></b>15% מסרטני המעי הגס, פחות מ-2% מהנכרתים בכבד. רגיש לחוסמי נקודות בקרה</div>
+   <div class="box b"><b class="t">מחלה מחוץ לכבד</b>לא התוויית נגד מוחלטת. ריאה בלבד: חציון הישרדות 78 חודשים</div>
+  </div>
+ </div>
+ <div class="src"><span><b>Sabiston 22</b> · פרק 90 עמ׳ <bdi dir="ltr">1313–1314</bdi> (טבלה <span class="nw"><bdi>90.2</bdi>)</span></span><span>פרוגנוזה</span></div>
+</div></section>
+
+<section class="s"><div class="card">
+ <div class="kick"><b>11</b>כשאי אפשר לכרות</div>
+ <h2>טיפולים מקומיים <span class="nw">ב-<bdi>liver</bdi></span></h2>
+ <div class="grid g3">
+  <div class="box"><b class="t">אבלציה</b>
+   <ul class="b sm"><li>גידול מתחת ל-3 ס״מ: <bdi>RFA</bdi> יכולה להשמיד אותו לאורך זמן</li><li>כלי דם גדולים מקררים את האזור ומפחיתים יעילות</li><li>מיקרוגל: פחות רגיש לזה ואזור גדול יותר. מועדף</li><li>טובה לגרורה קטנה ועמוקה שכריתתה דורשת הרבה <bdi>liver</bdi></li></ul></div>
+  <div class="box n"><b class="t">משאבה <span class="nw">ל-<bdi>hepatic artery</bdi></span> <span class="nw">(<bdi>HAIP</bdi>)</span></b>
+   <ul class="b sm"><li>הגרורות ניזונות כמעט רק מהעורק. <bdi>FUDR</bdi> נקלט <span class="nw">ב-<bdi>liver</bdi></span> <span class="nw">ב-<bdi dir="ltr">94–99%</bdi></span></li><li>הקטטר <span class="nw">ב-<bdi>GDA</bdi></span> <span class="nw">(<bdi>gastroduodenal artery</bdi>)</span></li><li>בלא נתיחים: 47% הגיעו לכריתה מלאה</li><li>סיבוך ייחודי: פגיעה בדרכי המרה. עוקבים אחרי תפקודי כבד</li></ul></div>
+  <div class="box b"><b class="t">הקרנה פנימית <span class="nw">(<bdi>Y-90</bdi>)</span></b>
+   <ul class="b sm"><li>מיקרו-כדוריות רדיואקטיביות דרך העורקים שמזינים את הגידול</li><li>הוספה לכימותרפיה בקו ראשון לא שיפרה הישרדות</li><li>מוגבלת כשהגידול קרוב <span class="nw">ל-<bdi>bowel</bdi></span> או <span class="nw">ל-<bdi>stomach</bdi></span></li></ul></div>
+ </div>
+ <div class="box a" style="margin-top:12px"><b class="t">השתלת כבד</b>פעם: הישרדות ל-5 שנים 18% ונזנחה. בנורווגיה (61 חולים): חציון הישרדות 60.3 חודשים, אבל 78.3% חזרה. בבדיקה במחקרים אקראיים</div>
+ <div class="src"><span><b>Sabiston 22</b> · פרק 90 עמ׳ <bdi dir="ltr">1309, 1314–1316</bdi></span><span>טיפולים מקומיים</span></div>
+</div></section>
+
+<section class="s"><div class="card">
+ <div class="kick"><b>12</b>שתי גישות</div>
+ <h2>ניתוח קודם או כימותרפיה קודם?</h2>
+ <div class="grid">
+  <div class="box"><b class="t"><bdi>MSKCC</bdi> · ניתוח קודם</b>
+   <ul class="b sm"><li>כל חולה נבדק בידי כירורג כבד כבר באבחנה: נתיח, אולי נתיח, כנראה לא נתיח</li><li>נתיח: ניתוח עם דיון על משאבה עורקית או כימותרפיה אחרי</li><li>כנראה לא נתיח: משאבה עורקית עם כימותרפיה כדי להפוך לנתיח</li></ul></div>
+  <div class="box n"><b class="t"><bdi>MD Anderson</bdi> · כימותרפיה קודם</b>
+   <ul class="b sm"><li>מטפלת במיקרו-גרורות שלא רואים</li><li>"מבחן לביולוגיה": מי שמתקדם בזמן הכימותרפיה לא ירוויח מניתוח גדול</li><li>מאפשרת ניתוח חוסך רקמה במקום כריתה גדולה</li></ul></div>
+ </div>
+ <div class="box b" style="margin-top:12px"><b class="t">מה משותף</b>אין מחקר אקראי שמכריע. שניהם: צוות רב-תחומי עם כירורג כבד, כריתה מלאה כמטרה. ההחלטה לפי עומס המחלה, הזמן, המוטציות והתגובה לטיפול</div>
+ <div class="src"><span><b>Sabiston 22</b> · פרק 90 עמ׳ <bdi dir="ltr">1316–1317</bdi></span><span>גישות</span></div>
+</div></section>
+
+<section class="s"><div class="card">
+ <div class="kick"><b>13</b>מה חדש בתחום · 2023–2026<span class="flp-beyond">מעבר לספר · רשות</span></div>
+ <h2>מחקרים שכדאי להכיר</h2>
+ <div class="grid">
+  <div class="study"><div class="y"><bdi>Lancet</bdi> 2024 · מחקר אקראי</div><b><span class="nw"><bdi>TransMet</bdi>:</span> השתלת כבד בגרורות לא נתיחות</b>
+   <p>94 חולים עם גרורות בכבד בלבד, לא נתיחות, שהגיבו לכימותרפיה, בלי <span class="nw"><bdi>BRAF</bdi>.</span> הישרדות ל-5 שנים <bdi dir="ltr">56.6%</bdi> עם השתלה לעומת <bdi dir="ltr">12.6%</bdi> עם כימותרפיה בלבד (בניתוח לפי הטיפול שניתן: <bdi dir="ltr">73.3%</bdi> לעומת <span class="nw"><bdi dir="ltr">9.3%</bdi>)</span></p>
+   <small>Adam R et al. Lancet 2024;404:1107-18</small></div>
+  <div class="study"><div class="y"><bdi>Lancet Oncol</bdi> 2025 · מחקר אקראי שלב 3</div><b><span class="nw"><bdi>COLLISION</bdi>:</span> אבלציה מול כריתה</b>
+   <p>300 חולים עם עד 10 גרורות של 3 ס״מ לכל היותר. אבלציה לא נחותה בהישרדות <span class="nw">(<bdi dir="ltr">HR 1.05</bdi>).</span> פחות תופעות לוואי (19% לעומת 46%), אפס תמותה מהטיפול לעומת 2%</p>
+   <small>van der Lei S et al. Lancet Oncol 2025;26:187-99</small></div>
+  <div class="study"><div class="y"><bdi>Lancet Oncol</bdi> 2023 · מחקר אקראי שלב 3</div><b><span class="nw"><bdi>CAIRO5</bdi>:</span> כימותרפיה להפיכה לנתיח</b>
+   <p>530 חולים עם גרורות לא נתיחות. בצד ימין או עם <bdi>RAS</bdi>/<span class="nw"><bdi>BRAF</bdi>:</span> <bdi>FOLFOXIRI</bdi> עם <bdi>bevacizumab</bdi> האריך הישרדות בלי התקדמות (10.6 לעומת 9.0 חודשים), במחיר רעילות. בצד שמאל עם <bdi>RAS</bdi> תקין: <bdi>panitumumab</bdi> לא עדיף על <bdi>bevacizumab</bdi></p>
+   <small>Bond MJG et al. Lancet Oncol 2023;24:757-71</small></div>
+  <div class="study"><div class="y"><bdi>J Clin Oncol</bdi> 2026 · מעקב ארוך</div><b><span class="nw"><bdi>JCOG0603</bdi>:</span> כימותרפיה אחרי כריתה</b>
+   <p>300 חולים, מעקב חציוני 7.7 שנים. <bdi>mFOLFOX6</bdi> אחרי הכריתה שיפר הישרדות בלי מחלה ל-5 שנים <span class="nw">(<bdi dir="ltr">49.7%</bdi></span> לעומת <span class="nw"><bdi dir="ltr">40.5%</bdi>),</span> אבל ההישרדות הכוללת לא השתפרה <span class="nw">(<bdi dir="ltr">73.4%</bdi></span> לעומת <span class="nw"><bdi dir="ltr">80.1%</bdi>)</span></p>
+   <small>Kanemitsu Y et al. J Clin Oncol 2026;44:1395-1400</small></div>
+ </div>
+ <div class="src"><span>מחקרים מהשנים האחרונות, מעבר לספר · מקורות בתחתית כל כרטיס</span><span>מה חדש</span></div>
+</div></section>
+
+<section class="s"><div class="card">
+ <div class="kick"><b>14</b>לסיכום</div>
+ <h2>חמישה דברים לקחת למחלקה</h2>
+ <ol class="obj">
+  <li><span>גרורות בכבד מסרטן המעי הגס הן שלב <bdi>IV</bdi> שאפשר לרפא: כריתה מלאה נותנת כ-50% הישרדות ל-5 שנים</span></li>
+  <li><span><bdi>CT</bdi> רב-פאזי הוא הבסיס. <bdi>MRI</bdi> בכבד שומני. ביופסיה <span class="nw">מה-<bdi>liver</bdi></span> לא חובה</span></li>
+  <li><span>נתיח = כל המחלה יוצאת ונשארים שני סגמנטים רציפים עם זרימה, ניקוז ונפח (20% בכבד בריא, 30% אחרי כימותרפיה)</span></li>
+  <li><span>אין סדר "נכון" אחד בין <span class="nw">ה-<bdi>liver</bdi></span> <span class="nw">ל-<bdi>colon</bdi>.</span> מחליטים בוועדה עם כירורג כבד</span></li>
+  <li><span><span class="nw"><bdi>RAS</bdi>,</span> <bdi>BRAF</bdi> ותגובה לכימותרפיה מספרים על הביולוגיה. הביולוגיה היא שקובעת</span></li>
+ </ol>
+ <div class="box" style="margin-top:14px"><b class="t">לקריאה לפני המפגש הבא</b><span class="nw"><bdi>Sabiston Textbook of Surgery</bdi>,</span> מהדורה 22: פרק 90 <bdi>Secondary Tumors of the Liver</bdi> (עמ׳ <span class="nw"><bdi dir="ltr">1306–1317</bdi>)</span> · פרק 89, אנטומיה של <span class="nw">ה-<bdi>liver</bdi></span> (עמ׳ <span class="nw"><bdi dir="ltr">1250–1256</bdi>)</span></div>
+ <div class="src"><span>איורים: <bdi>BodyParts3D</bdi> <span class="nw">(<bdi>CC BY-SA 2.1 JP</bdi>)</span> · <bdi>Musser</bdi> 1904 (נחלת הכלל) · הדמיה <span class="nw">מ-<bdi>Wikimedia Commons</bdi></span> לפי הרישיון שבכל כיתוב · ציור הרקע: לאונרדו דה וינצ׳י (נחלת הכלל)</span><span>סטודנטים · קפלן</span></div>
+</div></section>
+
+<section class="s flp-end"><div class="card cs-div">
+ <div class="kick"><b>✓</b>סוף חומר הרקע</div>
+ <h2>סיימתם. נתראה בשיעור</h2>
+ <p class="lead">בשיעור לא תהיה הרצאה. יהיו שלושה מטופלים, הצבעות מהטלפון ותחנה של ועדה רב-תחומית</p>
+ <div class="num"><div><b>1</b><span>CEA שעולה במעקב</span></div><div><b>2</b><span>גידול חוסם וגרורות</span></div><div><b>3</b><span>גרורות בשתי האונות</span></div></div>
+ <div class="flp-done"><b>✓ קראתי</b>חזרו לאפליקציה ולחצו "קראתי". להביא טלפון טעון עם האפליקציה. מה שלא היה ברור כותבים ב"לא הבנתי" בשיעור</div>
+ <div class="src"><span>המקרים בדויים ונכתבו לפי <b>Sabiston 22</b>, בלי פרטי מטופלים</span><span>בשיעור</span></div>
+</div></section>
+</main>
+<div class="nav"><button id="next" aria-label="הבא">‹</button><span class="count" id="count"></span><div class="dots" id="dots"></div><button id="prev" aria-label="הקודם">›</button></div>
+<script>
+document.querySelectorAll('.hotw').forEach(function(w){w.querySelectorAll('.hz').forEach(function(z){z.addEventListener('click',function(){w.querySelectorAll('.hz').forEach(function(x){x.classList.toggle('on',x===z)});w.querySelectorAll('.hzi').forEach(function(i){i.hidden=i.dataset.hzi!==z.dataset.hz;i.style.setProperty('--c',z.style.getPropertyValue('--c'))});var h=w.querySelector('.hint');if(h)h.hidden=true;});});});
+</script>
+<script>
+(function () {
+  var deck = document.getElementById('deck'), S = [].slice.call(deck.children), dots = document.getElementById('dots'), n = S.length;
+  S.forEach(function (_, k) { var i = document.createElement('i'); i.onclick = function () { go(k); }; dots.appendChild(i); });
+  function idx() { return Math.round(Math.abs(deck.scrollLeft) / deck.clientWidth); }
+  function go(k) { k = Math.max(0, Math.min(n - 1, k)); __kgo(S[k], 1); }
+  function sync() { var k = idx(); [].forEach.call(dots.children, function (d, j) { d.className = j === k ? 'on' : ''; }); document.getElementById('count').textContent = (k + 1) + '/' + n; document.getElementById('prev').disabled = k === 0; document.getElementById('next').disabled = k === n - 1; }
+  deck.addEventListener('scroll', function () { clearTimeout(sync.t); sync.t = setTimeout(sync, 60); }, { passive: true });
+  document.getElementById('next').onclick = function () { go(idx() + 1); };
+  document.getElementById('prev').onclick = function () { go(idx() - 1); };
+  addEventListener('keydown', function (e) { if (e.key === 'ArrowLeft' || e.key === ' ') go(idx() + 1); if (e.key === 'ArrowRight') go(idx() - 1); });
+  sync();
+})();
+</script>
+<!--BRANDJS--><script>
+(function () {
+  var deck = document.getElementById('deck'), cur = 0, want = null, rt;
+  var b = document.body, m = location.search.match(/[?&]bg=([1-4])/); if (m) b.classList.add('bg-' + m[1]);
+  /* plates: a wide invisible hit area under every zone, a pulsing ring on every number */
+  var coarse = matchMedia('(pointer:coarse)').matches, NS = 'http://www.w3.org/2000/svg';
+  [].forEach.call(document.querySelectorAll('.hoti svg'), function (svg) {
+    var zs = [].slice.call(svg.querySelectorAll('.hz')); if (!zs.length) return;
+    /* thin structures (lines) are drawn above the areas, so a vessel that crosses an organ can still be tapped */
+    var ar = zs.filter(function (z) { return !z.classList.contains('ln'); }), lnz = zs.filter(function (z) { return z.classList.contains('ln'); });
+    if (ar.length && lnz.length) { var after = ar[ar.length - 1]; lnz.forEach(function (z) { if (z.compareDocumentPosition(after) & 4) { after.parentNode.insertBefore(z, after.nextSibling); after = z; } }); zs = [].slice.call(svg.querySelectorAll('.hz')); }
+    var g = document.createElementNS(NS, 'g'); g.setAttribute('class', 'hzhits'); g.setAttribute('aria-hidden', 'true'); svg.insertBefore(g, zs[0]);
+    zs.forEach(function (z) {
+      var h = z.cloneNode(false); h.removeAttribute('data-hz'); h.removeAttribute('style'); h.setAttribute('class', 'hzhit' + (z.classList.contains('ln') ? ' ln' : '')); h._z = z; g.appendChild(h);
+      h.addEventListener('click', function () { z.dispatchEvent(new MouseEvent('click', { bubbles: true })); });
+      h.addEventListener('mouseenter', function () { z.classList.add('hv'); }); h.addEventListener('mouseleave', function () { z.classList.remove('hv'); });
+    });
+    /* every number is a tap target too: matched to its zone by the number in the panel title ("3 · …"), or by its colour when that is unique */
+    var w = svg.closest('.hotw');
+    [].forEach.call(svg.querySelectorAll('.hzb'), function (g) {
+      var n = (g.textContent || '').trim(), z = null;
+      if (n && w) [].some.call(w.querySelectorAll('.hzi'), function (i) { var t = (i.querySelector('b') || i).textContent.trim(); if (t.indexOf(n + ' ·') === 0 || t.indexOf(n + ' ') === 0 && /^\S+ ·/.test(t)) { z = svg.querySelector('.hz[data-hz="' + i.dataset.hzi + '"]'); return true; } });
+      if (!z) { var c = (g.getAttribute('style') || '').replace(/\s/g, ''), m = zs.filter(function (x) { return (x.getAttribute('style') || '').replace(/\s/g, '').indexOf(c) === 0 && c; }); if (m.length === 1) z = m[0]; }
+      if (!z) return;
+      g.classList.add('tap'); var c0 = g.querySelector('circle');
+      if (c0) { var big = c0.cloneNode(false); big.setAttribute('class', 'hzbhit'); big.setAttribute('r', (parseFloat(c0.getAttribute('r')) || 10) * 1.7); g.insertBefore(big, g.firstChild); }
+      g.addEventListener('click', function () { z.dispatchEvent(new MouseEvent('click', { bubbles: true })); });
+      g.addEventListener('mouseenter', function () { z.classList.add('hv'); }); g.addEventListener('mouseleave', function () { z.classList.remove('hv'); });
+    });
+    [].forEach.call(svg.querySelectorAll('.hzb circle:not(.hzbhit)'), function (c) { var r = c.cloneNode(false); r.setAttribute('class', 'hzbr'); r.removeAttribute('style'); c.parentNode.insertBefore(r, c); });
+  });
+  function snap() { hitSize(); if (!deck) return; if (want !== null) { cur = want; want = null; } var s = deck.children[cur]; if (s && Math.abs(Math.abs(deck.scrollLeft) - cur * deck.clientWidth) > 4) __kgo(s, 0); }
+  function hitSize() {
+    [].forEach.call(document.querySelectorAll('.hoti svg'), function (svg) {
+      var vb = svg.viewBox && svg.viewBox.baseVal, w = svg.getBoundingClientRect().width; if (!vb || !vb.width || !w) return; var sc = w / vb.width;
+      [].forEach.call(svg.querySelectorAll('.hzhit'), function (h) {
+        if (h.classList.contains('ln')) { var lw = parseFloat(getComputedStyle(h._z).strokeWidth) || 9; h.style.strokeWidth = Math.max(coarse ? 38 : 26, lw * sc * 2.2) + 'px'; }
+        else h.style.strokeWidth = (coarse ? 26 : 16) + 'px';
+      });
+    });
+  }
+  hitSize(); addEventListener('load', hitSize);
+  /* full screen: by itself on the first tap or key (browsers ask for a gesture), and a button to go in and out */
+  var de = document.documentElement, req = de.requestFullscreen || de.webkitRequestFullscreen, out = document.exitFullscreen || document.webkitExitFullscreen;
+  var can = !!req && !!(document.fullscreenEnabled || document.webkitFullscreenEnabled);
+  function isFs() { return !!(document.fullscreenElement || document.webkitFullscreenElement); }
+  function enter() { try { var r = req.call(de, { navigationUI: 'hide' }); if (r && r.catch) r.catch(function () {}); } catch (e) {} }
+  if (can) {
+    var fb = document.createElement('button'); fb.className = 'fsb'; fb.type = 'button'; b.appendChild(fb);
+    function lbl() { var f = isFs(); fb.textContent = f ? '⤡' : '⤢'; fb.setAttribute('aria-label', f ? 'יציאה ממסך מלא' : 'מסך מלא'); fb.title = fb.getAttribute('aria-label'); }
+    lbl(); fb.addEventListener('click', function (e) { e.stopPropagation(); if (isFs()) { auto = false; out.call(document); } else enter(); });
+    var auto = true; try { auto = !sessionStorage.getItem('fs_off'); } catch (e) {}
+    var first = function (e) {
+      if (!auto || isFs() || (e.target.closest && e.target.closest('.fsb'))) return; auto = false;
+      /* the tap that opens full screen may also be a step in the deck: remember where it was going, the resize would cancel the scroll */
+      var t = e.target.closest && e.target.closest('#next,#prev,.dots i'), k = null;
+      if (t) k = t.id === 'next' ? cur + 1 : t.id === 'prev' ? cur - 1 : [].indexOf.call(t.parentNode.children, t);
+      else if (e.type === 'keydown') k = e.key === 'ArrowLeft' || e.key === ' ' ? cur + 1 : e.key === 'ArrowRight' ? cur - 1 : null;
+      if (k !== null && deck) want = Math.max(0, Math.min(deck.children.length - 1, k));
+      enter();
+    };
+    ['pointerup', 'touchend', 'keydown'].forEach(function (t) { document.addEventListener(t, first, true); });
+    ['fullscreenchange', 'webkitfullscreenchange'].forEach(function (t) { document.addEventListener(t, function () { lbl(); clearTimeout(rt); rt = setTimeout(snap, 250); if (!isFs()) { auto = false; try { sessionStorage.setItem('fs_off', '1'); } catch (e) {} } }); });
+  }
+  /* after a resize (full screen, rotation) stay on the same slide */
+  if (deck) {
+    deck.addEventListener('scroll', function () { clearTimeout(deck._t); deck._t = setTimeout(function () { cur = Math.round(Math.abs(deck.scrollLeft) / deck.clientWidth); }, 120); }, { passive: true });
+    addEventListener('resize', function () { clearTimeout(rt); rt = setTimeout(snap, 160); });
+  }
+})();
+</script><!--/BRANDJS-->
+<script>(function () {
+  var P = null;
+  function S() { return document.querySelectorAll('section.s'); }
+  function box() { var s = S(); return document.getElementById('deck') || (s[0] && s[0].parentElement); }
+  function idx() { var d = box(); return d && d.clientWidth ? Math.round(Math.abs(d.scrollLeft) / d.clientWidth) : 0; }
+  function rep() { if (!P) return; try { P.postMessage({ ksh: 'hallpos', i: idx(), n: S().length }, '*'); } catch (e) {} }
+  addEventListener('message', function (e) { var d = e.data || {}; if (d.ksh !== 'hall') return; P = e.source;
+    if (d.op === 'go') document.dispatchEvent(new KeyboardEvent('keydown', { key: d.d > 0 ? 'ArrowLeft' : 'ArrowRight', bubbles: true }));
+    if (d.op === 'to') { var s = S()[Math.max(0, Math.min(S().length - 1, +d.n || 0))]; if (s) __kgo(s, 1); }
+    setTimeout(rep, 700); });
+  var t = 0; addEventListener('scroll', function () { clearTimeout(t); t = setTimeout(rep, 350); }, true);
+  if (window.parent !== window) setTimeout(function () { P = window.parent; rep(); }, 1200);
+})();
+
+(function () {
+  if (window.__kshfit) return; window.__kshfit = 1; var t = 0;
+  function cards() { return Array.prototype.slice.call(document.querySelectorAll('.s .card')).filter(function (c) { return !c.parentElement.closest('.card'); }); }
+  function fit() {
+    var W = innerWidth, H = innerHeight, L = cards(); L.forEach(function (c) { c.style.zoom = ''; }); if (W < 1100 || H < 600) return;
+    L.forEach(function (c) { var s = c.closest('.s'), cs = s ? getComputedStyle(s) : null, w = c.offsetWidth, h = c.scrollHeight; if (!w || !h) return;
+      var ph = H - (cs ? parseFloat(cs.paddingTop) + parseFloat(cs.paddingBottom) : 150) - 24, pw = W - 140, z = Math.min(pw / w, ph / h, 1.9);
+      if (z > 1.04 || z < 0.98) c.style.zoom = Math.max(z, 0.7).toFixed(3); });
+  }
+  addEventListener('resize', function () { clearTimeout(t); t = setTimeout(fit, 150); });
+  if (document.readyState === 'complete') setTimeout(fit, 60); else addEventListener('load', function () { setTimeout(fit, 60); });
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(function () { setTimeout(fit, 60); });
+  setTimeout(fit, 1500);
+  document.addEventListener('load', function (e) { if (e.target && e.target.tagName === 'IMG') { clearTimeout(t); t = setTimeout(fit, 150); } }, true);
+})();
+</script>
+<script>
+(function () { var d = document.getElementById('deck'), moved = false; if (!d) return;
+  ['pointerdown', 'keydown', 'touchstart', 'wheel'].forEach(function (t) { addEventListener(t, function () { moved = true; }, { capture: true, passive: true }); });
+  addEventListener('message', function (e) { if (e.data && e.data.ksh === 'hall') moved = true; });
+  function z() { if (!moved && d.scrollLeft !== 0) d.scrollTo({ left: 0, behavior: 'auto' }); }
+  z(); addEventListener('load', function () { setTimeout(z, 0); setTimeout(z, 400); });
+})();
+</script>
+</body>
+</html>

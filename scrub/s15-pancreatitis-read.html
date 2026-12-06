@@ -1,0 +1,873 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="theme-color" content="#0C2A35">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>חומר רקע · דלקת לבלב · סטודנטים</title>
+<meta name="robots" content="noindex">
+<link rel="icon" href="../emblem.jpg">
+<link href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;500;700;800;900&family=Frank+Ruhl+Libre:wght@700;900&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+<style>
+:root{--navy:#0C2A35;--navy2:#123845;--g:#00967D;--g2:#3DC08C;--g3:#0A6B5A;--lime:#B5D96B;--red:#A3402E;--amber:#C9893F;--blue:#2F6FA8;--bg:#EDF2F0;--soft:#F3F7F5;--ink:#16262C;--muted:#5C6F73;--line:#DCE6E2}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;background:var(--navy);color:var(--ink);font-family:Heebo,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+.deck{position:fixed;inset:0;display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;overscroll-behavior-x:contain}
+.deck::-webkit-scrollbar{display:none}
+.s{flex:0 0 100%;height:100%;scroll-snap-align:start;display:flex;align-items:center;justify-content:center;padding:18px 16px 84px;overflow-y:auto;position:relative}
+.s::after{content:'';position:absolute;inset:0;background:url(../ops/art/organs.webp) no-repeat 6% 40%/auto 115%;opacity:.05;filter:invert(1);pointer-events:none}
+.card{width:min(980px,100%);background:#fff;border-radius:22px;box-shadow:0 18px 50px rgba(0,0,0,.35);padding:30px 32px 22px;position:relative;overflow:hidden;z-index:1}
+.card::before{content:'';position:absolute;inset:0 0 auto 0;height:6px;background:linear-gradient(90deg,var(--g3),var(--g),var(--g2),var(--lime))}
+.kick{display:inline-flex;align-items:center;gap:8px;font-size:13px;font-weight:800;color:var(--g);letter-spacing:.3px;margin-bottom:6px}
+.kick b{background:var(--navy);color:#fff;border-radius:999px;min-width:26px;height:26px;display:grid;place-items:center;font-size:13px;padding:0 8px}
+h1,h2{font-family:'Frank Ruhl Libre',serif;color:var(--navy);margin:0 0 10px;line-height:1.15}
+h1{font-size:clamp(34px,6.4vw,60px)}h2{font-size:clamp(25px,4.4vw,36px)}
+h3{margin:0 0 6px;font-size:17px;color:var(--navy)}
+.lead{font-size:clamp(15.5px,2.3vw,18.5px);color:var(--muted);margin:0 0 16px;line-height:1.5}
+ul.b{margin:0;padding:0;list-style:none;display:grid;gap:8px}ul.b li{position:relative;padding-inline-start:20px;font-size:16.5px;line-height:1.45}ul.b li::before{content:'';position:absolute;inset-inline-start:2px;top:.62em;width:8px;height:8px;border-radius:2px;background:var(--g);transform:rotate(45deg)}
+ul.b li b{color:var(--navy)}ul.b.sm li{font-size:15px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}.grid.g3{grid-template-columns:repeat(3,1fr)}.grid.f{grid-template-columns:1.05fr .95fr;align-items:center}
+.box{background:var(--soft);border-radius:14px;padding:13px 15px;border-inline-start:4px solid var(--g);font-size:15.5px;line-height:1.45}
+.box.r{border-color:var(--red);background:#FBEDEA}.box.a{border-color:var(--amber);background:#FFF6EA}.box.n{border-color:var(--navy)}.box.b{border-color:var(--blue);background:#EEF4FB}
+.box b.t{display:block;color:var(--navy);font-size:16px;margin-bottom:4px}
+.num{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:4px 0 14px}.num div{background:var(--soft);border-radius:14px;padding:12px 10px;text-align:center}
+.num b{display:block;font-family:'Frank Ruhl Libre',serif;font-size:clamp(26px,4vw,38px);color:var(--g3);line-height:1.05}.num span{font-size:13px;color:var(--muted);line-height:1.3;display:block;margin-top:4px}
+figure{margin:0;background:#FBFCFB;border:1px solid var(--line);border-radius:16px;padding:10px;text-align:center}figure img{max-width:100%;max-height:46vh;display:block;margin:0 auto;mix-blend-mode:multiply}
+figcaption{font-size:12px;color:var(--muted);margin-top:6px;line-height:1.35}
+.ill svg{width:100%;height:auto;max-height:50vh}
+.src{margin-top:16px;padding-top:10px;border-top:1px solid var(--line);font-size:12px;color:var(--muted);display:flex;gap:10px;justify-content:space-between;flex-wrap:wrap}
+.src b{color:var(--g3)}
+.tag{display:inline-block;font-size:12px;font-weight:800;border-radius:999px;padding:2px 10px;background:#E3F4EC;color:var(--g3);margin-inline-end:4px}
+.tag.r{background:#F8E3DE;color:var(--red)}.tag.a{background:#FFF3DF;color:#8A5A14}.tag.b{background:#E8F0FA;color:var(--blue)}
+.flow{display:grid;gap:8px}.flow div{display:grid;grid-template-columns:150px 1fr;gap:10px;align-items:center;background:var(--soft);border-radius:12px;padding:9px 12px;font-size:15.5px}.flow div b{color:var(--navy)}
+.study{border:1px solid var(--line);border-radius:14px;padding:12px 14px;background:#fff}.study .y{font-size:12px;font-weight:800;color:var(--g);letter-spacing:.3px}.study b{display:block;font-size:16px;color:var(--navy);margin:2px 0}.study p{margin:4px 0 0;font-size:14.5px;line-height:1.45}.study small{display:block;margin-top:6px;font-size:11.5px;color:var(--muted)}
+.cover{background:radial-gradient(120% 90% at 85% 0%,#164B54 0%,var(--navy) 58%)}
+.cover::after{opacity:.16;background-position:2% 50%}
+.cover .card{background:transparent;box-shadow:none;color:#fff}.cover .card::before{display:none}.cover h1{color:#fff}.cover .lead{color:#C9D6DA}.cover .kick{color:var(--g2)}
+.pill{display:inline-flex;gap:6px;align-items:center;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.18);border-radius:999px;padding:6px 12px;font-weight:700;font-size:14px;color:#fff;margin:4px}
+.logo{display:flex;align-items:center;gap:10px;margin-bottom:26px}.logo img{width:48px;height:48px;border-radius:50%;background:#fff}.logo b{color:#fff;font-weight:900}.logo small{display:block;color:#A9C9C0;font-size:12px}
+.obj{counter-reset:o;list-style:none;margin:0;padding:0;display:grid;gap:10px}.obj li{counter-increment:o;display:flex;gap:12px;align-items:flex-start;font-size:16.5px;line-height:1.45}.obj li::before{content:counter(o);flex:0 0 30px;height:30px;border-radius:50%;background:var(--g);color:#fff;font-weight:800;display:grid;place-items:center}
+.nav{position:fixed;inset:auto 0 0 0;display:flex;align-items:center;justify-content:center;gap:14px;padding:12px 16px calc(14px + env(safe-area-inset-bottom));background:linear-gradient(transparent,rgba(6,20,26,.85) 40%);z-index:5}
+.nav button{width:46px;height:46px;border-radius:50%;border:1px solid rgba(255,255,255,.25);background:rgba(255,255,255,.1);color:#fff;font-size:22px;cursor:pointer}.nav button:disabled{opacity:.3}
+.dots{display:flex;gap:5px;flex-wrap:wrap;max-width:60vw;justify-content:center}.dots i{width:7px;height:7px;border-radius:50%;background:rgba(255,255,255,.3);cursor:pointer}.dots i.on{background:var(--g2);width:20px;border-radius:5px}
+.count{color:#C9D6D9;font-size:13px;font-weight:700;min-width:44px;text-align:center}
+bdi{unicode-bidi:isolate}
+.cmp{width:100%;border-collapse:separate;border-spacing:0;font-size:14px;border:1px solid var(--line);border-radius:14px;overflow:hidden}.cmp th{background:var(--navy);color:#fff;padding:9px 10px;font-size:16px;text-align:start}.cmp th small{display:block;font-weight:500;color:#A9D9C8;font-size:12px}.cmp td{padding:8px 10px;border-top:1px solid var(--line);vertical-align:top;line-height:1.4}.cmp td:first-child{background:var(--soft);font-weight:800;color:var(--navy);white-space:nowrap}.cmp tr:nth-child(odd) td:not(:first-child){background:#FBFCFB}
+figure.vid video{width:100%;max-height:34vh;border-radius:10px;background:#000;display:block}
+@media (max-width:760px){.cmp{font-size:12.5px}.cmp td,.cmp th{padding:6px}}
+
+.hotw{display:grid;grid-template-columns:1.1fr .9fr;gap:14px;align-items:start}.hoti{position:relative;border:1px solid var(--line);border-radius:16px;overflow:hidden;background:#FBFCFB}.hoti img{display:block;width:100%;mix-blend-mode:multiply}.hoti svg{position:absolute;inset:0;width:100%;height:100%}
+.hz{fill:var(--c);fill-opacity:.38;stroke:var(--c);stroke-width:2;cursor:pointer;transition:fill-opacity .2s}.hz:hover,.hz.on{fill-opacity:.62}.hzl{font:900 22px Heebo,sans-serif;fill:#fff;paint-order:stroke;stroke:rgba(0,0,0,.45);stroke-width:3px;pointer-events:none;text-anchor:middle}
+.hotp .hint{background:var(--soft);border-radius:12px;padding:10px 12px;font-weight:700;color:var(--g3);margin:0}.hzi{background:#fff;border:1px solid var(--line);border-inline-start:5px solid var(--c,var(--g));border-radius:14px;padding:12px 14px;margin-top:8px;font-size:15.5px;line-height:1.45}.hzi>b{display:block;font-size:17px;color:var(--navy);margin-bottom:4px}.hzi p{margin:0}
+figure.sm img{max-height:24vh}figure img.tall{max-height:40vh}.obj.sm li{font-size:15px}.obj.sm li::before{flex-basis:26px;height:26px;font-size:13px}.flow.sm div{grid-template-columns:130px 1fr;padding:7px 10px;font-size:14.5px}
+@media (max-width:760px){.hotw{grid-template-columns:1fr}}
+
+@media (max-width:760px){.grid,.grid.f,.grid.g3{grid-template-columns:1fr}.num{grid-template-columns:1fr 1fr}.card{padding:24px 18px 18px;border-radius:18px}.s{padding-top:12px}.flow div{grid-template-columns:1fr}figure img{max-height:34vh}}
+@media print{.nav{display:none}.deck{position:static;display:block;overflow:visible}.s{height:auto;page-break-after:always;padding:0;background:#fff}.s::after{display:none}.card{box-shadow:none}html,body{background:#fff}.cover{background:var(--navy)}}
+
+/* rolling cases (the last slides of the full deck): a case opens stage by stage, each answer opens on a tap */
+.cs-h{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-bottom:8px}.cs-h .tag{font-size:12.5px}
+.cs-p{background:var(--soft);border-radius:14px;padding:12px 15px;font-size:16.5px;line-height:1.5;border-inline-start:4px solid var(--navy)}
+.cs-st{display:grid;gap:8px;margin-top:10px}
+details.cs{border:1px solid var(--line);border-radius:14px;background:#fff;overflow:hidden}
+details.cs>summary{display:flex;gap:10px;align-items:center;padding:11px 14px;font-weight:800;font-size:16px;color:var(--navy)}
+details.cs>summary i{font-style:normal;flex:0 0 28px;height:28px;border-radius:50%;background:var(--g);color:#fff;display:grid;place-items:center;font-size:14px}
+details.cs[open]>summary{background:#F2F8F5;border-bottom:1px solid var(--line)}
+details.cs .ans{padding:11px 15px 13px;font-size:15.5px;line-height:1.5}
+details.cs .ans p{margin:0 0 6px}details.cs .ans ul{margin:4px 0 0;padding-inline-start:18px}details.cs .ans li{margin:3px 0}
+details.cs .cs-pv{margin-inline-start:auto;font-size:12px;font-weight:800;color:var(--g3);background:#E3F4EC;border-radius:999px;padding:2px 9px}
+details.cs .nx{margin-top:8px;background:#FFF6EA;border-radius:10px;padding:8px 11px;font-weight:700;color:#7A4E10}
+.cs-div{text-align:center}.cs-div h2{font-size:clamp(30px,5vw,46px)}.cs-div .lead{max-width:640px;margin-inline:auto}
+.cs-div .num{max-width:720px;margin-inline:auto;grid-template-columns:repeat(3,1fr)}
+/* the prep deck */
+.pv{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}.pv div{background:var(--soft);border-radius:14px;padding:13px 14px}.pv b{display:block;color:var(--navy);font-size:16px;margin-bottom:4px}.pv span{font-size:14.5px;line-height:1.45;color:var(--ink)}
+.rd{display:grid;gap:8px}.rd div{display:grid;grid-template-columns:auto 1fr auto;gap:12px;align-items:center;background:#fff;border:1px solid var(--line);border-radius:14px;padding:11px 14px}
+.rd div>b{font-family:'Frank Ruhl Libre',serif;font-size:22px;color:var(--g3);min-width:46px;text-align:center}.rd div>span{font-size:15.5px;line-height:1.4}.rd div>em{font-style:normal;font-size:12.5px;font-weight:800;border-radius:999px;padding:3px 10px;background:#E3F4EC;color:var(--g3);white-space:nowrap}
+.rd div>em.o{background:#F1F3F2;color:var(--muted)}
+@media (max-width:760px){.pv,.cs-div .num{grid-template-columns:1fr}.rd div{grid-template-columns:auto 1fr}.rd div>em{grid-column:2}}
+
+
+/* the flipped classroom: the reading deck */
+.flp-how{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:12px}.flp-how div{background:var(--soft);border-radius:14px;padding:13px 14px}
+.flp-how div>i{font-style:normal;font-size:26px;display:block}.flp-how div>b{display:block;color:var(--navy);font-size:16px;margin:4px 0}.flp-how div>span{font-size:14.5px;line-height:1.45}
+.flp-time{display:inline-flex;gap:8px;align-items:center;background:#E3F4EC;color:var(--g3);font-weight:800;border-radius:999px;padding:5px 13px;font-size:14px;margin-top:8px}
+.flp-beyond{display:inline-block;background:#FFF1DC;color:#7A4E10;border-radius:999px;padding:2px 10px;font-size:12.5px;font-weight:800;margin-inline-start:8px}
+.flp-read .src>span:first-child::before{content:'📖 ';}
+.flp-end .num{grid-template-columns:repeat(3,1fr)}.flp-end .num b{font-size:30px}
+.flp-done{margin-top:14px;background:linear-gradient(135deg,#0A6B5A,#00967D);color:#fff;border-radius:16px;padding:16px 18px;font-size:17px;font-weight:700;line-height:1.45}
+.flp-done b{font-size:22px;display:block;margin-bottom:4px}
+/* the class deck */
+.flc-flow{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}.flc-flow span{background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.25);border-radius:999px;padding:6px 12px;font-size:14px;font-weight:700}
+.flc-flow span b{font-family:'Frank Ruhl Libre',serif;margin-inline-end:5px}
+.cover .flc-flow span{background:var(--soft);border-color:var(--line);color:var(--navy)}
+.mode{display:inline-flex;gap:6px;align-items:center;border-radius:999px;padding:3px 11px;font-size:12.5px;font-weight:800;margin-inline-start:8px;vertical-align:middle;background:#EAF1FB;color:#1F4F80}
+.mode.p{background:#E3F4EC;color:var(--g3)}.mode.h{background:#FFF1DC;color:#7A4E10}.mode.t{background:#F6E7F4;color:#7A2C6E}
+.tiles3{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:10px}.tiles3 div{border-radius:16px;padding:14px 15px;border-top:5px solid var(--c);background:var(--cb)}
+.tiles3 div>b{display:block;font-size:22px;color:var(--c);margin-bottom:4px}.tiles3 div>span{font-size:15px;line-height:1.45}
+.c-g{--c:#0A6B5A;--cb:#EAF6F1}.c-b{--c:#2F6FA8;--cb:#EAF1FB}.c-r{--c:#A3402E;--cb:#FBEDEA}.c-a{--c:#A86A1E;--cb:#FFF4E5}.c-k{--c:#5A1A12;--cb:#F6E3DF}
+.flc-map{display:grid;grid-template-columns:1.1fr 1fr;gap:16px;align-items:center}.flc-map figure{margin:0}.flc-map img{width:100%;border-radius:14px}
+.flc-map .tiles3{grid-template-columns:1fr}
+.bignum{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:8px}.bignum div{background:var(--soft);border-radius:18px;padding:18px 14px;text-align:center}
+.bignum div>b{display:block;font-family:'Frank Ruhl Libre',serif;font-size:clamp(34px,5vw,52px);color:var(--g3);line-height:1.05;margin-bottom:8px}.bignum div>span{font-size:14.5px;line-height:1.4}
+.lanes{display:grid;gap:9px;margin-top:10px}.lanes div{display:grid;grid-template-columns:1fr auto 1.2fr;gap:12px;align-items:center;border-radius:14px;padding:12px 15px;background:var(--cb);border-inline-start:6px solid var(--c)}
+.lanes div>b{color:var(--c);font-size:16.5px}.lanes i{font-style:normal;color:var(--c);display:grid;place-items:center}.lanes div>span{font-size:15.5px;font-weight:600}
+.lanes svg{width:22px;height:22px}
+.qz{display:grid;gap:10px;margin-top:8px}.qz>div{border:1px solid var(--line);border-radius:14px;padding:11px 14px;background:#fff}
+.qz .qq{font-weight:800;color:var(--navy);font-size:16.5px;margin-bottom:8px;display:flex;gap:8px;align-items:flex-start}.qz .qq i{font-style:normal;flex:0 0 26px;height:26px;border-radius:50%;background:var(--g);color:#fff;display:grid;place-items:center;font-size:13px}
+.po{display:grid;grid-template-columns:repeat(4,1fr);gap:7px}.po span{border:1px solid var(--line);border-radius:10px;padding:8px 10px;font-size:14.5px;background:var(--soft);transition:background .3s,color .3s}
+.po span u{text-decoration:none;font-weight:800;color:var(--g3);margin-inline-end:6px}
+.po.on span.ok{background:#0A6B5A;color:#fff;border-color:#0A6B5A}.po.on span.ok u{color:#fff}.po.on span:not(.ok){opacity:.55}
+.why{display:none;margin-top:7px;font-size:14px;color:var(--muted)}.po.on+.why{display:block}
+.rvb{border:0;border-radius:999px;background:var(--navy);color:#fff;font:inherit;font-weight:800;font-size:13.5px;padding:7px 14px;cursor:pointer;margin-top:8px}
+.tmr{border:0;border-radius:999px;background:#FFF1DC;color:#7A4E10;font:inherit;font-weight:800;font-size:15px;padding:6px 14px;cursor:pointer;font-variant-numeric:tabular-nums}
+.tmr.run{background:#7A4E10;color:#fff}.tmr.end{background:#A3402E;color:#fff}
+.hrow{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin:-2px 0 10px}
+.imgq{display:grid;grid-template-columns:1.2fr 1fr;gap:16px;align-items:start}.imgq figure{margin:0}.imgq img{width:100%;border-radius:14px}
+.imgq ol{margin:0;padding-inline-start:20px;font-size:16px;line-height:1.6}
+details.rv{margin-top:10px;border:1px solid var(--line);border-radius:14px;overflow:hidden;background:#fff}
+details.rv>summary{padding:10px 14px;font-weight:800;color:var(--navy);cursor:pointer}details.rv[open]>summary{background:#F2F8F5;border-bottom:1px solid var(--line)}
+details.rv>div{padding:10px 15px;font-size:15.5px;line-height:1.5}details.rv ul{margin:0;padding-inline-start:18px}
+.scene{background:var(--soft);border-radius:16px;padding:16px 18px;font-size:19px;line-height:1.5;border-inline-start:5px solid var(--amber)}
+.tps{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;margin-top:12px}.tps div{border-radius:14px;padding:11px 13px;background:#fff;border:1px solid var(--line);font-size:15px}.tps div>b{display:block;font-family:'Frank Ruhl Libre',serif;font-size:26px;color:var(--amber)}
+.stn{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}.stn div{display:grid;grid-template-columns:44px 1fr;gap:10px;background:var(--soft);border-radius:14px;padding:12px 13px;align-items:start}
+.stn i{font-style:normal;font-size:28px;line-height:1}.stn div>div>b{display:block;color:var(--navy);margin-bottom:3px}.stn div>div>span{font-size:14.5px;line-height:1.45}
+.crd{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;margin-top:10px}.crd div{border:2px dashed #C9D8D2;border-radius:14px;padding:12px;font-size:15px;font-weight:600;background:#fff;display:flex;gap:9px;align-items:flex-start}
+.crd div u{text-decoration:none;flex:0 0 28px;height:28px;border-radius:8px;background:var(--navy);color:#fff;display:grid;place-items:center;font-weight:800}
+.crd.on div{border-style:solid;border-color:var(--g)}.crd div em{display:none;font-style:normal;margin-inline-start:auto;font-weight:800;color:var(--g3);font-family:'Frank Ruhl Libre',serif;font-size:22px}.crd.on div em{display:block}
+.cloudq{font-size:clamp(24px,3.4vw,34px);font-weight:800;color:var(--navy);line-height:1.3;margin:8px 0 14px}
+.words{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;padding:18px;background:var(--soft);border-radius:18px}.words span{font-weight:800;color:var(--g3)}
+.words span:nth-child(1){font-size:34px}.words span:nth-child(2){font-size:26px;color:var(--blue)}.words span:nth-child(3){font-size:30px;color:var(--red)}.words span:nth-child(4){font-size:22px}.words span:nth-child(5){font-size:28px;color:var(--amber)}
+.ext{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}.ext div{background:var(--soft);border-radius:16px;padding:16px;text-align:center}.ext i{font-style:normal;font-size:34px;display:block}.ext div>b{display:block;color:var(--navy);font-size:17px;margin:6px 0 4px}.ext div>span{font-size:14.5px}
+/* 2/12/2026 (Dr. Gozani: "דרוס, לא נראה טוב"): the seminar deck is projected, so a stage, not a card in the middle of a dark screen.
+   Every slide fills the screen, the type reads from the back row, one idea per slide and a large image on almost every one */
+body[data-flip=class] .s{padding:58px 2.2vw 80px}
+body[data-flip=class] .s>.card{width:min(1560px,100%);height:calc(100vh - 140px);min-height:520px;display:flex;flex-direction:column;padding:clamp(22px,2.4vw,40px) clamp(24px,2.8vw,48px) 16px;border-radius:26px;font-size:clamp(16px,1.32vw,23px)}
+body[data-flip=class] .s>.card>h2{font-size:clamp(30px,3.1vw,54px);margin-bottom:.35em}
+body[data-flip=class] .s>.card>.kick{font-size:clamp(13px,1.02vw,17px)}
+body[data-flip=class] .s>.card>.src{margin-top:auto;font-size:clamp(11.5px,.82vw,14px)}
+body[data-flip=class] .cover>.card{height:auto;min-height:0;background:transparent}
+.fx{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.08fr);gap:clamp(18px,2vw,34px);flex:1;min-height:0;align-items:stretch;margin-bottom:12px}
+.fx.w{grid-template-columns:minmax(0,.82fr) minmax(0,1.25fr)}.fx.n{grid-template-columns:minmax(0,1.25fr) minmax(0,.8fr)}
+.fx>.tx{display:flex;flex-direction:column;gap:.7em;min-height:0;overflow:auto;justify-content:center;justify-content:safe center}
+.ph{position:relative;margin:0;border-radius:20px;overflow:hidden;background:#fff;border:1px solid var(--line);min-height:0;display:flex;flex-direction:column}
+.ph img{flex:1;min-height:0;width:100%;object-fit:contain;display:block;padding:10px;box-sizing:border-box;mix-blend-mode:multiply;max-height:none}
+.ph.ph-f{background:#0B1F27;border:0}.ph.ph-f img{object-fit:cover;padding:0;mix-blend-mode:normal}
+.ph figcaption{font-size:clamp(11px,.78vw,13.5px);color:var(--muted);padding:7px 14px 9px;line-height:1.35;margin:0;background:#fff;border-top:1px solid var(--line)}
+.ph.ph-f figcaption{position:absolute;inset:auto 0 0 0;background:linear-gradient(transparent,rgba(5,18,24,.86) 45%);color:#E3ECEA;border:0;padding:26px 16px 10px}
+.phs{display:grid;gap:12px;min-height:0;grid-template-rows:1fr 1fr}
+.fx .po{grid-template-columns:1fr 1fr;gap:.55em}.fx .po span{font-size:1.08em;padding:.75em .9em;border-radius:14px;display:flex;align-items:center;gap:.5em;font-weight:600}
+.fx .po span u{flex:0 0 1.75em;height:1.75em;border-radius:50%;background:#fff;border:1.5px solid var(--line);display:grid;place-items:center;margin:0}
+.fx .po.on span.ok u{background:transparent;border-color:rgba(255,255,255,.6)}
+.bq{font-family:'Frank Ruhl Libre',serif;font-weight:700;color:var(--navy);font-size:1.6em;line-height:1.25;margin:0}
+.fx .why{font-size:.92em;line-height:1.45}.fx .rvb,.fx .tmr{font-size:.82em;align-self:flex-start;padding:.5em 1.1em}
+.fx .scene{font-size:1.15em}.fx .tps{grid-template-columns:1fr;gap:.45em;margin:0}.fx .tps div{font-size:.95em;display:flex;gap:.6em;align-items:center}.fx .tps div>b{font-size:1.5em}
+.fx .tiles3{grid-template-columns:1fr;gap:.6em;margin:0}.fx .tiles3 div>b{font-size:1.4em}.fx .tiles3 div>span{font-size:1em}
+.big4{display:grid;grid-template-columns:1fr 1fr;gap:.7em}.big4 div{background:var(--soft);border-radius:18px;padding:.8em 1em}
+.big4 div>b{display:block;font-family:'Frank Ruhl Libre',serif;font-size:2.6em;color:var(--g3);line-height:1;margin-bottom:.15em}.big4 div>span{font-size:.98em;line-height:1.4}
+.lanes2{display:grid;gap:.55em;flex:1;min-height:0;grid-auto-rows:1fr;margin-bottom:12px}
+.lanes2>div{display:grid;grid-template-columns:clamp(90px,9vw,150px) minmax(0,1fr) 30px minmax(0,1.25fr);gap:clamp(12px,1.4vw,22px);align-items:center;border-radius:18px;background:var(--cb);border-inline-start:7px solid var(--c);overflow:hidden;min-height:0}
+.lanes2 img{width:100%;height:100%;object-fit:cover;object-position:50% 35%;display:block;max-height:none;contain:size;align-self:stretch}.lanes2 b{color:var(--c);font-size:1.12em;line-height:1.3}.lanes2 span{font-size:1.02em;font-weight:600;line-height:1.35;padding-inline-end:1em}
+.lanes2 i{font-style:normal;color:var(--c)}.lanes2 svg{width:26px;height:26px}
+.cs3{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(12px,1.4vw,24px);flex:1;min-height:0;margin-bottom:12px}
+.cs3>div{display:flex;flex-direction:column;border-radius:20px;overflow:hidden;background:var(--soft);min-height:0}
+.cs3 img{flex:1;min-height:0;width:100%;object-fit:cover;display:block;max-height:none}.cs3 div>div{padding:.7em 1em .9em}.cs3 div>div>b{font-family:'Frank Ruhl Libre',serif;font-size:2em;color:var(--g3);line-height:1}.cs3 div>div>span{display:block;font-weight:700;font-size:1.05em;margin-top:.2em}
+.fx .cs-p{font-size:1.08em;line-height:1.5}.fx .cs-st{display:grid;gap:.45em}.fx details.cs>summary{font-size:1em;padding:.6em .9em}.fx details.cs .ans{font-size:.95em}
+.fx .stn{grid-template-columns:1fr;gap:.5em}.fx .stn>div{grid-template-columns:2em minmax(0,1fr);padding:.65em .9em}.fx .stn>div>div{display:block;padding:0;background:none}.fx .stn i{font-size:1.5em}.fx .stn>div>div>span{font-size:.93em}
+.fx .crd{grid-template-columns:1fr 1fr;gap:.55em;margin:0}.fx .crd div{font-size:.98em;padding:.7em}
+.fx .ext{grid-template-columns:1fr;gap:.55em}.fx .ext div{display:grid;grid-template-columns:2em 1fr;text-align:start;gap:.2em .7em;padding:.8em 1em}.fx .ext i{font-size:1.7em;grid-row:span 2}.fx .ext div>b{margin:0}
+.ward{display:grid;gap:.5em}.ward div{background:#fff;border:1px solid var(--line);border-radius:14px;padding:.7em 1em}.ward div>b{display:block;color:var(--g3)}.ward div>span{font-size:.95em}
+/* 6/12/2026: in "מה הייתם עושים" the three steps sit in a row, so "מה הספר אומר" is on the screen */
+.fx.w .tps{grid-template-columns:repeat(3,1fr);gap:.4em}.fx.w .tps div{padding:.45em .6em;font-size:.86em;line-height:1.3;align-items:flex-start}.fx.w .tps div>b{font-size:1.25em}
+/* 6/12/2026: the exit card (three items + three for the ward) was taller than a 720 screen: the items sit in a row, the ward lines tighter */
+.fx.n .ext{grid-template-columns:repeat(3,1fr);gap:.45em}.fx.n .ext div{grid-template-columns:1fr;text-align:center;padding:.55em .6em;gap:.1em}.fx.n .ext i{font-size:1.35em;grid-row:auto}.fx.n .ext div>b{font-size:.98em}.fx.n .ext div>span{font-size:.82em;line-height:1.3}.fx.n .ward{gap:.35em}.fx.n .ward div{padding:.4em .9em;line-height:1.35}
+body[data-flip=class] .cover>.card.cvx{display:grid;max-width:none}
+.cvx{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:clamp(20px,3vw,56px);align-items:center;width:min(1500px,100%)}
+.cvx .ph{height:min(62vh,620px);border:0;box-shadow:0 30px 80px rgba(0,0,0,.45)}
+.cvx .ph img{mix-blend-mode:normal}
+/* a vote with a reveal (2/12/2026, Dr. Gozani's sketch): the question, the options open, the vote opens (counts from the hall, anonymous), it closes (a drumroll), the right answer.
+   The lecturer clicks the button on the slide (a mouse is enough). In the hall the counts come live; outside it the steps still run, without counts */
+.vt{display:flex;flex-direction:column;gap:.5em;position:relative;margin-top:.3em}
+.vt-ops{display:grid;gap:.45em}
+.vt .op{position:relative;display:grid;grid-template-columns:2em minmax(0,1fr) auto;align-items:center;gap:.7em;border:2px solid var(--line);border-radius:16px;padding:.62em .9em;background:var(--soft);overflow:hidden;opacity:0;transform:translateY(14px);transition:opacity .45s,transform .45s,border-color .5s,background .5s,box-shadow .5s}
+.vt:not(.s0) .op{opacity:1;transform:none}.vt .op:nth-child(2){transition-delay:.1s}.vt .op:nth-child(3){transition-delay:.2s}.vt .op:nth-child(4){transition-delay:.3s}
+.vt .op u{text-decoration:none;width:1.9em;height:1.9em;border-radius:50%;background:#fff;border:2px solid var(--line);display:grid;place-items:center;font-weight:800;color:var(--g3);position:relative;z-index:1}
+.vt .op>span{font-size:1.06em;font-weight:700;line-height:1.3;position:relative;z-index:1}
+.vt .op em{font-style:normal;font-weight:800;font-size:1.08em;color:var(--navy);position:relative;z-index:1;font-variant-numeric:tabular-nums;display:flex;align-items:baseline;gap:.45em;opacity:0;transition:opacity .3s}
+.vt .op em small{font-size:.68em;color:var(--muted);font-weight:700;border-inline-start:1px solid #C9D8D2;padding-inline-start:.45em}
+.vt.hl.s2 .op em,.vt.hl.s3 .op em,.vt.hl.s4 .op em{opacity:1}
+.vt .op .bar{position:absolute;inset:0;background:linear-gradient(270deg,rgba(0,150,125,.22),rgba(0,150,125,.07));transform-origin:right;transform:scaleX(0);transition:transform .7s cubic-bezier(.2,.8,.2,1)}
+.vt.s3 .vt-ops{animation:vtdrum .5s ease-in-out 3}@keyframes vtdrum{25%{transform:translateX(-3px)}75%{transform:translateX(3px)}}
+.vt.s4 .op:not(.ok){opacity:.42;transform:scale(.98)}
+.vt.s4 .op.ok{border-color:var(--g);background:#E6F6F0;transform:scale(1.03);box-shadow:0 10px 30px rgba(0,150,125,.28)}
+.vt.s4 .op.ok u{background:var(--g);border-color:var(--g);color:#fff}
+.vt .op .tk{position:absolute;inset-inline-end:.4em;top:50%;font-size:1.45em;font-style:normal;transform:translateY(-50%) scale(0);transition:transform .5s cubic-bezier(.3,1.6,.5,1) .25s;z-index:2}
+.vt.s4 .op.ok .tk{transform:translateY(-50%) scale(1)}.vt.s4 .op.ok em{margin-inline-end:1.8em}
+.vt-bar{display:flex;align-items:center;flex-wrap:wrap;gap:.5em .8em}
+.vt-go{border:0;border-radius:999px;padding:.6em 1.4em;font:inherit;font-weight:800;font-size:.95em;cursor:pointer;background:var(--navy);color:#fff;box-shadow:0 6px 18px rgba(12,42,53,.25);transition:transform .15s}.vt-go:hover{transform:translateY(-2px)}
+.vt.s1 .vt-go{background:var(--g)}.vt.s2 .vt-go{background:var(--red)}.vt.s3 .vt-go{background:linear-gradient(135deg,#C9893F,#E0A85A);color:#2B1A05}.vt.s4 .vt-go{background:var(--soft);color:var(--navy);box-shadow:none;border:1px solid var(--line);font-size:.8em}
+.vt-m{display:none;align-items:center;gap:.45em;font-weight:800;color:var(--navy);font-size:.9em}.vt-m b{font-family:'Frank Ruhl Libre',serif;font-size:1.5em;font-variant-numeric:tabular-nums}
+.vt.s2 .vt-m,.vt.s3 .vt-m,.vt.hl.s4 .vt-m{display:inline-flex}
+.vt-live{display:none;align-items:center;gap:.45em;background:#FBEDEA;color:var(--red);border-radius:999px;padding:.2em .8em;font-weight:800;font-size:.85em}.vt-live i{width:.6em;height:.6em;border-radius:50%;background:var(--red);animation:vtp 1.2s infinite}
+@keyframes vtp{50%{opacity:.25;transform:scale(.7)}}.vt.s2 .vt-live{display:inline-flex}
+.vt-h{color:var(--muted);font-size:.78em}
+.vt-pct{display:none;background:var(--g);color:#fff;border-radius:14px;padding:.35em .8em;font-weight:800;font-size:.9em}.vt-pct b{font-family:'Frank Ruhl Libre',serif;font-size:1.4em;margin-inline-end:.25em}
+.vt.hl.s4 .vt-pct{display:inline-block;animation:vtin .5s .6s both}@keyframes vtin{from{opacity:0;transform:translateY(-6px) scale(.9)}to{opacity:1;transform:none}}
+.vt .why,.vt .vt-after{display:none}.vt.s4 .why,.vt.s4 .vt-after{display:block;animation:vtin .5s .5s both}
+.vt .why{border-inline-start:6px solid var(--g);background:var(--soft);border-radius:14px;padding:.6em .9em;font-size:.9em;line-height:1.5;color:var(--ink)}
+.vt-big{position:fixed;inset:0;display:grid;place-items:center;pointer-events:none;z-index:50}.vt-big b{font-family:'Frank Ruhl Libre',serif;font-weight:900;font-size:min(22vw,260px);color:var(--navy);opacity:0}
+.vt-big b.go{animation:vtcnt .9s ease-out forwards}@keyframes vtcnt{0%{opacity:0;transform:scale(1.6)}30%{opacity:.9;transform:scale(1)}100%{opacity:0;transform:scale(.7)}}
+.vt-cf{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:49}.vt-cf i{position:absolute;top:-20px;width:10px;height:16px;border-radius:3px;opacity:0;animation:vtfall 2.4s ease-in forwards}
+@keyframes vtfall{0%{opacity:1;transform:translateY(0) rotate(0)}100%{opacity:0;transform:translateY(105vh) rotate(540deg)}}
+.cs .ans .vt{margin:.2em 0 .6em}
+@media (max-width:760px){body[data-flip=class] .s>.card{height:auto;min-height:0;font-size:16px}.fx,.fx.w,.fx.n,.cvx,.cs3{grid-template-columns:1fr}.ph{height:42vh}.phs{grid-template-rows:auto}.lanes2>div{grid-template-columns:80px 1fr}.lanes2 i,.lanes2 span{grid-column:2}.fx .po{grid-template-columns:1fr}.cvx .ph{height:34vh}}
+@media (max-width:760px){.flp-how,.flp-end .num,.tiles3,.bignum,.po,.tps,.stn,.crd,.ext,.imgq,.flc-map{grid-template-columns:1fr}.lanes div{grid-template-columns:1fr}.lanes i{display:none}.bignum{grid-template-columns:1fr 1fr}}
+
+/*BRAND*/
+.brandbar{position:fixed;top:calc(10px + env(safe-area-inset-top));left:16px;z-index:6;display:flex;align-items:center;gap:10px;padding:5px 12px 5px 6px;border-radius:999px;background:rgba(6,22,28,.55);border:1px solid rgba(255,255,255,.12);backdrop-filter:blur(6px)}
+.brandbar img{display:block;height:26px;width:auto}.brandbar img.em{width:28px;height:28px;border-radius:50%;background:#fff}.brandbar i{width:1px;height:20px;background:rgba(255,255,255,.25)}
+.s{padding-top:58px}
+.cover .card{display:flex;flex-direction:column;gap:6px;max-width:980px}
+.cvhead{display:flex;align-items:center;gap:16px;margin-bottom:30px}.cvhead img.em{width:74px;height:74px;border-radius:50%;background:#fff;box-shadow:0 0 0 3px rgba(61,192,140,.55)}
+.cvhead b{display:block;font-family:'Frank Ruhl Libre',serif;font-size:clamp(24px,3.4vw,34px);color:#fff;line-height:1.1}.cvhead span{display:block;font-size:clamp(15px,2vw,19px);color:#A9D9C8;font-weight:700;margin-top:4px}
+.cover h1{font-size:clamp(38px,6.6vw,66px);margin:6px 0 8px}.cover .kick{font-size:14px;letter-spacing:.06em}
+.cvmeta{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.cvsrc{margin-top:16px;display:grid;gap:6px;justify-items:start}.cvsrc small{font-size:12.5px;font-weight:800;letter-spacing:.08em;color:#8FB3AA}
+.cvsrc>b{font-size:clamp(16px,2.4vw,19px);color:#fff;font-weight:700}.cvsrc>b bdi{font-weight:800}
+.cvch{display:flex;flex-wrap:wrap;gap:6px;margin-top:2px}.cvch span{display:inline-flex;align-items:center;gap:5px;background:rgba(61,192,140,.14);border:1px solid rgba(61,192,140,.45);color:#E6F5EE;border-radius:10px;padding:5px 11px;font-size:14px;font-weight:700;white-space:nowrap}.cvch bdi{font-weight:900;color:#6FD3A8}
+.cvsrc em{font-style:normal;font-size:13.5px;color:#A9C9C0}
+
+.cvlogos{display:flex;align-items:center;gap:18px;margin-top:34px;padding-top:18px;border-top:1px solid rgba(255,255,255,.14)}.cvlogos img{height:44px;width:auto}.cvlogos small{margin-inline-start:auto;color:#8FB3AA;font-size:12.5px;font-weight:700;letter-spacing:.08em}
+.cover .brandbar{display:none}
+@media (max-width:760px){.brandbar{left:10px;gap:7px;padding:4px 9px 4px 4px}.brandbar img{height:20px}.brandbar img.em{width:22px;height:22px}.s{padding-top:48px}.cvhead img.em{width:56px;height:56px}.cvlogos img{height:34px}.cvlogos small{display:none}}
+/* numbered lists: a bold word inside an item stays inline */
+.obj li,.steps li{display:block;position:relative;padding-inline-start:42px;min-height:30px}.obj li::before,.steps li::before{position:absolute;inset-inline-start:0;top:-2px;width:30px;height:30px;line-height:1;font-size:15px}.obj.sm li{padding-inline-start:36px}.obj.sm li::before{width:26px;height:26px;font-size:13px;top:-1px}
+/* bold inside a study's text stays in the sentence (only the study title is a block) */
+.study p b,.study li b,.study small b{display:inline;font-size:inherit;margin:0}
+/* an English title or a range in Hebrew text stays one clean unit instead of being split across lines */
+.card bdi{display:inline-block;max-width:100%}
+.nw{white-space:nowrap}.nw bdi{white-space:normal;display:inline}
+.grid.tight figure img{max-height:24vh}
+/* fit: a tall slide scrolls from its top (no centring cut), nothing hides under the bottom bar or the logos */
+.s{align-items:flex-start;padding-bottom:calc(96px + env(safe-area-inset-bottom))}.s>.card{margin-block:auto}
+.card{overflow-wrap:break-word}.card img,.card video,.card svg{max-width:100%}
+@media (max-width:760px),(max-height:500px) and (max-width:1000px){
+ .brandbar{left:0;right:0;top:0;border-radius:0;border:0;border-bottom:1px solid rgba(255,255,255,.1);padding:calc(6px + env(safe-area-inset-top)) 12px 6px;background:rgba(6,22,28,.94);justify-content:flex-start}
+ .s{padding:calc(50px + env(safe-area-inset-top)) 10px calc(92px + env(safe-area-inset-bottom))}
+ .card{padding:22px 16px 16px}
+ .flow.sm div,.flow div{grid-template-columns:1fr}
+ .cmp td:first-child{white-space:normal}
+ .cmp{display:block;overflow-x:auto}
+ .card div:has(> table){max-width:100%;overflow-x:auto}.card table{font-size:12.5px!important}.card td,.card th{padding:5px!important;overflow-wrap:anywhere}
+ .num{grid-template-columns:1fr 1fr}
+ .hzl{font-size:18px}
+}
+/* interactive plates, one look everywhere: precise shapes on the structure itself, a small numbered badge, a cue on top */
+.hoti{position:relative}
+.hoti::before{content:'👆 לחצו על אזור מודגש';position:absolute;top:8px;inset-inline-start:50%;transform:translateX(50%);z-index:3;background:rgba(12,42,53,.88);color:#fff;font:800 12.5px Heebo,sans-serif;padding:5px 12px;border-radius:999px;white-space:nowrap;box-shadow:0 4px 12px rgba(0,0,0,.18);pointer-events:none;transition:opacity .25s}
+.hoti:has(.hz.on)::before{opacity:0}
+.hz{fill:var(--c);fill-opacity:.2;stroke:var(--c);stroke-width:1.6;stroke-opacity:.9;stroke-linejoin:round;cursor:pointer;transition:fill-opacity .2s,stroke-width .2s,opacity .2s;vector-effect:non-scaling-stroke}
+.hz.ln{fill:none;stroke-width:var(--lw,9);stroke-opacity:var(--li,.55);stroke-linecap:round;vector-effect:none}
+.hz:hover{fill-opacity:.38}.hz.ln:hover{stroke-opacity:var(--lh,.8)}
+.hz.on{fill-opacity:.45;stroke-width:2.6;filter:drop-shadow(0 0 4px var(--c))}.hz.ln.on{stroke-opacity:var(--lo,.62);stroke-width:calc(var(--lw,9) * 1.3)}
+.hoti svg:has(.hz.on) .hz:not(.on){opacity:.3}
+.hzb{pointer-events:none}.hzb circle{fill:var(--c);stroke:#fff;stroke-width:2;vector-effect:non-scaling-stroke}.hzb text{font:900 var(--bf,13px) Heebo,sans-serif;fill:#fff;text-anchor:middle;dominant-baseline:central}
+.hotp .hint{display:none}
+/* the thick-line opacity is set per plate by brand.py (--li/--lh/--lo) */
+/* the bottom bar: forward is the left button (pointing left), back is the right one; dots still run right to left */
+.nav{direction:ltr}.nav .dots{direction:rtl}
+/* taps: no blue tap squares or focus boxes after a click or a tap; a calm ring only for the keyboard */
+html,body,*{-webkit-tap-highlight-color:transparent}
+.hoti,.hoti svg,summary,.nav button,.fsb{touch-action:manipulation}
+summary{list-style:none;cursor:pointer;-webkit-user-select:none;user-select:none}summary::-webkit-details-marker{display:none}summary::marker{content:''}
+summary:focus,.hz:focus,.hzhit:focus,svg:focus{outline:none}summary:focus-visible{outline:2px solid var(--g2);outline-offset:3px;border-radius:10px}
+.nav button:focus:not(:focus-visible),.fsb:focus:not(:focus-visible){outline:none}
+details>summary:hover{color:var(--g3)}
+/* the small tap hand beside everything that opens on a click */
+summary::after{content:'👆';display:inline-block;margin-inline-start:8px;font-size:.8em;line-height:1;opacity:.55;vertical-align:.04em;animation:tapn 3.2s ease-in-out infinite}
+details[open]>summary::after{content:none}
+@keyframes tapn{0%,72%,100%{transform:none}80%{transform:translateY(-3px)}88%{transform:translateY(1px)}}
+/* interactive plates: every zone softly coloured and breathing until one is chosen, wide invisible hit areas, a pulsing ring on the numbers */
+.hz{fill-opacity:.24}
+.hoti svg:not(:has(.hz.on)) .hz:not(.ln){animation:hzp 2.8s ease-in-out infinite}
+.hoti svg:not(:has(.hz.on)) .hz.ln{animation:hzpl 2.8s ease-in-out infinite}
+@keyframes hzp{0%,100%{fill-opacity:.18}50%{fill-opacity:.36}}
+@keyframes hzpl{0%,100%{stroke-opacity:var(--li,.55)}50%{stroke-opacity:var(--lh,.8)}}
+.hoti svg:not(:has(.hz.on)) .hz:hover,.hoti svg:not(:has(.hz.on)) .hz.hv{animation:none}
+.hz.hv{fill-opacity:.4}.hz.ln.hv{stroke-opacity:var(--lh,.8)}
+.hzhit{fill:transparent;stroke:transparent;cursor:pointer;pointer-events:all;vector-effect:non-scaling-stroke;stroke-linecap:round;stroke-linejoin:round;stroke-width:18px}
+.hzb.tap{pointer-events:auto;cursor:pointer}.hzb .hzbhit{fill:transparent!important;stroke:none!important}.hzb.tap text{pointer-events:none}
+.hzbr{fill:none;stroke:var(--c);stroke-width:2;vector-effect:non-scaling-stroke;transform-box:fill-box;transform-origin:center;opacity:0;animation:hzr 2.8s ease-out infinite}
+.hoti svg:has(.hz.on) .hzbr{animation:none;opacity:0}
+@keyframes hzr{0%{transform:scale(1);opacity:.75}70%,100%{transform:scale(1.9);opacity:0}}
+@media (prefers-reduced-motion:reduce){summary::after,.hz,.hzbr{animation:none!important}}
+/* full screen button (only where the browser can) */
+.fsb{position:fixed;top:calc(10px + env(safe-area-inset-top));right:14px;z-index:8;width:38px;height:38px;border-radius:50%;border:1px solid rgba(255,255,255,.22);background:rgba(6,22,28,.55);color:#fff;font:700 19px/1 Heebo,sans-serif;display:grid;place-items:center;cursor:pointer;backdrop-filter:blur(6px);opacity:.8;transition:opacity .2s}
+.fsb:hover{opacity:1}.fsb[hidden]{display:none}
+@media (max-width:760px),(max-height:500px) and (max-width:1000px){.fsb{right:auto;left:8px;top:calc(4px + env(safe-area-inset-top));width:32px;height:32px;font-size:16px}}
+/* backgrounds to choose from: body.bg-1 … bg-4 (or ?bg=1 … 4 in the address). Without a class the slide keeps today's look */
+body.bg-1,body.bg-3{background:#0A222B}
+body.bg-1 .s:not(.cover){background:linear-gradient(rgba(111,211,168,.05) 1px,transparent 1px) 0 0/30px 30px,linear-gradient(90deg,rgba(111,211,168,.05) 1px,transparent 1px) 0 0/30px 30px,radial-gradient(120% 90% at 88% 6%,#15434D 0%,#0B2530 58%,#081C24 100%)}
+body.bg-1 .s::after,body.bg-3 .s::after{filter:none;opacity:.2}
+body.bg-1 .s:nth-child(5n+1)::after,body.bg-2 .s:nth-child(5n+1)::after,body.bg-4 .s:nth-child(5n+1)::after{background-image:url(../ops/art/organs.webp)}
+body.bg-1 .s:nth-child(5n+2)::after,body.bg-2 .s:nth-child(5n+2)::after,body.bg-4 .s:nth-child(5n+2)::after{background-image:url(../ops/art/heart.webp);background-position:96% 60%}
+body.bg-1 .s:nth-child(5n+3)::after,body.bg-2 .s:nth-child(5n+3)::after,body.bg-4 .s:nth-child(5n+3)::after{background-image:url(../ops/art/gi.webp)}
+body.bg-1 .s:nth-child(5n+4)::after,body.bg-2 .s:nth-child(5n+4)::after,body.bg-4 .s:nth-child(5n+4)::after{background-image:url(../ops/art/vessels.webp);background-position:96% 50%}
+body.bg-1 .s:nth-child(5n)::after,body.bg-2 .s:nth-child(5n)::after,body.bg-4 .s:nth-child(5n)::after{background-image:url(../ops/art/tools.webp)}
+body.bg-2,body.bg-4{background:#E6ECE9}
+body.bg-2 .s:not(.cover){background:radial-gradient(90% 70% at 90% 0%,#FBF9F3 0%,rgba(251,249,243,0) 70%),radial-gradient(80% 70% at 0% 100%,#DCE7E1 0%,rgba(220,231,225,0) 70%),#ECEFEA}
+body.bg-4 .s:not(.cover){background:radial-gradient(rgba(12,42,53,.13) 1.1px,transparent 1.5px) 0 0/22px 22px,linear-gradient(180deg,#F5F8F6,#E2EAE6)}
+body.bg-2 .s:not(.cover)::after{filter:invert(1) sepia(.5) hue-rotate(110deg);opacity:.2;mix-blend-mode:multiply}
+body.bg-4 .s:not(.cover)::after{filter:invert(1);opacity:.13;mix-blend-mode:multiply}
+body.bg-2 .card:not(.cover .card),body.bg-4 .card:not(.cover .card){box-shadow:0 14px 40px rgba(12,42,53,.14),0 1px 0 rgba(12,42,53,.04);border:1px solid rgba(12,42,53,.07)}
+body.bg-2 .nav,body.bg-4 .nav{background:linear-gradient(rgba(230,236,233,0),rgba(230,236,233,.94) 45%)}
+body.bg-2 .nav button,body.bg-4 .nav button{color:var(--navy);background:rgba(12,42,53,.06);border-color:rgba(12,42,53,.22)}
+body.bg-2 .dots i,body.bg-4 .dots i{background:rgba(12,42,53,.22)}body.bg-2 .dots i.on,body.bg-4 .dots i.on{background:var(--g)}
+body.bg-2 .count,body.bg-4 .count{color:var(--muted)}
+body.bg-3 .s:not(.cover){background:radial-gradient(55% 45% at 6% 96%,rgba(61,192,140,.2),rgba(61,192,140,0) 70%),radial-gradient(60% 55% at 98% 2%,rgba(47,111,168,.26),rgba(47,111,168,0) 72%),linear-gradient(165deg,#113A46 0%,#0B2530 55%,#081B22 100%)}
+body.bg-3 .s:not(.cover)::after{background:url(../ops/art/organs.webp) no-repeat 97% 40%/auto 125%;opacity:.22}
+@media print{.brandbar{display:none}}
+/*/BRAND*/
+</style>
+</head>
+<body data-flip="read">
+<div class="brandbar" aria-hidden="true"><img class="em" src="brand/emblem.jpg" alt=""><i></i><img src="brand/logo_k.webp" alt=""><img src="brand/logo_c.webp" alt=""></div>
+<script>var __kgo = function (s, sm) { (window.__kgo2 = window.__kgo2 || (function(){var d=document.getElementById('deck');return function(s,sm){var i=[].indexOf.call(d.children,s);d.scrollTo({left:(getComputedStyle(d).direction==='rtl'?-1:1)*i*d.clientWidth,behavior:sm?'smooth':'auto'});};})())(s, sm); };</script>
+<main class="deck flp-read" id="deck">
+<section class="s cover"><div class="card">
+ <div class="cvhead"><img class="em" src="brand/emblem.jpg" alt=""><div><b>המערך לכירורגיה כללית</b><span>המרכז הרפואי קפלן</span></div></div>
+ <div class="kick">סטודנטים · חומר רקע לשיעור · שבוע 2</div>
+ <h1>דלקת לבלב</h1>
+ <p class="lead">חומר הרקע לשיעור: קוראים בבית, בקצב שלכם. בשיעור לא חוזרים על זה: מחליטים יחד על שלושה מטופלים חדשים</p>
+ <span class="flp-time">⏱ כ-50 דקות קריאה</span>
+ <div class="cvsrc"><small>מבוסס על</small><b><bdi dir="ltr">Sabiston Textbook of Surgery</bdi> · מהדורה 22</b><div class="cvch"><span>פרק <bdi dir="ltr">92</bdi></span></div></div>
+ <div class="cvlogos"><img src="brand/logo_k.webp" alt="המרכז הרפואי קפלן"><img src="brand/logo_c.webp" alt="כללית"><small>הסבב בכירורגיה · האוניברסיטה העברית</small></div>
+</div></section>
+
+<section class="s"><div class="card">
+ <div class="kick"><b>א</b>איך קוראים</div>
+ <h2>הפרקים, העמודים ואיך זה עובד</h2>
+ <div class="rd"><div><b>92</b><span><bdi dir="ltr">Exocrine Pancreas</bdi> · אנטומיה ואספקת הדם</span><em class="o">רשות · עמ׳ <bdi dir="ltr">1374–1375</bdi></em></div><div><b>92</b><span>פנקריאטיטיס חריפה: גורמי סיכון, הסתמנות ואבחנה</span><em>עמ׳ <bdi dir="ltr">1379–1382</bdi></em></div><div><b>92</b><span>הערכת חומרה וטיפול: נוזלים, הזנה, ERCP וכריתת כיס המרה</span><em>עמ׳ <bdi dir="ltr">1382–1385</bdi></em></div><div><b>92</b><span>נמק, נמק נגוע, פסאודוציסטה וסיבוכים בכלי הדם</span><em>עמ׳ <bdi dir="ltr">1385–1388</bdi></em></div><div><b>92</b><span>פיסטולה של הלבלב לחזה ופנקריאטיטיס כרונית: הופעה, אבחנה וטיפול</span><em>עמ׳ <bdi dir="ltr">1388–1394</bdi></em></div></div>
+ <div class="flp-how"><div><i>📖</i><b>קודם הספר</b><span>פרק 92 בעמודים שלמעלה. המצגת לא מחליפה אותם, היא מפה אליהם</span></div><div><i>🗂️</i><b>כל שקף עם עמוד</b><span>בתחתית כל שקף כתוב מאיזה פרק ועמוד הוא לקוח. לא הבנתם? חוזרים לעמוד</span></div><div><i>✓</i><b>בסוף מסמנים</b><span>בשקף האחרון לוחצים "✓ קראתי" באפליקציה. המרצה רואה מי מוכן ומתכנן את השיעור לפי זה</span></div></div>
+ <div class="src"><span><b>Sabiston 22</b> · <bdi dir="ltr">Sabiston Textbook of Surgery</bdi>, מהדורה 22</span><span>קריאה</span></div>
+</div></section>
+<section class="s"><div class="card">
+ <div class="kick"><b>1</b>מטרות הלמידה</div>
+ <h2>בסוף המפגש תדעו</h2>
+ <ol class="obj"><li>לאבחן פנקריאטיטיס חריפה לפי שניים משלושה קריטריונים ולדעת מתי באמת צריך <span class="nw"><bdi>CT</bdi></span></li><li>להעריך חומרה (קלה, בינונית או קשה) לפי אי-ספיקת איברים ומשכה</li><li>לרשום טיפול ראשוני: נוזלים במינון מותאם, משככי כאבים, אוכל מוקדם ובלי אנטיביוטיקה מונעת</li><li>לתזמן <span class="nw"><bdi>ERCP</bdi></span> וכריתת כיס מרה בפנקריאטיטיס ביליארית</li><li>לסווג אוספים סביב הלבלב ולהכיר את הגישה ההדרגתית לנמק נגוע</li><li>להכיר את הפנקריאטיטיס הכרונית: כאב, אי-ספיקה ומתי מנתחים</li></ol>
+ <div class="src"><span>קריאה: <b>Sabiston 22</b> · פרק 92 (עמ׳ <span class="nw"><bdi dir="ltr">1379–1394</bdi>)</span></span><span>סטודנטים · קפלן</span></div>
+</div></section>
+<section class="s"><div class="card">
+ <div class="kick"><b>2</b>רקע</div>
+ <h2>פנקריאטיטיס חריפה במספרים</h2>
+ <div class="num">
+  <div><b dir="ltr">300K+</b><span>אשפוזים בשנה בארה״ב</span></div>
+  <div><b dir="ltr">10–20%</b><span>מפתחים מהלך קשה עם תגובה דלקתית מתקדמת</span></div>
+  <div><b dir="ltr">&lt;1% · 10–50%</b><span>תמותה במחלה קלה · במחלה קשה</span></div>
+  <div><b dir="ltr">70–80%</b><span>מהמקרים: אבנים או אלכוהול</span></div>
+ </div>
+ <div class="grid">
+  <div>
+   <h3>תמותה בשני שלבים</h3>
+   <ul class="b sm">
+    <li><b>שבועיים ראשונים:</b> כשל רב-מערכתי מהתגובה הדלקתית</li>
+    <li><b>אחרי שבועיים:</b> בעיקר סיבוכים זיהומיים, למשל נמק נגוע</li>
+   </ul>
+   <h3 style="margin-top:12px">המנגנון בקצרה</h3>
+   <ul class="b sm"><li>הפעלה מוקדמת של טריפסין בתוך תאי האצינוס, עיכול עצמי של הבלוטה ושחרור ציטוקינים</li></ul>
+  </div>
+  <div>
+   <h3>סיבות שכדאי לזכור</h3>
+   <ul class="b sm">
+    <li><b>אבנים:</b> השכיחה במערב (40% בארה״ב). נשים בגיל 50–70</li>
+    <li><b>אלכוהול:</b> השנייה (35%). גברים צעירים</li>
+    <li><b>אחרי ERCP:</b> הסיבוך השכיח שלה, עד 5%</li>
+    <li><b>טריגליצרידים</b> מעל 1000 מ״ג/ד״ל, <b>היפרקלצמיה</b>, תרופות (עד 2%), חבלה</li>
+    <li>גידול <span class="nw">ב-<bdi dir="ltr">pancreas</bdi></span> יכול לחסום את הצינור, אבל לרוב לא גורם לפנקריאטיטיס</li>
+   </ul>
+  </div>
+ </div>
+ <div class="src"><span><b>Sabiston 22</b> · פרק 92 עמ׳ <bdi dir="ltr">1379–1381</bdi></span><span>רקע</span></div>
+</div></section>
+<section class="s"><div class="card">
+ <div class="kick"><b>3</b>אנטומיה · אינטראקטיבי</div>
+ <h2>איפה <span class="nw">ה-<bdi dir="ltr">pancreas</bdi></span> יושב ולמה זה משנה</h2>
+<div class="hotw"><div class="hoti"><img src="img/Sobo_1906_406.png" alt="ה-lesser sac נפתח: הקיבה מורמת וה-pancreas נראה מאחוריה"><svg viewBox="0 0 1280 889" preserveAspectRatio="none" style="--lw:20;--bf:31px">
+ <path class="hz" data-hz="stom" d="M460,637 C452.3,634.5 441.5,622.3 436,612 C430.5,601.7 427.7,587 427,575 C426.3,563 428.2,550.8 432,540 C435.8,529.2 442.3,518.3 450,510 C457.7,501.7 469.7,498.8 478,490 C486.3,481.2 491.7,467.8 500,457 C508.3,446.2 515,438.5 528,425 C541,411.5 561.8,390.5 578,376 C594.2,361.5 609.3,349.8 625,338 C640.7,326.2 656.2,315 672,305 C687.8,295 705.8,285.5 720,278 C734.2,270.5 743.7,262.3 757,260 C770.3,257.7 784.2,263.7 800,264 C815.8,264.3 831.7,261 852,262 C872.3,263 900.8,265.2 922,270 C943.2,274.8 965.5,282 979,291 C992.5,300 997.5,309 1003,324 C1008.5,339 1011.3,361.3 1012,381 C1012.7,400.7 1011,423.2 1007,442 C1003,460.8 995.8,479.8 988,494 C980.2,508.2 973.3,519.8 960,527 C946.7,534.2 926,536.2 908,537 C890,537.8 869.2,536 852,532 C834.8,528 819.2,521.5 805,513 C790.8,504.5 778.2,489.5 767,481 C755.8,472.5 747.5,466.3 738,462 C728.5,457.7 719.7,457.5 710,455 C700.3,452.5 690.2,447.8 680,447 C669.8,446.2 656.5,446.2 649,450 C641.5,453.8 643.2,462.2 635,470 C626.8,477.8 610.8,488.3 600,497 C589.2,505.7 578.3,514.8 570,522 C561.7,529.2 555.8,534.8 550,540 C544.2,545.2 540.8,546.3 535,553 C529.2,559.7 520.8,571.3 515,580 C509.2,588.7 505.5,597.2 500,605 C494.5,612.8 488.7,621.7 482,627 C475.3,632.3 467.7,639.5 460,637 Z" style="--c:#C0392B"/>
+ <path class="hz" data-hz="panc" d="M552,550 C554,540.5 563.2,534.3 570,528 C576.8,521.7 584.7,518.3 593,512 C601.3,505.7 609.8,496.5 620,490 C630.2,483.5 638.7,477.7 654,473 C669.3,468.3 695.8,461.3 712,462 C728.2,462.7 738,471.2 751,477 C764,482.8 777.2,489.8 790,497 C802.8,504.2 815.2,513.7 828,520 C840.8,526.3 854.2,532.2 867,535 C879.8,537.8 899,532.8 905,537 C911,541.2 906.2,555.2 903,560 C899.8,564.8 895.7,564.3 886,566 C876.3,567.7 857.8,568.7 845,570 C832.2,571.3 824.8,572.8 809,574 C793.2,575.2 769.3,576.3 750,577 C730.7,577.7 714.7,577.2 693,578 C671.3,578.8 642.5,580.8 620,582 C597.5,583.2 569.3,590.3 558,585 C546.7,579.7 550,559.5 552,550 Z" style="--c:#2F6FA8"/>
+ <path class="hz" data-hz="meso" d="M558,585 C568.2,578.7 597.5,583.2 620,582 C642.5,580.8 671.3,578.8 693,578 C714.7,577.2 730.7,577.7 750,577 C769.3,576.3 793.2,575.2 809,574 C824.8,572.8 832.2,571.3 845,570 C857.8,568.7 876.5,565.7 886,566 C895.5,566.3 900.5,567.2 902,572 C903.5,576.8 898.3,587.7 895,595 C891.7,602.3 887.8,610.2 882,616 C876.2,621.8 868.7,626.3 860,630 C851.3,633.7 838.5,636 830,638 C821.5,640 822.3,640 809,642 C795.7,644 769.3,647.7 750,650 C730.7,652.3 713,654.5 693,656 C673,657.5 649.3,658 630,659 C610.7,660 588.2,663.5 577,662 C565.8,660.5 566,657 563,650 C560,643 559.8,630.8 559,620 C558.2,609.2 547.8,591.3 558,585 Z" style="--c:#187A5C"/>
+ <path class="hz" data-hz="colon" d="M905,545 C908.8,537.5 915.3,530.5 925,527 C934.7,523.5 952.2,522.7 963,524 C973.8,525.3 984.2,526.5 990,535 C995.8,543.5 996.7,558.8 998,575 C999.3,591.2 1000.5,616.2 998,632 C995.5,647.8 992,655.8 983,670 C974,684.2 960.2,702.8 944,717 C927.8,731.2 908.5,744.8 886,755 C863.5,765.2 834.7,770.8 809,778 C783.3,785.2 756.5,796.7 732,798 C707.5,799.3 681.3,792.5 662,786 C642.7,779.5 630.2,768.7 616,759 C601.8,749.3 586,739.5 577,728 C568,716.5 564.2,700 562,690 C559.8,680 561.5,672.7 564,668 C566.5,663.3 566,663.5 577,662 C588,660.5 610.7,660 630,659 C649.3,658 673,657.5 693,656 C713,654.5 730.7,652.3 750,650 C769.3,647.7 790.7,645.3 809,642 C827.3,638.7 847.8,634.3 860,630 C872.2,625.7 876.2,621.8 882,616 C887.8,610.2 891.7,602.3 895,595 C898.3,587.7 900.3,580.3 902,572 C903.7,563.7 901.2,552.5 905,545 Z" style="--c:#C9893F"/>
+ <path class="hz" data-hz="spl" d="M1003,420 C1004.8,410.2 1007.5,405.5 1012,401 C1016.5,396.5 1024,393.5 1030,393 C1036,392.5 1043.3,393.5 1048,398 C1052.7,402.5 1055.8,408 1058,420 C1060.2,432 1061,453.3 1061,470 C1061,486.7 1059.5,505.8 1058,520 C1056.5,534.2 1055.8,546.3 1052,555 C1048.2,563.7 1040.7,569.8 1035,572 C1029.3,574.2 1023,572.5 1018,568 C1013,563.5 1007.8,556.3 1005,545 C1002.2,533.7 1001.7,514.2 1001,500 C1000.3,485.8 1000.7,473.3 1001,460 C1001.3,446.7 1001.2,429.8 1003,420 Z" style="--c:#8E44AD"/>
+ <path class="hz" data-hz="gb" d="M167,330 C166.3,320.3 172.5,308.2 178,300 C183.5,291.8 191,284 200,281 C209,278 220.3,280.5 232,282 C243.7,283.5 257.8,286.2 270,290 C282.2,293.8 293.3,299.2 305,305 C316.7,310.8 330.5,318.8 340,325 C349.5,331.2 356.3,335.8 362,342 C367.7,348.2 373.3,355.7 374,362 C374.7,368.3 370,375.3 366,380 C362,384.7 361,388 350,390 C339,392 316.7,392.5 300,392 C283.3,391.5 264.7,389.7 250,387 C235.3,384.3 223.3,380.8 212,376 C200.7,371.2 189.5,365.7 182,358 C174.5,350.3 167.7,339.7 167,330 Z" style="--c:#5D6D3A"/>
+ <g class="hzb" style="--c:#C0392B"><circle cx="880" cy="234" r="26"/><text x="880" y="234">1</text></g>
+ <g class="hzb" style="--c:#2F6FA8"><circle cx="538" cy="540" r="26"/><text x="538" y="540">2</text></g>
+ <g class="hzb" style="--c:#187A5C"><circle cx="540" cy="630" r="26"/><text x="540" y="630">3</text></g>
+ <g class="hzb" style="--c:#C9893F"><circle cx="770" cy="828" r="26"/><text x="770" y="828">4</text></g>
+ <g class="hzb" style="--c:#8E44AD"><circle cx="1084" cy="482" r="26"/><text x="1084" y="482">5</text></g>
+ <g class="hzb" style="--c:#5D6D3A"><circle cx="230" cy="420" r="26"/><text x="230" y="420">6</text></g>
+ </svg></div>
+ <div class="hotp"><p class="hint">👆 לחצו על אזור בציור כדי לקרוא עליו</p>
+  <div class="hzi" data-hzi="stom" hidden><b>הדופן האחורית של הקיבה</b><p>בציור הקיבה מורמת כלפי מעלה. מאחוריה נמצא <span class="nw">ה-<bdi dir="ltr">lesser sac</bdi>.</span> ברצפת <span class="nw">ה-<bdi dir="ltr">lesser sac</bdi>:</span> <span class="nw">ה-<bdi dir="ltr">pancreas</bdi>.</span> פסאודוציסטה או נמק מוקף שצמודים לדופן האחורית (פחות מ-1 ס״מ) מנוקזים דרך הקיבה, באנדוסקופיה או בניתוח (ציסטוגסטרוסטומיה).</p></div>
+  <div class="hzi" data-hzi="panc" hidden><b><bdi dir="ltr">pancreas</bdi> ברצפת <span class="nw">ה-<bdi dir="ltr">lesser sac</bdi></span></b><p><span class="nw">ה-<bdi dir="ltr">pancreas</bdi></span> רטרופריטונאלי ושוכב מאחורי הקיבה, לפני חוליה <span class="nw"><bdi dir="ltr">L1</bdi>.</span> כשהוא מודלק, נוצרים סביבו אוספי נוזל ונמק. חלקם צמודים לדופן האחורית של הקיבה. זה מה שמאפשר לנקז אותם דרכה.</p></div>
+  <div class="hzi" data-hzi="meso" hidden><b><bdi dir="ltr">transverse mesocolon</bdi></b><p>יוצא מהגבול התחתון של <span class="nw">ה-<bdi dir="ltr">pancreas</bdi>.</span> בצילום בטן בפנקריאטיטיס אפשר לראות ״קטיעה״ של הגז במעי הגס <span class="nw">ב-<bdi dir="ltr">splenic flexure</bdi>,</span> בגלל עווית של המעי.</p></div>
+  <div class="hzi" data-hzi="colon" hidden><b><bdi dir="ltr">transverse colon</bdi></b><p>קרוב מאוד <span class="nw">ל-<bdi dir="ltr">pancreas</bdi>.</span> בצילום בטן בפנקריאטיטיס רואים לעיתים מפלסי נוזל-אוויר של אילאוס. צילום לא עוזר לאבחנה, אבל עוזר לשלול ניקוב של כיב.</p></div>
+  <div class="hzi" data-hzi="spl" hidden><b><bdi dir="ltr">spleen</bdi> <span class="nw">ו-<bdi dir="ltr">splenic artery</bdi></span></b><p><span class="nw">ה-<bdi dir="ltr">pancreatic tail</bdi></span> מגיע עד <span class="nw">ה-<bdi dir="ltr">splenic hilum</bdi>.</span> הדלקת יכולה לפגוע <span class="nw">ב-<bdi dir="ltr">splenic artery</bdi></span> (פסאודואנוריזמה מדממת) או לגרום לפקקת <span class="nw">ב-<bdi dir="ltr">splenic vein</bdi>,</span> עם דליות בקיבה. דימום חוזר מהדליות האלה מטופל בכריתת טחול.</p></div>
+  <div class="hzi" data-hzi="gb" hidden><b><bdi dir="ltr">gallbladder</bdi></b><p>אבנים <span class="nw">ב-<bdi dir="ltr">gallbladder</bdi></span> הן הסיבה השכיחה ביותר לפנקריאטיטיס במערב (כ-40% בארה״ב). אחרי פנקריאטיטיס ביליארית קלה מוציאים את <span class="nw">ה-<bdi dir="ltr">gallbladder</bdi></span> עוד באותו אשפוז.</p></div>
+ </div></div>
+ <p style="font-size:12px;color:var(--muted);margin:6px 0 0"><bdi dir="ltr">lesser sac</bdi> <span class="nw">(<bdi>omental bursa</bdi>)</span> נפתח: הקיבה מורמת כלפי מעלה, <span class="nw">ה-<bdi dir="ltr">pancreas</bdi></span> נראה מאחוריה ומתחתיו <span class="nw">ה-<bdi dir="ltr">transverse colon</bdi></span> · <span class="nw"><bdi>Sobotta</bdi>,</span> <bdi>Atlas and Text-book of Human Anatomy</bdi> (1906), איור 406 (נחלת הכלל)</p>
+ <div class="src"><span><b>Sabiston 22</b> · פרק 92 עמ׳ <bdi dir="ltr">1374, 1380, 1382, 1385, 1387–1388</bdi></span><span>אנטומיה</span></div>
+</div></section>
+<section class="s"><div class="card">
+ <div class="kick"><b>4</b>מקרה 1</div>
+ <h2>רחל, 62, כאב באפיגסטריום</h2>
+ <div class="grid">
+  <div class="box n"><b class="t">הסיפור (מקרה בדוי)</b>
+   <ul class="b sm">
+    <li>כאב חזק ומתמשך באפיגסטריום שמקרין לגב, החל לפני 8 שעות אחרי ארוחה</li>
+    <li>הקאות שלא מקלות על הכאב</li>
+    <li>ידועה עם אבנים <span class="nw">ב-<bdi dir="ltr">gallbladder</bdi>,</span> לא שותה אלכוהול</li>
+    <li>דופק 104, לחץ דם 128/76, חום 37.6, סטורציה 97%</li>
+    <li>בבדיקה: רגישות באפיגסטריום, בלי סימני גירוי צפקי</li>
+   </ul></div>
+  <div class="box"><b class="t">במעבדה</b>
+   <ul class="b sm">
+    <li>ליפאז פי 8 מהערך העליון</li>
+    <li><bdi>ALT</bdi> מוגבר, בילירובין מעט מוגבר</li>
+    <li>לויקוציטוזיס, סוכר מוגבר</li>
+    <li>המוגלובין והמטוקריט גבוהים (התייבשות)</li>
+   </ul></div>
+ </div>
+ <div class="box a" style="margin-top:12px"><b class="t">שאלות לדיון</b>1. האם זו פנקריאטיטיס? צריך CT? · 2. כמה היא קשה? · 3. מה רושמים בהוראות הקבלה? · 4. מה עושים עם <span class="nw">ה-<bdi dir="ltr">gallbladder</bdi></span> ומתי?</div>
+ <div class="src"><span>מקרה בדוי למטרות הוראה · <b>Sabiston 22</b> · פרק 92 עמ׳ <bdi dir="ltr">1381–1382</bdi></span><span>מקרה 1</span></div>
+</div></section>
+<section class="s"><div class="card">
+ <div class="kick"><b>5</b>מקרה 1 · אבחנה</div>
+ <h2>שניים משלושה מספיקים</h2>
+ <div class="grid">
+  <div>
+   <div class="flow">
+    <div><b>1 · כאב אופייני</b><span>כאב חד וממושך באפיגסטריום, לרוב מקרין לגב</span></div>
+    <div><b>2 · אנזימים</b><span>עמילאז או ליפאז פי 3 ומעלה מהערך העליון</span></div>
+    <div><b>3 · הדמיה</b><span>ממצאים אופייניים ב-CT, אולטרסאונד או MRI</span></div>
+   </div>
+   <div class="box" style="margin-top:10px"><b class="t">לרחל יש שניים: אין צורך ב-CT לאבחנה</b>ליפאז עדיף: ספציפי יותר ונשאר מוגבר יותר זמן (8–14 יום מול 3–5 לעמילאז). חשוב במי שמגיע אחרי 24–48 שעות</div>
+  </div>
+  <div style="display:grid;gap:10px">
+   <div class="box b"><b class="t">אולטרסאונד לכל מטופל</b>רגישות של 95% לאבנים <span class="nw">ב-<bdi dir="ltr">gallbladder</bdi>.</span> אנזימי כבד מוגברים, ליפאז גבוה ואבנים: רגישות 97% וסגוליות 100% לפנקריאטיטיס ביליארית. <bdi>ALT</bdi> מוגבר לבד: ערך מנבא חיובי של 95%</div>
+   <div class="box a"><b class="t">מתי CT עם חומר ניגוד</b>אבחנה לא ברורה, אישור חומרה לפי מדדים קליניים, חוסר שיפור בטיפול שמרני או הידרדרות. שלב ורידי פורטלי (65–70 שניות) מראה הכי טוב נמק</div>
+   <div class="box n"><b class="t">בבדיקה הגופנית</b>בפנקריאטיטיס קלה הבטן יכולה להיות כמעט תקינה. סימנים נדירים של מחלה קשה: שטף דם במותניים <span class="nw">(<bdi>Grey Turner</bdi>)</span> או סביב הטבור <span class="nw">(<bdi>Cullen</bdi>)</span></div>
+  </div>
+ </div>
+ <div class="src"><span><b>Sabiston 22</b> · פרק 92 עמ׳ <bdi dir="ltr">1381–1382</bdi></span><span>אבחנה</span></div>
+</div></section>
+<section class="s"><div class="card">
+ <div class="kick"><b>6</b>בדיקה גופנית · מה מחפשים</div>
+ <h2>הבטן בפנקריאטיטיס</h2>
+ <div class="grid f">
+ <div>
+  <div class="flow">
+   <div><b>הסתכלות</b><span>מטופל מיובש, טכיקרדי, לעיתים מבולבל (במבוגרים). בטן תפוחה במחלה קשה. שטפי דם במותניים או סביב הטבור: נדירים, סימן לדימום רטרופריטונאלי</span></div>
+   <div><b>מישוש</b><span>במחלה קלה: רגישות קלה באפיגסטריום בלבד. במחלה קשה: רגישות מפושטת, ריבאונד וקשיחות</span></div>
+   <div><b>חזה</b><span>עמימות בהקשה וירידה בכניסת אוויר בבסיס השמאלי: תפליט פלאורלי</span></div>
+   <div><b>עור ועיניים</b><span>צהבת: אבן <span class="nw">ב-<bdi dir="ltr">CBD</bdi></span> או בצקת <span class="nw">ב-<bdi dir="ltr">pancreatic head</bdi></span></span></div>
+  </div>
+  <div class="box a" style="margin-top:10px"><b class="t">שימו לב</b>עוצמת הכאב לא תמיד מתאימה לממצאים בבדיקה או לחומרת הדלקת</div>
+ </div>
+ <figure><img src="img/grey-turner-sign.jpg" alt="שטפי דם במותן"><figcaption>סימן <span class="nw"><bdi>Grey Turner</bdi>:</span> שטפי דם במותן ובדופן הצדדית בפנקריאטיטיס דמממית · <bdi>Herbert L. Fred, MD</bdi> <span class="nw">ו-<bdi>Hendrik A. van Dijk</bdi>,</span> <span class="nw"><bdi>CC BY 2.0</bdi>,</span> <bdi>Wikimedia Commons</bdi></figcaption></figure>
+ </div>
+ <div class="src"><span><b>Sabiston 22</b> · פרק 92 עמ׳ <bdi dir="ltr">1381–1382</bdi></span><span>תמונות</span></div>
+</div></section>
+<section class="s"><div class="card">
+ <div class="kick"><b>7</b>מקרה 1 · חומרה</div>
+ <h2>כמה היא חולה?</h2>
+ <div class="grid">
+  <div>
+   <h3>ההגדרה המעודכנת (2012)</h3>
+   <div class="flow">
+    <div><b>קלה</b><span>בלי אי-ספיקת איברים ובלי סיבוכים מקומיים או מערכתיים</span></div>
+    <div><b>בינונית</b><span>אי-ספיקת איברים שחולפת תוך פחות מ-48 שעות, או סיבוכים מקומיים</span></div>
+    <div><b>קשה</b><span>אי-ספיקת איברים שנמשכת יותר מ-48 שעות</span></div>
+   </div>
+   <div class="box n" style="margin-top:10px"><b class="t">אי-ספיקת איברים (אטלנטה)</b>לחץ סיסטולי מתחת ל-90 · <bdi>PaO2</bdi> מתחת ל-60 · קראטינין מעל 2 אחרי נוזלים · דימום ממערכת העיכול מעל 500 מ״ל ביממה</div>
+  </div>
+  <div>
+   <h3>כלים לחיזוי</h3>
+   <ul class="b sm">
+    <li><b><span class="nw"><bdi dir="ltr">SIRS</bdi>:</span></b> פשוט וזול. מומלץ על ידי אגודות רבות. תמותה של 25% ב-SIRS מתמשך, 8% בחולף, 0% בלי SIRS</li>
+    <li><b><span class="nw"><bdi dir="ltr">BISAP</bdi>:</span></b> חמישה פרמטרים ב-24 השעות הראשונות (אוריאה, מצב הכרה, SIRS, גיל מעל 60, תפליט פלאורלי). מתחת ל-1% עד מעל 20% תמותה</li>
+    <li><b><span class="nw"><bdi dir="ltr">Ranson</bdi>:</span></b> 11 פרמטרים, שישה מהם רק אחרי 48 שעות. 3 ומעלה: קשה. טוב בעיקר לשלילה</li>
+    <li><b><bdi dir="ltr">CRP</bdi></b> של 150 ומעלה אחרי 48–72 שעות · <bdi>APACHE II</bdi> של 8 ומעלה</li>
+   </ul>
+   <div class="box" style="margin-top:10px"><b class="t">רחל</b>דופק 104 ולויקוציטוזיס: מתקרבת ל-SIRS. בלי אי-ספיקת איברים. כרגע: קלה, אבל עוקבים</div>
+  </div>
+ </div>
+ <div class="src"><span><b>Sabiston 22</b> · פרק 92 עמ׳ <bdi dir="ltr">1382–1384</bdi></span><span>חומרה</span></div>
+</div></section>
+<section class="s"><div class="card">
+ <div class="kick"><b>8</b>מקרה 1 · הוראות קבלה</div>
+ <h2>נוזלים, כאב ואוכל</h2>
+ <div class="grid g3">
+  <div class="box b"><b class="t">נוזלים</b>
+   <ul class="b sm"><li>קריסטלואידים איזוטוניים. רינגר לקטט עשוי להיות עדיף על סליין (פחות SIRS ב-24 שעות)</li><li>לא "כמה שיותר": מתאימים לגיל, למחלות הרקע, לסימנים החיוניים ולתפוקת השתן</li><li><span class="nw">ב-<bdi>WATERFALL</bdi></span> טיפול אגרסיבי גרם לעומס נוזלים ב-21% לעומת 6%, בלי תועלת</li></ul></div>
+  <div class="box"><b class="t">כאב וחמצן</b>
+   <ul class="b sm"><li>אופיואידים, בעיקר מורפין. אין הוכחה שהם מזיקים במחלה</li><li>מד סטורציה רציף. חמצן לשמירה על סטורציה מעל 95%</li></ul></div>
+  <div class="box a"><b class="t">אוכל</b>
+   <ul class="b sm"><li>הזנה מוקדמת, תוך 24–72 שעות</li><li>מחקר ספרדי: דיאטה מוצקה דלת שומן מיד בקבלה. פחות סיבוכים (4.2% לעומת 18.3%) ואשפוז קצר יותר (3.4 לעומת 8.8 ימים)</li></ul></div>
+ </div>
+ <div class="box r" style="margin-top:12px"><b class="t">מה לא רושמים: אנטיביוטיקה מונעת</b>לא מורידה ניתוחים, נמק נגוע או תמותה. מעלה זיהומים בחיידקים גרם חיוביים ובפטריות. נותנים רק כשיש זיהום מוכח או חשד בהדמיה לאוסף נגוע (גז באוסף)</div>
+ <div class="src"><span><b>Sabiston 22</b> · פרק 92 עמ׳ <bdi dir="ltr">1383–1384</bdi></span><span>טיפול</span></div>
+</div></section>
+<section class="s"><div class="card">
+ <div class="kick"><b>9</b>מקרה 1 · <bdi dir="ltr">gallbladder</bdi></div>
+ <h2><bdi>ERCP</bdi> או ניתוח? ומתי?</h2>
+ <div class="grid">
+  <div>
+   <h3><span class="nw"><bdi>ERCP</bdi>:</span> רק כשיש סיבה</h3>
+   <ul class="b sm">
+    <li>שגרתית ומוקדמת: <b>לא</b>, בשום דרגת חומרה. החסימה בדרך כלל חולפת תוך 48 שעות</li>
+    <li>כן: <b>כולנגיטיס</b>, או חסימה מתמשכת שהוכחה בהדמיה</li>
+    <li>לבירור אבן בצינור: <bdi>EUS</bdi> או <span class="nw"><bdi>MRCP</bdi>,</span> בלי סיכון להחמיר את הדלקת</li>
+    <li>מבוגר שלא מתאים לניתוח: <bdi>ERCP</bdi> עם ספינקטרוטומיה למניעת התקף חוזר</li>
+   </ul>
+  </div>
+  <div>
+   <h3>כריתת כיס מרה</h3>
+   <ul class="b sm">
+    <li>בלי טיפול: <b>30%</b> יחזרו עם פנקריאטיטיס ביליארית</li>
+    <li><b>מחלה קלה:</b> כריתה לפרוסקופית <b>באותו אשפוז</b>. בטוח ומוריד חזרות</li>
+    <li><b>מחלה קשה:</b> טיפול שמרני <b>6 שבועות לפחות</b> לפני הניתוח</li>
+    <li>אבן בצינור שוללים בצילום מרה בניתוח, <bdi>EUS</bdi> או <bdi>MRCP</bdi></li>
+   </ul>
+  </div>
+ </div>
+ <div class="box b" style="margin-top:12px"><b class="t">במחלקה השבוע</b>מצאו מטופל/ת עם פנקריאטיטיס. בדקו את הבטן, חשבו <bdi>BISAP</bdi> ו-SIRS, עברו על מאזן הנוזלים והתזונה. שאלו את הצוות מתי מתוכננת כריתת כיס המרה. הציגו בביקור</div>
+ <div class="src"><span><b>Sabiston 22</b> · פרק 92 עמ׳ <bdi dir="ltr">1382, 1384–1385</bdi></span><span>תזמון</span></div>
+</div></section>
+<section class="s"><div class="card">
+ <div class="kick"><b>10</b>מקרה 2</div>
+ <h2>דני, 45, אלכוהול ונשימה מהירה</h2>
+ <div class="grid">
+  <div class="box n"><b class="t">הסיפור (מקרה בדוי)</b>
+   <ul class="b sm">
+    <li>שותה כבד שנים רבות. יומיים של כאב קשה באפיגסטריום והקאות</li>
+    <li>ביום השני באשפוז: נשימה מהירה, <bdi>PaO2</bdi> של 56, קראטינין 2.6 אחרי נוזלים</li>
+    <li>הבטן תפוחה ורגישה. בדיקת חזה: עמימות בבסיס השמאלי</li>
+    <li>ב-72 שעות: עדיין אי-ספיקה נשימתית וכלייתית</li>
+   </ul></div>
+  <div style="display:grid;gap:10px">
+   <div class="box r"><b class="t">שאלה 1</b>מה דרגת החומרה? איפה הוא צריך להיות מאושפז?</div>
+   <div class="box a"><b class="t">שאלה 2</b>מתי עושים CT? מה מחפשים בו?</div>
+   <div class="box"><b class="t">שאלה 3</b>איך מאכילים אותו? צריך אנטיביוטיקה?</div>
+  </div>
+ </div>
+ <div class="src"><span>מקרה בדוי למטרות הוראה · <b>Sabiston 22</b> · פרק 92 עמ׳ <bdi dir="ltr">1381–1383</bdi></span><span>מקרה 2</span></div>
+</div></section>
+<section class="s"><div class="card">
+ <div class="kick"><b>11</b>מקרה 2 · תשובות</div>
+ <h2>פנקריאטיטיס קשה</h2>
+ <div class="grid">
+  <div>
+   <ul class="b sm">
+    <li><b>חומרה:</b> אי-ספיקת איברים מעל 48 שעות היא <b>קשה</b>. נשימה וכליות: מעקב צמוד, לעיתים עם צנתר מרכזי וקטטר. לרוב בטיפול נמרץ</li>
+    <li><b>חמצן:</b> פגיעה ריאתית חריפה היא מהסיבוכים המערכתיים השכיחים. תפליט פלאורלי משמאל מתאים לפנקריאטיטיס</li>
+    <li><b><span class="nw"><bdi dir="ltr">CT</bdi>:</span></b> כאן יש אינדיקציה, כי המטופל לא משתפר. מחפשים <b>נמק</b>: אזורים שלא נצבעים (מתחת ל-40–50 יחידות, לעומת 100–150 ברקמה תקינה)</li>
+   </ul>
+   <div class="box a" style="margin-top:10px"><b class="t">תזונה</b>הזנה אנטרלית עדיפה על הזנה תוך-ורידית: פחות מוות, פחות אי-ספיקת איברים ופחות זיהומים. לא אוכל דרך הפה תוך 72 שעות? זונדה לקיבה או <span class="nw">ל-<bdi dir="ltr">jejunum</bdi>.</span> הזנה תוך-ורידית רק כשאי אפשר (אילאוס, חסימה)</div>
+  </div>
+  <div>
+   <h3>מדד החומרה ב-CT <span class="nw">(<bdi>CTSI</bdi>)</span></h3>
+   <div class="flow">
+    <div><b>דלקת: 0–4 נק׳</b><span><span class="nw">מ-<bdi dir="ltr">pancreas</bdi></span> תקין ועד שני אוספים או יותר או גז</span></div>
+    <div><b>נמק: 0–6 נק׳</b><span>אין · עד 30% · 30–50% · מעל 50%</span></div>
+    <div><b>0–3 נקודות</b><span>תמותה 3%, תחלואה 8%</span></div>
+    <div><b>4–6 נקודות</b><span>תמותה 6%, תחלואה 35%</span></div>
+    <div><b>7–10 נקודות</b><span>תמותה 17%, תחלואה 92%</span></div>
+   </div>
+  </div>
+ </div>
+ <div class="src"><span><b>Sabiston 22</b> · פרק 92 עמ׳ <bdi dir="ltr">1382–1385</bdi></span><span>מקרה 2</span></div>
+</div></section>
+<section class="s"><div class="card">
+ <div class="kick"><b>12</b>מקרה 2 · ההדמיה</div>
+ <h2>מה רואים ב-CT</h2>
+ <div class="grid">
+ <figure><img src="img/ap-ct-exudative.jpg" alt="CT של פנקריאטיטיס חריפה"><figcaption>בשבוע הראשון: <bdi dir="ltr">pancreas</bdi> נפוח ונוזל רב סביבו, בלי דופן. אין אזור שלא נצבע (אין נמק) · <span class="nw"><bdi>Hellerhoff</bdi>,</span> <span class="nw"><bdi>CC BY-SA 3.0</bdi>,</span> <bdi>Wikimedia Commons</bdi></figcaption></figure>
+ <figure><img src="img/pseudocyst-ct-stomach.jpg" alt="פסאודוציסטה צמודה לקיבה"><figcaption>אחרי שבועות: אוסף אחיד עם דופן, צמוד לדופן האחורית של הקיבה. נוקז דרך הקיבה · <span class="nw"><bdi>Hellerhoff</bdi>,</span> <span class="nw"><bdi>CC BY-SA 4.0</bdi>,</span> <bdi>Wikimedia Commons</bdi></figcaption></figure>
+ </div>
+ <div class="box n" style="margin-top:12px"><b class="t">איך קוראים</b>מחפשים: נוזל סביב <span class="nw">ה-<bdi dir="ltr">pancreas</bdi>,</span> אזורים <span class="nw">ב-<bdi dir="ltr">pancreas</bdi></span> שלא נצבעים (נמק), גז באוסף, דופן מוגדרת. את הנמק מעריכים הכי טוב בשלב הוורידי הפורטלי</div>
+ <div class="src"><span><b>Sabiston 22</b> · פרק 92 עמ׳ <bdi dir="ltr">1382, 1385, 1387</bdi></span><span>תמונות</span></div>
+</div></section>
+<section class="s"><div class="card">
+ <div class="kick"><b>13</b>אוספים סביב <span class="nw">ה-<bdi dir="ltr">pancreas</bdi></span></div>
+ <h2>ארבעה שמות, שני צירים</h2>
+ <p class="lead" style="margin-bottom:10px">ציר אחד: נוזל בלבד או נמק. ציר שני: פחות או יותר מ-4 שבועות</p>
+ <div class="grid">
+  <div class="box b"><b class="t">אוסף נוזל חריף · עד 4 שבועות</b>אחיד, נוזלי, בלי דופן. ב-30–57% מההתקפים. רובם נספגים לבד</div>
+  <div class="box"><b class="t">פסאודוציסטה · אחרי 4 שבועות</b>נוזל אחיד בתוך דופן מוגדרת של קולגן ורקמה גרנולציונית, בלי אפיתל</div>
+  <div class="box a"><b class="t">אוסף נמקי חריף · עד 4 שבועות</b>תערובת של נוזל ורקמה מתה, בלי דופן, בתוך <span class="nw">ה-<bdi dir="ltr">pancreas</bdi></span> או סביבו</div>
+  <div class="box r"><b class="t">נמק מוקף דופן <span class="nw">(<bdi>WON</bdi>)</span> · אחרי 4 שבועות</b>נוזל ונמק בתוך דופן מוגדרת. זה השלב שבו נוח ובטוח יותר להתערב</div>
+ </div>
+ <div class="box n" style="margin-top:12px"><b class="t">כל אחד מהם יכול להזדהם</b>גז באוסף בלי התערבות קודמת הוא אבחנתי. חום, לויקוציטוזיס וכאב יכולים להופיע גם בלי זיהום. לכן הידרדרות או חוסר שיפור אחרי 10–14 יום מעלים חשד</div>
+ <div class="src"><span><b>Sabiston 22</b> · פרק 92 עמ׳ <bdi dir="ltr">1385</bdi></span><span>סיווג</span></div>
+</div></section>
+<section class="s"><div class="card">
+ <div class="kick"><b>14</b>מקרה 2 · יום 24</div>
+ <h2>חום, ירידה בלחץ דם וגז בנמק</h2>
+ <div class="grid">
+  <div>
+   <div class="num" style="grid-template-columns:repeat(3,1fr)">
+    <div><b>22%</b><span>סיכון לזיהום כשהנמק מתחת ל-30%</span></div>
+    <div><b>37%</b><span>נמק של 30–50%</span></div>
+    <div><b>46%</b><span>נמק של יותר מ-70%</span></div>
+   </div>
+   <ul class="b sm">
+    <li><b>האבחנה:</b> חשד קליני (חום ממושך, הידרדרות, אי-ספיקה מאוחרת אחרי יום 7). גז ב-CT מאשר. כשלא ברור: דגימה במחט לצביעת גרם ותרבית</li>
+    <li><b>חיידקים:</b> בעיקר מהמעי <span class="nw">(<bdi>E. coli</bdi>,</span> <span class="nw"><bdi>Klebsiella</bdi>,</span> אנטרוקוקים)</li>
+    <li><b>אנטיביוטיקה:</b> קרבפנמים קודם, בגלל החדירה <span class="nw">ל-<bdi dir="ltr">pancreas</bdi>.</span> חלופות: קווינולונים, מטרונידזול, צפלוספורינים מדור 3, פיפרצילין</li>
+   </ul>
+  </div>
+  <div>
+   <h3>גישת "צעד אחר צעד"</h3>
+   <div class="flow">
+    <div><b>1 · לחכות</b><span>אנטיביוטיקה ותמיכה. לדחות התערבות ככל האפשר, עד שהנמק מוקף דופן</span></div>
+    <div><b>2 · לנקז</b><span>ניקוז מלעורי או אנדוסקופי דרך הקיבה, עם סטנט רחב</span></div>
+    <div><b>3 · לנקות</b><span>נקרוזקטומיה אנדוסקופית, או ניתוח זעיר-פולשני <bdi dir="ltr">retroperitoneal</bdi></span></div>
+    <div><b>4 · ניתוח פתוח</b><span>רק כשכל השאר נכשל</span></div>
+   </div>
+   <div class="box r" style="margin-top:10px"><b class="t">למה לחכות?</b>תמותה אחרי נקרוזקטומיה פתוחה: 75% בשבועיים הראשונים, 45% בימים 15–29 ו-8% אחרי 30 יום</div>
+  </div>
+ </div>
+ <div class="src"><span><b>Sabiston 22</b> · פרק 92 עמ׳ <bdi dir="ltr">1385–1387</bdi></span><span>נמק נגוע</span></div>
+</div></section>
+<section class="s"><div class="card">
+ <div class="kick"><b>15</b>הראיות שבספר</div>
+ <h2>שלושה מחקרים הולנדיים ששינו את הטיפול</h2>
+ <div class="grid g3">
+  <div class="study"><div class="y">2010 · מחקר אקראי</div><b>צעד אחר צעד מול ניתוח פתוח</b><p>ניקוז מלעורי ואחריו ניקוי זעיר-פולשני, מול נקרוזקטומיה פתוחה מוקדמת. בגישה ההדרגתית: פחות תמותה ופחות אי-ספיקה אקסוקרינית ואנדוקרינית בטווח הארוך</p><small>כפי שמסוכם <span class="nw">ב-<bdi>Sabiston 22</bdi>,</span> פרק 92 עמ׳ <bdi dir="ltr">1386</bdi></small></div>
+  <div class="study"><div class="y">2018 · מחקר אקראי</div><b>אנדוסקופי מול כירורגי</b><p>הגישה האנדוסקופית לא עדיפה בתמותה, אבל עם פחות פיסטולות, אשפוז קצר יותר ועלות נמוכה יותר</p><small>כפי שמסוכם <span class="nw">ב-<bdi>Sabiston 22</bdi>,</span> פרק 92 עמ׳ <bdi dir="ltr">1386</bdi></small></div>
+  <div class="study"><div class="y"><bdi>POINTER</bdi> · מחקר אקראי</div><b>לנקז מיד או לדחות?</b><p>104 מטופלים עם נמק נגוע. אותם סיבוכים ואותה תמותה. בדחייה: פחות התערבויות (2.6 לעומת 4.4). חלק מהמטופלים לא נזקקו לניקוז בכלל</p><small>כפי שמסוכם <span class="nw">ב-<bdi>Sabiston 22</bdi>,</span> פרק 92 עמ׳ <bdi dir="ltr">1386–1387</bdi></small></div>
+ </div>
+ <div class="box" style="margin-top:12px"><b class="t">היום</b>ניקוז אנדוסקופי עם סטנט רחב, לפעמים עם ניקוי אנדוסקופי או ניקוז מלעורי, חוסך ניתוח מרוב המטופלים. אם נכשל, ניתוח זעיר-פולשני פשוט יותר. דיון רב-תחומי ומרכז מנוסה</div>
+ <div class="src"><span><b>Sabiston 22</b> · פרק 92 עמ׳ <bdi dir="ltr">1386–1387</bdi></span><span>ראיות</span></div>
+</div></section>
+<section class="s"><div class="card">
+ <div class="kick"><b>16</b>מקרה 3</div>
+ <h2>שמונה שבועות אחרי: שובע מוקדם</h2>
+ <div class="grid">
+  <div>
+   <div class="box n"><b class="t">הסיפור (מקרה בדוי)</b>אורי, 51, שוחרר אחרי פנקריאטיטיס בינונית. חוזר עם שובע מוקדם, בחילות וירידה במשקל. ב-CT: אוסף נוזלי אחיד של 9 ס״מ עם דופן עבה, צמוד לדופן האחורית של הקיבה</div>
+   <ul class="b sm" style="margin-top:10px">
+    <li><b>אבחנה:</b> פסאודוציסטה. מופיעה ב-5–15% מהאוספים אחרי פנקריאטיטיס חריפה. הדופן נבנית במשך 4–8 שבועות לפחות</li>
+    <li><b>כשלא ברור</b> אם זו ציסטה ניאופלסטית: <bdi>EUS</bdi> עם דגימה. בפסאודוציסטה: עמילאז גבוה, <bdi>CEA</bdi> נמוך ובלי מוצין</li>
+   </ul>
+  </div>
+  <div>
+   <div class="flow">
+    <div><b>בלי תסמינים</b><span>מעקב. עד 70% נעלמות לבד, במיוחד מתחת ל-4 ס״מ, <span class="nw">ב-<bdi dir="ltr">tail</bdi></span> ובלי קשר <span class="nw">ל-<bdi dir="ltr">main pancreatic duct</bdi></span></span></div>
+    <div><b>עם תסמינים · צמודה לקיבה</b><span>ניקוז אנדוסקופי דרך הקיבה (או <span class="nw">ה-<bdi dir="ltr">duodenum</bdi>),</span> כשהמרחק פחות מ-1 ס״מ</span></div>
+    <div><b>אנדוסקופיה לא אפשרית</b><span>ניתוח: ציסטוגסטרוסטומיה, ציסטודואודנוסטומיה או ציסטוג׳ג׳ונוסטומיה. הצלחה מעל 90%, חזרה עד 12%</span></div>
+    <div><b>ניקוז מלעורי</b><span>רק בציסטה נגועה עם ספסיס: סיכון גבוה לפיסטולה לעור</span></div>
+   </div>
+  </div>
+ </div>
+ <div class="src"><span>מקרה בדוי למטרות הוראה · <b>Sabiston 22</b> · פרק 92 עמ׳ <bdi dir="ltr">1387</bdi></span><span>מקרה 3</span></div>
+</div></section>
+<section class="s"><div class="card">
+ <div class="kick"><b>17</b>מקרה 3 · שבוע אחרי</div>
+ <h2>כאב פתאומי, דופק 130 ולחץ דם 80</h2>
+ <div class="grid">
+  <div class="box r"><b class="t">פסאודואנוריזמה שנקרעה</b>
+   <ul class="b sm">
+    <li>אלסטאז <span class="nw">מה-<bdi dir="ltr">pancreas</bdi></span> פוגע בדופן העורק. השכיח ביותר: <b><bdi dir="ltr">splenic artery</bdi></b>. גם <span class="nw">ה-<bdi dir="ltr">gastroduodenal artery</bdi>,</span> <span class="nw">ה-<bdi dir="ltr">SMA</bdi></span> <span class="nw">וה-<bdi dir="ltr">cystic artery</bdi></span></li>
+    <li>כאב בטן פתאומי, טכיקרדיה ותת-לחץ דם</li>
+    <li><b>טיפול:</b> החייאה וצנתור לתסחיף. כשלא מצליח: קשירת העורק בניתוח</li>
+    <li>תמותה: 28–56%</li>
+   </ul></div>
+  <div class="box a"><b class="t">פקקת <span class="nw">ב-<bdi dir="ltr">splenic vein</bdi></span></b>
+   <ul class="b sm">
+    <li>הדלקת גורמת לפקקת, לעיתים עד מערכת הפורטל</li>
+    <li>בהדמיה: טחול מוגדל ו<b>דליות בקיבה</b></li>
+    <li>רוב המטופלים: טיפול שמרני. נוגדי קרישה לא שיפרו את הפתיחה מחדש של הווריד</li>
+    <li>דימום חוזר מהדליות בקיבה: <b>כריתת טחול</b></li>
+   </ul></div>
+ </div>
+ <div class="box n" style="margin-top:12px"><b class="t">סיבוכים נדירים נוספים</b>מיימת לבלבית ופיסטולה לבלבית-פלאורלית (קרע <span class="nw">ב-<bdi dir="ltr">pancreatic duct</bdi>:</span> עמילאז גבוה בנוזל, מעל 50,000 בנוזל הפלאורלי). טיפול: ניקוז, סטנט <span class="nw">ב-<bdi dir="ltr">pancreatic duct</bdi></span> ותמיכה תזונתית</div>
+ <div class="src"><span>מקרה בדוי למטרות הוראה · <b>Sabiston 22</b> · פרק 92 עמ׳ <bdi dir="ltr">1387–1388</bdi></span><span>מקרה 3</span></div>
+</div></section>
+<section class="s"><div class="card">
+ <div class="kick"><b>18</b>פנקריאטיטיס כרונית · מה זה</div>
+ <h2>דלקת שלא נגמרת</h2>
+ <div class="num"><div><b dir="ltr">70–80%</b><span>מהמקרים: אלכוהול</span></div><div><b dir="ltr">3–7%</b><span>מהשותים הכבדים יפתחו אותה</span></div><div><b dir="ltr">80–90%</b><span>אי-ספיקה אקסוקרינית במחלה ממושכת</span></div><div><b dir="ltr">40–80%</b><span>סוכרת, לרוב שנים אחרי הכאב</span></div></div><div class="grid"><div style="display:grid;gap:10px;align-content:start"><h3>מה קורה בבלוטה</h3><ul class="b sm"><li>דלקת מתמשכת ופיברוזיס <b>בלתי הפיך</b> עם אטרופיה. זה ההבדל מהחריפה</li><li>עישון מחמיר ומקדים אותה</li><li>סיבות נדירות (פחות מ-10%): חסימה כרונית של הצינור, חבלה, <span class="nw"><bdi>pancreas divisum</bdi></span>, היפרפאראתירואידיזם, טריגליצרידים, אוטואימונית ותורשתית</li><li>עד 20% בלי סיבה ברורה</li></ul></div><div style="display:grid;gap:10px;align-content:start"><h3>מה המטופל מרגיש</h3><ul class="b sm"><li><b>כאב</b> הוא התסמין העיקרי. בהתחלה אחרי אוכל ועם הזמן חזק, ארוך ותכוף יותר</li><li>שלשול שומני רק כשלפחות 90% מהבלוטה לא מתפקדת</li><li>צהבת או כולנגיטיס ב-5–10%, מפיברוזיס סביב <span class="nw">ה-<bdi>distal CBD</bdi></span></li><li>הצטלקות בראש הלבלב יכולה לחסום את <span class="nw">ה-<bdi>duodenum</bdi></span></li></ul><div class="box n"><b class="t">פנקריאטיטיס אוטואימונית</b>לבלב "בצורת נקניק". יכולה להופיע עם צהבת ולחקות סרטן בלבלב</div></div></div>
+ <div class="src"><span><b>Sabiston 22</b> · פרק 92 עמ׳ <bdi dir="ltr">1388–1390</bdi></span><span>פנקריאטיטיס כרונית</span></div>
+</div></section>
+<section class="s"><div class="card">
+ <div class="kick"><b>19</b>פנקריאטיטיס כרונית · אבחנה</div>
+ <h2>מה רואים ומה בודקים</h2>
+ <div class="grid"><div style="display:grid;gap:10px;align-content:start"><h3>הדמיה</h3><ul class="b sm"><li><b><span class="nw"><bdi>CT</bdi></span>:</b> צינור מורחב (68%), אטרופיה (54%) והסתיידויות (50%). מראה גם סיבוכים: פסאודוציסטה, פקקת <span class="nw"><bdi>splenic vein</bdi></span> ופסאודואנוריזמה</li><li><b><span class="nw"><bdi>MRCP</bdi></span> עם סקרטין:</b> היצרויות ופגיעה בצינור</li><li><b><span class="nw"><bdi>EUS</bdi></span>:</b> המדויק ביותר במחלה מוקדמת (קריטריוני <span class="nw"><bdi>Rosemont</bdi></span>)</li><li><b><span class="nw"><bdi>ERCP</bdi></span>:</b> כבר לא לאבחנה. משמש לטיפול באבנים, בהיצרות ובפסאודוציסטה</li></ul></div><div style="display:grid;gap:10px;align-content:start"><h3>תפקוד</h3><ul class="b sm"><li><b><span class="nw"><bdi>fecal elastase 1</bdi></span></b> היא הבדיקה המועדפת לאי-ספיקה אקסוקרינית</li><li>מעל 200: תקין. 100–200: אי-ספיקה קלה עד בינונית. מתחת ל-100: קשה</li><li>שומן בצואה מעל 7 גרם ביום, אחרי 3 ימים של 100 גרם שומן ביום: שלשול שומני</li></ul><div class="box r"><b class="t">גוש בראש הלבלב</b>פנקריאטיטיס כרונית ממושכת מעלה את הסיכון לסרטן. גוש ממוקד מחייב ביופסיה ב-<span class="nw"><bdi>EUS</bdi></span> לפני כל טיפול</div></div></div>
+ <div class="src"><span><b>Sabiston 22</b> · פרק 92 עמ׳ <bdi dir="ltr">1390–1391, 1393</bdi></span><span>פנקריאטיטיס כרונית</span></div>
+</div></section>
+<section class="s"><div class="card">
+ <div class="kick"><b>20</b>פנקריאטיטיס כרונית · טיפול</div>
+ <h2>מהכדור ועד הניתוח</h2>
+ <div class="grid"><div style="display:grid;gap:10px;align-content:start"><h3>קודם כול</h3><ul class="b sm"><li>להפסיק לשתות ולעשן. זה לא מחזיר את הבלוטה, אבל מאט את המחלה</li><li><b>כאב:</b> נוגדי דלקת לא סטרואידליים, אחר כך <span class="nw"><bdi>tramadol</bdi></span> ורק אז אופיואידים ארוכי טווח. צוות כאב ותמיכה נגד התמכרות ודיכאון</li><li><b>אנזימים:</b> כ-90,000 יחידות ליפאז ביום (30,000 בארוחה) עם מעכב משאבת פרוטונים, לפחות 6 שבועות</li><li><b><span class="nw"><bdi>ERCP</bdi></span>:</b> הרחבה וסטנט להיצרות בצינור, רק אחרי ששללו סרטן</li></ul></div><div style="display:grid;gap:10px;align-content:start"><h3>מתי מנתחים ואיך</h3><ul class="b sm"><li>כאב שלא נשלט, חסימה של צינור המרה, צינור הלבלב או <span class="nw">ה-<bdi>duodenum</bdi></span>, פסאודוציסטה או פסאודואנוריזמה. גם כשאי אפשר לשלול סרטן</li><li><b>צינור רחב (מעל 7 מ״מ):</b> ניקוז. <span class="nw"><bdi>Puestow</bdi></span> המתוקן (חיבור לאורך הצינור): הקלה ב-80%. ב-30% הכאב חוזר אחרי <bdi dir="ltr">3–5</bdi> שנים</li><li><b>ראש לבלב מוגדל:</b> <span class="nw"><bdi>Frey</bdi></span> (ליבה מהראש עם אותו חיבור)</li><li><b>צינור צר:</b> כריתה. וויפל, <span class="nw"><bdi>Beger</bdi></span> או כריתה מלאה עם השתלה עצמית של איים</li></ul><div class="box n"><b class="t">הראיות שבספר</b>במחקר <span class="nw"><bdi>ESCAPE</bdi></span> (88 מטופלים) ניתוח ניקוז מוקדם הוריד את הכאב יותר מגישה של אנדוסקופיה קודם (ציון 37 מול 49)</div></div></div>
+ <div class="src"><span><b>Sabiston 22</b> · פרק 92 עמ׳ <bdi dir="ltr">1391–1393</bdi></span><span>פנקריאטיטיס כרונית</span></div>
+</div></section>
+<section class="s"><div class="card">
+ <div class="kick"><b>21</b>מה חדש בתחום · 2021–2022<span class="flp-beyond">מעבר לספר · רשות</span></div>
+ <h2>מחקרים שכדאי להכיר</h2>
+ <div class="grid g3">
+  <div class="study"><div class="y"><bdi>NEJM</bdi> 2022 · מחקר אקראי</div><b><span class="nw"><bdi>WATERFALL</bdi>:</span> כמה נוזלים?</b>
+   <p>249 מטופלים, 18 מרכזים. רינגר לקטט אגרסיבי (בולוס 20 מ״ל/ק״ג ואחריו 3 מ״ל/ק״ג/שעה) מול מתון. עומס נוזלים: <b>20.5% לעומת 6.3%</b>, בלי שיפור בחומרה. המחקר נעצר מוקדם</p>
+   <small>de-Madaria E et al. N Engl J Med 2022;387:989-1000</small></div>
+  <div class="study"><div class="y"><bdi>NEJM</bdi> 2021 · מחקר אקראי</div><b><span class="nw"><bdi>POINTER</bdi>:</span> לנקז מיד?</b>
+   <p>104 מטופלים עם נמק נגוע. ניקוז מיידי מול ניקוז אחרי שהנמק מוקף דופן: אותם סיבוכים. התערבויות: <b>4.4 לעומת 2.6</b>. ב-39% מקבוצת הדחייה הספיקה אנטיביוטיקה בלי ניקוז</p>
+   <small>Boxhoorn L et al. N Engl J Med 2021;385:1372-81</small></div>
+  <div class="study"><div class="y"><bdi>Gastroenterology</bdi> 2022 · מעקב ארוך</div><b><span class="nw"><bdi>ExTENSION</bdi>:</span> 7 שנים אחרי</b>
+   <p>אנדוסקופי מול כירורגי בנמק נגוע: אותו שיעור מוות וסיבוכים קשים (53% לעומת 57%). באנדוסקופי פחות פיסטולות לעור (<b>8% לעומת 34%</b>) ופחות התערבויות חוזרות</p>
+   <small>Onnekink AM et al. Gastroenterology 2022;163:712-22</small></div>
+ </div>
+ <div class="src"><span>מחקרים מהשנים האחרונות, מעבר לספר · מקורות בתחתית כל כרטיס</span><span>מה חדש</span></div>
+</div></section>
+<section class="s"><div class="card">
+ <div class="kick"><b>22</b>לסיכום</div>
+ <h2>חמישה דברים לקחת למחלקה</h2>
+ <ol class="obj"><li>שניים משלושה (כאב, אנזימים פי 3, הדמיה) הם האבחנה. אולטרסאונד לכל אחד. <span class="nw"><bdi>CT</bdi></span> רק כשיש סיבה</li><li>החומרה נקבעת לפי אי-ספיקת איברים ומשכה. <span class="nw"><bdi>SIRS</bdi></span> מתמשך הוא סימן אזהרה</li><li>נוזלים במינון מותאם ולא אגרסיבי. אוכל מוקדם. בלי אנטיביוטיקה מונעת</li><li>ביליארית קלה: כריתת כיס מרה באותו אשפוז. <span class="nw"><bdi>ERCP</bdi></span> רק בכולנגיטיס או בחסימה מוכחת</li><li>נמק נגוע: אנטיביוטיקה, מחכים לדופן וצעד אחר צעד. בכרונית: להפסיק לשתות ולעשן ולשלול סרטן לפני כל ניתוח</li></ol>
+ <div class="src"><span><b>Sabiston 22</b> · פרק 92 עמ׳ <bdi dir="ltr">1381–1387, 1391–1393</bdi></span><span>סטודנטים · קפלן</span></div>
+</div></section>
+
+<section class="s flp-end"><div class="card cs-div">
+ <div class="kick"><b>✓</b>סוף חומר הרקע</div>
+ <h2>סיימתם. נתראה בשיעור</h2>
+ <p class="lead">בשיעור לא תהיה הרצאה. יהיו שלושה מטופלים חדשים, הצבעות מהטלפון ותחנה של חומרה ואוספים</p>
+ <div class="num"><div><b>1</b><span>בלי אבנים ובלי אלכוהול: הדם במבחנה חלבי</span></div><div><b>2</b><span>שישה שבועות אחרי: קוצר נשימה ותפליט גדול משמאל</span></div><div><b>3</b><span>שלוש שנים של כאב אחרי אוכל וצואה שומנית</span></div></div>
+ <div class="flp-done"><b>✓ קראתי</b>חזרו לאפליקציה ולחצו "קראתי". להביא טלפון טעון עם האפליקציה. מה שלא היה ברור כותבים ב"לא הבנתי" בשיעור</div>
+ <div class="src"><span>המקרים בדויים ונכתבו לפי <b>Sabiston 22</b>, בלי פרטי מטופלים</span><span>בשיעור</span></div>
+</div></section>
+</main>
+<div class="nav"><button id="next" aria-label="הבא">‹</button><span class="count" id="count"></span><div class="dots" id="dots"></div><button id="prev" aria-label="הקודם">›</button></div>
+<script>
+document.querySelectorAll('.hotw').forEach(function(w){w.querySelectorAll('.hz').forEach(function(z){z.addEventListener('click',function(){w.querySelectorAll('.hz').forEach(function(x){x.classList.toggle('on',x===z)});w.querySelectorAll('.hzi').forEach(function(i){i.hidden=i.dataset.hzi!==z.dataset.hz;i.style.setProperty('--c',z.style.getPropertyValue('--c'))});var h=w.querySelector('.hint');if(h)h.hidden=true;});});});
+</script>
+<script>
+(function () {
+  var deck = document.getElementById('deck'), S = [].slice.call(deck.children), dots = document.getElementById('dots'), n = S.length;
+  S.forEach(function (_, k) { var i = document.createElement('i'); i.onclick = function () { go(k); }; dots.appendChild(i); });
+  function idx() { return Math.round(Math.abs(deck.scrollLeft) / deck.clientWidth); }
+  function go(k) { k = Math.max(0, Math.min(n - 1, k)); __kgo(S[k], 1); }
+  function sync() { var k = idx(); [].forEach.call(dots.children, function (d, j) { d.className = j === k ? 'on' : ''; }); document.getElementById('count').textContent = (k + 1) + '/' + n; document.getElementById('prev').disabled = k === 0; document.getElementById('next').disabled = k === n - 1; }
+  deck.addEventListener('scroll', function () { clearTimeout(sync.t); sync.t = setTimeout(sync, 60); }, { passive: true });
+  document.getElementById('next').onclick = function () { go(idx() + 1); };
+  document.getElementById('prev').onclick = function () { go(idx() - 1); };
+  addEventListener('keydown', function (e) { if (e.key === 'ArrowLeft' || e.key === ' ') go(idx() + 1); if (e.key === 'ArrowRight') go(idx() - 1); });
+  sync();
+})();
+</script>
+<!--BRANDJS--><script>
+(function () {
+  var deck = document.getElementById('deck'), cur = 0, want = null, rt;
+  var b = document.body, m = location.search.match(/[?&]bg=([1-4])/); if (m) b.classList.add('bg-' + m[1]);
+  /* plates: a wide invisible hit area under every zone, a pulsing ring on every number */
+  var coarse = matchMedia('(pointer:coarse)').matches, NS = 'http://www.w3.org/2000/svg';
+  [].forEach.call(document.querySelectorAll('.hoti svg'), function (svg) {
+    var zs = [].slice.call(svg.querySelectorAll('.hz')); if (!zs.length) return;
+    /* thin structures (lines) are drawn above the areas, so a vessel that crosses an organ can still be tapped */
+    var ar = zs.filter(function (z) { return !z.classList.contains('ln'); }), lnz = zs.filter(function (z) { return z.classList.contains('ln'); });
+    if (ar.length && lnz.length) { var after = ar[ar.length - 1]; lnz.forEach(function (z) { if (z.compareDocumentPosition(after) & 4) { after.parentNode.insertBefore(z, after.nextSibling); after = z; } }); zs = [].slice.call(svg.querySelectorAll('.hz')); }
+    var g = document.createElementNS(NS, 'g'); g.setAttribute('class', 'hzhits'); g.setAttribute('aria-hidden', 'true'); svg.insertBefore(g, zs[0]);
+    zs.forEach(function (z) {
+      var h = z.cloneNode(false); h.removeAttribute('data-hz'); h.removeAttribute('style'); h.setAttribute('class', 'hzhit' + (z.classList.contains('ln') ? ' ln' : '')); h._z = z; g.appendChild(h);
+      h.addEventListener('click', function () { z.dispatchEvent(new MouseEvent('click', { bubbles: true })); });
+      h.addEventListener('mouseenter', function () { z.classList.add('hv'); }); h.addEventListener('mouseleave', function () { z.classList.remove('hv'); });
+    });
+    /* every number is a tap target too: matched to its zone by the number in the panel title ("3 · …"), or by its colour when that is unique */
+    var w = svg.closest('.hotw');
+    [].forEach.call(svg.querySelectorAll('.hzb'), function (g) {
+      var n = (g.textContent || '').trim(), z = null;
+      if (n && w) [].some.call(w.querySelectorAll('.hzi'), function (i) { var t = (i.querySelector('b') || i).textContent.trim(); if (t.indexOf(n + ' ·') === 0 || t.indexOf(n + ' ') === 0 && /^\S+ ·/.test(t)) { z = svg.querySelector('.hz[data-hz="' + i.dataset.hzi + '"]'); return true; } });
+      if (!z) { var c = (g.getAttribute('style') || '').replace(/\s/g, ''), m = zs.filter(function (x) { return (x.getAttribute('style') || '').replace(/\s/g, '').indexOf(c) === 0 && c; }); if (m.length === 1) z = m[0]; }
+      if (!z) return;
+      g.classList.add('tap'); var c0 = g.querySelector('circle');
+      if (c0) { var big = c0.cloneNode(false); big.setAttribute('class', 'hzbhit'); big.setAttribute('r', (parseFloat(c0.getAttribute('r')) || 10) * 1.7); g.insertBefore(big, g.firstChild); }
+      g.addEventListener('click', function () { z.dispatchEvent(new MouseEvent('click', { bubbles: true })); });
+      g.addEventListener('mouseenter', function () { z.classList.add('hv'); }); g.addEventListener('mouseleave', function () { z.classList.remove('hv'); });
+    });
+    [].forEach.call(svg.querySelectorAll('.hzb circle:not(.hzbhit)'), function (c) { var r = c.cloneNode(false); r.setAttribute('class', 'hzbr'); r.removeAttribute('style'); c.parentNode.insertBefore(r, c); });
+  });
+  function snap() { hitSize(); if (!deck) return; if (want !== null) { cur = want; want = null; } var s = deck.children[cur]; if (s && Math.abs(Math.abs(deck.scrollLeft) - cur * deck.clientWidth) > 4) __kgo(s, 0); }
+  function hitSize() {
+    [].forEach.call(document.querySelectorAll('.hoti svg'), function (svg) {
+      var vb = svg.viewBox && svg.viewBox.baseVal, w = svg.getBoundingClientRect().width; if (!vb || !vb.width || !w) return; var sc = w / vb.width;
+      [].forEach.call(svg.querySelectorAll('.hzhit'), function (h) {
+        if (h.classList.contains('ln')) { var lw = parseFloat(getComputedStyle(h._z).strokeWidth) || 9; h.style.strokeWidth = Math.max(coarse ? 38 : 26, lw * sc * 2.2) + 'px'; }
+        else h.style.strokeWidth = (coarse ? 26 : 16) + 'px';
+      });
+    });
+  }
+  hitSize(); addEventListener('load', hitSize);
+  /* full screen: by itself on the first tap or key (browsers ask for a gesture), and a button to go in and out */
+  var de = document.documentElement, req = de.requestFullscreen || de.webkitRequestFullscreen, out = document.exitFullscreen || document.webkitExitFullscreen;
+  var can = !!req && !!(document.fullscreenEnabled || document.webkitFullscreenEnabled);
+  function isFs() { return !!(document.fullscreenElement || document.webkitFullscreenElement); }
+  function enter() { try { var r = req.call(de, { navigationUI: 'hide' }); if (r && r.catch) r.catch(function () {}); } catch (e) {} }
+  if (can) {
+    var fb = document.createElement('button'); fb.className = 'fsb'; fb.type = 'button'; b.appendChild(fb);
+    function lbl() { var f = isFs(); fb.textContent = f ? '⤡' : '⤢'; fb.setAttribute('aria-label', f ? 'יציאה ממסך מלא' : 'מסך מלא'); fb.title = fb.getAttribute('aria-label'); }
+    lbl(); fb.addEventListener('click', function (e) { e.stopPropagation(); if (isFs()) { auto = false; out.call(document); } else enter(); });
+    var auto = true; try { auto = !sessionStorage.getItem('fs_off'); } catch (e) {}
+    var first = function (e) {
+      if (!auto || isFs() || (e.target.closest && e.target.closest('.fsb'))) return; auto = false;
+      /* the tap that opens full screen may also be a step in the deck: remember where it was going, the resize would cancel the scroll */
+      var t = e.target.closest && e.target.closest('#next,#prev,.dots i'), k = null;
+      if (t) k = t.id === 'next' ? cur + 1 : t.id === 'prev' ? cur - 1 : [].indexOf.call(t.parentNode.children, t);
+      else if (e.type === 'keydown') k = e.key === 'ArrowLeft' || e.key === ' ' ? cur + 1 : e.key === 'ArrowRight' ? cur - 1 : null;
+      if (k !== null && deck) want = Math.max(0, Math.min(deck.children.length - 1, k));
+      enter();
+    };
+    ['pointerup', 'touchend', 'keydown'].forEach(function (t) { document.addEventListener(t, first, true); });
+    ['fullscreenchange', 'webkitfullscreenchange'].forEach(function (t) { document.addEventListener(t, function () { lbl(); clearTimeout(rt); rt = setTimeout(snap, 250); if (!isFs()) { auto = false; try { sessionStorage.setItem('fs_off', '1'); } catch (e) {} } }); });
+  }
+  /* after a resize (full screen, rotation) stay on the same slide */
+  if (deck) {
+    deck.addEventListener('scroll', function () { clearTimeout(deck._t); deck._t = setTimeout(function () { cur = Math.round(Math.abs(deck.scrollLeft) / deck.clientWidth); }, 120); }, { passive: true });
+    addEventListener('resize', function () { clearTimeout(rt); rt = setTimeout(snap, 160); });
+  }
+})();
+</script><!--/BRANDJS-->
+<script>(function () {
+  var P = null;
+  function S() { return document.querySelectorAll('section.s'); }
+  function box() { var s = S(); return document.getElementById('deck') || (s[0] && s[0].parentElement); }
+  function idx() { var d = box(); return d && d.clientWidth ? Math.round(Math.abs(d.scrollLeft) / d.clientWidth) : 0; }
+  function rep() { if (!P) return; try { P.postMessage({ ksh: 'hallpos', i: idx(), n: S().length }, '*'); } catch (e) {} }
+  addEventListener('message', function (e) { var d = e.data || {}; if (d.ksh !== 'hall') return; P = e.source;
+    if (d.op === 'go') document.dispatchEvent(new KeyboardEvent('keydown', { key: d.d > 0 ? 'ArrowLeft' : 'ArrowRight', bubbles: true }));
+    if (d.op === 'to') { var s = S()[Math.max(0, Math.min(S().length - 1, +d.n || 0))]; if (s) __kgo(s, 1); }
+    setTimeout(rep, 700); });
+  var t = 0; addEventListener('scroll', function () { clearTimeout(t); t = setTimeout(rep, 350); }, true);
+  if (window.parent !== window) setTimeout(function () { P = window.parent; rep(); }, 1200);
+})();
+
+(function () {
+  if (window.__kshfit) return; window.__kshfit = 1; var t = 0;
+  function cards() { return Array.prototype.slice.call(document.querySelectorAll('.s .card')).filter(function (c) { return !c.parentElement.closest('.card'); }); }
+  function fit() {
+    var W = innerWidth, H = innerHeight, L = cards(); L.forEach(function (c) { c.style.zoom = ''; }); if (W < 1100 || H < 600) return;
+    L.forEach(function (c) { var s = c.closest('.s'), cs = s ? getComputedStyle(s) : null, w = c.offsetWidth, h = c.scrollHeight; if (!w || !h) return;
+      var ph = H - (cs ? parseFloat(cs.paddingTop) + parseFloat(cs.paddingBottom) : 150) - 24, pw = W - 140, z = Math.min(pw / w, ph / h, 1.9);
+      if (z > 1.04 || z < 0.98) c.style.zoom = Math.max(z, 0.7).toFixed(3); });
+  }
+  addEventListener('resize', function () { clearTimeout(t); t = setTimeout(fit, 150); });
+  if (document.readyState === 'complete') setTimeout(fit, 60); else addEventListener('load', function () { setTimeout(fit, 60); });
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(function () { setTimeout(fit, 60); });
+  setTimeout(fit, 1500);
+  document.addEventListener('load', function (e) { if (e.target && e.target.tagName === 'IMG') { clearTimeout(t); t = setTimeout(fit, 150); } }, true);
+})();
+</script>
+<script>
+(function () { var d = document.getElementById('deck'), moved = false; if (!d) return;
+  ['pointerdown', 'keydown', 'touchstart', 'wheel'].forEach(function (t) { addEventListener(t, function () { moved = true; }, { capture: true, passive: true }); });
+  addEventListener('message', function (e) { if (e.data && e.data.ksh === 'hall') moved = true; });
+  function z() { if (!moved && d.scrollLeft !== 0) d.scrollTo({ left: 0, behavior: 'auto' }); }
+  z(); addEventListener('load', function () { setTimeout(z, 0); setTimeout(z, 400); });
+})();
+</script>
+</body>
+</html>

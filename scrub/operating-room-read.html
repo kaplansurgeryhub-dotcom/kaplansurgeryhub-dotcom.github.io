@@ -1,0 +1,720 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="theme-color" content="#0C2A35">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>חומר רקע · הכרת חדר הניתוח · סטודנטים</title>
+<meta name="robots" content="noindex">
+<link rel="icon" href="../emblem.jpg">
+<link href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;500;700;800;900&family=Frank+Ruhl+Libre:wght@700;900&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+<style>
+:root{--navy:#0C2A35;--navy2:#123845;--g:#00967D;--g2:#3DC08C;--g3:#0A6B5A;--lime:#B5D96B;--red:#A3402E;--amber:#C9893F;--blue:#2F6FA8;--bg:#EDF2F0;--soft:#F3F7F5;--ink:#16262C;--muted:#5C6F73;--line:#DCE6E2}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;background:var(--navy);color:var(--ink);font-family:Heebo,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+.deck{position:fixed;inset:0;display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;overscroll-behavior-x:contain}
+.deck::-webkit-scrollbar{display:none}
+.s{flex:0 0 100%;height:100%;scroll-snap-align:start;display:flex;align-items:center;justify-content:center;padding:18px 16px 84px;overflow-y:auto;position:relative}
+.s::after{content:'';position:absolute;inset:0;background:url(../ops/art/organs.webp) no-repeat 6% 40%/auto 115%;opacity:.05;filter:invert(1);pointer-events:none}
+.card{width:min(980px,100%);background:#fff;border-radius:22px;box-shadow:0 18px 50px rgba(0,0,0,.35);padding:30px 32px 22px;position:relative;overflow:hidden;z-index:1}
+.card::before{content:'';position:absolute;inset:0 0 auto 0;height:6px;background:linear-gradient(90deg,var(--g3),var(--g),var(--g2),var(--lime))}
+.kick{display:inline-flex;align-items:center;gap:8px;font-size:13px;font-weight:800;color:var(--g);letter-spacing:.3px;margin-bottom:6px}
+.kick b{background:var(--navy);color:#fff;border-radius:999px;min-width:26px;height:26px;display:grid;place-items:center;font-size:13px;padding:0 8px}
+h1,h2{font-family:'Frank Ruhl Libre',serif;color:var(--navy);margin:0 0 10px;line-height:1.15}
+h1{font-size:clamp(34px,6.4vw,60px)}h2{font-size:clamp(25px,4.4vw,36px)}
+h3{margin:0 0 6px;font-size:17px;color:var(--navy)}
+.lead{font-size:clamp(15.5px,2.3vw,18.5px);color:var(--muted);margin:0 0 16px;line-height:1.5}
+ul.b{margin:0;padding:0;list-style:none;display:grid;gap:8px}ul.b li{position:relative;padding-inline-start:20px;font-size:16.5px;line-height:1.45}ul.b li::before{content:'';position:absolute;inset-inline-start:2px;top:.62em;width:8px;height:8px;border-radius:2px;background:var(--g);transform:rotate(45deg)}
+ul.b li b{color:var(--navy)}ul.b.sm li{font-size:15px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}.grid.g3{grid-template-columns:repeat(3,1fr)}.grid.f{grid-template-columns:1.05fr .95fr;align-items:center}
+.box{background:var(--soft);border-radius:14px;padding:13px 15px;border-inline-start:4px solid var(--g);font-size:15.5px;line-height:1.45}
+.box.r{border-color:var(--red);background:#FBEDEA}.box.a{border-color:var(--amber);background:#FFF6EA}.box.n{border-color:var(--navy)}.box.b{border-color:var(--blue);background:#EEF4FB}
+.box b.t{display:block;color:var(--navy);font-size:16px;margin-bottom:4px}
+.num{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:4px 0 14px}.num div{background:var(--soft);border-radius:14px;padding:12px 10px;text-align:center}
+.num b{display:block;font-family:'Frank Ruhl Libre',serif;font-size:clamp(26px,4vw,38px);color:var(--g3);line-height:1.05}.num span{font-size:13px;color:var(--muted);line-height:1.3;display:block;margin-top:4px}
+figure{margin:0;background:#FBFCFB;border:1px solid var(--line);border-radius:16px;padding:10px;text-align:center}figure img{max-width:100%;max-height:46vh;display:block;margin:0 auto;mix-blend-mode:multiply}
+figcaption{font-size:12px;color:var(--muted);margin-top:6px;line-height:1.35}
+.ill svg{width:100%;height:auto;max-height:50vh}
+.src{margin-top:16px;padding-top:10px;border-top:1px solid var(--line);font-size:12px;color:var(--muted);display:flex;gap:10px;justify-content:space-between;flex-wrap:wrap}
+.src b{color:var(--g3)}
+.tag{display:inline-block;font-size:12px;font-weight:800;border-radius:999px;padding:2px 10px;background:#E3F4EC;color:var(--g3);margin-inline-end:4px}
+.tag.r{background:#F8E3DE;color:var(--red)}.tag.a{background:#FFF3DF;color:#8A5A14}.tag.b{background:#E8F0FA;color:var(--blue)}
+.flow{display:grid;gap:8px}.flow div{display:grid;grid-template-columns:150px 1fr;gap:10px;align-items:center;background:var(--soft);border-radius:12px;padding:9px 12px;font-size:15.5px}.flow div b{color:var(--navy)}
+.study{border:1px solid var(--line);border-radius:14px;padding:12px 14px;background:#fff}.study .y{font-size:12px;font-weight:800;color:var(--g);letter-spacing:.3px}.study b{display:block;font-size:16px;color:var(--navy);margin:2px 0}.study p{margin:4px 0 0;font-size:14.5px;line-height:1.45}.study small{display:block;margin-top:6px;font-size:11.5px;color:var(--muted)}
+.cover{background:radial-gradient(120% 90% at 85% 0%,#164B54 0%,var(--navy) 58%)}
+.cover::after{opacity:.16;background-position:2% 50%}
+.cover .card{background:transparent;box-shadow:none;color:#fff}.cover .card::before{display:none}.cover h1{color:#fff}.cover .lead{color:#C9D6DA}.cover .kick{color:var(--g2)}
+.pill{display:inline-flex;gap:6px;align-items:center;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.18);border-radius:999px;padding:6px 12px;font-weight:700;font-size:14px;color:#fff;margin:4px}
+.logo{display:flex;align-items:center;gap:10px;margin-bottom:26px}.logo img{width:48px;height:48px;border-radius:50%;background:#fff}.logo b{color:#fff;font-weight:900}.logo small{display:block;color:#A9C9C0;font-size:12px}
+.obj{counter-reset:o;list-style:none;margin:0;padding:0;display:grid;gap:10px}.obj li{counter-increment:o;display:flex;gap:12px;align-items:flex-start;font-size:16.5px;line-height:1.45}.obj li::before{content:counter(o);flex:0 0 30px;height:30px;border-radius:50%;background:var(--g);color:#fff;font-weight:800;display:grid;place-items:center}
+.nav{position:fixed;inset:auto 0 0 0;display:flex;align-items:center;justify-content:center;gap:14px;padding:12px 16px calc(14px + env(safe-area-inset-bottom));background:linear-gradient(transparent,rgba(6,20,26,.85) 40%);z-index:5}
+.nav button{width:46px;height:46px;border-radius:50%;border:1px solid rgba(255,255,255,.25);background:rgba(255,255,255,.1);color:#fff;font-size:22px;cursor:pointer}.nav button:disabled{opacity:.3}
+.dots{display:flex;gap:5px;flex-wrap:wrap;max-width:60vw;justify-content:center}.dots i{width:7px;height:7px;border-radius:50%;background:rgba(255,255,255,.3);cursor:pointer}.dots i.on{background:var(--g2);width:20px;border-radius:5px}
+.count{color:#C9D6D9;font-size:13px;font-weight:700;min-width:44px;text-align:center}
+bdi{unicode-bidi:isolate}
+.cmp{width:100%;border-collapse:separate;border-spacing:0;font-size:14px;border:1px solid var(--line);border-radius:14px;overflow:hidden}.cmp th{background:var(--navy);color:#fff;padding:9px 10px;font-size:16px;text-align:start}.cmp th small{display:block;font-weight:500;color:#A9D9C8;font-size:12px}.cmp td{padding:8px 10px;border-top:1px solid var(--line);vertical-align:top;line-height:1.4}.cmp td:first-child{background:var(--soft);font-weight:800;color:var(--navy);white-space:nowrap}.cmp tr:nth-child(odd) td:not(:first-child){background:#FBFCFB}
+figure.vid video{width:100%;max-height:34vh;border-radius:10px;background:#000;display:block}
+@media (max-width:760px){.cmp{font-size:12.5px}.cmp td,.cmp th{padding:6px}}
+
+.hotw{display:grid;grid-template-columns:1.1fr .9fr;gap:14px;align-items:start}.hoti{position:relative;border:1px solid var(--line);border-radius:16px;overflow:hidden;background:#FBFCFB}.hoti img{display:block;width:100%;mix-blend-mode:multiply}.hoti svg{position:absolute;inset:0;width:100%;height:100%}
+.hz{fill:var(--c);fill-opacity:.38;stroke:var(--c);stroke-width:2;cursor:pointer;transition:fill-opacity .2s}.hz:hover,.hz.on{fill-opacity:.62}.hzl{font:900 22px Heebo,sans-serif;fill:#fff;paint-order:stroke;stroke:rgba(0,0,0,.45);stroke-width:3px;pointer-events:none;text-anchor:middle}
+.hotp .hint{background:var(--soft);border-radius:12px;padding:10px 12px;font-weight:700;color:var(--g3);margin:0}.hzi{background:#fff;border:1px solid var(--line);border-inline-start:5px solid var(--c,var(--g));border-radius:14px;padding:12px 14px;margin-top:8px;font-size:15.5px;line-height:1.45}.hzi>b{display:block;font-size:17px;color:var(--navy);margin-bottom:4px}.hzi p{margin:0}
+figure.sm img{max-height:24vh}figure img.tall{max-height:40vh}.obj.sm li{font-size:15px}.obj.sm li::before{flex-basis:26px;height:26px;font-size:13px}.flow.sm div{grid-template-columns:130px 1fr;padding:7px 10px;font-size:14.5px}
+@media (max-width:760px){.hotw{grid-template-columns:1fr}}
+
+@media (max-width:760px){.grid,.grid.f,.grid.g3{grid-template-columns:1fr}.num{grid-template-columns:1fr 1fr}.card{padding:24px 18px 18px;border-radius:18px}.s{padding-top:12px}.flow div{grid-template-columns:1fr}figure img{max-height:34vh}}
+@media print{.nav{display:none}.deck{position:static;display:block;overflow:visible}.s{height:auto;page-break-after:always;padding:0;background:#fff}.s::after{display:none}.card{box-shadow:none}html,body{background:#fff}.cover{background:var(--navy)}}
+figure.pen{padding:8px 8px 6px;background:linear-gradient(#FBFCFB,#F1F5F3)}figure.pen svg{width:100%;height:auto;max-height:24vh;display:block}
+
+/* rolling cases (the last slides of the full deck): a case opens stage by stage, each answer opens on a tap */
+.cs-h{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-bottom:8px}.cs-h .tag{font-size:12.5px}
+.cs-p{background:var(--soft);border-radius:14px;padding:12px 15px;font-size:16.5px;line-height:1.5;border-inline-start:4px solid var(--navy)}
+.cs-st{display:grid;gap:8px;margin-top:10px}
+details.cs{border:1px solid var(--line);border-radius:14px;background:#fff;overflow:hidden}
+details.cs>summary{display:flex;gap:10px;align-items:center;padding:11px 14px;font-weight:800;font-size:16px;color:var(--navy)}
+details.cs>summary i{font-style:normal;flex:0 0 28px;height:28px;border-radius:50%;background:var(--g);color:#fff;display:grid;place-items:center;font-size:14px}
+details.cs[open]>summary{background:#F2F8F5;border-bottom:1px solid var(--line)}
+details.cs .ans{padding:11px 15px 13px;font-size:15.5px;line-height:1.5}
+details.cs .ans p{margin:0 0 6px}details.cs .ans ul{margin:4px 0 0;padding-inline-start:18px}details.cs .ans li{margin:3px 0}
+details.cs .cs-pv{margin-inline-start:auto;font-size:12px;font-weight:800;color:var(--g3);background:#E3F4EC;border-radius:999px;padding:2px 9px}
+details.cs .nx{margin-top:8px;background:#FFF6EA;border-radius:10px;padding:8px 11px;font-weight:700;color:#7A4E10}
+.cs-div{text-align:center}.cs-div h2{font-size:clamp(30px,5vw,46px)}.cs-div .lead{max-width:640px;margin-inline:auto}
+.cs-div .num{max-width:720px;margin-inline:auto;grid-template-columns:repeat(3,1fr)}
+/* the prep deck */
+.pv{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}.pv div{background:var(--soft);border-radius:14px;padding:13px 14px}.pv b{display:block;color:var(--navy);font-size:16px;margin-bottom:4px}.pv span{font-size:14.5px;line-height:1.45;color:var(--ink)}
+.rd{display:grid;gap:8px}.rd div{display:grid;grid-template-columns:auto 1fr auto;gap:12px;align-items:center;background:#fff;border:1px solid var(--line);border-radius:14px;padding:11px 14px}
+.rd div>b{font-family:'Frank Ruhl Libre',serif;font-size:22px;color:var(--g3);min-width:46px;text-align:center}.rd div>span{font-size:15.5px;line-height:1.4}.rd div>em{font-style:normal;font-size:12.5px;font-weight:800;border-radius:999px;padding:3px 10px;background:#E3F4EC;color:var(--g3);white-space:nowrap}
+.rd div>em.o{background:#F1F3F2;color:var(--muted)}
+@media (max-width:760px){.pv,.cs-div .num{grid-template-columns:1fr}.rd div{grid-template-columns:auto 1fr}.rd div>em{grid-column:2}}
+
+
+/* the flipped classroom: the reading deck */
+.flp-how{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:12px}.flp-how div{background:var(--soft);border-radius:14px;padding:13px 14px}
+.flp-how div>i{font-style:normal;font-size:26px;display:block}.flp-how div>b{display:block;color:var(--navy);font-size:16px;margin:4px 0}.flp-how div>span{font-size:14.5px;line-height:1.45}
+.flp-time{display:inline-flex;gap:8px;align-items:center;background:#E3F4EC;color:var(--g3);font-weight:800;border-radius:999px;padding:5px 13px;font-size:14px;margin-top:8px}
+.flp-beyond{display:inline-block;background:#FFF1DC;color:#7A4E10;border-radius:999px;padding:2px 10px;font-size:12.5px;font-weight:800;margin-inline-start:8px}
+.flp-read .src>span:first-child::before{content:'📖 ';}
+.flp-end .num{grid-template-columns:repeat(3,1fr)}.flp-end .num b{font-size:30px}
+.flp-done{margin-top:14px;background:linear-gradient(135deg,#0A6B5A,#00967D);color:#fff;border-radius:16px;padding:16px 18px;font-size:17px;font-weight:700;line-height:1.45}
+.flp-done b{font-size:22px;display:block;margin-bottom:4px}
+/* the class deck */
+.flc-flow{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}.flc-flow span{background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.25);border-radius:999px;padding:6px 12px;font-size:14px;font-weight:700}
+.flc-flow span b{font-family:'Frank Ruhl Libre',serif;margin-inline-end:5px}
+.cover .flc-flow span{background:var(--soft);border-color:var(--line);color:var(--navy)}
+.mode{display:inline-flex;gap:6px;align-items:center;border-radius:999px;padding:3px 11px;font-size:12.5px;font-weight:800;margin-inline-start:8px;vertical-align:middle;background:#EAF1FB;color:#1F4F80}
+.mode.p{background:#E3F4EC;color:var(--g3)}.mode.h{background:#FFF1DC;color:#7A4E10}.mode.t{background:#F6E7F4;color:#7A2C6E}
+.tiles3{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:10px}.tiles3 div{border-radius:16px;padding:14px 15px;border-top:5px solid var(--c);background:var(--cb)}
+.tiles3 div>b{display:block;font-size:22px;color:var(--c);margin-bottom:4px}.tiles3 div>span{font-size:15px;line-height:1.45}
+.c-g{--c:#0A6B5A;--cb:#EAF6F1}.c-b{--c:#2F6FA8;--cb:#EAF1FB}.c-r{--c:#A3402E;--cb:#FBEDEA}.c-a{--c:#A86A1E;--cb:#FFF4E5}.c-k{--c:#5A1A12;--cb:#F6E3DF}
+.flc-map{display:grid;grid-template-columns:1.1fr 1fr;gap:16px;align-items:center}.flc-map figure{margin:0}.flc-map img{width:100%;border-radius:14px}
+.flc-map .tiles3{grid-template-columns:1fr}
+.bignum{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:8px}.bignum div{background:var(--soft);border-radius:18px;padding:18px 14px;text-align:center}
+.bignum div>b{display:block;font-family:'Frank Ruhl Libre',serif;font-size:clamp(34px,5vw,52px);color:var(--g3);line-height:1.05;margin-bottom:8px}.bignum div>span{font-size:14.5px;line-height:1.4}
+.lanes{display:grid;gap:9px;margin-top:10px}.lanes div{display:grid;grid-template-columns:1fr auto 1.2fr;gap:12px;align-items:center;border-radius:14px;padding:12px 15px;background:var(--cb);border-inline-start:6px solid var(--c)}
+.lanes div>b{color:var(--c);font-size:16.5px}.lanes i{font-style:normal;color:var(--c);display:grid;place-items:center}.lanes div>span{font-size:15.5px;font-weight:600}
+.lanes svg{width:22px;height:22px}
+.qz{display:grid;gap:10px;margin-top:8px}.qz>div{border:1px solid var(--line);border-radius:14px;padding:11px 14px;background:#fff}
+.qz .qq{font-weight:800;color:var(--navy);font-size:16.5px;margin-bottom:8px;display:flex;gap:8px;align-items:flex-start}.qz .qq i{font-style:normal;flex:0 0 26px;height:26px;border-radius:50%;background:var(--g);color:#fff;display:grid;place-items:center;font-size:13px}
+.po{display:grid;grid-template-columns:repeat(4,1fr);gap:7px}.po span{border:1px solid var(--line);border-radius:10px;padding:8px 10px;font-size:14.5px;background:var(--soft);transition:background .3s,color .3s}
+.po span u{text-decoration:none;font-weight:800;color:var(--g3);margin-inline-end:6px}
+.po.on span.ok{background:#0A6B5A;color:#fff;border-color:#0A6B5A}.po.on span.ok u{color:#fff}.po.on span:not(.ok){opacity:.55}
+.why{display:none;margin-top:7px;font-size:14px;color:var(--muted)}.po.on+.why{display:block}
+.rvb{border:0;border-radius:999px;background:var(--navy);color:#fff;font:inherit;font-weight:800;font-size:13.5px;padding:7px 14px;cursor:pointer;margin-top:8px}
+.tmr{border:0;border-radius:999px;background:#FFF1DC;color:#7A4E10;font:inherit;font-weight:800;font-size:15px;padding:6px 14px;cursor:pointer;font-variant-numeric:tabular-nums}
+.tmr.run{background:#7A4E10;color:#fff}.tmr.end{background:#A3402E;color:#fff}
+.hrow{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin:-2px 0 10px}
+.imgq{display:grid;grid-template-columns:1.2fr 1fr;gap:16px;align-items:start}.imgq figure{margin:0}.imgq img{width:100%;border-radius:14px}
+.imgq ol{margin:0;padding-inline-start:20px;font-size:16px;line-height:1.6}
+details.rv{margin-top:10px;border:1px solid var(--line);border-radius:14px;overflow:hidden;background:#fff}
+details.rv>summary{padding:10px 14px;font-weight:800;color:var(--navy);cursor:pointer}details.rv[open]>summary{background:#F2F8F5;border-bottom:1px solid var(--line)}
+details.rv>div{padding:10px 15px;font-size:15.5px;line-height:1.5}details.rv ul{margin:0;padding-inline-start:18px}
+.scene{background:var(--soft);border-radius:16px;padding:16px 18px;font-size:19px;line-height:1.5;border-inline-start:5px solid var(--amber)}
+.tps{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;margin-top:12px}.tps div{border-radius:14px;padding:11px 13px;background:#fff;border:1px solid var(--line);font-size:15px}.tps div>b{display:block;font-family:'Frank Ruhl Libre',serif;font-size:26px;color:var(--amber)}
+.stn{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}.stn div{display:grid;grid-template-columns:44px 1fr;gap:10px;background:var(--soft);border-radius:14px;padding:12px 13px;align-items:start}
+.stn i{font-style:normal;font-size:28px;line-height:1}.stn div>div>b{display:block;color:var(--navy);margin-bottom:3px}.stn div>div>span{font-size:14.5px;line-height:1.45}
+.crd{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;margin-top:10px}.crd div{border:2px dashed #C9D8D2;border-radius:14px;padding:12px;font-size:15px;font-weight:600;background:#fff;display:flex;gap:9px;align-items:flex-start}
+.crd div u{text-decoration:none;flex:0 0 28px;height:28px;border-radius:8px;background:var(--navy);color:#fff;display:grid;place-items:center;font-weight:800}
+.crd.on div{border-style:solid;border-color:var(--g)}.crd div em{display:none;font-style:normal;margin-inline-start:auto;font-weight:800;color:var(--g3);font-family:'Frank Ruhl Libre',serif;font-size:22px}.crd.on div em{display:block}
+.cloudq{font-size:clamp(24px,3.4vw,34px);font-weight:800;color:var(--navy);line-height:1.3;margin:8px 0 14px}
+.words{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;padding:18px;background:var(--soft);border-radius:18px}.words span{font-weight:800;color:var(--g3)}
+.words span:nth-child(1){font-size:34px}.words span:nth-child(2){font-size:26px;color:var(--blue)}.words span:nth-child(3){font-size:30px;color:var(--red)}.words span:nth-child(4){font-size:22px}.words span:nth-child(5){font-size:28px;color:var(--amber)}
+.ext{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}.ext div{background:var(--soft);border-radius:16px;padding:16px;text-align:center}.ext i{font-style:normal;font-size:34px;display:block}.ext div>b{display:block;color:var(--navy);font-size:17px;margin:6px 0 4px}.ext div>span{font-size:14.5px}
+/* 2/12/2026 (Dr. Gozani: "דרוס, לא נראה טוב"): the seminar deck is projected, so a stage, not a card in the middle of a dark screen.
+   Every slide fills the screen, the type reads from the back row, one idea per slide and a large image on almost every one */
+body[data-flip=class] .s{padding:58px 2.2vw 80px}
+body[data-flip=class] .s>.card{width:min(1560px,100%);height:calc(100vh - 140px);min-height:520px;display:flex;flex-direction:column;padding:clamp(22px,2.4vw,40px) clamp(24px,2.8vw,48px) 16px;border-radius:26px;font-size:clamp(16px,1.32vw,23px)}
+body[data-flip=class] .s>.card>h2{font-size:clamp(30px,3.1vw,54px);margin-bottom:.35em}
+body[data-flip=class] .s>.card>.kick{font-size:clamp(13px,1.02vw,17px)}
+body[data-flip=class] .s>.card>.src{margin-top:auto;font-size:clamp(11.5px,.82vw,14px)}
+body[data-flip=class] .cover>.card{height:auto;min-height:0;background:transparent}
+.fx{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.08fr);gap:clamp(18px,2vw,34px);flex:1;min-height:0;align-items:stretch;margin-bottom:12px}
+.fx.w{grid-template-columns:minmax(0,.82fr) minmax(0,1.25fr)}.fx.n{grid-template-columns:minmax(0,1.25fr) minmax(0,.8fr)}
+.fx>.tx{display:flex;flex-direction:column;gap:.7em;min-height:0;overflow:auto;justify-content:center;justify-content:safe center}
+.ph{position:relative;margin:0;border-radius:20px;overflow:hidden;background:#fff;border:1px solid var(--line);min-height:0;display:flex;flex-direction:column}
+.ph img{flex:1;min-height:0;width:100%;object-fit:contain;display:block;padding:10px;box-sizing:border-box;mix-blend-mode:multiply;max-height:none}
+.ph.ph-f{background:#0B1F27;border:0}.ph.ph-f img{object-fit:cover;padding:0;mix-blend-mode:normal}
+.ph figcaption{font-size:clamp(11px,.78vw,13.5px);color:var(--muted);padding:7px 14px 9px;line-height:1.35;margin:0;background:#fff;border-top:1px solid var(--line)}
+.ph.ph-f figcaption{position:absolute;inset:auto 0 0 0;background:linear-gradient(transparent,rgba(5,18,24,.86) 45%);color:#E3ECEA;border:0;padding:26px 16px 10px}
+.phs{display:grid;gap:12px;min-height:0;grid-template-rows:1fr 1fr}
+.fx .po{grid-template-columns:1fr 1fr;gap:.55em}.fx .po span{font-size:1.08em;padding:.75em .9em;border-radius:14px;display:flex;align-items:center;gap:.5em;font-weight:600}
+.fx .po span u{flex:0 0 1.75em;height:1.75em;border-radius:50%;background:#fff;border:1.5px solid var(--line);display:grid;place-items:center;margin:0}
+.fx .po.on span.ok u{background:transparent;border-color:rgba(255,255,255,.6)}
+.bq{font-family:'Frank Ruhl Libre',serif;font-weight:700;color:var(--navy);font-size:1.6em;line-height:1.25;margin:0}
+.fx .why{font-size:.92em;line-height:1.45}.fx .rvb,.fx .tmr{font-size:.82em;align-self:flex-start;padding:.5em 1.1em}
+.fx .scene{font-size:1.15em}.fx .tps{grid-template-columns:1fr;gap:.45em;margin:0}.fx .tps div{font-size:.95em;display:flex;gap:.6em;align-items:center}.fx .tps div>b{font-size:1.5em}
+.fx .tiles3{grid-template-columns:1fr;gap:.6em;margin:0}.fx .tiles3 div>b{font-size:1.4em}.fx .tiles3 div>span{font-size:1em}
+.big4{display:grid;grid-template-columns:1fr 1fr;gap:.7em}.big4 div{background:var(--soft);border-radius:18px;padding:.8em 1em}
+.big4 div>b{display:block;font-family:'Frank Ruhl Libre',serif;font-size:2.6em;color:var(--g3);line-height:1;margin-bottom:.15em}.big4 div>span{font-size:.98em;line-height:1.4}
+.lanes2{display:grid;gap:.55em;flex:1;min-height:0;grid-auto-rows:1fr;margin-bottom:12px}
+.lanes2>div{display:grid;grid-template-columns:clamp(90px,9vw,150px) minmax(0,1fr) 30px minmax(0,1.25fr);gap:clamp(12px,1.4vw,22px);align-items:center;border-radius:18px;background:var(--cb);border-inline-start:7px solid var(--c);overflow:hidden;min-height:0}
+.lanes2 img{width:100%;height:100%;object-fit:cover;object-position:50% 35%;display:block;max-height:none;contain:size;align-self:stretch}.lanes2 b{color:var(--c);font-size:1.12em;line-height:1.3}.lanes2 span{font-size:1.02em;font-weight:600;line-height:1.35;padding-inline-end:1em}
+.lanes2 i{font-style:normal;color:var(--c)}.lanes2 svg{width:26px;height:26px}
+.cs3{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(12px,1.4vw,24px);flex:1;min-height:0;margin-bottom:12px}
+.cs3>div{display:flex;flex-direction:column;border-radius:20px;overflow:hidden;background:var(--soft);min-height:0}
+.cs3 img{flex:1;min-height:0;width:100%;object-fit:cover;display:block;max-height:none}.cs3 div>div{padding:.7em 1em .9em}.cs3 div>div>b{font-family:'Frank Ruhl Libre',serif;font-size:2em;color:var(--g3);line-height:1}.cs3 div>div>span{display:block;font-weight:700;font-size:1.05em;margin-top:.2em}
+.fx .cs-p{font-size:1.08em;line-height:1.5}.fx .cs-st{display:grid;gap:.45em}.fx details.cs>summary{font-size:1em;padding:.6em .9em}.fx details.cs .ans{font-size:.95em}
+.fx .stn{grid-template-columns:1fr;gap:.5em}.fx .stn>div{grid-template-columns:2em minmax(0,1fr);padding:.65em .9em}.fx .stn>div>div{display:block;padding:0;background:none}.fx .stn i{font-size:1.5em}.fx .stn>div>div>span{font-size:.93em}
+.fx .crd{grid-template-columns:1fr 1fr;gap:.55em;margin:0}.fx .crd div{font-size:.98em;padding:.7em}
+.fx .ext{grid-template-columns:1fr;gap:.55em}.fx .ext div{display:grid;grid-template-columns:2em 1fr;text-align:start;gap:.2em .7em;padding:.8em 1em}.fx .ext i{font-size:1.7em;grid-row:span 2}.fx .ext div>b{margin:0}
+.ward{display:grid;gap:.5em}.ward div{background:#fff;border:1px solid var(--line);border-radius:14px;padding:.7em 1em}.ward div>b{display:block;color:var(--g3)}.ward div>span{font-size:.95em}
+/* 6/12/2026: in "מה הייתם עושים" the three steps sit in a row, so "מה הספר אומר" is on the screen */
+.fx.w .tps{grid-template-columns:repeat(3,1fr);gap:.4em}.fx.w .tps div{padding:.45em .6em;font-size:.86em;line-height:1.3;align-items:flex-start}.fx.w .tps div>b{font-size:1.25em}
+/* 6/12/2026: the exit card (three items + three for the ward) was taller than a 720 screen: the items sit in a row, the ward lines tighter */
+.fx.n .ext{grid-template-columns:repeat(3,1fr);gap:.45em}.fx.n .ext div{grid-template-columns:1fr;text-align:center;padding:.55em .6em;gap:.1em}.fx.n .ext i{font-size:1.35em;grid-row:auto}.fx.n .ext div>b{font-size:.98em}.fx.n .ext div>span{font-size:.82em;line-height:1.3}.fx.n .ward{gap:.35em}.fx.n .ward div{padding:.4em .9em;line-height:1.35}
+body[data-flip=class] .cover>.card.cvx{display:grid;max-width:none}
+.cvx{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:clamp(20px,3vw,56px);align-items:center;width:min(1500px,100%)}
+.cvx .ph{height:min(62vh,620px);border:0;box-shadow:0 30px 80px rgba(0,0,0,.45)}
+.cvx .ph img{mix-blend-mode:normal}
+/* a vote with a reveal (2/12/2026, Dr. Gozani's sketch): the question, the options open, the vote opens (counts from the hall, anonymous), it closes (a drumroll), the right answer.
+   The lecturer clicks the button on the slide (a mouse is enough). In the hall the counts come live; outside it the steps still run, without counts */
+.vt{display:flex;flex-direction:column;gap:.5em;position:relative;margin-top:.3em}
+.vt-ops{display:grid;gap:.45em}
+.vt .op{position:relative;display:grid;grid-template-columns:2em minmax(0,1fr) auto;align-items:center;gap:.7em;border:2px solid var(--line);border-radius:16px;padding:.62em .9em;background:var(--soft);overflow:hidden;opacity:0;transform:translateY(14px);transition:opacity .45s,transform .45s,border-color .5s,background .5s,box-shadow .5s}
+.vt:not(.s0) .op{opacity:1;transform:none}.vt .op:nth-child(2){transition-delay:.1s}.vt .op:nth-child(3){transition-delay:.2s}.vt .op:nth-child(4){transition-delay:.3s}
+.vt .op u{text-decoration:none;width:1.9em;height:1.9em;border-radius:50%;background:#fff;border:2px solid var(--line);display:grid;place-items:center;font-weight:800;color:var(--g3);position:relative;z-index:1}
+.vt .op>span{font-size:1.06em;font-weight:700;line-height:1.3;position:relative;z-index:1}
+.vt .op em{font-style:normal;font-weight:800;font-size:1.08em;color:var(--navy);position:relative;z-index:1;font-variant-numeric:tabular-nums;display:flex;align-items:baseline;gap:.45em;opacity:0;transition:opacity .3s}
+.vt .op em small{font-size:.68em;color:var(--muted);font-weight:700;border-inline-start:1px solid #C9D8D2;padding-inline-start:.45em}
+.vt.hl.s2 .op em,.vt.hl.s3 .op em,.vt.hl.s4 .op em{opacity:1}
+.vt .op .bar{position:absolute;inset:0;background:linear-gradient(270deg,rgba(0,150,125,.22),rgba(0,150,125,.07));transform-origin:right;transform:scaleX(0);transition:transform .7s cubic-bezier(.2,.8,.2,1)}
+.vt.s3 .vt-ops{animation:vtdrum .5s ease-in-out 3}@keyframes vtdrum{25%{transform:translateX(-3px)}75%{transform:translateX(3px)}}
+.vt.s4 .op:not(.ok){opacity:.42;transform:scale(.98)}
+.vt.s4 .op.ok{border-color:var(--g);background:#E6F6F0;transform:scale(1.03);box-shadow:0 10px 30px rgba(0,150,125,.28)}
+.vt.s4 .op.ok u{background:var(--g);border-color:var(--g);color:#fff}
+.vt .op .tk{position:absolute;inset-inline-end:.4em;top:50%;font-size:1.45em;font-style:normal;transform:translateY(-50%) scale(0);transition:transform .5s cubic-bezier(.3,1.6,.5,1) .25s;z-index:2}
+.vt.s4 .op.ok .tk{transform:translateY(-50%) scale(1)}.vt.s4 .op.ok em{margin-inline-end:1.8em}
+.vt-bar{display:flex;align-items:center;flex-wrap:wrap;gap:.5em .8em}
+.vt-go{border:0;border-radius:999px;padding:.6em 1.4em;font:inherit;font-weight:800;font-size:.95em;cursor:pointer;background:var(--navy);color:#fff;box-shadow:0 6px 18px rgba(12,42,53,.25);transition:transform .15s}.vt-go:hover{transform:translateY(-2px)}
+.vt.s1 .vt-go{background:var(--g)}.vt.s2 .vt-go{background:var(--red)}.vt.s3 .vt-go{background:linear-gradient(135deg,#C9893F,#E0A85A);color:#2B1A05}.vt.s4 .vt-go{background:var(--soft);color:var(--navy);box-shadow:none;border:1px solid var(--line);font-size:.8em}
+.vt-m{display:none;align-items:center;gap:.45em;font-weight:800;color:var(--navy);font-size:.9em}.vt-m b{font-family:'Frank Ruhl Libre',serif;font-size:1.5em;font-variant-numeric:tabular-nums}
+.vt.s2 .vt-m,.vt.s3 .vt-m,.vt.hl.s4 .vt-m{display:inline-flex}
+.vt-live{display:none;align-items:center;gap:.45em;background:#FBEDEA;color:var(--red);border-radius:999px;padding:.2em .8em;font-weight:800;font-size:.85em}.vt-live i{width:.6em;height:.6em;border-radius:50%;background:var(--red);animation:vtp 1.2s infinite}
+@keyframes vtp{50%{opacity:.25;transform:scale(.7)}}.vt.s2 .vt-live{display:inline-flex}
+.vt-h{color:var(--muted);font-size:.78em}
+.vt-pct{display:none;background:var(--g);color:#fff;border-radius:14px;padding:.35em .8em;font-weight:800;font-size:.9em}.vt-pct b{font-family:'Frank Ruhl Libre',serif;font-size:1.4em;margin-inline-end:.25em}
+.vt.hl.s4 .vt-pct{display:inline-block;animation:vtin .5s .6s both}@keyframes vtin{from{opacity:0;transform:translateY(-6px) scale(.9)}to{opacity:1;transform:none}}
+.vt .why,.vt .vt-after{display:none}.vt.s4 .why,.vt.s4 .vt-after{display:block;animation:vtin .5s .5s both}
+.vt .why{border-inline-start:6px solid var(--g);background:var(--soft);border-radius:14px;padding:.6em .9em;font-size:.9em;line-height:1.5;color:var(--ink)}
+.vt-big{position:fixed;inset:0;display:grid;place-items:center;pointer-events:none;z-index:50}.vt-big b{font-family:'Frank Ruhl Libre',serif;font-weight:900;font-size:min(22vw,260px);color:var(--navy);opacity:0}
+.vt-big b.go{animation:vtcnt .9s ease-out forwards}@keyframes vtcnt{0%{opacity:0;transform:scale(1.6)}30%{opacity:.9;transform:scale(1)}100%{opacity:0;transform:scale(.7)}}
+.vt-cf{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:49}.vt-cf i{position:absolute;top:-20px;width:10px;height:16px;border-radius:3px;opacity:0;animation:vtfall 2.4s ease-in forwards}
+@keyframes vtfall{0%{opacity:1;transform:translateY(0) rotate(0)}100%{opacity:0;transform:translateY(105vh) rotate(540deg)}}
+.cs .ans .vt{margin:.2em 0 .6em}
+@media (max-width:760px){body[data-flip=class] .s>.card{height:auto;min-height:0;font-size:16px}.fx,.fx.w,.fx.n,.cvx,.cs3{grid-template-columns:1fr}.ph{height:42vh}.phs{grid-template-rows:auto}.lanes2>div{grid-template-columns:80px 1fr}.lanes2 i,.lanes2 span{grid-column:2}.fx .po{grid-template-columns:1fr}.cvx .ph{height:34vh}}
+@media (max-width:760px){.flp-how,.flp-end .num,.tiles3,.bignum,.po,.tps,.stn,.crd,.ext,.imgq,.flc-map{grid-template-columns:1fr}.lanes div{grid-template-columns:1fr}.lanes i{display:none}.bignum{grid-template-columns:1fr 1fr}}
+
+/*BRAND*/
+.brandbar{position:fixed;top:calc(10px + env(safe-area-inset-top));left:16px;z-index:6;display:flex;align-items:center;gap:10px;padding:5px 12px 5px 6px;border-radius:999px;background:rgba(6,22,28,.55);border:1px solid rgba(255,255,255,.12);backdrop-filter:blur(6px)}
+.brandbar img{display:block;height:26px;width:auto}.brandbar img.em{width:28px;height:28px;border-radius:50%;background:#fff}.brandbar i{width:1px;height:20px;background:rgba(255,255,255,.25)}
+.s{padding-top:58px}
+.cover .card{display:flex;flex-direction:column;gap:6px;max-width:980px}
+.cvhead{display:flex;align-items:center;gap:16px;margin-bottom:30px}.cvhead img.em{width:74px;height:74px;border-radius:50%;background:#fff;box-shadow:0 0 0 3px rgba(61,192,140,.55)}
+.cvhead b{display:block;font-family:'Frank Ruhl Libre',serif;font-size:clamp(24px,3.4vw,34px);color:#fff;line-height:1.1}.cvhead span{display:block;font-size:clamp(15px,2vw,19px);color:#A9D9C8;font-weight:700;margin-top:4px}
+.cover h1{font-size:clamp(38px,6.6vw,66px);margin:6px 0 8px}.cover .kick{font-size:14px;letter-spacing:.06em}
+.cvmeta{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.cvsrc{margin-top:16px;display:grid;gap:6px;justify-items:start}.cvsrc small{font-size:12.5px;font-weight:800;letter-spacing:.08em;color:#8FB3AA}
+.cvsrc>b{font-size:clamp(16px,2.4vw,19px);color:#fff;font-weight:700}.cvsrc>b bdi{font-weight:800}
+.cvch{display:flex;flex-wrap:wrap;gap:6px;margin-top:2px}.cvch span{display:inline-flex;align-items:center;gap:5px;background:rgba(61,192,140,.14);border:1px solid rgba(61,192,140,.45);color:#E6F5EE;border-radius:10px;padding:5px 11px;font-size:14px;font-weight:700;white-space:nowrap}.cvch bdi{font-weight:900;color:#6FD3A8}
+.cvsrc em{font-style:normal;font-size:13.5px;color:#A9C9C0}
+
+.cvlogos{display:flex;align-items:center;gap:18px;margin-top:34px;padding-top:18px;border-top:1px solid rgba(255,255,255,.14)}.cvlogos img{height:44px;width:auto}.cvlogos small{margin-inline-start:auto;color:#8FB3AA;font-size:12.5px;font-weight:700;letter-spacing:.08em}
+.cover .brandbar{display:none}
+@media (max-width:760px){.brandbar{left:10px;gap:7px;padding:4px 9px 4px 4px}.brandbar img{height:20px}.brandbar img.em{width:22px;height:22px}.s{padding-top:48px}.cvhead img.em{width:56px;height:56px}.cvlogos img{height:34px}.cvlogos small{display:none}}
+/* numbered lists: a bold word inside an item stays inline */
+.obj li,.steps li{display:block;position:relative;padding-inline-start:42px;min-height:30px}.obj li::before,.steps li::before{position:absolute;inset-inline-start:0;top:-2px;width:30px;height:30px;line-height:1;font-size:15px}.obj.sm li{padding-inline-start:36px}.obj.sm li::before{width:26px;height:26px;font-size:13px;top:-1px}
+/* bold inside a study's text stays in the sentence (only the study title is a block) */
+.study p b,.study li b,.study small b{display:inline;font-size:inherit;margin:0}
+/* an English title or a range in Hebrew text stays one clean unit instead of being split across lines */
+.card bdi{display:inline-block;max-width:100%}
+.nw{white-space:nowrap}.nw bdi{white-space:normal;display:inline}
+.grid.tight figure img{max-height:24vh}
+/* fit: a tall slide scrolls from its top (no centring cut), nothing hides under the bottom bar or the logos */
+.s{align-items:flex-start;padding-bottom:calc(96px + env(safe-area-inset-bottom))}.s>.card{margin-block:auto}
+.card{overflow-wrap:break-word}.card img,.card video,.card svg{max-width:100%}
+@media (max-width:760px),(max-height:500px) and (max-width:1000px){
+ .brandbar{left:0;right:0;top:0;border-radius:0;border:0;border-bottom:1px solid rgba(255,255,255,.1);padding:calc(6px + env(safe-area-inset-top)) 12px 6px;background:rgba(6,22,28,.94);justify-content:flex-start}
+ .s{padding:calc(50px + env(safe-area-inset-top)) 10px calc(92px + env(safe-area-inset-bottom))}
+ .card{padding:22px 16px 16px}
+ .flow.sm div,.flow div{grid-template-columns:1fr}
+ .cmp td:first-child{white-space:normal}
+ .cmp{display:block;overflow-x:auto}
+ .card div:has(> table){max-width:100%;overflow-x:auto}.card table{font-size:12.5px!important}.card td,.card th{padding:5px!important;overflow-wrap:anywhere}
+ .num{grid-template-columns:1fr 1fr}
+ .hzl{font-size:18px}
+}
+/* interactive plates, one look everywhere: precise shapes on the structure itself, a small numbered badge, a cue on top */
+.hoti{position:relative}
+.hoti::before{content:'👆 לחצו על אזור מודגש';position:absolute;top:8px;inset-inline-start:50%;transform:translateX(50%);z-index:3;background:rgba(12,42,53,.88);color:#fff;font:800 12.5px Heebo,sans-serif;padding:5px 12px;border-radius:999px;white-space:nowrap;box-shadow:0 4px 12px rgba(0,0,0,.18);pointer-events:none;transition:opacity .25s}
+.hoti:has(.hz.on)::before{opacity:0}
+.hz{fill:var(--c);fill-opacity:.2;stroke:var(--c);stroke-width:1.6;stroke-opacity:.9;stroke-linejoin:round;cursor:pointer;transition:fill-opacity .2s,stroke-width .2s,opacity .2s;vector-effect:non-scaling-stroke}
+.hz.ln{fill:none;stroke-width:var(--lw,9);stroke-opacity:var(--li,.55);stroke-linecap:round;vector-effect:none}
+.hz:hover{fill-opacity:.38}.hz.ln:hover{stroke-opacity:var(--lh,.8)}
+.hz.on{fill-opacity:.45;stroke-width:2.6;filter:drop-shadow(0 0 4px var(--c))}.hz.ln.on{stroke-opacity:var(--lo,.62);stroke-width:calc(var(--lw,9) * 1.3)}
+.hoti svg:has(.hz.on) .hz:not(.on){opacity:.3}
+.hzb{pointer-events:none}.hzb circle{fill:var(--c);stroke:#fff;stroke-width:2;vector-effect:non-scaling-stroke}.hzb text{font:900 var(--bf,13px) Heebo,sans-serif;fill:#fff;text-anchor:middle;dominant-baseline:central}
+.hotp .hint{display:none}
+/* the thick-line opacity is set per plate by brand.py (--li/--lh/--lo) */
+/* the bottom bar: forward is the left button (pointing left), back is the right one; dots still run right to left */
+.nav{direction:ltr}.nav .dots{direction:rtl}
+/* taps: no blue tap squares or focus boxes after a click or a tap; a calm ring only for the keyboard */
+html,body,*{-webkit-tap-highlight-color:transparent}
+.hoti,.hoti svg,summary,.nav button,.fsb{touch-action:manipulation}
+summary{list-style:none;cursor:pointer;-webkit-user-select:none;user-select:none}summary::-webkit-details-marker{display:none}summary::marker{content:''}
+summary:focus,.hz:focus,.hzhit:focus,svg:focus{outline:none}summary:focus-visible{outline:2px solid var(--g2);outline-offset:3px;border-radius:10px}
+.nav button:focus:not(:focus-visible),.fsb:focus:not(:focus-visible){outline:none}
+details>summary:hover{color:var(--g3)}
+/* the small tap hand beside everything that opens on a click */
+summary::after{content:'👆';display:inline-block;margin-inline-start:8px;font-size:.8em;line-height:1;opacity:.55;vertical-align:.04em;animation:tapn 3.2s ease-in-out infinite}
+details[open]>summary::after{content:none}
+@keyframes tapn{0%,72%,100%{transform:none}80%{transform:translateY(-3px)}88%{transform:translateY(1px)}}
+/* interactive plates: every zone softly coloured and breathing until one is chosen, wide invisible hit areas, a pulsing ring on the numbers */
+.hz{fill-opacity:.24}
+.hoti svg:not(:has(.hz.on)) .hz:not(.ln){animation:hzp 2.8s ease-in-out infinite}
+.hoti svg:not(:has(.hz.on)) .hz.ln{animation:hzpl 2.8s ease-in-out infinite}
+@keyframes hzp{0%,100%{fill-opacity:.18}50%{fill-opacity:.36}}
+@keyframes hzpl{0%,100%{stroke-opacity:var(--li,.55)}50%{stroke-opacity:var(--lh,.8)}}
+.hoti svg:not(:has(.hz.on)) .hz:hover,.hoti svg:not(:has(.hz.on)) .hz.hv{animation:none}
+.hz.hv{fill-opacity:.4}.hz.ln.hv{stroke-opacity:var(--lh,.8)}
+.hzhit{fill:transparent;stroke:transparent;cursor:pointer;pointer-events:all;vector-effect:non-scaling-stroke;stroke-linecap:round;stroke-linejoin:round;stroke-width:18px}
+.hzb.tap{pointer-events:auto;cursor:pointer}.hzb .hzbhit{fill:transparent!important;stroke:none!important}.hzb.tap text{pointer-events:none}
+.hzbr{fill:none;stroke:var(--c);stroke-width:2;vector-effect:non-scaling-stroke;transform-box:fill-box;transform-origin:center;opacity:0;animation:hzr 2.8s ease-out infinite}
+.hoti svg:has(.hz.on) .hzbr{animation:none;opacity:0}
+@keyframes hzr{0%{transform:scale(1);opacity:.75}70%,100%{transform:scale(1.9);opacity:0}}
+@media (prefers-reduced-motion:reduce){summary::after,.hz,.hzbr{animation:none!important}}
+/* full screen button (only where the browser can) */
+.fsb{position:fixed;top:calc(10px + env(safe-area-inset-top));right:14px;z-index:8;width:38px;height:38px;border-radius:50%;border:1px solid rgba(255,255,255,.22);background:rgba(6,22,28,.55);color:#fff;font:700 19px/1 Heebo,sans-serif;display:grid;place-items:center;cursor:pointer;backdrop-filter:blur(6px);opacity:.8;transition:opacity .2s}
+.fsb:hover{opacity:1}.fsb[hidden]{display:none}
+@media (max-width:760px),(max-height:500px) and (max-width:1000px){.fsb{right:auto;left:8px;top:calc(4px + env(safe-area-inset-top));width:32px;height:32px;font-size:16px}}
+/* backgrounds to choose from: body.bg-1 … bg-4 (or ?bg=1 … 4 in the address). Without a class the slide keeps today's look */
+body.bg-1,body.bg-3{background:#0A222B}
+body.bg-1 .s:not(.cover){background:linear-gradient(rgba(111,211,168,.05) 1px,transparent 1px) 0 0/30px 30px,linear-gradient(90deg,rgba(111,211,168,.05) 1px,transparent 1px) 0 0/30px 30px,radial-gradient(120% 90% at 88% 6%,#15434D 0%,#0B2530 58%,#081C24 100%)}
+body.bg-1 .s::after,body.bg-3 .s::after{filter:none;opacity:.2}
+body.bg-1 .s:nth-child(5n+1)::after,body.bg-2 .s:nth-child(5n+1)::after,body.bg-4 .s:nth-child(5n+1)::after{background-image:url(../ops/art/organs.webp)}
+body.bg-1 .s:nth-child(5n+2)::after,body.bg-2 .s:nth-child(5n+2)::after,body.bg-4 .s:nth-child(5n+2)::after{background-image:url(../ops/art/heart.webp);background-position:96% 60%}
+body.bg-1 .s:nth-child(5n+3)::after,body.bg-2 .s:nth-child(5n+3)::after,body.bg-4 .s:nth-child(5n+3)::after{background-image:url(../ops/art/gi.webp)}
+body.bg-1 .s:nth-child(5n+4)::after,body.bg-2 .s:nth-child(5n+4)::after,body.bg-4 .s:nth-child(5n+4)::after{background-image:url(../ops/art/vessels.webp);background-position:96% 50%}
+body.bg-1 .s:nth-child(5n)::after,body.bg-2 .s:nth-child(5n)::after,body.bg-4 .s:nth-child(5n)::after{background-image:url(../ops/art/tools.webp)}
+body.bg-2,body.bg-4{background:#E6ECE9}
+body.bg-2 .s:not(.cover){background:radial-gradient(90% 70% at 90% 0%,#FBF9F3 0%,rgba(251,249,243,0) 70%),radial-gradient(80% 70% at 0% 100%,#DCE7E1 0%,rgba(220,231,225,0) 70%),#ECEFEA}
+body.bg-4 .s:not(.cover){background:radial-gradient(rgba(12,42,53,.13) 1.1px,transparent 1.5px) 0 0/22px 22px,linear-gradient(180deg,#F5F8F6,#E2EAE6)}
+body.bg-2 .s:not(.cover)::after{filter:invert(1) sepia(.5) hue-rotate(110deg);opacity:.2;mix-blend-mode:multiply}
+body.bg-4 .s:not(.cover)::after{filter:invert(1);opacity:.13;mix-blend-mode:multiply}
+body.bg-2 .card:not(.cover .card),body.bg-4 .card:not(.cover .card){box-shadow:0 14px 40px rgba(12,42,53,.14),0 1px 0 rgba(12,42,53,.04);border:1px solid rgba(12,42,53,.07)}
+body.bg-2 .nav,body.bg-4 .nav{background:linear-gradient(rgba(230,236,233,0),rgba(230,236,233,.94) 45%)}
+body.bg-2 .nav button,body.bg-4 .nav button{color:var(--navy);background:rgba(12,42,53,.06);border-color:rgba(12,42,53,.22)}
+body.bg-2 .dots i,body.bg-4 .dots i{background:rgba(12,42,53,.22)}body.bg-2 .dots i.on,body.bg-4 .dots i.on{background:var(--g)}
+body.bg-2 .count,body.bg-4 .count{color:var(--muted)}
+body.bg-3 .s:not(.cover){background:radial-gradient(55% 45% at 6% 96%,rgba(61,192,140,.2),rgba(61,192,140,0) 70%),radial-gradient(60% 55% at 98% 2%,rgba(47,111,168,.26),rgba(47,111,168,0) 72%),linear-gradient(165deg,#113A46 0%,#0B2530 55%,#081B22 100%)}
+body.bg-3 .s:not(.cover)::after{background:url(../ops/art/organs.webp) no-repeat 97% 40%/auto 125%;opacity:.22}
+@media print{.brandbar{display:none}}
+/*/BRAND*/
+</style>
+</head>
+<body data-flip="read">
+<div class="brandbar" aria-hidden="true"><img class="em" src="brand/emblem.jpg" alt=""><i></i><img src="brand/logo_k.webp" alt=""><img src="brand/logo_c.webp" alt=""></div>
+<script>var __kgo = function (s, sm) { (window.__kgo2 = window.__kgo2 || (function(){var d=document.getElementById('deck');return function(s,sm){var i=[].indexOf.call(d.children,s);d.scrollTo({left:(getComputedStyle(d).direction==='rtl'?-1:1)*i*d.clientWidth,behavior:sm?'smooth':'auto'});};})())(s, sm); };</script>
+<main class="deck flp-read" id="deck">
+<section class="s cover"><div class="card">
+ <div class="cvhead"><img class="em" src="brand/emblem.jpg" alt=""><div><b>המערך לכירורגיה כללית</b><span>המרכז הרפואי קפלן</span></div></div>
+ <div class="kick">סטודנטים · חומר רקע לשיעור · שבוע 1</div>
+ <h1>הכרת חדר הניתוח</h1>
+ <p class="lead">חומר הרקע לשיעור: קוראים בבית, בקצב שלכם. בשיעור לא חוזרים על זה: מחליטים יחד על שלושה מטופלים חדשים</p>
+ <span class="flp-time">⏱ כ-25 דקות קריאה</span>
+ <div class="cvsrc"><small>מבוסס על</small><b><bdi dir="ltr">Sabiston Textbook of Surgery</bdi> · מהדורה 22</b><div class="cvch"><span>פרק <bdi dir="ltr">19</bdi></span><span>פרק <bdi dir="ltr">9</bdi></span><span>פרק <bdi dir="ltr">25</bdi></span></div></div>
+ <div class="cvlogos"><img src="brand/logo_k.webp" alt="המרכז הרפואי קפלן"><img src="brand/logo_c.webp" alt="כללית"><small>הסבב בכירורגיה · האוניברסיטה העברית</small></div>
+</div></section>
+
+<section class="s"><div class="card">
+ <div class="kick"><b>א</b>איך קוראים</div>
+ <h2>הפרקים, העמודים ואיך זה עובד</h2>
+ <div class="rd"><div><b>19</b><span><bdi dir="ltr">Operating Room</bdi> · הכנת החדר והציוד, השכבה, חום הגוף והכנת העור</span><em>עמ׳ <bdi dir="ltr">29–31</bdi></em></div><div><b>9</b><span>רשימת הבטיחות, <bdi dir="ltr">time-out</bdi> ומניעת ניתוח במקום הלא נכון (תיבה 9.1)</span><em>עמ׳ <bdi dir="ltr">e104–e105</bdi></em></div><div><b>9</b><span>סטריליות, שלבי הניתוח, גוף זר שנשכח ושריפה בחדר</span><em>עמ׳ <bdi dir="ltr">e106–e108</bdi></em></div><div><b>25</b><span>לבוש בחדר הניתוח והחלפת כפפות לפני סגירה</span><em>עמ׳ <bdi dir="ltr">122–123</bdi></em></div><div><b>19</b><span>אנרגיה בחדר הניתוח ומצבי חירום: היפרתרמיה ממאירה ותסחיף גז</span><em class="o">רשות · עמ׳ <bdi dir="ltr">33–35</bdi></em></div></div>
+ <div class="flp-how"><div><i>📖</i><b>קודם הספר</b><span>פרקים 19, 9 ו-25 בעמודים שלמעלה. המצגת לא מחליפה אותם, היא מפה אליהם</span></div><div><i>🗂️</i><b>כל שקף עם עמוד</b><span>בתחתית כל שקף כתוב מאיזה פרק ועמוד הוא לקוח. לא הבנתם? חוזרים לעמוד</span></div><div><i>✓</i><b>בסוף מסמנים</b><span>בשקף האחרון לוחצים "✓ קראתי" באפליקציה. המרצה רואה מי מוכן ומתכנן את השיעור לפי זה</span></div></div>
+ <div class="src"><span><b>Sabiston 22</b> · <bdi dir="ltr">Sabiston Textbook of Surgery</bdi>, מהדורה 22</span><span>קריאה</span></div>
+</div></section>
+
+<section class="s"><div class="card">
+ <div class="kick"><b>1</b>מטרות הסדנה</div>
+ <h2>בסוף הסדנה תדעו</h2>
+ <ol class="obj">
+  <li>להתמצא בחדר הניתוח: הציוד, מי עומד איפה ומה התפקיד של כל אחד</li>
+  <li>להכין את עצמכם ואת המטופל: לבוש, רחיצה, חלוק וכפפות, הכנת עור וכיסוי</li>
+  <li>לשמור על השדה הסטרילי ולדווח מיד כשנפגע</li>
+  <li>להכיר את רשימת הבטיחות של ארגון הבריאות העולמי ולהשתתף בעצירה שלפני החתך</li>
+  <li>להכיר סיכונים בחדר: חום גוף, שכחת פריטים, שריפה, כוויות מחשמל ומצבי חירום</li>
+ </ol>
+ <div class="src"><span>קריאה: <b>Sabiston 22</b> · פרק 19 (עמ׳ <span class="nw"><bdi dir="ltr">29–36</bdi>)</span> · פרק 9 (מקוון, עמ׳ <span class="nw"><bdi dir="ltr">e102–e109</bdi>)</span> · פרק 25 (עמ׳ <span class="nw"><bdi dir="ltr">121–123</bdi>)</span></span><span>סטודנטים · קפלן</span></div>
+</div></section>
+
+<section class="s"><div class="card">
+ <div class="kick"><b>2</b>סיור בחדר · אינטראקטיבי</div>
+ <h2>מה יש בחדר הניתוח?</h2>
+ <div class="hotw"><div class="hoti"><img src="img/or-theatre.jpg" alt="חדר ניתוח ריק עם שולחן, מנורות, עמדת לפרוסקופיה, מכונת הרדמה ועגלות"><svg viewBox="0 0 1100 733" preserveAspectRatio="none" style="--lw:4;--bf:26px">
+ <path class="hz" data-hz="li" d="M346,276 C346.3,271 347.8,263.3 352,259 C356.2,254.7 363.8,252 371,250 C378.2,248 386.8,247 395,247 C403.2,247 412.5,248.3 420,250 C427.5,251.7 435.8,254.2 440,257 C444.2,259.8 445.7,263 445,267 C444.3,271 441,276.7 436,281 C431,285.3 422.7,289.7 415,293 C407.3,296.3 398.2,300.2 390,301 C381.8,301.8 372.7,300 366,298 C359.3,296 353.3,292.7 350,289 C346.7,285.3 345.7,281 346,276 Z" style="--c:#C9893F"/>
+ <path class="hz" data-hz="tb" d="M373,422 C373,422 388.8,421.5 400,420 C411.2,418.5 432.2,416.7 440,413 C447.8,409.3 443.7,401.7 447,398 C450.3,394.3 454.8,392 460,391 C465.2,390 473,390.2 478,392 C483,393.8 483,399.3 490,402 C497,404.7 508.3,406.7 520,408 C531.7,409.3 546.7,409.3 560,410 C573.3,410.7 589,410.2 600,412 C611,413.8 626,421 626,421 C626,421 614.3,431.8 612,437 C609.7,442.2 612,452 612,452 C612,452 591.2,454.7 580,456 C568.8,457.3 552.5,457.7 545,460 C537.5,462.3 535,470 535,470 C535,470 533,508.3 533,520 C533,531.7 535,540 535,540 C535,540 592,543 592,543 C592,543 600,565 600,565 C600,565 594.7,574.3 578,582 C561.3,589.7 500,611 500,611 C500,611 482,602 482,602 C482,602 446.3,554.7 436,543 C425.7,531.3 420,532 420,532 C420,532 427.5,524.7 434,522 C440.5,519.3 459,516 459,516 C459,516 458,462 458,462 C458,462 413.8,449.7 400,446 C386.2,442.3 375,440 375,440 C375,440 373,422 373,422 Z" style="--c:#2F6FA8"/>
+ <path class="hz" data-hz="tw" d="M222,250 C222,250 285,261 285,261 C285,261 277,306 277,306 C277,306 216,296 216,296 C216,296 222,250 222,250 Z M256,304 C256,304 324,307 324,307 C324,307 324,318 324,318 C324,318 258,316 258,316 C258,316 256,304 256,304 Z M443,281 C443,281 512,285 512,285 C512,285 511,324 511,324 C511,324 444,320 444,320 C444,320 443,281 443,281 Z M318,325 C318,325 395,325 395,325 C395,325 396,345 396,345 C396,345 403,348 403,348 C403,348 403,368 403,368 C403,368 396,371 396,371 C396,371 397,460 397,460 C397,460 404,472 404,472 C404,472 406,489 406,489 C406,489 303,489 303,489 C303,489 305,471 305,471 C305,471 312,460 312,460 C312,460 313,372 313,372 C313,372 308,368 308,368 C308,368 308,348 308,348 C308,348 314,345 314,345 C314,345 318,325 318,325 Z" style="--c:#00967D"/>
+ <path class="hz" data-hz="an" d="M918,200 C918,200 946.7,188.7 960,186 C973.3,183.3 998,184 998,184 C998,184 1000,278 1000,278 C1000,278 1028,279.3 1035,283 C1042,286.7 1041.2,295.2 1042,300 C1042.8,304.8 1043.3,309 1040,312 C1036.7,315 1022,318 1022,318 C1022,318 1020,402 1020,402 C1020,402 1038.3,412.3 1048,416 C1057.7,419.7 1072,418 1078,424 C1084,430 1083.7,443.3 1084,452 C1084.3,460.7 1082.7,469.3 1080,476 C1077.3,482.7 1069,484.7 1068,492 C1067,499.3 1072.3,502 1074,520 C1075.7,538 1077.3,564.5 1078,600 C1078.7,635.5 1078,733 1078,733 C1078,733 715,733 715,733 C715,733 706.8,719.2 708,712 C709.2,704.8 717.5,696.7 722,690 C726.5,683.3 735,672 735,672 C735,672 774,670 774,670 C774,670 775,502 775,502 C775,502 762,486 762,486 C762,486 771.5,474.7 790,470 C808.5,465.3 873,458 873,458 C873,458 884,450 884,450 C884,450 884,310 884,310 C884,310 868,306 868,306 C868,306 868,292 868,292 C868,292 918,288 918,288 C918,288 918,200 918,200 Z" style="--c:#7A5BD6"/>
+ <path class="hz" data-hz="it" d="M130,421 C130,421 237,415 237,415 C237,415 241,444 241,444 C241,444 288,435 288,435 C288,435 291,448 291,448 C291,448 289,570 289,570 C289,570 293.3,575.3 294,580 C294.7,584.7 294.8,594.2 293,598 C291.2,601.8 287.2,603 283,603 C278.8,603 270.8,601 268,598 C265.2,595 263.8,589.3 266,585 C268.2,580.7 281,572 281,572 C281,572 281,540 281,540 C281,540 236.5,546.2 215,548 C193.5,549.8 152,551 152,551 C152,551 137.2,556.5 132,558 C126.8,559.5 123,561.7 121,560 C119,558.3 118.7,551.2 120,548 C121.3,544.8 129,541 129,541 C129,541 131,520 131,520 C131,520 130,421 130,421 Z" style="--c:#A3402E"/>
+ <path class="hz" data-hz="su" d="M127,556 C127,556 190,549 190,549 C190,549 196.3,556.8 200,556 C203.7,555.2 208,545.5 212,544 C216,542.5 220.3,544.8 224,547 C227.7,549.2 231.3,552.3 234,557 C236.7,561.7 238.3,567.8 240,575 C241.7,582.2 243.8,592.5 244,600 C244.2,607.5 240,613.3 241,620 C242,626.7 250,640 250,640 C250,640 252,652 252,652 C252,652 250.7,673.2 250,680 C249.3,686.8 250.2,690.8 248,693 C245.8,695.2 240,694.8 237,693 C234,691.2 230,682 230,682 C230,682 176.5,701.7 160,707 C143.5,712.3 131,714 131,714 C131,714 122.7,710.7 120,705 C117.3,699.3 116.2,694.2 115,680 C113.8,665.8 113.3,637.5 113,620 C112.7,602.5 111.8,583.7 113,575 C114.2,566.3 117.7,569.5 120,568 C122.3,566.5 127,566 127,566 C127,566 127,556 127,556 Z" style="--c:#0A6B5A"/>
+ <path class="hz" data-hz="dr" d="M608,252 C608,252 745,239 745,239 C745,239 746,503 746,503 C746,503 683,504.2 660,502 C637,499.8 608,490 608,490 C608,490 608,252 608,252 Z" style="--c:#5C6F73"/>
+ <g class="hzb" style="--c:#C9893F"><circle cx="470" cy="248" r="22"/><text x="470" y="248">1</text></g>
+ <g class="hzb" style="--c:#2F6FA8"><circle cx="570" cy="500" r="22"/><text x="570" y="500">2</text></g>
+ <g class="hzb" style="--c:#00967D"><circle cx="290" cy="345" r="22"/><text x="290" y="345">3</text></g>
+ <g class="hzb" style="--c:#7A5BD6"><circle cx="848" cy="250" r="22"/><text x="848" y="250">4</text></g>
+ <g class="hzb" style="--c:#A3402E"><circle cx="318" cy="532" r="22"/><text x="318" y="532">5</text></g>
+ <g class="hzb" style="--c:#0A6B5A"><circle cx="278" cy="665" r="22"/><text x="278" y="665">6</text></g>
+ <g class="hzb" style="--c:#5C6F73"><circle cx="584" cy="300" r="22"/><text x="584" y="300">7</text></g>
+ </svg></div>
+  <div class="hotp"><p class="hint">👆 לחצו על פריט בתמונה כדי לקרוא עליו</p>
+   <div class="hzi" data-hzi="li" hidden><b>1 · מנורות ניתוח</b><p>תאורה טובה היא חלק מהציוד הבסיסי שחייב לעבוד בכל ניתוח, יחד עם שולחן תקין, מכשירים, מסכים להדמיה, שאיבה ומכשיר צריבה</p></div>
+   <div class="hzi" data-hzi="tb" hidden><b>2 · שולחן הניתוח</b><p>מקבעים את המטופל היטב ומרפדים את נקודות הלחץ. במטופל עם השמנה ובתנוחת ליתוטומיה יש סיכון לתסמונת מדור בגפיים, לפגיעה עצבית ולפצעי לחץ, במיוחד בניתוח ארוך</p></div>
+   <div class="hzi" data-hzi="tw" hidden><b>3 · עמדת לפרוסקופיה</b><p>מצלמה, מסכים ומנפח גז. מוודאים לפני הניתוח שהכול עובד. תקלה בציוד קורית בעד <bdi dir="ltr">38%</bdi> מהניתוחים עם ציוד זעיר-פולשני. בחצי מהמקרים יש גם טעות אנושית. גז שנכנס לווריד (תסחיף <bdi>CO<sub>2</sub></bdi>) גורם לירידה פתאומית ב-<bdi>CO<sub>2</sub></bdi> בנשיפה ולקריסה</p></div>
+   <div class="hzi" data-hzi="an" hidden><b>4 · מכונת ההרדמה</b><p>האזור של צוות ההרדמה. בהרדמה (אינדוקציה) ובהתעוררות המטופל בלי רפלקסים מגינים של דרכי האוויר: שקט בחדר וקשב לצוות ההרדמה. בהתעוררות יכולה להופיע עווית של מיתרי הקול. הניטור כולל <bdi>CO<sub>2</sub></bdi> בנשיפה: עלייה מתמשכת מעוררת חשד להיפרתרמיה ממאירה</p></div>
+   <div class="hzi" data-hzi="it" hidden><b>5 · שולחן המכשירים</b><p>סטרילי. רק מי שלבוש סטרילית נוגע. לפני סגירה סופרים מחטים, פדים ומכשירים. פריט שנשכח בגוף קורה בעד 1 מכל 700 ניתוחים בסיכון גבוה</p></div>
+   <div class="hzi" data-hzi="su" hidden><b>6 · שאיבה</b><p>חלק מהציוד הבסיסי של כל חדר. בדימום פתאומי השדה מתמלא בדם. לכן השאיבה צריכה להיות מוכנה ועובדת לפני החתך</p></div>
+   <div class="hzi" data-hzi="dr" hidden><b>7 · הדלת והאוויר</b><p>בחדר לחץ אוויר חיובי שדוחף אוויר החוצה ומסננים שמורידים חלקיקים באוויר. אבק, בלגן וחפצים אישיים בחדר הם סיכון לשדה הסטרילי</p></div>
+  </div></div>
+ <div class="src"><span><b>Sabiston 22</b> · פרק 19 עמ׳ <bdi dir="ltr">29–30, 34</bdi> · פרק 9 עמ׳ <bdi dir="ltr">e106–e109</bdi></span><span>צילום: <span class="nw"><bdi>Dr. Jayesh Amin</bdi>,</span> <span class="nw"><bdi>CC BY-SA 3.0</bdi>,</span> <bdi>Wikimedia Commons</bdi></span></div>
+</div></section>
+
+<section class="s"><div class="card">
+ <div class="kick"><b>3</b>הצוות והלבוש</div>
+ <h2>מי בחדר ואיך מתלבשים</h2>
+ <div class="grid f">
+  <div>
+   <div class="flow">
+    <div><b>מנתח ועוזרים</b><span>לבושים סטרילית. אחראים לשלבי הניתוח, לדימום ולסגירה</span></div>
+    <div><b>אחות רחוצה</b><span>לבושה סטרילית. מכינה ומעבירה מכשירים, אחראית לספירות</span></div>
+    <div><b>אחות מסתובבת</b><span>לא סטרילית. מביאה ציוד, מתעדת ומובילה את רשימת הבטיחות</span></div>
+    <div><b>צוות ההרדמה</b><span>הרדמה, דרכי אוויר, נוזלים, דם וניטור</span></div>
+   </div>
+   <ul class="b sm" style="margin-top:12px">
+    <li><b>כיסוי ראש:</b> כל השיער והזקן מכוסים בחדר. השיער נושא חיידקים</li>
+    <li><b>מדים מלוכלכים</b> מחליפים מיד</li>
+    <li>בזמן חיטוי העור: מומלץ שרוול ארוך, כי קשקשים מהעור מתפזרים באוויר</li>
+   </ul>
+  </div>
+  <figure><img src="img/or-team.jpg" alt="צוות בניתוח לב: מנתחים, אחיות ומרדים, כולם עם כובע ומסכה"><figcaption>צוות בניתוח: כובע, מסכה, חלוק סטרילי ומסכי ניטור · <span class="nw"><bdi>Pfree2014</bdi>,</span> <span class="nw"><bdi>CC BY-SA 4.0</bdi>,</span> <bdi>Wikimedia Commons</bdi></figcaption></figure>
+ </div>
+ <div class="src"><span><b>Sabiston 22</b> · פרק 25 עמ׳ <bdi dir="ltr">122</bdi> · פרק 9 עמ׳ <bdi dir="ltr">e103–e104</bdi> · פרק 19 עמ׳ <bdi dir="ltr">30</bdi></span><span>חלוקת התפקידים לפי הנוהג המקובל</span></div>
+</div></section>
+
+<section class="s"><div class="card">
+ <div class="kick"><b>4</b>שלב אחר שלב</div>
+ <h2>מהכיור לחתך</h2>
+ <div class="grid f">
+  <div class="flow">
+   <div><b>1. רחיצה</b><span>ידיים ואמות, ידיים מעל המרפקים כדי שהמים יזרמו מהאצבעות למרפק. בכיור עם ברז שלא נוגעים בו בידיים</span></div>
+   <div><b>2. חלוק וכפפות</b><span>האחות הרחוצה מלבישה. מרגע זה הידיים נשארות מלפנים, בין החזה למותניים</span></div>
+   <div><b>3. הסרת שיער</b><span>רק אם צריך. רק בקוצץ שיער חשמלי: סכין גילוח מעלה זיהום</span></div>
+   <div><b>4. חיטוי העור</b><span>תמיסה עם אלכוהול (כלורהקסידין ואלכוהול). שטח רחב שכולל כל חתך אפשרי, בתנועות מעגליות, במוליך ייעודי. מחכים שיתייבש. לא אלכוהול על ריריות</span></div>
+   <div><b>5. כיסוי</b><span>סדינים ושכמיות שלא מעבירים נוזלים. אם צריך כיסוי דביק: עם יוד</span></div>
+   <div><b>6. עצירה לפני החתך</b><span>כל הצוות עוצר ומאשר: מטופל, צד, ניתוח, אנטיביוטיקה</span></div>
+  </div>
+  <figure><img src="img/scrub-sink-1916.jpg" alt="ציור של מנתח רוחץ ידיים בכיור עם ברז שמופעל ברגל"><figcaption>רחיצת ידיים לפני ניתוח בכיור עם ברז שמופעל ברגל · <bdi>Hunter Robb, Aseptic Surgical Technique</bdi> (1916), איור 6 (נחלת הכלל)</figcaption></figure>
+ </div>
+ <div class="src"><span><b>Sabiston 22</b> · פרק 19 עמ׳ <bdi dir="ltr">30–31</bdi> · פרק 25 עמ׳ <bdi dir="ltr">121–122</bdi> · פרק 9 עמ׳ <bdi dir="ltr">e104</bdi></span><span>השלבים 1–2 לפי הנוהג המקובל</span></div>
+</div></section>
+
+<section class="s"><div class="card">
+ <div class="kick"><b>5</b>השדה הסטרילי</div>
+ <h2>טעות אחת מספיקה</h2>
+ <div class="grid">
+  <div>
+   <ul class="b">
+    <li>טכניקה סטרילית היא שיטה שנועדה למנוע כל זיהום מחיידקים. <b>טעות אחת</b> בתהליך יכולה להכניס זיהום לפצע</li>
+    <li>היסטוריה: <bdi>Semmelweis</bdi> הראה שרחיצת ידיים מצילה יולדות. <bdi>Halsted</bdi> הזמין כפפות גומי לכל הצוות</li>
+    <li>פגיעה בסטריליות מדורגת לפי מתי שמו לב אליה: מיד (סוג 1) ועד רק אחרי שהמטופל יצא מהחדר (סוג 4)</li>
+    <li>רוב זיהומי הפצע <span class="nw">(<bdi dir="ltr">70–95%</bdi>)</span> נגרמים מהחיידקים של המטופל עצמו. לכן גם הכנת העור חשובה</li>
+   </ul>
+  </div>
+  <div style="display:grid;gap:10px;align-content:start">
+   <div class="box r"><b class="t">טעויות נפוצות של סטודנטים</b>ידיים שיורדות מתחת למותניים או נשלחות לסדר משקפיים. הסתובבות עם הגב לשדה. נגיעה במנורה או במסך. מעבר בין שני אנשים סטריליים</div>
+   <div class="box n"><b class="t">נגעתם? אומרים מיד</b>"נגעתי" זה משפט מקצועי ולא בושה. מחליפים כפפה או חלוק וממשיכים. מה שגורם נזק הוא השתיקה</div>
+   <div class="box b"><b class="t">במחלקה השבוע</b>היכנסו לפחות לניתוח אחד כ"מתרחצים": רחיצה, חלוק וכפפות, עמידה ליד השולחן. בקשו מהאחות הרחוצה משוב על הטכניקה</div>
+  </div>
+ </div>
+ <div class="src"><span><b>Sabiston 22</b> · פרק 9 עמ׳ <bdi dir="ltr">e106</bdi> · פרק 25 עמ׳ <bdi dir="ltr">121</bdi></span><span>הטעויות הנפוצות לפי הנוהג המקובל</span></div>
+</div></section>
+
+<section class="s"><div class="card">
+ <div class="kick"><b>6</b>רשימת הבטיחות</div>
+ <h2>שלוש עצירות שמצילות חיים</h2>
+ <div class="grid g3">
+  <div class="box n"><b class="t">לפני ההרדמה</b>
+   <ul class="b sm"><li>המטופל מאשר שם, צד, ניתוח והסכמה</li><li>הצד מסומן</li><li>מד רוויה עובד</li><li>אלרגיות</li><li>דרכי אוויר וסיכון לשאיפה</li><li>אובדן דם צפוי של 500 מ״ל ומעלה: עירויים ונוזלים מוכנים</li></ul></div>
+  <div class="box"><b class="t">לפני החתך</b>
+   <ul class="b sm"><li><b>כל אחד מציג את עצמו בשם ובתפקיד</b>, גם הסטודנט</li><li>מטופל, צד וניתוח</li><li>המנתח: שלבים קריטיים, משך ואובדן דם צפוי</li><li>הרדמה: חששות לגבי המטופל</li><li>אחיות: סטריליות וציוד</li><li>אנטיביוטיקה ב-60 הדקות האחרונות</li><li>ההדמיה מוצגת</li></ul></div>
+  <div class="box a"><b class="t">לפני היציאה</b>
+   <ul class="b sm"><li>שם הניתוח כפי שבוצע</li><li>ספירות מחטים, פדים ומכשירים</li><li>תיוג הדגימות בקול, כולל שם המטופל</li><li>תקלות בציוד</li><li>מה חשוב להתאוששות</li></ul></div>
+ </div>
+ <div class="num" style="margin-top:12px">
+  <div><b dir="ltr">7%</b><span>סיבוכים אחרי הכנסת הרשימה, לעומת <bdi dir="ltr">11%</bdi> לפני (8 בתי חולים בעולם)</span></div>
+  <div><b dir="ltr">0.8%</b><span>תמותה אחרי הכנסת הרשימה, לעומת <bdi dir="ltr">1.5%</bdi> לפני</span></div>
+  <div><b dir="ltr">83.8%</b><span>מניתוחים בצד הלא נכון: לא פעלו לפי הנוהל</span></div>
+  <div><b dir="ltr">4.3 / 1000</b><span>טעויות בזיהוי דגימות</span></div>
+ </div>
+ <div class="src"><span><b>Sabiston 22</b> · פרק 9 עמ׳ <bdi dir="ltr">e104–e108</bdi> · פרק 19 עמ׳ <bdi dir="ltr">30–31</bdi></span><span>רשימת הבטיחות</span></div>
+</div></section>
+
+<section class="s"><div class="card">
+ <div class="kick"><b>7</b>בטיחות המטופל</div>
+ <h2>ארבע סכנות שקטות</h2>
+ <div class="grid">
+  <div class="box b"><b class="t">קור</b>
+   <ul class="b sm"><li>ההרדמה פוגעת בוויסות החום. הירידה החדה ביותר בשעה הראשונה</li><li>היפותרמיה: <span class="nw">כ-<bdi dir="ltr">20%</bdi></span> יותר דימום, יותר זיהום פצע, תרופות פועלות זמן רב יותר</li><li>מודדים חום ליבה (<span class="nw">ב-<bdi dir="ltr">esophagus</bdi></span> במונשם). חום בעור, במצח, באוזן או בפי הטבעת לא מדויק</li><li>חימום באוויר חם. עירוי של יותר מ-1 ליטר בשעה מחממים</li></ul></div>
+  <div class="box a"><b class="t">פריט שנשכח</b>
+   <ul class="b sm"><li>עד 1 מכל 700 ניתוחים בסיכון גבוה</li><li>זו לא רק טעות של אדם: גם תקשורת ונהלים</li><li>ספירות, עצירה לפני סגירה ותחקיר בסוף הניתוח</li></ul></div>
+  <div class="box r"><b class="t">שריפה</b>
+   <ul class="b sm"><li>משולש האש: חומר בוער, חמצן ומקור הצתה</li><li>יותר מ-600 שריפות בחדרי ניתוח בשנה</li><li>מקור ההצתה העיקרי: מכשיר הצריבה החשמלי</li></ul></div>
+  <div class="box n"><b class="t">דגימות</b>
+   <ul class="b sm"><li>דגימה שאבדה, מיכל ריק או תווית שגויה</li><li>התוצאה: עיכוב באבחנה, אבחנה שגויה או טיפול בצד הלא נכון</li><li>קוראים את התווית בקול</li></ul></div>
+ </div>
+ <div class="src"><span><b>Sabiston 22</b> · פרק 19 עמ׳ <bdi dir="ltr">30–31</bdi> · פרק 9 עמ׳ <bdi dir="ltr">e108</bdi> · פרק 25 עמ׳ <bdi dir="ltr">121</bdi></span><span>בטיחות המטופל</span></div>
+</div></section>
+
+<section class="s"><div class="card">
+ <div class="kick"><b>8</b>אנרגיה ומכשירים</div>
+ <h2>מה עושה הדיאטרמיה?</h2>
+ <div class="grid">
+  <div class="flow">
+   <div><b>חד-קוטבי</b><span>זרם עובר מהעט, דרך המטופל, אל משטח הארקה גדול על העור. "חיתוך": זרם רציף, מעט נזק סביב. "קרישה": זרם לסירוגין (פחות <span class="nw">מ-<bdi dir="ltr">10%</bdi></span> מהזמן), יותר פיזור חום</span></div>
+   <div><b>דו-קוטבי</b><span>הזרם עובר רק בין שתי הלסתות. בלי משטח הארקה. בטוח ליד קוצב או מכשיר מושתל</span></div>
+   <div><b>מכשירי איטום</b><span>לוחצים, מודדים את הרקמה ואוטמים כלי דם עד 7 מ״מ. אחר כך להב חותך</span></div>
+   <div><b>מכשיר על-קולי</b><span>להב רוטט שחותך וקורש בלי זרם חשמלי</span></div>
+   <div><b>שדכנים (סטפלרים)</b><span>קוויים וחותכים, קוויים בלי חיתוך ומעגליים להשקה. גובה הסיכה לפי עובי הרקמה</span></div>
+  </div>
+  <div style="display:grid;gap:10px;align-content:start">
+   <figure class="pen"><svg viewBox="0 0 440 170" role="img" aria-label="עט דיאטרמיה חד-קוטבי: להב, כפתור חיתוך צהוב, כפתור קרישה כחול וכבל אל המחולל" font-family="Heebo,sans-serif">
+    <defs><linearGradient id="pb" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#F4F7F6"/><stop offset=".55" stop-color="#D9E1DE"/><stop offset="1" stop-color="#AEBBB7"/></linearGradient>
+    <linearGradient id="pt" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#E9EEF0"/><stop offset="1" stop-color="#8E9CA1"/></linearGradient></defs>
+    <path d="M352 86 C 392 86, 400 120, 432 128" fill="none" stroke="#5C6F73" stroke-width="7" stroke-linecap="round"/>
+    <path d="M352 86 C 392 86, 400 120, 432 128" fill="none" stroke="#8FA0A4" stroke-width="2.4" stroke-linecap="round" opacity=".7"/>
+    <path d="M96 78 L 120 70 L 340 70 Q 360 70 360 86 Q 360 102 340 102 L 120 102 L 96 94 Z" fill="url(#pb)" stroke="#5C6F73" stroke-width="2"/>
+    <rect x="300" y="72" width="44" height="28" rx="4" fill="#C9D3D0" opacity=".7"/>
+    <path d="M96 80 L 58 84 L 30 86 L 58 88 L 96 92 Z" fill="url(#pt)" stroke="#5C6F73" stroke-width="1.6"/>
+    <path d="M34 86 L 58 85" stroke="#fff" stroke-width="1.2" opacity=".8"/>
+    <rect x="170" y="61" width="38" height="16" rx="7" fill="#F2C94C" stroke="#8A6A10" stroke-width="1.6"/>
+    <rect x="222" y="61" width="38" height="16" rx="7" fill="#3E86C6" stroke="#1F4F7A" stroke-width="1.6"/>
+    <path d="M18 86 q-6 -10 2 -16 M18 86 q-9 2 -10 10 M22 92 q2 9 -6 14" fill="none" stroke="#C9893F" stroke-width="2" stroke-linecap="round" opacity=".85"/>
+    <g font-size="12.5" font-weight="800" text-anchor="middle">
+     <polyline points="189,58 189,40 150,32" fill="none" stroke="#8A6A10" stroke-width="1.4"/><text x="120" y="30" fill="#8A6A10">חיתוך · צהוב</text>
+     <polyline points="241,58 241,40 282,32" fill="none" stroke="#1F4F7A" stroke-width="1.4"/><text x="318" y="30" fill="#1F4F7A">קרישה · כחול</text>
+     <line x1="46" y1="92" x2="46" y2="128" stroke="#0C2A35" stroke-width="1.4"/><text x="58" y="144" fill="#0C2A35">להב · האלקטרודה</text>
+     <line x1="400" y1="112" x2="384" y2="146" stroke="#5C6F73" stroke-width="1.4"/><text x="366" y="160" fill="#5C6F73">כבל אל המחולל</text>
+     <text x="228" y="126" fill="#0A6B5A" font-weight="700" font-size="12">הזרם חוזר דרך משטח ההארקה על העור</text>
+    </g></svg><figcaption>עט דיאטרמיה חד-קוטבי · איור של המערך</figcaption></figure>
+   <div class="box"><b class="t">כלי דם</b>נימים וורידים קטנים: צריבה. כלי דם מעל 1 מ״מ וכל כלי דם עם שם: קשירה, קליפס, סטפלר או מכשיר איטום</div>
+   <div class="box a"><b class="t">תקלות</b>שני שלישים מהמנתחים הזעיר-פולשניים נתקלו בתקלת סטפלר. יותר מ-100 מקרי מוות דווחו</div>
+   <div class="box r"><b class="t">קרישה בגז ארגון</b>טובה לשטח של <bdi dir="ltr">liver</bdi> או <span class="nw"><bdi dir="ltr">spleen</bdi>.</span> אסור לכוון לוורידים גדולים: תסחיף גז ודום לב</div>
+  </div>
+ </div>
+ <div class="src"><span><b>Sabiston 22</b> · פרק 19 עמ׳ <bdi dir="ltr">31, 33–34</bdi> · פרק 9 עמ׳ <bdi dir="ltr">e109</bdi></span><span>אנרגיה</span></div>
+</div></section>
+
+<section class="s"><div class="card">
+ <div class="kick"><b>9</b>כשמשהו משתבש</div>
+ <h2>מצבי חירום בחדר ומה התפקיד שלכם</h2>
+ <div class="grid">
+  <div class="flow">
+   <div><b>היפרתרמיה ממאירה</b><span>תגובה לגזי הרדמה ולסוקסינילכולין. חום, דופק מהיר, עלייה ב-<bdi>CO<sub>2</sub></bdi> בנשיפה, נוקשות שרירים, אשלגן גבוה. מפסיקים את הגז, דנטרולן 2.5 מ״ג לק״ג וקירור. התמותה ירדה <span class="nw">מ-<bdi dir="ltr">60–80%</bdi></span> לפחות <span class="nw">מ-<bdi dir="ltr">5%</bdi></span></span></div>
+   <div><b>תסחיף גז</b><span>ירידה פתאומית ב-<bdi>CO<sub>2</sub></bdi> בנשיפה וקריסה. עוצרים את כניסת הגז, החייאה. תמותה <span class="nw">כ-<bdi dir="ltr">20%</bdi></span></span></div>
+   <div><b>חזה אוויר</b><span>אין קולות נשימה או <bdi dir="ltr">diaphragm</bdi> בולט: נקז בית חזה</span></div>
+   <div><b>דימום מסיבי</b><span>לחיצה ושליטה בכלי הדם מעליו. מנות דם ולא נוזלים צלולים. לפעמים ריפוד הבטן וסיום מאוחר יותר</span></div>
+  </div>
+  <div style="display:grid;gap:10px;align-content:start">
+   <div class="box n"><b class="t">התפקיד של הסטודנט</b>שקט. להמשיך להחזיק מה שביקשו. לא לעזוב את השדה בלי לשאול. לבצע בדיוק מה שמבקשים ולאשר בקול</div>
+   <div class="box"><b class="t">תקשורת בלולאה סגורה</b>מבקשים בשם, מקבלים חזרה בקול, מאשרים שבוצע. בחירום התקשורת נשברת ראשונה</div>
+   <div class="box a"><b class="t">מותר לדבר</b>היררכיה שטוחה יותר משפרת תקשורת. אם ראיתם משהו לא תקין, אומרים</div>
+  </div>
+ </div>
+ <div class="src"><span><b>Sabiston 22</b> · פרק 19 עמ׳ <bdi dir="ltr">30, 34–36</bdi> · פרק 9 עמ׳ <bdi dir="ltr">e105–e107</bdi></span><span>חירום</span></div>
+</div></section>
+
+<section class="s"><div class="card">
+ <div class="kick"><b>10</b>מה חדש בתחום · <bdi dir="ltr">2021–2026</bdi><span class="flp-beyond">מעבר לספר · רשות</span></div>
+ <h2>מחקרים שכדאי להכיר</h2>
+ <div class="grid">
+  <div class="study"><div class="y"><bdi>Lancet</bdi> 2022 · מחקר אקראי באשכולות</div><b><span class="nw"><bdi>ChEETAh</bdi>:</span> החלפת כפפות ומכשירים לפני סגירה</b>
+   <p>13,301 מטופלים בניתוחי בטן מזוהמים בשבע מדינות. כל הצוות המתרחץ החליף כפפות ומכשירים לפני סגירת הבטן. זיהום פצע ירד <span class="nw">מ-<bdi dir="ltr">18.9%</bdi></span> <span class="nw">ל-<bdi dir="ltr">16.0%</bdi></span></p>
+   <small>NIHR Global Research Health Unit on Global Surgery. Lancet 2022;400:1767-76</small></div>
+  <div class="study"><div class="y"><bdi>Lancet</bdi> 2021 · מחקר אקראי</div><b><span class="nw"><bdi>FALCON</bdi>:</span> כלורהקסידין ותפרים עם טריקלוזן</b>
+   <p>5,788 מטופלים בניתוחי בטן במדינות בהכנסה נמוכה ובינונית. לא נמצא הבדל בזיהום בין כלורהקסידין באלכוהול ליוד במים. גם לא בין תפר עם טריקלוזן לתפר רגיל</p>
+   <small>NIHR Global Research Health Unit on Global Surgery. Lancet 2021;398:1687-99</small></div>
+  <div class="study"><div class="y"><bdi>NEJM</bdi> 2024 · 25 בתי חולים</div><b><span class="nw"><bdi>PREPARE</bdi>:</span> איזה חומר חיטוי לעור?</b>
+   <p>8,485 ניתוחי שברים בגפיים. בשברים סגורים: פחות זיהום עם יוד באלכוהול מאשר עם כלורהקסידין באלכוהול <span class="nw">(<bdi dir="ltr">2.4%</bdi></span> לעומת <span class="nw"><bdi dir="ltr">3.3%</bdi>).</span> בשברים פתוחים: אין הבדל. שני החומרים מכילים אלכוהול</p>
+   <small>Sprague S et al. N Engl J Med 2024;390:409-20</small></div>
+ </div>
+ <div class="src"><span>מחקרים מהשנים האחרונות, מעבר לספר · מקורות בתחתית כל כרטיס</span><span>מה חדש</span></div>
+</div></section>
+
+<section class="s"><div class="card">
+ <div class="kick"><b>11</b>לסיכום · צ׳קליסט לסטודנט</div>
+ <h2>לפני שנכנסים לניתוח</h2>
+ <ol class="obj">
+  <li>מדים נקיים, כל השיער מכוסה, מסכה. אכלתם ושתיתם לפני</li>
+  <li>הצגתם את עצמכם לאחות המסתובבת ולמנתח. בעצירה לפני החתך: שם ותפקיד</li>
+  <li>קראתם את התיק: מה הניתוח, איזה צד, מה הבעיות של המטופל</li>
+  <li>אחרי שהתלבשתם סטרילית: ידיים מלפנים, גב לא לשדה. נגעתם? אומרים מיד</li>
+  <li>בחירום: שקט, מקשיבים, מבצעים ומאשרים בקול</li>
+ </ol>
+ <div class="box" style="margin-top:14px"><b class="t">לקריאה לפני המפגש הבא</b><span class="nw"><bdi>Sabiston Textbook of Surgery</bdi>,</span> מהדורה 22: פרק 19 <bdi>Operating Room</bdi> (עמ׳ <span class="nw"><bdi dir="ltr">29–36</bdi>)</span> · פרק 9 <bdi>Safety in the Surgical Environment</bdi> (מקוון, עמ׳ <span class="nw"><bdi dir="ltr">e102–e109</bdi>)</span> · פרק 25 <bdi>Surgical Site Infections</bdi> (עמ׳ <span class="nw"><bdi dir="ltr">121–123</bdi>)</span></div>
+ <div class="src"><span>צילומים: <bdi>Dr. Jayesh Amin</bdi> <span class="nw">(<bdi>CC BY-SA 3.0</bdi>),</span> <bdi>Pfree2014</bdi> <span class="nw">(<bdi>CC BY-SA 4.0</bdi>),</span> <bdi>Wikimedia Commons</bdi> · איור: <bdi>Hunter Robb</bdi> 1916 (נחלת הכלל) · ציור הרקע: לאונרדו דה וינצ׳י (נחלת הכלל)</span><span>סטודנטים · קפלן</span></div>
+</div></section>
+
+<section class="s flp-end"><div class="card cs-div">
+ <div class="kick"><b>✓</b>סוף חומר הרקע</div>
+ <h2>סיימתם. נתראה בשיעור</h2>
+ <p class="lead">בסדנה לא תהיה הרצאה. יהיו שלושה תרחישים מהחדר, הצבעות מהטלפון ותרגול בידיים: רחיצה, חלוק, כפפות ורשימת הבטיחות</p>
+ <div class="num"><div><b>1</b><span>"נגעתי": מה קורה אחרי שאומרים את זה</span></div><div><b>2</b><span>העצירה לפני החתך, כשמשהו חסר</span></div><div><b>3</b><span>ירידה פתאומית ב-CO2 בלפרוסקופיה</span></div></div>
+ <div class="flp-done"><b>✓ קראתי</b>חזרו לאפליקציה ולחצו "קראתי". להביא טלפון טעון עם האפליקציה. מה שלא היה ברור כותבים ב"לא הבנתי" בשיעור</div>
+ <div class="src"><span>המקרים בדויים ונכתבו לפי <b>Sabiston 22</b>, בלי פרטי מטופלים</span><span>בשיעור</span></div>
+</div></section>
+</main>
+<div class="nav"><button id="next" aria-label="הבא">‹</button><span class="count" id="count"></span><div class="dots" id="dots"></div><button id="prev" aria-label="הקודם">›</button></div>
+<script>
+document.querySelectorAll('.hotw').forEach(function(w){w.querySelectorAll('.hz').forEach(function(z){z.addEventListener('click',function(){w.querySelectorAll('.hz').forEach(function(x){x.classList.toggle('on',x===z)});w.querySelectorAll('.hzi').forEach(function(i){i.hidden=i.dataset.hzi!==z.dataset.hz;i.style.setProperty('--c',z.style.getPropertyValue('--c'))});var h=w.querySelector('.hint');if(h)h.hidden=true;});});});
+</script>
+<script>
+(function () {
+  var deck = document.getElementById('deck'), S = [].slice.call(deck.children), dots = document.getElementById('dots'), n = S.length;
+  S.forEach(function (_, k) { var i = document.createElement('i'); i.onclick = function () { go(k); }; dots.appendChild(i); });
+  function idx() { return Math.round(Math.abs(deck.scrollLeft) / deck.clientWidth); }
+  function go(k) { k = Math.max(0, Math.min(n - 1, k)); __kgo(S[k], 1); }
+  function sync() { var k = idx(); [].forEach.call(dots.children, function (d, j) { d.className = j === k ? 'on' : ''; }); document.getElementById('count').textContent = (k + 1) + '/' + n; document.getElementById('prev').disabled = k === 0; document.getElementById('next').disabled = k === n - 1; }
+  deck.addEventListener('scroll', function () { clearTimeout(sync.t); sync.t = setTimeout(sync, 60); }, { passive: true });
+  document.getElementById('next').onclick = function () { go(idx() + 1); };
+  document.getElementById('prev').onclick = function () { go(idx() - 1); };
+  addEventListener('keydown', function (e) { if (e.key === 'ArrowLeft' || e.key === ' ') go(idx() + 1); if (e.key === 'ArrowRight') go(idx() - 1); });
+  sync();
+})();
+</script>
+<!--BRANDJS--><script>
+(function () {
+  var deck = document.getElementById('deck'), cur = 0, want = null, rt;
+  var b = document.body, m = location.search.match(/[?&]bg=([1-4])/); if (m) b.classList.add('bg-' + m[1]);
+  /* plates: a wide invisible hit area under every zone, a pulsing ring on every number */
+  var coarse = matchMedia('(pointer:coarse)').matches, NS = 'http://www.w3.org/2000/svg';
+  [].forEach.call(document.querySelectorAll('.hoti svg'), function (svg) {
+    var zs = [].slice.call(svg.querySelectorAll('.hz')); if (!zs.length) return;
+    /* thin structures (lines) are drawn above the areas, so a vessel that crosses an organ can still be tapped */
+    var ar = zs.filter(function (z) { return !z.classList.contains('ln'); }), lnz = zs.filter(function (z) { return z.classList.contains('ln'); });
+    if (ar.length && lnz.length) { var after = ar[ar.length - 1]; lnz.forEach(function (z) { if (z.compareDocumentPosition(after) & 4) { after.parentNode.insertBefore(z, after.nextSibling); after = z; } }); zs = [].slice.call(svg.querySelectorAll('.hz')); }
+    var g = document.createElementNS(NS, 'g'); g.setAttribute('class', 'hzhits'); g.setAttribute('aria-hidden', 'true'); svg.insertBefore(g, zs[0]);
+    zs.forEach(function (z) {
+      var h = z.cloneNode(false); h.removeAttribute('data-hz'); h.removeAttribute('style'); h.setAttribute('class', 'hzhit' + (z.classList.contains('ln') ? ' ln' : '')); h._z = z; g.appendChild(h);
+      h.addEventListener('click', function () { z.dispatchEvent(new MouseEvent('click', { bubbles: true })); });
+      h.addEventListener('mouseenter', function () { z.classList.add('hv'); }); h.addEventListener('mouseleave', function () { z.classList.remove('hv'); });
+    });
+    /* every number is a tap target too: matched to its zone by the number in the panel title ("3 · …"), or by its colour when that is unique */
+    var w = svg.closest('.hotw');
+    [].forEach.call(svg.querySelectorAll('.hzb'), function (g) {
+      var n = (g.textContent || '').trim(), z = null;
+      if (n && w) [].some.call(w.querySelectorAll('.hzi'), function (i) { var t = (i.querySelector('b') || i).textContent.trim(); if (t.indexOf(n + ' ·') === 0 || t.indexOf(n + ' ') === 0 && /^\S+ ·/.test(t)) { z = svg.querySelector('.hz[data-hz="' + i.dataset.hzi + '"]'); return true; } });
+      if (!z) { var c = (g.getAttribute('style') || '').replace(/\s/g, ''), m = zs.filter(function (x) { return (x.getAttribute('style') || '').replace(/\s/g, '').indexOf(c) === 0 && c; }); if (m.length === 1) z = m[0]; }
+      if (!z) return;
+      g.classList.add('tap'); var c0 = g.querySelector('circle');
+      if (c0) { var big = c0.cloneNode(false); big.setAttribute('class', 'hzbhit'); big.setAttribute('r', (parseFloat(c0.getAttribute('r')) || 10) * 1.7); g.insertBefore(big, g.firstChild); }
+      g.addEventListener('click', function () { z.dispatchEvent(new MouseEvent('click', { bubbles: true })); });
+      g.addEventListener('mouseenter', function () { z.classList.add('hv'); }); g.addEventListener('mouseleave', function () { z.classList.remove('hv'); });
+    });
+    [].forEach.call(svg.querySelectorAll('.hzb circle:not(.hzbhit)'), function (c) { var r = c.cloneNode(false); r.setAttribute('class', 'hzbr'); r.removeAttribute('style'); c.parentNode.insertBefore(r, c); });
+  });
+  function snap() { hitSize(); if (!deck) return; if (want !== null) { cur = want; want = null; } var s = deck.children[cur]; if (s && Math.abs(Math.abs(deck.scrollLeft) - cur * deck.clientWidth) > 4) __kgo(s, 0); }
+  function hitSize() {
+    [].forEach.call(document.querySelectorAll('.hoti svg'), function (svg) {
+      var vb = svg.viewBox && svg.viewBox.baseVal, w = svg.getBoundingClientRect().width; if (!vb || !vb.width || !w) return; var sc = w / vb.width;
+      [].forEach.call(svg.querySelectorAll('.hzhit'), function (h) {
+        if (h.classList.contains('ln')) { var lw = parseFloat(getComputedStyle(h._z).strokeWidth) || 9; h.style.strokeWidth = Math.max(coarse ? 38 : 26, lw * sc * 2.2) + 'px'; }
+        else h.style.strokeWidth = (coarse ? 26 : 16) + 'px';
+      });
+    });
+  }
+  hitSize(); addEventListener('load', hitSize);
+  /* full screen: by itself on the first tap or key (browsers ask for a gesture), and a button to go in and out */
+  var de = document.documentElement, req = de.requestFullscreen || de.webkitRequestFullscreen, out = document.exitFullscreen || document.webkitExitFullscreen;
+  var can = !!req && !!(document.fullscreenEnabled || document.webkitFullscreenEnabled);
+  function isFs() { return !!(document.fullscreenElement || document.webkitFullscreenElement); }
+  function enter() { try { var r = req.call(de, { navigationUI: 'hide' }); if (r && r.catch) r.catch(function () {}); } catch (e) {} }
+  if (can) {
+    var fb = document.createElement('button'); fb.className = 'fsb'; fb.type = 'button'; b.appendChild(fb);
+    function lbl() { var f = isFs(); fb.textContent = f ? '⤡' : '⤢'; fb.setAttribute('aria-label', f ? 'יציאה ממסך מלא' : 'מסך מלא'); fb.title = fb.getAttribute('aria-label'); }
+    lbl(); fb.addEventListener('click', function (e) { e.stopPropagation(); if (isFs()) { auto = false; out.call(document); } else enter(); });
+    var auto = true; try { auto = !sessionStorage.getItem('fs_off'); } catch (e) {}
+    var first = function (e) {
+      if (!auto || isFs() || (e.target.closest && e.target.closest('.fsb'))) return; auto = false;
+      /* the tap that opens full screen may also be a step in the deck: remember where it was going, the resize would cancel the scroll */
+      var t = e.target.closest && e.target.closest('#next,#prev,.dots i'), k = null;
+      if (t) k = t.id === 'next' ? cur + 1 : t.id === 'prev' ? cur - 1 : [].indexOf.call(t.parentNode.children, t);
+      else if (e.type === 'keydown') k = e.key === 'ArrowLeft' || e.key === ' ' ? cur + 1 : e.key === 'ArrowRight' ? cur - 1 : null;
+      if (k !== null && deck) want = Math.max(0, Math.min(deck.children.length - 1, k));
+      enter();
+    };
+    ['pointerup', 'touchend', 'keydown'].forEach(function (t) { document.addEventListener(t, first, true); });
+    ['fullscreenchange', 'webkitfullscreenchange'].forEach(function (t) { document.addEventListener(t, function () { lbl(); clearTimeout(rt); rt = setTimeout(snap, 250); if (!isFs()) { auto = false; try { sessionStorage.setItem('fs_off', '1'); } catch (e) {} } }); });
+  }
+  /* after a resize (full screen, rotation) stay on the same slide */
+  if (deck) {
+    deck.addEventListener('scroll', function () { clearTimeout(deck._t); deck._t = setTimeout(function () { cur = Math.round(Math.abs(deck.scrollLeft) / deck.clientWidth); }, 120); }, { passive: true });
+    addEventListener('resize', function () { clearTimeout(rt); rt = setTimeout(snap, 160); });
+  }
+})();
+</script><!--/BRANDJS-->
+<script>(function () {
+  var P = null;
+  function S() { return document.querySelectorAll('section.s'); }
+  function box() { var s = S(); return document.getElementById('deck') || (s[0] && s[0].parentElement); }
+  function idx() { var d = box(); return d && d.clientWidth ? Math.round(Math.abs(d.scrollLeft) / d.clientWidth) : 0; }
+  function rep() { if (!P) return; try { P.postMessage({ ksh: 'hallpos', i: idx(), n: S().length }, '*'); } catch (e) {} }
+  addEventListener('message', function (e) { var d = e.data || {}; if (d.ksh !== 'hall') return; P = e.source;
+    if (d.op === 'go') document.dispatchEvent(new KeyboardEvent('keydown', { key: d.d > 0 ? 'ArrowLeft' : 'ArrowRight', bubbles: true }));
+    if (d.op === 'to') { var s = S()[Math.max(0, Math.min(S().length - 1, +d.n || 0))]; if (s) __kgo(s, 1); }
+    setTimeout(rep, 700); });
+  var t = 0; addEventListener('scroll', function () { clearTimeout(t); t = setTimeout(rep, 350); }, true);
+  if (window.parent !== window) setTimeout(function () { P = window.parent; rep(); }, 1200);
+})();
+
+(function () {
+  if (window.__kshfit) return; window.__kshfit = 1; var t = 0;
+  function cards() { return Array.prototype.slice.call(document.querySelectorAll('.s .card')).filter(function (c) { return !c.parentElement.closest('.card'); }); }
+  function fit() {
+    var W = innerWidth, H = innerHeight, L = cards(); L.forEach(function (c) { c.style.zoom = ''; }); if (W < 1100 || H < 600) return;
+    L.forEach(function (c) { var s = c.closest('.s'), cs = s ? getComputedStyle(s) : null, w = c.offsetWidth, h = c.scrollHeight; if (!w || !h) return;
+      var ph = H - (cs ? parseFloat(cs.paddingTop) + parseFloat(cs.paddingBottom) : 150) - 24, pw = W - 140, z = Math.min(pw / w, ph / h, 1.9);
+      if (z > 1.04 || z < 0.98) c.style.zoom = Math.max(z, 0.7).toFixed(3); });
+  }
+  addEventListener('resize', function () { clearTimeout(t); t = setTimeout(fit, 150); });
+  if (document.readyState === 'complete') setTimeout(fit, 60); else addEventListener('load', function () { setTimeout(fit, 60); });
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(function () { setTimeout(fit, 60); });
+  setTimeout(fit, 1500);
+  document.addEventListener('load', function (e) { if (e.target && e.target.tagName === 'IMG') { clearTimeout(t); t = setTimeout(fit, 150); } }, true);
+})();
+</script>
+<script>
+(function () { var d = document.getElementById('deck'), moved = false; if (!d) return;
+  ['pointerdown', 'keydown', 'touchstart', 'wheel'].forEach(function (t) { addEventListener(t, function () { moved = true; }, { capture: true, passive: true }); });
+  addEventListener('message', function (e) { if (e.data && e.data.ksh === 'hall') moved = true; });
+  function z() { if (!moved && d.scrollLeft !== 0) d.scrollTo({ left: 0, behavior: 'auto' }); }
+  z(); addEventListener('load', function () { setTimeout(z, 0); setTimeout(z, 400); });
+})();
+</script>
+</body>
+</html>

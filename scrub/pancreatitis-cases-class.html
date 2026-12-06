@@ -1,0 +1,626 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="theme-color" content="#0C2A35">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>דיון מקרים בכיתה · דיון מקרים: פנקריאטיטיס · סטודנטים</title>
+<meta name="robots" content="noindex">
+<link rel="icon" href="../emblem.jpg">
+<link href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;500;700;800;900&family=Frank+Ruhl+Libre:wght@700;900&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+<style>
+:root{--navy:#0C2A35;--navy2:#123845;--g:#00967D;--g2:#3DC08C;--g3:#0A6B5A;--lime:#B5D96B;--red:#A3402E;--amber:#C9893F;--blue:#2F6FA8;--bg:#EDF2F0;--soft:#F3F7F5;--ink:#16262C;--muted:#5C6F73;--line:#DCE6E2}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;background:var(--navy);color:var(--ink);font-family:Heebo,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+.deck{position:fixed;inset:0;display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;overscroll-behavior-x:contain}
+.deck::-webkit-scrollbar{display:none}
+.s{flex:0 0 100%;height:100%;scroll-snap-align:start;display:flex;align-items:center;justify-content:center;padding:18px 16px 84px;overflow-y:auto;position:relative}
+.s::after{content:'';position:absolute;inset:0;background:url(../ops/art/organs.webp) no-repeat 6% 40%/auto 115%;opacity:.05;filter:invert(1);pointer-events:none}
+.card{width:min(980px,100%);background:#fff;border-radius:22px;box-shadow:0 18px 50px rgba(0,0,0,.35);padding:30px 32px 22px;position:relative;overflow:hidden;z-index:1}
+.card::before{content:'';position:absolute;inset:0 0 auto 0;height:6px;background:linear-gradient(90deg,var(--g3),var(--g),var(--g2),var(--lime))}
+.kick{display:inline-flex;align-items:center;gap:8px;font-size:13px;font-weight:800;color:var(--g);letter-spacing:.3px;margin-bottom:6px}
+.kick b{background:var(--navy);color:#fff;border-radius:999px;min-width:26px;height:26px;display:grid;place-items:center;font-size:13px;padding:0 8px}
+h1,h2{font-family:'Frank Ruhl Libre',serif;color:var(--navy);margin:0 0 10px;line-height:1.15}
+h1{font-size:clamp(34px,6.4vw,60px)}h2{font-size:clamp(25px,4.4vw,36px)}
+h3{margin:0 0 6px;font-size:17px;color:var(--navy)}
+.lead{font-size:clamp(15.5px,2.3vw,18.5px);color:var(--muted);margin:0 0 16px;line-height:1.5}
+ul.b{margin:0;padding:0;list-style:none;display:grid;gap:8px}ul.b li{position:relative;padding-inline-start:20px;font-size:16.5px;line-height:1.45}ul.b li::before{content:'';position:absolute;inset-inline-start:2px;top:.62em;width:8px;height:8px;border-radius:2px;background:var(--g);transform:rotate(45deg)}
+ul.b li b{color:var(--navy)}ul.b.sm li{font-size:15px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}.grid.g3{grid-template-columns:repeat(3,1fr)}.grid.f{grid-template-columns:1.05fr .95fr;align-items:center}
+.box{background:var(--soft);border-radius:14px;padding:13px 15px;border-inline-start:4px solid var(--g);font-size:15.5px;line-height:1.45}
+.box.r{border-color:var(--red);background:#FBEDEA}.box.a{border-color:var(--amber);background:#FFF6EA}.box.n{border-color:var(--navy)}.box.b{border-color:var(--blue);background:#EEF4FB}
+.box b.t{display:block;color:var(--navy);font-size:16px;margin-bottom:4px}
+.num{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:4px 0 14px}.num div{background:var(--soft);border-radius:14px;padding:12px 10px;text-align:center}
+.num b{display:block;font-family:'Frank Ruhl Libre',serif;font-size:clamp(26px,4vw,38px);color:var(--g3);line-height:1.05}.num span{font-size:13px;color:var(--muted);line-height:1.3;display:block;margin-top:4px}
+figure{margin:0;background:#FBFCFB;border:1px solid var(--line);border-radius:16px;padding:10px;text-align:center}figure img{max-width:100%;max-height:46vh;display:block;margin:0 auto;mix-blend-mode:multiply}
+figcaption{font-size:12px;color:var(--muted);margin-top:6px;line-height:1.35}
+.ill svg{width:100%;height:auto;max-height:50vh}
+.src{margin-top:16px;padding-top:10px;border-top:1px solid var(--line);font-size:12px;color:var(--muted);display:flex;gap:10px;justify-content:space-between;flex-wrap:wrap}
+.src b{color:var(--g3)}
+.tag{display:inline-block;font-size:12px;font-weight:800;border-radius:999px;padding:2px 10px;background:#E3F4EC;color:var(--g3);margin-inline-end:4px}
+.tag.r{background:#F8E3DE;color:var(--red)}.tag.a{background:#FFF3DF;color:#8A5A14}.tag.b{background:#E8F0FA;color:var(--blue)}
+.flow{display:grid;gap:8px}.flow div{display:grid;grid-template-columns:150px 1fr;gap:10px;align-items:center;background:var(--soft);border-radius:12px;padding:9px 12px;font-size:15.5px}.flow div b{color:var(--navy)}
+.study{border:1px solid var(--line);border-radius:14px;padding:12px 14px;background:#fff}.study .y{font-size:12px;font-weight:800;color:var(--g);letter-spacing:.3px}.study b{display:block;font-size:16px;color:var(--navy);margin:2px 0}.study p{margin:4px 0 0;font-size:14.5px;line-height:1.45}.study small{display:block;margin-top:6px;font-size:11.5px;color:var(--muted)}
+.cover{background:radial-gradient(120% 90% at 85% 0%,#164B54 0%,var(--navy) 58%)}
+.cover::after{opacity:.16;background-position:2% 50%}
+.cover .card{background:transparent;box-shadow:none;color:#fff}.cover .card::before{display:none}.cover h1{color:#fff}.cover .lead{color:#C9D6DA}.cover .kick{color:var(--g2)}
+.pill{display:inline-flex;gap:6px;align-items:center;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.18);border-radius:999px;padding:6px 12px;font-weight:700;font-size:14px;color:#fff;margin:4px}
+.logo{display:flex;align-items:center;gap:10px;margin-bottom:26px}.logo img{width:48px;height:48px;border-radius:50%;background:#fff}.logo b{color:#fff;font-weight:900}.logo small{display:block;color:#A9C9C0;font-size:12px}
+.obj{counter-reset:o;list-style:none;margin:0;padding:0;display:grid;gap:10px}.obj li{counter-increment:o;display:flex;gap:12px;align-items:flex-start;font-size:16.5px;line-height:1.45}.obj li::before{content:counter(o);flex:0 0 30px;height:30px;border-radius:50%;background:var(--g);color:#fff;font-weight:800;display:grid;place-items:center}
+.nav{position:fixed;inset:auto 0 0 0;display:flex;align-items:center;justify-content:center;gap:14px;padding:12px 16px calc(14px + env(safe-area-inset-bottom));background:linear-gradient(transparent,rgba(6,20,26,.85) 40%);z-index:5}
+.nav button{width:46px;height:46px;border-radius:50%;border:1px solid rgba(255,255,255,.25);background:rgba(255,255,255,.1);color:#fff;font-size:22px;cursor:pointer}.nav button:disabled{opacity:.3}
+.dots{display:flex;gap:5px;flex-wrap:wrap;max-width:60vw;justify-content:center}.dots i{width:7px;height:7px;border-radius:50%;background:rgba(255,255,255,.3);cursor:pointer}.dots i.on{background:var(--g2);width:20px;border-radius:5px}
+.count{color:#C9D6D9;font-size:13px;font-weight:700;min-width:44px;text-align:center}
+bdi{unicode-bidi:isolate}
+.hotw{display:grid;grid-template-columns:1.1fr .9fr;gap:14px;align-items:start}.hoti{position:relative;border:1px solid var(--line);border-radius:16px;overflow:hidden;background:#FBFCFB}.hoti img{display:block;width:100%;mix-blend-mode:multiply}.hoti svg{position:absolute;inset:0;width:100%;height:100%}
+.hz{fill:var(--c);fill-opacity:.38;stroke:var(--c);stroke-width:2;cursor:pointer;transition:fill-opacity .2s}.hz:hover,.hz.on{fill-opacity:.62}.hzl{font:900 22px Heebo,sans-serif;fill:#fff;paint-order:stroke;stroke:rgba(0,0,0,.45);stroke-width:3px;pointer-events:none;text-anchor:middle}
+.hotp .hint{background:var(--soft);border-radius:12px;padding:10px 12px;font-weight:700;color:var(--g3);margin:0}.hzi{background:#fff;border:1px solid var(--line);border-inline-start:5px solid var(--c,var(--g));border-radius:14px;padding:12px 14px;margin-top:8px;font-size:15.5px;line-height:1.45}.hzi>b{display:block;font-size:17px;color:var(--navy);margin-bottom:4px}.hzi p{margin:0}
+figure.sm img{max-height:24vh}figure img.tall{max-height:40vh}.obj.sm li{font-size:15px}.obj.sm li::before{flex-basis:26px;height:26px;font-size:13px}.flow.sm div{grid-template-columns:130px 1fr;padding:7px 10px;font-size:14.5px}
+@media (max-width:760px){.hotw{grid-template-columns:1fr}}
+
+@media (max-width:760px){.grid,.grid.f,.grid.g3{grid-template-columns:1fr}.num{grid-template-columns:1fr 1fr}.card{padding:24px 18px 18px;border-radius:18px}.s{padding-top:12px}.flow div{grid-template-columns:1fr}figure img{max-height:34vh}}
+@media print{.nav{display:none}.deck{position:static;display:block;overflow:visible}.s{height:auto;page-break-after:always;padding:0;background:#fff}.s::after{display:none}.card{box-shadow:none}html,body{background:#fff}.cover{background:var(--navy)}}
+
+/* rolling cases (the last slides of the full deck): a case opens stage by stage, each answer opens on a tap */
+.cs-h{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-bottom:8px}.cs-h .tag{font-size:12.5px}
+.cs-p{background:var(--soft);border-radius:14px;padding:12px 15px;font-size:16.5px;line-height:1.5;border-inline-start:4px solid var(--navy)}
+.cs-st{display:grid;gap:8px;margin-top:10px}
+details.cs{border:1px solid var(--line);border-radius:14px;background:#fff;overflow:hidden}
+details.cs>summary{display:flex;gap:10px;align-items:center;padding:11px 14px;font-weight:800;font-size:16px;color:var(--navy)}
+details.cs>summary i{font-style:normal;flex:0 0 28px;height:28px;border-radius:50%;background:var(--g);color:#fff;display:grid;place-items:center;font-size:14px}
+details.cs[open]>summary{background:#F2F8F5;border-bottom:1px solid var(--line)}
+details.cs .ans{padding:11px 15px 13px;font-size:15.5px;line-height:1.5}
+details.cs .ans p{margin:0 0 6px}details.cs .ans ul{margin:4px 0 0;padding-inline-start:18px}details.cs .ans li{margin:3px 0}
+details.cs .cs-pv{margin-inline-start:auto;font-size:12px;font-weight:800;color:var(--g3);background:#E3F4EC;border-radius:999px;padding:2px 9px}
+details.cs .nx{margin-top:8px;background:#FFF6EA;border-radius:10px;padding:8px 11px;font-weight:700;color:#7A4E10}
+.cs-div{text-align:center}.cs-div h2{font-size:clamp(30px,5vw,46px)}.cs-div .lead{max-width:640px;margin-inline:auto}
+.cs-div .num{max-width:720px;margin-inline:auto;grid-template-columns:repeat(3,1fr)}
+/* the prep deck */
+.pv{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}.pv div{background:var(--soft);border-radius:14px;padding:13px 14px}.pv b{display:block;color:var(--navy);font-size:16px;margin-bottom:4px}.pv span{font-size:14.5px;line-height:1.45;color:var(--ink)}
+.rd{display:grid;gap:8px}.rd div{display:grid;grid-template-columns:auto 1fr auto;gap:12px;align-items:center;background:#fff;border:1px solid var(--line);border-radius:14px;padding:11px 14px}
+.rd div>b{font-family:'Frank Ruhl Libre',serif;font-size:22px;color:var(--g3);min-width:46px;text-align:center}.rd div>span{font-size:15.5px;line-height:1.4}.rd div>em{font-style:normal;font-size:12.5px;font-weight:800;border-radius:999px;padding:3px 10px;background:#E3F4EC;color:var(--g3);white-space:nowrap}
+.rd div>em.o{background:#F1F3F2;color:var(--muted)}
+@media (max-width:760px){.pv,.cs-div .num{grid-template-columns:1fr}.rd div{grid-template-columns:auto 1fr}.rd div>em{grid-column:2}}
+
+
+/* the flipped classroom: the reading deck */
+.flp-how{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:12px}.flp-how div{background:var(--soft);border-radius:14px;padding:13px 14px}
+.flp-how div>i{font-style:normal;font-size:26px;display:block}.flp-how div>b{display:block;color:var(--navy);font-size:16px;margin:4px 0}.flp-how div>span{font-size:14.5px;line-height:1.45}
+.flp-time{display:inline-flex;gap:8px;align-items:center;background:#E3F4EC;color:var(--g3);font-weight:800;border-radius:999px;padding:5px 13px;font-size:14px;margin-top:8px}
+.flp-beyond{display:inline-block;background:#FFF1DC;color:#7A4E10;border-radius:999px;padding:2px 10px;font-size:12.5px;font-weight:800;margin-inline-start:8px}
+.flp-read .src>span:first-child::before{content:'📖 ';}
+.flp-end .num{grid-template-columns:repeat(3,1fr)}.flp-end .num b{font-size:30px}
+.flp-done{margin-top:14px;background:linear-gradient(135deg,#0A6B5A,#00967D);color:#fff;border-radius:16px;padding:16px 18px;font-size:17px;font-weight:700;line-height:1.45}
+.flp-done b{font-size:22px;display:block;margin-bottom:4px}
+/* the class deck */
+.flc-flow{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}.flc-flow span{background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.25);border-radius:999px;padding:6px 12px;font-size:14px;font-weight:700}
+.flc-flow span b{font-family:'Frank Ruhl Libre',serif;margin-inline-end:5px}
+.cover .flc-flow span{background:var(--soft);border-color:var(--line);color:var(--navy)}
+.mode{display:inline-flex;gap:6px;align-items:center;border-radius:999px;padding:3px 11px;font-size:12.5px;font-weight:800;margin-inline-start:8px;vertical-align:middle;background:#EAF1FB;color:#1F4F80}
+.mode.p{background:#E3F4EC;color:var(--g3)}.mode.h{background:#FFF1DC;color:#7A4E10}.mode.t{background:#F6E7F4;color:#7A2C6E}
+.tiles3{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:10px}.tiles3 div{border-radius:16px;padding:14px 15px;border-top:5px solid var(--c);background:var(--cb)}
+.tiles3 div>b{display:block;font-size:22px;color:var(--c);margin-bottom:4px}.tiles3 div>span{font-size:15px;line-height:1.45}
+.c-g{--c:#0A6B5A;--cb:#EAF6F1}.c-b{--c:#2F6FA8;--cb:#EAF1FB}.c-r{--c:#A3402E;--cb:#FBEDEA}.c-a{--c:#A86A1E;--cb:#FFF4E5}.c-k{--c:#5A1A12;--cb:#F6E3DF}
+.flc-map{display:grid;grid-template-columns:1.1fr 1fr;gap:16px;align-items:center}.flc-map figure{margin:0}.flc-map img{width:100%;border-radius:14px}
+.flc-map .tiles3{grid-template-columns:1fr}
+.bignum{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:8px}.bignum div{background:var(--soft);border-radius:18px;padding:18px 14px;text-align:center}
+.bignum div>b{display:block;font-family:'Frank Ruhl Libre',serif;font-size:clamp(34px,5vw,52px);color:var(--g3);line-height:1.05;margin-bottom:8px}.bignum div>span{font-size:14.5px;line-height:1.4}
+.lanes{display:grid;gap:9px;margin-top:10px}.lanes div{display:grid;grid-template-columns:1fr auto 1.2fr;gap:12px;align-items:center;border-radius:14px;padding:12px 15px;background:var(--cb);border-inline-start:6px solid var(--c)}
+.lanes div>b{color:var(--c);font-size:16.5px}.lanes i{font-style:normal;color:var(--c);display:grid;place-items:center}.lanes div>span{font-size:15.5px;font-weight:600}
+.lanes svg{width:22px;height:22px}
+.qz{display:grid;gap:10px;margin-top:8px}.qz>div{border:1px solid var(--line);border-radius:14px;padding:11px 14px;background:#fff}
+.qz .qq{font-weight:800;color:var(--navy);font-size:16.5px;margin-bottom:8px;display:flex;gap:8px;align-items:flex-start}.qz .qq i{font-style:normal;flex:0 0 26px;height:26px;border-radius:50%;background:var(--g);color:#fff;display:grid;place-items:center;font-size:13px}
+.po{display:grid;grid-template-columns:repeat(4,1fr);gap:7px}.po span{border:1px solid var(--line);border-radius:10px;padding:8px 10px;font-size:14.5px;background:var(--soft);transition:background .3s,color .3s}
+.po span u{text-decoration:none;font-weight:800;color:var(--g3);margin-inline-end:6px}
+.po.on span.ok{background:#0A6B5A;color:#fff;border-color:#0A6B5A}.po.on span.ok u{color:#fff}.po.on span:not(.ok){opacity:.55}
+.why{display:none;margin-top:7px;font-size:14px;color:var(--muted)}.po.on+.why{display:block}
+.rvb{border:0;border-radius:999px;background:var(--navy);color:#fff;font:inherit;font-weight:800;font-size:13.5px;padding:7px 14px;cursor:pointer;margin-top:8px}
+.tmr{border:0;border-radius:999px;background:#FFF1DC;color:#7A4E10;font:inherit;font-weight:800;font-size:15px;padding:6px 14px;cursor:pointer;font-variant-numeric:tabular-nums}
+.tmr.run{background:#7A4E10;color:#fff}.tmr.end{background:#A3402E;color:#fff}
+.hrow{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin:-2px 0 10px}
+.imgq{display:grid;grid-template-columns:1.2fr 1fr;gap:16px;align-items:start}.imgq figure{margin:0}.imgq img{width:100%;border-radius:14px}
+.imgq ol{margin:0;padding-inline-start:20px;font-size:16px;line-height:1.6}
+details.rv{margin-top:10px;border:1px solid var(--line);border-radius:14px;overflow:hidden;background:#fff}
+details.rv>summary{padding:10px 14px;font-weight:800;color:var(--navy);cursor:pointer}details.rv[open]>summary{background:#F2F8F5;border-bottom:1px solid var(--line)}
+details.rv>div{padding:10px 15px;font-size:15.5px;line-height:1.5}details.rv ul{margin:0;padding-inline-start:18px}
+.scene{background:var(--soft);border-radius:16px;padding:16px 18px;font-size:19px;line-height:1.5;border-inline-start:5px solid var(--amber)}
+.tps{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;margin-top:12px}.tps div{border-radius:14px;padding:11px 13px;background:#fff;border:1px solid var(--line);font-size:15px}.tps div>b{display:block;font-family:'Frank Ruhl Libre',serif;font-size:26px;color:var(--amber)}
+.stn{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}.stn div{display:grid;grid-template-columns:44px 1fr;gap:10px;background:var(--soft);border-radius:14px;padding:12px 13px;align-items:start}
+.stn i{font-style:normal;font-size:28px;line-height:1}.stn div>div>b{display:block;color:var(--navy);margin-bottom:3px}.stn div>div>span{font-size:14.5px;line-height:1.45}
+.crd{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;margin-top:10px}.crd div{border:2px dashed #C9D8D2;border-radius:14px;padding:12px;font-size:15px;font-weight:600;background:#fff;display:flex;gap:9px;align-items:flex-start}
+.crd div u{text-decoration:none;flex:0 0 28px;height:28px;border-radius:8px;background:var(--navy);color:#fff;display:grid;place-items:center;font-weight:800}
+.crd.on div{border-style:solid;border-color:var(--g)}.crd div em{display:none;font-style:normal;margin-inline-start:auto;font-weight:800;color:var(--g3);font-family:'Frank Ruhl Libre',serif;font-size:22px}.crd.on div em{display:block}
+.cloudq{font-size:clamp(24px,3.4vw,34px);font-weight:800;color:var(--navy);line-height:1.3;margin:8px 0 14px}
+.words{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;padding:18px;background:var(--soft);border-radius:18px}.words span{font-weight:800;color:var(--g3)}
+.words span:nth-child(1){font-size:34px}.words span:nth-child(2){font-size:26px;color:var(--blue)}.words span:nth-child(3){font-size:30px;color:var(--red)}.words span:nth-child(4){font-size:22px}.words span:nth-child(5){font-size:28px;color:var(--amber)}
+.ext{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}.ext div{background:var(--soft);border-radius:16px;padding:16px;text-align:center}.ext i{font-style:normal;font-size:34px;display:block}.ext div>b{display:block;color:var(--navy);font-size:17px;margin:6px 0 4px}.ext div>span{font-size:14.5px}
+/* 2/12/2026 (Dr. Gozani: "דרוס, לא נראה טוב"): the seminar deck is projected, so a stage, not a card in the middle of a dark screen.
+   Every slide fills the screen, the type reads from the back row, one idea per slide and a large image on almost every one */
+body[data-flip=class] .s{padding:58px 2.2vw 80px}
+body[data-flip=class] .s>.card{width:min(1560px,100%);height:calc(100vh - 140px);min-height:520px;display:flex;flex-direction:column;padding:clamp(22px,2.4vw,40px) clamp(24px,2.8vw,48px) 16px;border-radius:26px;font-size:clamp(16px,1.32vw,23px)}
+body[data-flip=class] .s>.card>h2{font-size:clamp(30px,3.1vw,54px);margin-bottom:.35em}
+body[data-flip=class] .s>.card>.kick{font-size:clamp(13px,1.02vw,17px)}
+body[data-flip=class] .s>.card>.src{margin-top:auto;font-size:clamp(11.5px,.82vw,14px)}
+body[data-flip=class] .cover>.card{height:auto;min-height:0;background:transparent}
+.fx{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.08fr);gap:clamp(18px,2vw,34px);flex:1;min-height:0;align-items:stretch;margin-bottom:12px}
+.fx.w{grid-template-columns:minmax(0,.82fr) minmax(0,1.25fr)}.fx.n{grid-template-columns:minmax(0,1.25fr) minmax(0,.8fr)}
+.fx>.tx{display:flex;flex-direction:column;gap:.7em;min-height:0;overflow:auto;justify-content:center;justify-content:safe center}
+.ph{position:relative;margin:0;border-radius:20px;overflow:hidden;background:#fff;border:1px solid var(--line);min-height:0;display:flex;flex-direction:column}
+.ph img{flex:1;min-height:0;width:100%;object-fit:contain;display:block;padding:10px;box-sizing:border-box;mix-blend-mode:multiply;max-height:none}
+.ph.ph-f{background:#0B1F27;border:0}.ph.ph-f img{object-fit:cover;padding:0;mix-blend-mode:normal}
+.ph figcaption{font-size:clamp(11px,.78vw,13.5px);color:var(--muted);padding:7px 14px 9px;line-height:1.35;margin:0;background:#fff;border-top:1px solid var(--line)}
+.ph.ph-f figcaption{position:absolute;inset:auto 0 0 0;background:linear-gradient(transparent,rgba(5,18,24,.86) 45%);color:#E3ECEA;border:0;padding:26px 16px 10px}
+.phs{display:grid;gap:12px;min-height:0;grid-template-rows:1fr 1fr}
+.fx .po{grid-template-columns:1fr 1fr;gap:.55em}.fx .po span{font-size:1.08em;padding:.75em .9em;border-radius:14px;display:flex;align-items:center;gap:.5em;font-weight:600}
+.fx .po span u{flex:0 0 1.75em;height:1.75em;border-radius:50%;background:#fff;border:1.5px solid var(--line);display:grid;place-items:center;margin:0}
+.fx .po.on span.ok u{background:transparent;border-color:rgba(255,255,255,.6)}
+.bq{font-family:'Frank Ruhl Libre',serif;font-weight:700;color:var(--navy);font-size:1.6em;line-height:1.25;margin:0}
+.fx .why{font-size:.92em;line-height:1.45}.fx .rvb,.fx .tmr{font-size:.82em;align-self:flex-start;padding:.5em 1.1em}
+.fx .scene{font-size:1.15em}.fx .tps{grid-template-columns:1fr;gap:.45em;margin:0}.fx .tps div{font-size:.95em;display:flex;gap:.6em;align-items:center}.fx .tps div>b{font-size:1.5em}
+.fx .tiles3{grid-template-columns:1fr;gap:.6em;margin:0}.fx .tiles3 div>b{font-size:1.4em}.fx .tiles3 div>span{font-size:1em}
+.big4{display:grid;grid-template-columns:1fr 1fr;gap:.7em}.big4 div{background:var(--soft);border-radius:18px;padding:.8em 1em}
+.big4 div>b{display:block;font-family:'Frank Ruhl Libre',serif;font-size:2.6em;color:var(--g3);line-height:1;margin-bottom:.15em}.big4 div>span{font-size:.98em;line-height:1.4}
+.lanes2{display:grid;gap:.55em;flex:1;min-height:0;grid-auto-rows:1fr;margin-bottom:12px}
+.lanes2>div{display:grid;grid-template-columns:clamp(90px,9vw,150px) minmax(0,1fr) 30px minmax(0,1.25fr);gap:clamp(12px,1.4vw,22px);align-items:center;border-radius:18px;background:var(--cb);border-inline-start:7px solid var(--c);overflow:hidden;min-height:0}
+.lanes2 img{width:100%;height:100%;object-fit:cover;object-position:50% 35%;display:block;max-height:none;contain:size;align-self:stretch}.lanes2 b{color:var(--c);font-size:1.12em;line-height:1.3}.lanes2 span{font-size:1.02em;font-weight:600;line-height:1.35;padding-inline-end:1em}
+.lanes2 i{font-style:normal;color:var(--c)}.lanes2 svg{width:26px;height:26px}
+.cs3{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(12px,1.4vw,24px);flex:1;min-height:0;margin-bottom:12px}
+.cs3>div{display:flex;flex-direction:column;border-radius:20px;overflow:hidden;background:var(--soft);min-height:0}
+.cs3 img{flex:1;min-height:0;width:100%;object-fit:cover;display:block;max-height:none}.cs3 div>div{padding:.7em 1em .9em}.cs3 div>div>b{font-family:'Frank Ruhl Libre',serif;font-size:2em;color:var(--g3);line-height:1}.cs3 div>div>span{display:block;font-weight:700;font-size:1.05em;margin-top:.2em}
+.fx .cs-p{font-size:1.08em;line-height:1.5}.fx .cs-st{display:grid;gap:.45em}.fx details.cs>summary{font-size:1em;padding:.6em .9em}.fx details.cs .ans{font-size:.95em}
+.fx .stn{grid-template-columns:1fr;gap:.5em}.fx .stn>div{grid-template-columns:2em minmax(0,1fr);padding:.65em .9em}.fx .stn>div>div{display:block;padding:0;background:none}.fx .stn i{font-size:1.5em}.fx .stn>div>div>span{font-size:.93em}
+.fx .crd{grid-template-columns:1fr 1fr;gap:.55em;margin:0}.fx .crd div{font-size:.98em;padding:.7em}
+.fx .ext{grid-template-columns:1fr;gap:.55em}.fx .ext div{display:grid;grid-template-columns:2em 1fr;text-align:start;gap:.2em .7em;padding:.8em 1em}.fx .ext i{font-size:1.7em;grid-row:span 2}.fx .ext div>b{margin:0}
+.ward{display:grid;gap:.5em}.ward div{background:#fff;border:1px solid var(--line);border-radius:14px;padding:.7em 1em}.ward div>b{display:block;color:var(--g3)}.ward div>span{font-size:.95em}
+/* 6/12/2026: in "מה הייתם עושים" the three steps sit in a row, so "מה הספר אומר" is on the screen */
+.fx.w .tps{grid-template-columns:repeat(3,1fr);gap:.4em}.fx.w .tps div{padding:.45em .6em;font-size:.86em;line-height:1.3;align-items:flex-start}.fx.w .tps div>b{font-size:1.25em}
+/* 6/12/2026: the exit card (three items + three for the ward) was taller than a 720 screen: the items sit in a row, the ward lines tighter */
+.fx.n .ext{grid-template-columns:repeat(3,1fr);gap:.45em}.fx.n .ext div{grid-template-columns:1fr;text-align:center;padding:.55em .6em;gap:.1em}.fx.n .ext i{font-size:1.35em;grid-row:auto}.fx.n .ext div>b{font-size:.98em}.fx.n .ext div>span{font-size:.82em;line-height:1.3}.fx.n .ward{gap:.35em}.fx.n .ward div{padding:.4em .9em;line-height:1.35}
+body[data-flip=class] .cover>.card.cvx{display:grid;max-width:none}
+.cvx{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:clamp(20px,3vw,56px);align-items:center;width:min(1500px,100%)}
+.cvx .ph{height:min(62vh,620px);border:0;box-shadow:0 30px 80px rgba(0,0,0,.45)}
+.cvx .ph img{mix-blend-mode:normal}
+/* a vote with a reveal (2/12/2026, Dr. Gozani's sketch): the question, the options open, the vote opens (counts from the hall, anonymous), it closes (a drumroll), the right answer.
+   The lecturer clicks the button on the slide (a mouse is enough). In the hall the counts come live; outside it the steps still run, without counts */
+.vt{display:flex;flex-direction:column;gap:.5em;position:relative;margin-top:.3em}
+.vt-ops{display:grid;gap:.45em}
+.vt .op{position:relative;display:grid;grid-template-columns:2em minmax(0,1fr) auto;align-items:center;gap:.7em;border:2px solid var(--line);border-radius:16px;padding:.62em .9em;background:var(--soft);overflow:hidden;opacity:0;transform:translateY(14px);transition:opacity .45s,transform .45s,border-color .5s,background .5s,box-shadow .5s}
+.vt:not(.s0) .op{opacity:1;transform:none}.vt .op:nth-child(2){transition-delay:.1s}.vt .op:nth-child(3){transition-delay:.2s}.vt .op:nth-child(4){transition-delay:.3s}
+.vt .op u{text-decoration:none;width:1.9em;height:1.9em;border-radius:50%;background:#fff;border:2px solid var(--line);display:grid;place-items:center;font-weight:800;color:var(--g3);position:relative;z-index:1}
+.vt .op>span{font-size:1.06em;font-weight:700;line-height:1.3;position:relative;z-index:1}
+.vt .op em{font-style:normal;font-weight:800;font-size:1.08em;color:var(--navy);position:relative;z-index:1;font-variant-numeric:tabular-nums;display:flex;align-items:baseline;gap:.45em;opacity:0;transition:opacity .3s}
+.vt .op em small{font-size:.68em;color:var(--muted);font-weight:700;border-inline-start:1px solid #C9D8D2;padding-inline-start:.45em}
+.vt.hl.s2 .op em,.vt.hl.s3 .op em,.vt.hl.s4 .op em{opacity:1}
+.vt .op .bar{position:absolute;inset:0;background:linear-gradient(270deg,rgba(0,150,125,.22),rgba(0,150,125,.07));transform-origin:right;transform:scaleX(0);transition:transform .7s cubic-bezier(.2,.8,.2,1)}
+.vt.s3 .vt-ops{animation:vtdrum .5s ease-in-out 3}@keyframes vtdrum{25%{transform:translateX(-3px)}75%{transform:translateX(3px)}}
+.vt.s4 .op:not(.ok){opacity:.42;transform:scale(.98)}
+.vt.s4 .op.ok{border-color:var(--g);background:#E6F6F0;transform:scale(1.03);box-shadow:0 10px 30px rgba(0,150,125,.28)}
+.vt.s4 .op.ok u{background:var(--g);border-color:var(--g);color:#fff}
+.vt .op .tk{position:absolute;inset-inline-end:.4em;top:50%;font-size:1.45em;font-style:normal;transform:translateY(-50%) scale(0);transition:transform .5s cubic-bezier(.3,1.6,.5,1) .25s;z-index:2}
+.vt.s4 .op.ok .tk{transform:translateY(-50%) scale(1)}.vt.s4 .op.ok em{margin-inline-end:1.8em}
+.vt-bar{display:flex;align-items:center;flex-wrap:wrap;gap:.5em .8em}
+.vt-go{border:0;border-radius:999px;padding:.6em 1.4em;font:inherit;font-weight:800;font-size:.95em;cursor:pointer;background:var(--navy);color:#fff;box-shadow:0 6px 18px rgba(12,42,53,.25);transition:transform .15s}.vt-go:hover{transform:translateY(-2px)}
+.vt.s1 .vt-go{background:var(--g)}.vt.s2 .vt-go{background:var(--red)}.vt.s3 .vt-go{background:linear-gradient(135deg,#C9893F,#E0A85A);color:#2B1A05}.vt.s4 .vt-go{background:var(--soft);color:var(--navy);box-shadow:none;border:1px solid var(--line);font-size:.8em}
+.vt-m{display:none;align-items:center;gap:.45em;font-weight:800;color:var(--navy);font-size:.9em}.vt-m b{font-family:'Frank Ruhl Libre',serif;font-size:1.5em;font-variant-numeric:tabular-nums}
+.vt.s2 .vt-m,.vt.s3 .vt-m,.vt.hl.s4 .vt-m{display:inline-flex}
+.vt-live{display:none;align-items:center;gap:.45em;background:#FBEDEA;color:var(--red);border-radius:999px;padding:.2em .8em;font-weight:800;font-size:.85em}.vt-live i{width:.6em;height:.6em;border-radius:50%;background:var(--red);animation:vtp 1.2s infinite}
+@keyframes vtp{50%{opacity:.25;transform:scale(.7)}}.vt.s2 .vt-live{display:inline-flex}
+.vt-h{color:var(--muted);font-size:.78em}
+.vt-pct{display:none;background:var(--g);color:#fff;border-radius:14px;padding:.35em .8em;font-weight:800;font-size:.9em}.vt-pct b{font-family:'Frank Ruhl Libre',serif;font-size:1.4em;margin-inline-end:.25em}
+.vt.hl.s4 .vt-pct{display:inline-block;animation:vtin .5s .6s both}@keyframes vtin{from{opacity:0;transform:translateY(-6px) scale(.9)}to{opacity:1;transform:none}}
+.vt .why,.vt .vt-after{display:none}.vt.s4 .why,.vt.s4 .vt-after{display:block;animation:vtin .5s .5s both}
+.vt .why{border-inline-start:6px solid var(--g);background:var(--soft);border-radius:14px;padding:.6em .9em;font-size:.9em;line-height:1.5;color:var(--ink)}
+.vt-big{position:fixed;inset:0;display:grid;place-items:center;pointer-events:none;z-index:50}.vt-big b{font-family:'Frank Ruhl Libre',serif;font-weight:900;font-size:min(22vw,260px);color:var(--navy);opacity:0}
+.vt-big b.go{animation:vtcnt .9s ease-out forwards}@keyframes vtcnt{0%{opacity:0;transform:scale(1.6)}30%{opacity:.9;transform:scale(1)}100%{opacity:0;transform:scale(.7)}}
+.vt-cf{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:49}.vt-cf i{position:absolute;top:-20px;width:10px;height:16px;border-radius:3px;opacity:0;animation:vtfall 2.4s ease-in forwards}
+@keyframes vtfall{0%{opacity:1;transform:translateY(0) rotate(0)}100%{opacity:0;transform:translateY(105vh) rotate(540deg)}}
+.cs .ans .vt{margin:.2em 0 .6em}
+@media (max-width:760px){body[data-flip=class] .s>.card{height:auto;min-height:0;font-size:16px}.fx,.fx.w,.fx.n,.cvx,.cs3{grid-template-columns:1fr}.ph{height:42vh}.phs{grid-template-rows:auto}.lanes2>div{grid-template-columns:80px 1fr}.lanes2 i,.lanes2 span{grid-column:2}.fx .po{grid-template-columns:1fr}.cvx .ph{height:34vh}}
+@media (max-width:760px){.flp-how,.flp-end .num,.tiles3,.bignum,.po,.tps,.stn,.crd,.ext,.imgq,.flc-map{grid-template-columns:1fr}.lanes div{grid-template-columns:1fr}.lanes i{display:none}.bignum{grid-template-columns:1fr 1fr}}
+
+/*BRAND*/
+.brandbar{position:fixed;top:calc(10px + env(safe-area-inset-top));left:16px;z-index:6;display:flex;align-items:center;gap:10px;padding:5px 12px 5px 6px;border-radius:999px;background:rgba(6,22,28,.55);border:1px solid rgba(255,255,255,.12);backdrop-filter:blur(6px)}
+.brandbar img{display:block;height:26px;width:auto}.brandbar img.em{width:28px;height:28px;border-radius:50%;background:#fff}.brandbar i{width:1px;height:20px;background:rgba(255,255,255,.25)}
+.s{padding-top:58px}
+.cover .card{display:flex;flex-direction:column;gap:6px;max-width:980px}
+.cvhead{display:flex;align-items:center;gap:16px;margin-bottom:30px}.cvhead img.em{width:74px;height:74px;border-radius:50%;background:#fff;box-shadow:0 0 0 3px rgba(61,192,140,.55)}
+.cvhead b{display:block;font-family:'Frank Ruhl Libre',serif;font-size:clamp(24px,3.4vw,34px);color:#fff;line-height:1.1}.cvhead span{display:block;font-size:clamp(15px,2vw,19px);color:#A9D9C8;font-weight:700;margin-top:4px}
+.cover h1{font-size:clamp(38px,6.6vw,66px);margin:6px 0 8px}.cover .kick{font-size:14px;letter-spacing:.06em}
+.cvmeta{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.cvsrc{margin-top:16px;display:grid;gap:6px;justify-items:start}.cvsrc small{font-size:12.5px;font-weight:800;letter-spacing:.08em;color:#8FB3AA}
+.cvsrc>b{font-size:clamp(16px,2.4vw,19px);color:#fff;font-weight:700}.cvsrc>b bdi{font-weight:800}
+.cvch{display:flex;flex-wrap:wrap;gap:6px;margin-top:2px}.cvch span{display:inline-flex;align-items:center;gap:5px;background:rgba(61,192,140,.14);border:1px solid rgba(61,192,140,.45);color:#E6F5EE;border-radius:10px;padding:5px 11px;font-size:14px;font-weight:700;white-space:nowrap}.cvch bdi{font-weight:900;color:#6FD3A8}
+.cvsrc em{font-style:normal;font-size:13.5px;color:#A9C9C0}
+
+.cvlogos{display:flex;align-items:center;gap:18px;margin-top:34px;padding-top:18px;border-top:1px solid rgba(255,255,255,.14)}.cvlogos img{height:44px;width:auto}.cvlogos small{margin-inline-start:auto;color:#8FB3AA;font-size:12.5px;font-weight:700;letter-spacing:.08em}
+.cover .brandbar{display:none}
+@media (max-width:760px){.brandbar{left:10px;gap:7px;padding:4px 9px 4px 4px}.brandbar img{height:20px}.brandbar img.em{width:22px;height:22px}.s{padding-top:48px}.cvhead img.em{width:56px;height:56px}.cvlogos img{height:34px}.cvlogos small{display:none}}
+/* numbered lists: a bold word inside an item stays inline */
+.obj li,.steps li{display:block;position:relative;padding-inline-start:42px;min-height:30px}.obj li::before,.steps li::before{position:absolute;inset-inline-start:0;top:-2px;width:30px;height:30px;line-height:1;font-size:15px}.obj.sm li{padding-inline-start:36px}.obj.sm li::before{width:26px;height:26px;font-size:13px;top:-1px}
+/* bold inside a study's text stays in the sentence (only the study title is a block) */
+.study p b,.study li b,.study small b{display:inline;font-size:inherit;margin:0}
+/* an English title or a range in Hebrew text stays one clean unit instead of being split across lines */
+.card bdi{display:inline-block;max-width:100%}
+.nw{white-space:nowrap}.nw bdi{white-space:normal;display:inline}
+.grid.tight figure img{max-height:24vh}
+/* fit: a tall slide scrolls from its top (no centring cut), nothing hides under the bottom bar or the logos */
+.s{align-items:flex-start;padding-bottom:calc(96px + env(safe-area-inset-bottom))}.s>.card{margin-block:auto}
+.card{overflow-wrap:break-word}.card img,.card video,.card svg{max-width:100%}
+@media (max-width:760px),(max-height:500px) and (max-width:1000px){
+ .brandbar{left:0;right:0;top:0;border-radius:0;border:0;border-bottom:1px solid rgba(255,255,255,.1);padding:calc(6px + env(safe-area-inset-top)) 12px 6px;background:rgba(6,22,28,.94);justify-content:flex-start}
+ .s{padding:calc(50px + env(safe-area-inset-top)) 10px calc(92px + env(safe-area-inset-bottom))}
+ .card{padding:22px 16px 16px}
+ .flow.sm div,.flow div{grid-template-columns:1fr}
+ .cmp td:first-child{white-space:normal}
+ .cmp{display:block;overflow-x:auto}
+ .card div:has(> table){max-width:100%;overflow-x:auto}.card table{font-size:12.5px!important}.card td,.card th{padding:5px!important;overflow-wrap:anywhere}
+ .num{grid-template-columns:1fr 1fr}
+ .hzl{font-size:18px}
+}
+/* interactive plates, one look everywhere: precise shapes on the structure itself, a small numbered badge, a cue on top */
+.hoti{position:relative}
+.hoti::before{content:'👆 לחצו על אזור מודגש';position:absolute;top:8px;inset-inline-start:50%;transform:translateX(50%);z-index:3;background:rgba(12,42,53,.88);color:#fff;font:800 12.5px Heebo,sans-serif;padding:5px 12px;border-radius:999px;white-space:nowrap;box-shadow:0 4px 12px rgba(0,0,0,.18);pointer-events:none;transition:opacity .25s}
+.hoti:has(.hz.on)::before{opacity:0}
+.hz{fill:var(--c);fill-opacity:.2;stroke:var(--c);stroke-width:1.6;stroke-opacity:.9;stroke-linejoin:round;cursor:pointer;transition:fill-opacity .2s,stroke-width .2s,opacity .2s;vector-effect:non-scaling-stroke}
+.hz.ln{fill:none;stroke-width:var(--lw,9);stroke-opacity:var(--li,.55);stroke-linecap:round;vector-effect:none}
+.hz:hover{fill-opacity:.38}.hz.ln:hover{stroke-opacity:var(--lh,.8)}
+.hz.on{fill-opacity:.45;stroke-width:2.6;filter:drop-shadow(0 0 4px var(--c))}.hz.ln.on{stroke-opacity:var(--lo,.62);stroke-width:calc(var(--lw,9) * 1.3)}
+.hoti svg:has(.hz.on) .hz:not(.on){opacity:.3}
+.hzb{pointer-events:none}.hzb circle{fill:var(--c);stroke:#fff;stroke-width:2;vector-effect:non-scaling-stroke}.hzb text{font:900 var(--bf,13px) Heebo,sans-serif;fill:#fff;text-anchor:middle;dominant-baseline:central}
+.hotp .hint{display:none}
+/* the thick-line opacity is set per plate by brand.py (--li/--lh/--lo) */
+/* the bottom bar: forward is the left button (pointing left), back is the right one; dots still run right to left */
+.nav{direction:ltr}.nav .dots{direction:rtl}
+/* taps: no blue tap squares or focus boxes after a click or a tap; a calm ring only for the keyboard */
+html,body,*{-webkit-tap-highlight-color:transparent}
+.hoti,.hoti svg,summary,.nav button,.fsb{touch-action:manipulation}
+summary{list-style:none;cursor:pointer;-webkit-user-select:none;user-select:none}summary::-webkit-details-marker{display:none}summary::marker{content:''}
+summary:focus,.hz:focus,.hzhit:focus,svg:focus{outline:none}summary:focus-visible{outline:2px solid var(--g2);outline-offset:3px;border-radius:10px}
+.nav button:focus:not(:focus-visible),.fsb:focus:not(:focus-visible){outline:none}
+details>summary:hover{color:var(--g3)}
+/* the small tap hand beside everything that opens on a click */
+summary::after{content:'👆';display:inline-block;margin-inline-start:8px;font-size:.8em;line-height:1;opacity:.55;vertical-align:.04em;animation:tapn 3.2s ease-in-out infinite}
+details[open]>summary::after{content:none}
+@keyframes tapn{0%,72%,100%{transform:none}80%{transform:translateY(-3px)}88%{transform:translateY(1px)}}
+/* interactive plates: every zone softly coloured and breathing until one is chosen, wide invisible hit areas, a pulsing ring on the numbers */
+.hz{fill-opacity:.24}
+.hoti svg:not(:has(.hz.on)) .hz:not(.ln){animation:hzp 2.8s ease-in-out infinite}
+.hoti svg:not(:has(.hz.on)) .hz.ln{animation:hzpl 2.8s ease-in-out infinite}
+@keyframes hzp{0%,100%{fill-opacity:.18}50%{fill-opacity:.36}}
+@keyframes hzpl{0%,100%{stroke-opacity:var(--li,.55)}50%{stroke-opacity:var(--lh,.8)}}
+.hoti svg:not(:has(.hz.on)) .hz:hover,.hoti svg:not(:has(.hz.on)) .hz.hv{animation:none}
+.hz.hv{fill-opacity:.4}.hz.ln.hv{stroke-opacity:var(--lh,.8)}
+.hzhit{fill:transparent;stroke:transparent;cursor:pointer;pointer-events:all;vector-effect:non-scaling-stroke;stroke-linecap:round;stroke-linejoin:round;stroke-width:18px}
+.hzb.tap{pointer-events:auto;cursor:pointer}.hzb .hzbhit{fill:transparent!important;stroke:none!important}.hzb.tap text{pointer-events:none}
+.hzbr{fill:none;stroke:var(--c);stroke-width:2;vector-effect:non-scaling-stroke;transform-box:fill-box;transform-origin:center;opacity:0;animation:hzr 2.8s ease-out infinite}
+.hoti svg:has(.hz.on) .hzbr{animation:none;opacity:0}
+@keyframes hzr{0%{transform:scale(1);opacity:.75}70%,100%{transform:scale(1.9);opacity:0}}
+@media (prefers-reduced-motion:reduce){summary::after,.hz,.hzbr{animation:none!important}}
+/* full screen button (only where the browser can) */
+.fsb{position:fixed;top:calc(10px + env(safe-area-inset-top));right:14px;z-index:8;width:38px;height:38px;border-radius:50%;border:1px solid rgba(255,255,255,.22);background:rgba(6,22,28,.55);color:#fff;font:700 19px/1 Heebo,sans-serif;display:grid;place-items:center;cursor:pointer;backdrop-filter:blur(6px);opacity:.8;transition:opacity .2s}
+.fsb:hover{opacity:1}.fsb[hidden]{display:none}
+@media (max-width:760px),(max-height:500px) and (max-width:1000px){.fsb{right:auto;left:8px;top:calc(4px + env(safe-area-inset-top));width:32px;height:32px;font-size:16px}}
+/* backgrounds to choose from: body.bg-1 … bg-4 (or ?bg=1 … 4 in the address). Without a class the slide keeps today's look */
+body.bg-1,body.bg-3{background:#0A222B}
+body.bg-1 .s:not(.cover){background:linear-gradient(rgba(111,211,168,.05) 1px,transparent 1px) 0 0/30px 30px,linear-gradient(90deg,rgba(111,211,168,.05) 1px,transparent 1px) 0 0/30px 30px,radial-gradient(120% 90% at 88% 6%,#15434D 0%,#0B2530 58%,#081C24 100%)}
+body.bg-1 .s::after,body.bg-3 .s::after{filter:none;opacity:.2}
+body.bg-1 .s:nth-child(5n+1)::after,body.bg-2 .s:nth-child(5n+1)::after,body.bg-4 .s:nth-child(5n+1)::after{background-image:url(../ops/art/organs.webp)}
+body.bg-1 .s:nth-child(5n+2)::after,body.bg-2 .s:nth-child(5n+2)::after,body.bg-4 .s:nth-child(5n+2)::after{background-image:url(../ops/art/heart.webp);background-position:96% 60%}
+body.bg-1 .s:nth-child(5n+3)::after,body.bg-2 .s:nth-child(5n+3)::after,body.bg-4 .s:nth-child(5n+3)::after{background-image:url(../ops/art/gi.webp)}
+body.bg-1 .s:nth-child(5n+4)::after,body.bg-2 .s:nth-child(5n+4)::after,body.bg-4 .s:nth-child(5n+4)::after{background-image:url(../ops/art/vessels.webp);background-position:96% 50%}
+body.bg-1 .s:nth-child(5n)::after,body.bg-2 .s:nth-child(5n)::after,body.bg-4 .s:nth-child(5n)::after{background-image:url(../ops/art/tools.webp)}
+body.bg-2,body.bg-4{background:#E6ECE9}
+body.bg-2 .s:not(.cover){background:radial-gradient(90% 70% at 90% 0%,#FBF9F3 0%,rgba(251,249,243,0) 70%),radial-gradient(80% 70% at 0% 100%,#DCE7E1 0%,rgba(220,231,225,0) 70%),#ECEFEA}
+body.bg-4 .s:not(.cover){background:radial-gradient(rgba(12,42,53,.13) 1.1px,transparent 1.5px) 0 0/22px 22px,linear-gradient(180deg,#F5F8F6,#E2EAE6)}
+body.bg-2 .s:not(.cover)::after{filter:invert(1) sepia(.5) hue-rotate(110deg);opacity:.2;mix-blend-mode:multiply}
+body.bg-4 .s:not(.cover)::after{filter:invert(1);opacity:.13;mix-blend-mode:multiply}
+body.bg-2 .card:not(.cover .card),body.bg-4 .card:not(.cover .card){box-shadow:0 14px 40px rgba(12,42,53,.14),0 1px 0 rgba(12,42,53,.04);border:1px solid rgba(12,42,53,.07)}
+body.bg-2 .nav,body.bg-4 .nav{background:linear-gradient(rgba(230,236,233,0),rgba(230,236,233,.94) 45%)}
+body.bg-2 .nav button,body.bg-4 .nav button{color:var(--navy);background:rgba(12,42,53,.06);border-color:rgba(12,42,53,.22)}
+body.bg-2 .dots i,body.bg-4 .dots i{background:rgba(12,42,53,.22)}body.bg-2 .dots i.on,body.bg-4 .dots i.on{background:var(--g)}
+body.bg-2 .count,body.bg-4 .count{color:var(--muted)}
+body.bg-3 .s:not(.cover){background:radial-gradient(55% 45% at 6% 96%,rgba(61,192,140,.2),rgba(61,192,140,0) 70%),radial-gradient(60% 55% at 98% 2%,rgba(47,111,168,.26),rgba(47,111,168,0) 72%),linear-gradient(165deg,#113A46 0%,#0B2530 55%,#081B22 100%)}
+body.bg-3 .s:not(.cover)::after{background:url(../ops/art/organs.webp) no-repeat 97% 40%/auto 125%;opacity:.22}
+@media print{.brandbar{display:none}}
+/*/BRAND*/
+</style>
+</head>
+<body data-flip="class">
+<div class="brandbar" aria-hidden="true"><img class="em" src="brand/emblem.jpg" alt=""><i></i><img src="brand/logo_k.webp" alt=""><img src="brand/logo_c.webp" alt=""></div>
+<script>var __kgo = function (s, sm) { (window.__kgo2 = window.__kgo2 || (function(){var d=document.getElementById('deck');return function(s,sm){var i=[].indexOf.call(d.children,s);d.scrollTo({left:(getComputedStyle(d).direction==='rtl'?-1:1)*i*d.clientWidth,behavior:sm?'smooth':'auto'});};})())(s, sm); };</script>
+<main class="deck" id="deck">
+<section class="s cover"><div class="card cvx">
+ <div>
+ <div class="cvhead"><img class="em" src="brand/emblem.jpg" alt=""><div><b>המערך לכירורגיה כללית</b><span>המרכז הרפואי קפלן</span></div></div>
+ <div class="kick">סטודנטים · דיון מקרים בכיתה · שבוע 4</div>
+ <h1>דיון מקרים: פנקריאטיטיס</h1>
+ <p class="lead">קראתם את חומר הרקע. היום מגיעים שלושה מטופלים חדשים עם פנקריאטיטיס: מאבחנים, קובעים חומרה ומחליטים מה עושים ומתי</p>
+ <div class="flc-flow"><span><b>5׳</b>חימום</span><span><b>3׳</b>תמונה</span><span><b>5׳</b>דיון</span><span><b>20׳</b>שלושה מטופלים</span><span><b>8׳</b>תחנה</span><span><b>4׳</b>אתגר</span><span><b>3׳</b>יציאה</span></div>
+ <div class="cvsrc"><small>הצטרפו מהאפליקציה</small><b>"בהרצאה עכשיו" ← הצטרפות. ההצבעות אנונימיות</b><div class="cvch"><span>פרק <bdi dir="ltr">92</bdi></span></div></div>
+ <div class="cvlogos"><img src="brand/logo_k.webp" alt="המרכז הרפואי קפלן"><img src="brand/logo_c.webp" alt="כללית"><small>הסבב בכירורגיה · האוניברסיטה העברית</small></div>
+ </div>
+ <figure class="ph ph-f "><img src="img/ap-ct-exudative.jpg" alt="CT של פנקריאטיטיס חריפה" loading="lazy"><figcaption>בשבוע הראשון: <bdi dir="ltr">pancreas</bdi> נפוח ונוזל רב סביבו, בלי דופן. אין אזור שלא נצבע (אין נמק) · <span class="nw"><bdi>Hellerhoff</bdi>,</span> <span class="nw"><bdi>CC BY-SA 3.0</bdi>,</span> <bdi>Wikimedia Commons</bdi></figcaption></figure>
+</div></section>
+
+<section class="s"><div class="card">
+ <div class="kick"><b>1</b>בקצרה · 1</div>
+ <h2>שלוש שאלות לכל פנקריאטיטיס</h2>
+ <div class="fx w"><div class="tx"><div class="tiles3"><div class="c-b"><b>זו פנקריאטיטיס?</b><span>שניים משלושה: כאב אופייני, ליפאז או עמילאז פי 3, הדמיה. אולטרסאונד לכל אחד</span></div><div class="c-a"><b>כמה קשה?</b><span>לפי אי-ספיקת איברים ומשכה: פחות או יותר מ-48 שעות</span></div><div class="c-g"><b>מה עושים ומתי?</b><span>נוזלים במינון מותאם, אוכל מוקדם, בלי אנטיביוטיקה מונעת. כריתת כיס מרה ונמק בזמן הנכון</span></div></div></div><figure class="ph "><img src="img/Sobo_1906_406.png" alt="ה-lesser sac נפתח" loading="lazy"><figcaption><span class="nw"><bdi dir="ltr">lesser sac</bdi></span> <span class="nw">(<bdi>omental bursa</bdi>)</span> נפתח: הקיבה מורמת כלפי מעלה, ה-<span class="nw"><bdi dir="ltr">pancreas</bdi></span> נראה מאחוריה ומתחתיו ה-<span class="nw"><bdi dir="ltr">transverse colon</bdi></span> · <bdi>Sobotta, Atlas and Text-book of Human Anatomy</bdi> (1906), איור 406 (נחלת הכלל)</figcaption></figure></div>
+ <div class="src"><span><b>Sabiston 22</b> · פרק 92 עמ׳ <bdi dir="ltr">1381–1385</bdi></span><span>סיכום</span></div>
+</div></section>
+
+<section class="s"><div class="card">
+ <div class="kick"><b>2</b>בקצרה · 2</div>
+ <h2>ארבעה מספרים לזכור</h2>
+ <div class="fx"><div class="tx"><div class="big4"><div><b dir="ltr">×3</b><span>ליפאז או עמילאז מעל הערך העליון</span></div><div><b dir="ltr">48</b><span>שעות של אי-ספיקת איברים: מבינונית לקשה</span></div><div><b dir="ltr">4</b><span>שבועות: מאוסף חריף לפסאודוציסטה או נמק מוקף דופן</span></div><div><b dir="ltr">30%</b><span>יחזרו עם התקף בלי כריתת כיס מרה</span></div></div></div><figure class="ph ph-f "><img src="img/Sobo_1906_406.png" alt="ה-pancreas מאחורי הקיבה" loading="lazy"><figcaption><span class="nw"><bdi dir="ltr">lesser sac</bdi></span> <span class="nw">(<bdi>omental bursa</bdi>)</span> נפתח: הקיבה מורמת כלפי מעלה, ה-<span class="nw"><bdi dir="ltr">pancreas</bdi></span> נראה מאחוריה ומתחתיו ה-<span class="nw"><bdi dir="ltr">transverse colon</bdi></span> · <bdi>Sobotta, Atlas and Text-book of Human Anatomy</bdi> (1906), איור 406 (נחלת הכלל)</figcaption></figure></div>
+ <div class="src"><span><b>Sabiston 22</b> · פרק 92 עמ׳ <bdi dir="ltr">1381–1385</bdi></span><span>סיכום</span></div>
+</div></section>
+
+<section class="s"><div class="card">
+ <div class="kick"><b>3</b>בקצרה · 3</div>
+ <h2>ההחלטה לפי החומרה</h2>
+ <p class="lead" style="margin:0 0 .5em">התמיכה זהה בכולם. ההבדל הוא איפה ומתי מתערבים</p><div class="lanes2"><div class="c-g"><img src="img/us-gallstones-annotated.jpg" alt="אבנים ב-gallbladder" loading="lazy"><b>קלה וביליארית</b><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M15 6l-6 6 6 6"/></svg></i><span>כריתה לפרוסקופית של כיס המרה באותו אשפוז</span></div><div class="c-a"><img src="img/grey-turner-sign.jpg" alt="Grey Turner" loading="lazy"><b>בינונית</b><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M15 6l-6 6 6 6"/></svg></i><span>אי-ספיקה שחולפת או סיבוך מקומי. מעקב ואוכל מוקדם</span></div><div class="c-r"><img src="img/ap-ct-exudative.jpg" alt="CT בשבוע הראשון" loading="lazy"><b>קשה</b><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M15 6l-6 6 6 6"/></svg></i><span>אי-ספיקה מעל 48 שעות. טיפול נמרץ, הזנה בזונדה, CT כשלא משתפר</span></div><div class="c-k"><img src="img/pseudocyst-ct-stomach.jpg" alt="אוסף עם דופן" loading="lazy"><b>נמק נגוע</b><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M15 6l-6 6 6 6"/></svg></i><span>קרבפנמים, מחכים לדופן ואז צעד אחר צעד</span></div></div>
+ <div class="src"><span><b>Sabiston 22</b> · פרק 92 עמ׳ <bdi dir="ltr">1382–1387</bdi> · תמונות: האולטרסאונד שלה (תמונה להמחשה): אבנים בהירות עם צל אקוסטי מאחוריהן ובוצה. הדופן דקה ואין נוזל סביב · <bdi dir="ltr">Mikael Häggström, M.D. · CC0 · Wikimedia Commons</bdi> · סימן <span class="nw"><bdi>Grey Turner</bdi>:</span> שטפי דם במותן ובדופן הצדדית בפנקריאטיטיס דמממית · <bdi>Herbert L. Fred, MD</bdi> <span class="nw">ו-<bdi>Hendrik A. van Dijk</bdi>,</span> <span class="nw"><bdi>CC BY 2.0</bdi>,</span> <bdi>Wikimedia Commons</bdi> · בשבוע הראשון: <bdi dir="ltr">pancreas</bdi> נפוח ונוזל רב סביבו, בלי דופן. אין אזור שלא נצבע (אין נמק) · <span class="nw"><bdi>Hellerhoff</bdi>,</span> <span class="nw"><bdi>CC BY-SA 3.0</bdi>,</span> <bdi>Wikimedia Commons</bdi> · אחרי שבועות: אוסף אחיד עם דופן, צמוד לדופן האחורית של הקיבה. נוקז דרך הקיבה · <span class="nw"><bdi>Hellerhoff</bdi>,</span> <span class="nw"><bdi>CC BY-SA 4.0</bdi>,</span> <bdi>Wikimedia Commons</bdi></span><span>סיכום</span></div>
+</div></section>
+
+<section class="s"><div class="card">
+ <div class="kick"><b>4</b>חימום · 1 מתוך 3 <span class="mode p">🗳️ הצבעה חיה</span></div>
+ <h2>חימום: שלוש שאלות, דקה לכל אחת</h2>
+ <div class="fx"><div class="tx"><div class="hrow" style="margin:0"><button class="tmr" data-s="60" data-l="⏱ 1:00">⏱ 1:00</button></div><p class="bq">מטופלת עם כאב אופייני וליפאז פי 8. צריך CT לאבחנה?</p><div class="vt s0" data-pi="0" data-n="4"><div class="vt-ops"><div class="op"><div class="bar"></div><u>א</u><span>רק MRI</span><em>0<small>0%</small></em><i class="tk">✅</i></div><div class="op"><div class="bar"></div><u>ב</u><span>כן, תמיד</span><em>0<small>0%</small></em><i class="tk">✅</i></div><div class="op ok"><div class="bar"></div><u>ג</u><span>לא. שניים משלושה מספיקים</span><em>0<small>0%</small></em><i class="tk">✅</i></div><div class="op"><div class="bar"></div><u>ד</u><span>רק אם יש חום</span><em>0<small>0%</small></em><i class="tk">✅</i></div></div><div class="vt-bar"><button class="vt-go">הצגת האפשרויות</button><span class="vt-live"><i></i>ההצבעה פתוחה</span><span class="vt-m"><b>0</b>הצביעו · אנונימי</span><span class="vt-pct"><b>0%</b>ענו נכון</span><small class="vt-h">המרצה מקריא את השאלה. האפשרויות עוד מוסתרות</small></div><div class="why">כאב ואנזימים הם שניים משלושה. CT רק כשהאבחנה לא ברורה, כשאין שיפור או בהידרדרות · פרק 92 עמ׳ <bdi dir="ltr">1381–1382</bdi></div></div></div><figure class="ph ph-f "><img src="img/grey-turner-sign.jpg" alt="Grey Turner" loading="lazy"><figcaption>סימן <span class="nw"><bdi>Grey Turner</bdi>:</span> שטפי דם במותן ובדופן הצדדית בפנקריאטיטיס דמממית · <bdi>Herbert L. Fred, MD</bdi> <span class="nw">ו-<bdi>Hendrik A. van Dijk</bdi>,</span> <span class="nw"><bdi>CC BY 2.0</bdi>,</span> <bdi>Wikimedia Commons</bdi></figcaption></figure></div>
+ <div class="src"><span><b>Sabiston 22</b> · פרק 92 עמ׳ <bdi dir="ltr">1381–1382</bdi></span><span>חימום</span></div>
+</div></section>
+
+<section class="s"><div class="card">
+ <div class="kick"><b>5</b>חימום · 2 מתוך 3 <span class="mode p">🗳️ הצבעה חיה</span></div>
+ <h2>חימום</h2>
+ <div class="fx"><div class="tx"><div class="hrow" style="margin:0"><button class="tmr" data-s="60" data-l="⏱ 1:00">⏱ 1:00</button></div><p class="bq">אנטיביוטיקה מונעת בפנקריאטיטיס קשה?</p><div class="vt s0" data-pi="1" data-n="4"><div class="vt-ops"><div class="op ok"><div class="bar"></div><u>א</u><span>לא. רק בזיהום מוכח או בחשד בהדמיה</span><em>0<small>0%</small></em><i class="tk">✅</i></div><div class="op"><div class="bar"></div><u>ב</u><span>כן, לכולם</span><em>0<small>0%</small></em><i class="tk">✅</i></div><div class="op"><div class="bar"></div><u>ג</u><span>רק בביליארית</span><em>0<small>0%</small></em><i class="tk">✅</i></div><div class="op"><div class="bar"></div><u>ד</u><span>רק במחלה קלה</span><em>0<small>0%</small></em><i class="tk">✅</i></div></div><div class="vt-bar"><button class="vt-go">הצגת האפשרויות</button><span class="vt-live"><i></i>ההצבעה פתוחה</span><span class="vt-m"><b>0</b>הצביעו · אנונימי</span><span class="vt-pct"><b>0%</b>ענו נכון</span><small class="vt-h">המרצה מקריא את השאלה. האפשרויות עוד מוסתרות</small></div><div class="why">אנטיביוטיקה מונעת לא מורידה ניתוחים, נמק נגוע או תמותה. היא מעלה זיהומים בחיידקים גרם חיוביים ובפטריות · פרק 92 עמ׳ <bdi dir="ltr">1383–1384</bdi></div></div></div><figure class="ph "><img src="img/ap-ct-exudative.jpg" alt="CT בשבוע הראשון" loading="lazy"><figcaption>בשבוע הראשון: <bdi dir="ltr">pancreas</bdi> נפוח ונוזל רב סביבו, בלי דופן. אין אזור שלא נצבע (אין נמק) · <span class="nw"><bdi>Hellerhoff</bdi>,</span> <span class="nw"><bdi>CC BY-SA 3.0</bdi>,</span> <bdi>Wikimedia Commons</bdi></figcaption></figure></div>
+ <div class="src"><span><b>Sabiston 22</b> · פרק 92 עמ׳ <bdi dir="ltr">1383–1384</bdi></span><span>חימום</span></div>
+</div></section>
+
+<section class="s"><div class="card">
+ <div class="kick"><b>6</b>חימום · 3 מתוך 3 <span class="mode p">🗳️ הצבעה חיה</span></div>
+ <h2>חימום</h2>
+ <div class="fx"><div class="tx"><div class="hrow" style="margin:0"><button class="tmr" data-s="60" data-l="⏱ 1:00">⏱ 1:00</button></div><p class="bq">מתי ERCP בפנקריאטיטיס ביליארית?</p><div class="vt s0" data-pi="2" data-n="4"><div class="vt-ops"><div class="op"><div class="bar"></div><u>א</u><span>רק במחלה קשה</span><em>0<small>0%</small></em><i class="tk">✅</i></div><div class="op"><div class="bar"></div><u>ב</u><span>לכולם בתוך 24 שעות</span><em>0<small>0%</small></em><i class="tk">✅</i></div><div class="op"><div class="bar"></div><u>ג</u><span>אף פעם</span><em>0<small>0%</small></em><i class="tk">✅</i></div><div class="op ok"><div class="bar"></div><u>ד</u><span>בכולנגיטיס או בחסימה מתמשכת שהוכחה בהדמיה</span><em>0<small>0%</small></em><i class="tk">✅</i></div></div><div class="vt-bar"><button class="vt-go">הצגת האפשרויות</button><span class="vt-live"><i></i>ההצבעה פתוחה</span><span class="vt-m"><b>0</b>הצביעו · אנונימי</span><span class="vt-pct"><b>0%</b>ענו נכון</span><small class="vt-h">המרצה מקריא את השאלה. האפשרויות עוד מוסתרות</small></div><div class="why">החסימה בדרך כלל חולפת תוך 48 שעות. לבירור אבן בצינור: <bdi dir="ltr">EUS</bdi> או <bdi dir="ltr">MRCP</bdi> · פרק 92 עמ׳ <bdi dir="ltr">1384–1385</bdi></div></div></div><figure class="ph ph-f "><img src="img/mrcp-choledocholithiasis.jpg" alt="MRCP" loading="lazy"><figcaption><bdi>MRCP</bdi> להמחשה: (a) אבנים <span class="nw">ב-<bdi>gallbladder</bdi>,</span> (b) אבנים <span class="nw">ב-<bdi>CBD</bdi>,</span> (c) <span class="nw"><bdi>pancreatic duct</bdi>,</span> (d) נוזל <span class="nw">ב-<bdi>duodenum</bdi></span> · <bdi dir="ltr">Hellerhoff · CC BY-SA 3.0 · Wikimedia Commons</bdi></figcaption></figure></div>
+ <div class="src"><span><b>Sabiston 22</b> · פרק 92 עמ׳ <bdi dir="ltr">1384–1385</bdi></span><span>חימום</span></div>
+</div></section>
+
+<section class="s"><div class="card">
+ <div class="kick"><b>7</b>קריאת תמונה <span class="mode ">🔍 קודם מסתכלים</span></div>
+ <h2>מה רואים כאן?</h2>
+ <div class="fx n"><figure class="ph ph-f "><img src="img/grey-turner-sign.jpg" alt="שטפי דם במותן" loading="lazy"><figcaption>סימן <span class="nw"><bdi>Grey Turner</bdi>:</span> שטפי דם במותן ובדופן הצדדית בפנקריאטיטיס דמממית · <bdi>Herbert L. Fred, MD</bdi> <span class="nw">ו-<bdi>Hendrik A. van Dijk</bdi>,</span> <span class="nw"><bdi>CC BY 2.0</bdi>,</span> <bdi>Wikimedia Commons</bdi></figcaption></figure><div class="tx"><ol style="margin:0;padding-inline-start:1.2em;line-height:1.6"><li>מה רואים במותן?</li><li>מה זה אומר על הדלקת?</li><li>זה סימן שכיח?</li></ol><p class="bq">שטפי דם במותן בפנקריאטיטיס הם סימן של:</p><div class="vt s0" data-pi="3" data-n="4"><div class="vt-ops"><div class="op"><div class="bar"></div><u>א</u><span>אלרגיה לחומר ניגוד</span><em>0<small>0%</small></em><i class="tk">✅</i></div><div class="op ok"><div class="bar"></div><u>ב</u><span>דימום רטרופריטונאלי</span><em>0<small>0%</small></em><i class="tk">✅</i></div><div class="op"><div class="bar"></div><u>ג</u><span>דלקת עור</span><em>0<small>0%</small></em><i class="tk">✅</i></div><div class="op"><div class="bar"></div><u>ד</u><span>צהבת</span><em>0<small>0%</small></em><i class="tk">✅</i></div></div><div class="vt-bar"><button class="vt-go">הצגת האפשרויות</button><span class="vt-live"><i></i>ההצבעה פתוחה</span><span class="vt-m"><b>0</b>הצביעו · אנונימי</span><span class="vt-pct"><b>0%</b>ענו נכון</span><small class="vt-h">המרצה מקריא את השאלה. האפשרויות עוד מוסתרות</small></div><div class="why"><b><bdi dir="ltr">Grey Turner</bdi>:</b> שטפי דם במותן ובדופן הצדדית. סימן נדיר לדימום רטרופריטונאלי בפנקריאטיטיס דמממית</div></div></div></div>
+ <div class="src"><span><b>Sabiston 22</b> · פרק 92 עמ׳ <bdi dir="ltr">1381–1382</bdi></span><span>תמונה</span></div>
+</div></section>
+
+<section class="s"><div class="card">
+ <div class="kick"><b>8</b>מה הייתם עושים? <span class="mode h">💬 חושבים, זוג, משתפים</span></div>
+ <h2>מה הייתם עושים?</h2>
+ <div class="fx w"><div class="tx"><div class="hrow" style="margin:0"><button class="tmr" data-s="120" data-l="⏱ 2:00">⏱ 2:00</button></div><div class="scene">מחלקה, בוקר. בן 50 עם פנקריאטיטיס חריפה מאתמול. המתמחה רשם: "צום עד שהליפאז יירד, מרופנם למניעה, בולוס 20 מ״ל לק״ג ואחריו 3 מ״ל לק״ג לשעה"</div><div class="tps"><div><b>1</b>דקה לבד: מה אתם עונים ולמה</div><div><b>2</b>דקה בזוג: משווים תשובות</div><div><b>3</b>שניים-שלושה זוגות משתפים את כולם</div></div><details class="rv"><summary>מה הספר אומר</summary><div><ul><li>אוכל מוקדם, תוך 24–72 שעות. דיאטה דלת שומן קיצרה אשפוז והורידה סיבוכים</li><li>בלי אנטיביוטיקה מונעת. רק בזיהום מוכח</li><li>נוזלים מותאמים לגיל, לסימנים החיוניים ולשתן. ב-<bdi dir="ltr">WATERFALL</bdi> הטיפול האגרסיבי גרם לעומס נוזלים בלי תועלת</li><li>משככי כאבים ומד סטורציה רציף</li></ul></div></details></div><figure class="ph "><img src="img/nutr-digestive.png" alt="מערכת העיכול" loading="lazy"><figcaption>מערכת העיכול · <bdi>Blausen.com staff (2014), WikiJournal of Medicine</bdi> · <bdi>CC BY 3.0</bdi> · <bdi>Wikimedia Commons</bdi></figcaption></figure></div>
+ <div class="src"><span><b>Sabiston 22</b> · פרק 92 עמ׳ <bdi dir="ltr">1383–1384</bdi></span><span>דיון</span></div>
+</div></section>
+
+<section class="s"><div class="card">
+ <div class="kick"><b>9</b>מקרים מתגלגלים</div>
+ <h2>שלושה מטופלים חדשים</h2>
+ <p class="lead" style="margin:0 0 .6em">3 מטופלים. כל שלב: קודם מצביעים או אומרים מה עושים ורק אז פותחים את התשובה</p><div class="cs3"><div><img src="img/us-gallstones-annotated.jpg" alt="אבנים באולטרסאונד" loading="lazy"><div><b>1</b><span>כאב באפיגסטריום אחרי 36 שעות בבית</span></div></div><div><img src="img/ap-ct-exudative.jpg" alt="CT של פנקריאטיטיס" loading="lazy"><div><b>2</b><span>SIRS שלא חולף אחרי שתייה מרובה</span></div></div><div><img src="img/pseudocyst-ct-stomach.jpg" alt="אוסף צמוד לקיבה" loading="lazy"><div><b>3</b><span>חום ביום ה-26</span></div></div></div>
+ <div class="src"><span>המקרים בדויים ונכתבו לפי <b>Sabiston 22</b>, בלי פרטי מטופלים · התמונות להמחשה ואינן של המטופלים</span><span>מקרים</span></div>
+</div></section>
+
+<section class="s"><div class="card">
+ <div class="kick"><b>10</b>מקרה 1 מתוך 3 <span class="mode p">🗳️ הצבעה בכל שלב</span></div>
+ <h2>הגיעה מאוחר</h2>
+ <div class="fx n"><div class="tx" style="justify-content:flex-start"><div class="cs-h"><span class="tag">אישה · 47</span><span class="tag b">מיון</span></div><div class="cs-p">אישה בת 47. כאב באפיגסטריום שמקרין לגב, כבר 36 שעות. הקאות. דופק 96, לחץ דם 132/80, בלי חום. עמילאז תקין, ליפאז פי 5. ALT מוגבר</div><div class="cs-st"><details class="cs"><summary><i>1</i>העמילאז תקין. זו פנקריאטיטיס?<span class="cs-pv" title="אפשר לפתוח הצבעה חיה על השלב הזה מלשונית הסטודנטים של המרצה">🗳️ הצבעה</span></summary><div class="ans"><div class="vt s0" data-pi="4" data-n="4"><div class="vt-ops"><div class="op ok"><div class="bar"></div><u>א</u><span>כן. הליפאז נשאר מוגבר יותר זמן</span><em>0<small>0%</small></em><i class="tk">✅</i></div><div class="op"><div class="bar"></div><u>ב</u><span>לא, העמילאז תקין</span><em>0<small>0%</small></em><i class="tk">✅</i></div><div class="op"><div class="bar"></div><u>ג</u><span>רק אם יש חום</span><em>0<small>0%</small></em><i class="tk">✅</i></div><div class="op"><div class="bar"></div><u>ד</u><span>צריך CT כדי להחליט</span><em>0<small>0%</small></em><i class="tk">✅</i></div></div><div class="vt-bar"><button class="vt-go">הצגת האפשרויות</button><span class="vt-live"><i></i>ההצבעה פתוחה</span><span class="vt-m"><b>0</b>הצביעו · אנונימי</span><span class="vt-pct"><b>0%</b>ענו נכון</span><small class="vt-h">המרצה מקריא את השאלה. האפשרויות עוד מוסתרות</small></div><div class="vt-after"><ul><li>כן: כאב אופייני וליפאז מעל פי 3 הם שניים משלושה</li><li>ליפאז נשאר מוגבר 8–14 יום. עמילאז רק 3–5</li><li>לכן ליפאז חשוב במי שמגיע אחרי 24–48 שעות</li></ul></div></div></div></details><details class="cs"><summary><i>2</i>מה הבדיקה הבאה?<span class="cs-pv" title="אפשר לפתוח הצבעה חיה על השלב הזה מלשונית הסטודנטים של המרצה">🗳️ הצבעה</span></summary><div class="ans"><div class="vt s0" data-pi="5" data-n="4"><div class="vt-ops"><div class="op"><div class="bar"></div><u>א</u><span>MRI של הגב</span><em>0<small>0%</small></em><i class="tk">✅</i></div><div class="op"><div class="bar"></div><u>ב</u><span>ERCP</span><em>0<small>0%</small></em><i class="tk">✅</i></div><div class="op ok"><div class="bar"></div><u>ג</u><span>אולטרסאונד</span><em>0<small>0%</small></em><i class="tk">✅</i></div><div class="op"><div class="bar"></div><u>ד</u><span>CT עם חומר ניגוד</span><em>0<small>0%</small></em><i class="tk">✅</i></div></div><div class="vt-bar"><button class="vt-go">הצגת האפשרויות</button><span class="vt-live"><i></i>ההצבעה פתוחה</span><span class="vt-m"><b>0</b>הצביעו · אנונימי</span><span class="vt-pct"><b>0%</b>ענו נכון</span><small class="vt-h">המרצה מקריא את השאלה. האפשרויות עוד מוסתרות</small></div><div class="vt-after"><ul><li>אולטרסאונד לכל מטופל: רגישות 95% לאבנים</li><li>אנזימי כבד, ליפאז ואבנים: רגישות 97% וסגוליות 100% לביליארית</li><li>ALT מוגבר לבד: ערך מנבא חיובי של 95%</li></ul></div></div><div class="nx">באולטרסאונד: אבנים ב-<span class="nw"><bdi dir="ltr">gallbladder</bdi></span>. אחרי יומיים היא אוכלת ובלי כאב</div></div></details><details class="cs"><summary><i>3</i>מתי מוציאים את כיס המרה?</summary><div class="ans"><ul><li>פנקריאטיטיס ביליארית קלה: כריתה לפרוסקופית באותו אשפוז</li><li>בלי כריתה 30% יחזרו עם התקף</li><li>אבן בצינור שוללים בצילום מרה בניתוח, <bdi dir="ltr">EUS</bdi> או <bdi dir="ltr">MRCP</bdi></li></ul></div></details></div></div><figure class="ph ph-f "><img src="img/us-gallstones-annotated.jpg" alt="אבנים באולטרסאונד" loading="lazy"><figcaption>האולטרסאונד שלה (תמונה להמחשה): אבנים בהירות עם צל אקוסטי מאחוריהן ובוצה. הדופן דקה ואין נוזל סביב · <bdi dir="ltr">Mikael Häggström, M.D. · CC0 · Wikimedia Commons</bdi></figcaption></figure></div>
+ <div class="src"><span><b>Sabiston 22</b> · פרק 92 עמ׳ <bdi dir="ltr">1381–1382, 1384–1385</bdi> · התמונות להמחשה</span><span>מקרה לדיון · בדוי</span></div>
+</div></section>
+
+<section class="s"><div class="card">
+ <div class="kick"><b>11</b>מקרה 2 מתוך 3 <span class="mode p">🗳️ הצבעה בכל שלב</span></div>
+ <h2>אחרי סוף שבוע של שתייה</h2>
+ <div class="fx n"><div class="tx" style="justify-content:flex-start"><div class="cs-h"><span class="tag">גבר · 52</span><span class="tag r">טיפול נמרץ</span></div><div class="cs-p">גבר בן 52, שותה הרבה. יומיים כאב קשה והקאות. ביום השלישי: דופק 124, נשימה 28, PaO2 של 58, קראטינין 2.4 אחרי נוזלים. תפליט פלאורלי משמאל</div><div class="cs-st"><details class="cs"><summary><i>1</i>מה דרגת החומרה?<span class="cs-pv" title="אפשר לפתוח הצבעה חיה על השלב הזה מלשונית הסטודנטים של המרצה">🗳️ הצבעה</span></summary><div class="ans"><div class="vt s0" data-pi="6" data-n="4"><div class="vt-ops"><div class="op"><div class="bar"></div><u>א</u><span>אי אפשר לדעת</span><em>0<small>0%</small></em><i class="tk">✅</i></div><div class="op ok"><div class="bar"></div><u>ב</u><span>קשה</span><em>0<small>0%</small></em><i class="tk">✅</i></div><div class="op"><div class="bar"></div><u>ג</u><span>קלה</span><em>0<small>0%</small></em><i class="tk">✅</i></div><div class="op"><div class="bar"></div><u>ד</u><span>בינונית</span><em>0<small>0%</small></em><i class="tk">✅</i></div></div><div class="vt-bar"><button class="vt-go">הצגת האפשרויות</button><span class="vt-live"><i></i>ההצבעה פתוחה</span><span class="vt-m"><b>0</b>הצביעו · אנונימי</span><span class="vt-pct"><b>0%</b>ענו נכון</span><small class="vt-h">המרצה מקריא את השאלה. האפשרויות עוד מוסתרות</small></div><div class="vt-after"><ul><li>אי-ספיקת איברים שנמשכת מעל 48 שעות: פנקריאטיטיס קשה</li><li>SIRS מתמשך: תמותה של 25%. חולף: 8%</li><li>לרוב בטיפול נמרץ</li></ul></div></div></div></details><details class="cs"><summary><i>2</i>איך מאכילים אותו?<span class="cs-pv" title="אפשר לפתוח הצבעה חיה על השלב הזה מלשונית הסטודנטים של המרצה">🗳️ הצבעה</span></summary><div class="ans"><div class="vt s0" data-pi="7" data-n="4"><div class="vt-ops"><div class="op"><div class="bar"></div><u>א</u><span>רק נוזלים</span><em>0<small>0%</small></em><i class="tk">✅</i></div><div class="op"><div class="bar"></div><u>ב</u><span>הזנה תוך-ורידית לכולם</span><em>0<small>0%</small></em><i class="tk">✅</i></div><div class="op"><div class="bar"></div><u>ג</u><span>צום עד שהכאב עובר</span><em>0<small>0%</small></em><i class="tk">✅</i></div><div class="op ok"><div class="bar"></div><u>ד</u><span>זונדה להזנה</span><em>0<small>0%</small></em><i class="tk">✅</i></div></div><div class="vt-bar"><button class="vt-go">הצגת האפשרויות</button><span class="vt-live"><i></i>ההצבעה פתוחה</span><span class="vt-m"><b>0</b>הצביעו · אנונימי</span><span class="vt-pct"><b>0%</b>ענו נכון</span><small class="vt-h">המרצה מקריא את השאלה. האפשרויות עוד מוסתרות</small></div><div class="vt-after"><ul><li>הזנה אנטרלית עדיפה על הזנה תוך-ורידית: פחות מוות, פחות אי-ספיקת איברים ופחות זיהומים</li><li>לא אוכל דרך הפה תוך 72 שעות? זונדה לקיבה או ל-<span class="nw"><bdi dir="ltr">jejunum</bdi></span></li><li>הזנה תוך-ורידית רק כשאי אפשר (אילאוס, חסימה)</li></ul></div></div><div class="nx">ביום השישי הוא לא משתפר</div></div></details><details class="cs"><summary><i>3</i>עכשיו CT? מה מחפשים?</summary><div class="ans"><ul><li>כן: אינדיקציה כשאין שיפור</li><li>מחפשים נמק: אזורים שלא נצבעים (מתחת ל-40–50 יחידות)</li><li>הכי טוב בשלב הוורידי הפורטלי</li></ul></div></details></div></div><figure class="ph ph-f "><img src="img/ap-ct-exudative.jpg" alt="CT של פנקריאטיטיס" loading="lazy"><figcaption>בשבוע הראשון: <bdi dir="ltr">pancreas</bdi> נפוח ונוזל רב סביבו, בלי דופן. אין אזור שלא נצבע (אין נמק) · <span class="nw"><bdi>Hellerhoff</bdi>,</span> <span class="nw"><bdi>CC BY-SA 3.0</bdi>,</span> <bdi>Wikimedia Commons</bdi></figcaption></figure></div>
+ <div class="src"><span><b>Sabiston 22</b> · פרק 92 עמ׳ <bdi dir="ltr">1382–1385</bdi> · התמונות להמחשה</span><span>מקרה לדיון · בדוי</span></div>
+</div></section>
+
+<section class="s"><div class="card">
+ <div class="kick"><b>12</b>מקרה 3 מתוך 3 <span class="mode p">🗳️ הצבעה בכל שלב</span></div>
+ <h2>נמק שהזדהם</h2>
+ <div class="fx n"><div class="tx" style="justify-content:flex-start"><div class="cs-h"><span class="tag">אישה · 63</span><span class="tag a">מחלקה</span></div><div class="cs-p">אישה בת 63, יום 26 לפנקריאטיטיס קשה עם נמק. חום 39, לחץ דם יורד, לויקוציטוזיס. ב-CT: גז בתוך אוסף נמקי עם דופן</div><div class="cs-st"><details class="cs"><summary><i>1</i>מה האבחנה?<span class="cs-pv" title="אפשר לפתוח הצבעה חיה על השלב הזה מלשונית הסטודנטים של המרצה">🗳️ הצבעה</span></summary><div class="ans"><div class="vt s0" data-pi="8" data-n="4"><div class="vt-ops"><div class="op"><div class="bar"></div><u>א</u><span>פסאודוציסטה פשוטה</span><em>0<small>0%</small></em><i class="tk">✅</i></div><div class="op"><div class="bar"></div><u>ב</u><span>דלקת ריאות</span><em>0<small>0%</small></em><i class="tk">✅</i></div><div class="op ok"><div class="bar"></div><u>ג</u><span>נמק נגוע</span><em>0<small>0%</small></em><i class="tk">✅</i></div><div class="op"><div class="bar"></div><u>ד</u><span>אוסף נוזל חריף</span><em>0<small>0%</small></em><i class="tk">✅</i></div></div><div class="vt-bar"><button class="vt-go">הצגת האפשרויות</button><span class="vt-live"><i></i>ההצבעה פתוחה</span><span class="vt-m"><b>0</b>הצביעו · אנונימי</span><span class="vt-pct"><b>0%</b>ענו נכון</span><small class="vt-h">המרצה מקריא את השאלה. האפשרויות עוד מוסתרות</small></div><div class="vt-after"><ul><li>גז באוסף בלי התערבות קודמת: אבחנתי לנמק נגוע</li><li>חום וכאב לבד יכולים להופיע גם בלי זיהום</li><li>כשלא ברור: דגימה במחט לצביעת גרם ותרבית</li></ul></div></div></div></details><details class="cs"><summary><i>2</i>איזו אנטיביוטיקה?<span class="cs-pv" title="אפשר לפתוח הצבעה חיה על השלב הזה מלשונית הסטודנטים של המרצה">🗳️ הצבעה</span></summary><div class="ans"><div class="vt s0" data-pi="9" data-n="4"><div class="vt-ops"><div class="op ok"><div class="bar"></div><u>א</u><span>קרבפנמים</span><em>0<small>0%</small></em><i class="tk">✅</i></div><div class="op"><div class="bar"></div><u>ב</u><span>פניצילין בפה</span><em>0<small>0%</small></em><i class="tk">✅</i></div><div class="op"><div class="bar"></div><u>ג</u><span>בלי אנטיביוטיקה</span><em>0<small>0%</small></em><i class="tk">✅</i></div><div class="op"><div class="bar"></div><u>ד</u><span>ונקומיצין לבד</span><em>0<small>0%</small></em><i class="tk">✅</i></div></div><div class="vt-bar"><button class="vt-go">הצגת האפשרויות</button><span class="vt-live"><i></i>ההצבעה פתוחה</span><span class="vt-m"><b>0</b>הצביעו · אנונימי</span><span class="vt-pct"><b>0%</b>ענו נכון</span><small class="vt-h">המרצה מקריא את השאלה. האפשרויות עוד מוסתרות</small></div><div class="vt-after"><ul><li>קרבפנמים קודם, בגלל החדירה ל-<bdi dir="ltr">pancreas</bdi></li><li>חיידקים בעיקר מהמעי: <bdi dir="ltr">E. coli</bdi>, <bdi dir="ltr">Klebsiella</bdi>, אנטרוקוקים</li></ul></div></div></div></details><details class="cs"><summary><i>3</i>מנתחים עכשיו?</summary><div class="ans"><ul><li>לא. צעד אחר צעד: אנטיביוטיקה ותמיכה, מחכים לדופן</li><li>אחר כך ניקוז מלעורי או אנדוסקופי דרך הקיבה</li><li>אחר כך נקרוזקטומיה. ניתוח פתוח רק כשכל השאר נכשל</li><li>ב-<bdi dir="ltr">POINTER</bdi>: בדחייה פחות התערבויות (2.6 לעומת 4.4)</li></ul></div></details></div></div><figure class="ph ph-f "><img src="img/pseudocyst-ct-stomach.jpg" alt="אוסף צמוד לקיבה" loading="lazy"><figcaption>אחרי שבועות: אוסף אחיד עם דופן, צמוד לדופן האחורית של הקיבה. נוקז דרך הקיבה · <span class="nw"><bdi>Hellerhoff</bdi>,</span> <span class="nw"><bdi>CC BY-SA 4.0</bdi>,</span> <bdi>Wikimedia Commons</bdi></figcaption></figure></div>
+ <div class="src"><span><b>Sabiston 22</b> · פרק 92 עמ׳ <bdi dir="ltr">1385–1387</bdi> · התמונות להמחשה</span><span>מקרה לדיון · בדוי</span></div>
+</div></section>
+
+<section class="s"><div class="card">
+ <div class="kick"><b>13</b>תחנה מעשית <span class="mode h">🧤 בידיים</span></div>
+ <h2>תחנת חומרה ואוספים</h2>
+ <div class="fx"><div class="tx"><div class="hrow" style="margin:0"><button class="tmr" data-s="480" data-l="⏱ 8:00">⏱ 8:00</button></div><div class="stn"><div><i>🧮</i><div><b><bdi dir="ltr">BISAP</bdi></b><span>לשני מטופלים בדויים מחשבים חמישה פרמטרים ב-24 השעות הראשונות. מי בסיכון?</span></div></div><div><i>🗂️</i><div><b>ארבעה שמות</b><span>ממיינים תמונות CT לפי שני צירים: נוזל או נמק, לפני או אחרי 4 שבועות</span></div></div><div><i>⏱️</i><div><b>מתי מה</b><span>על ציר זמן: כריתת כיס מרה בקלה, בקשה ו-ERCP. מה בא מתי?</span></div></div><div><i>📈</i><div><b><bdi dir="ltr">CTSI</bdi></b><span>מחשבים מדד חומרה ב-CT: דלקת 0–4 ונמק 0–6</span></div></div></div><div class="box a"><b class="t">למרצה</b>מה להביא: כרטיסים עם מדדים ובדיקות של שני מטופלים בדויים ותמונות CT של אוספים, בלי פרטים מזהים</div></div><div class="phs"><figure class="ph "><img src="img/ap-ct-exudative.jpg" alt="CT בשבוע הראשון" loading="lazy"><figcaption>בשבוע הראשון: <bdi dir="ltr">pancreas</bdi> נפוח ונוזל רב סביבו, בלי דופן. אין אזור שלא נצבע (אין נמק) · <span class="nw"><bdi>Hellerhoff</bdi>,</span> <span class="nw"><bdi>CC BY-SA 3.0</bdi>,</span> <bdi>Wikimedia Commons</bdi></figcaption></figure><figure class="ph "><img src="img/pseudocyst-ct-stomach.jpg" alt="אוסף עם דופן" loading="lazy"><figcaption>אחרי שבועות: אוסף אחיד עם דופן, צמוד לדופן האחורית של הקיבה. נוקז דרך הקיבה · <span class="nw"><bdi>Hellerhoff</bdi>,</span> <span class="nw"><bdi>CC BY-SA 4.0</bdi>,</span> <bdi>Wikimedia Commons</bdi></figcaption></figure></div></div>
+ <div class="src"><span><b>Sabiston 22</b> · פרק 92 עמ׳ <bdi dir="ltr">1382–1385</bdi></span><span>תחנה</span></div>
+</div></section>
+
+<section class="s"><div class="card">
+ <div class="kick"><b>14</b>אתגר קבוצות <span class="mode t">👥 שלוש קבוצות</span></div>
+ <h2>אתגר הקבוצות: מה הסדר?</h2>
+ <div class="fx n"><div class="tx"><div class="hrow" style="margin:0"><button class="tmr" data-s="180" data-l="⏱ 3:00">⏱ 3:00</button></div><p style="margin:0;font-size:1.05em;line-height:1.5;font-weight:600">נמק נגוע ביום ה-26. כל קבוצה מסדרת את הגישה מהראשון לאחרון. הראשונה שמסדרת נכון מנצחת</p><div class="crd" id="crd"><div><u>א</u><span>ניקוז מלעורי או אנדוסקופי דרך הקיבה</span><em>3</em></div><div><u>ב</u><span>קרבפנמים ותמיכה</span><em>1</em></div><div><u>ג</u><span>ניתוח פתוח רק כשכל השאר נכשל</span><em>5</em></div><div><u>ד</u><span>מחכים שהנמק יהיה מוקף דופן</span><em>2</em></div><div><u>ה</u><span>נקרוזקטומיה אנדוסקופית או זעיר-פולשנית</span><em>4</em></div></div><button class="rvb" data-rv="crd" data-l="הסדר הנכון">הסדר הנכון</button></div><figure class="ph ph-f "><img src="img/pseudocyst-ct-stomach.jpg" alt="אוסף עם דופן" loading="lazy"><figcaption>אחרי שבועות: אוסף אחיד עם דופן, צמוד לדופן האחורית של הקיבה. נוקז דרך הקיבה · <span class="nw"><bdi>Hellerhoff</bdi>,</span> <span class="nw"><bdi>CC BY-SA 4.0</bdi>,</span> <bdi>Wikimedia Commons</bdi></figcaption></figure></div>
+ <div class="src"><span><b>Sabiston 22</b> · פרק 92 עמ׳ <bdi dir="ltr">1386–1387</bdi></span><span>אתגר</span></div>
+</div></section>
+
+<section class="s"><div class="card">
+ <div class="kick"><b>15</b>ענן מילים <span class="mode p">☁️ מהטלפון</span></div>
+ <h2>במילה אחת</h2>
+ <div class="fx"><div class="tx"><p class="bq" style="font-size:2.1em">מה גורם לפנקריאטיטיס?</p><details class="rv"><summary>מה הספר מונה</summary><div><div class="words"><span>אבנים</span><span>אלכוהול</span><span>ERCP</span><span>טריגליצרידים</span><span>היפרקלצמיה</span><span>תרופות</span></div></div></details></div><figure class="ph ph-f "><img src="img/gallstones-specimen.jpg" alt="אבני מרה" loading="lazy"><figcaption>כיס מרה אחרי כריתה, מלא אבנים צהבהבות (כנראה כולסטרול) · <bdi dir="ltr">Alex Khimich · Public domain · Wikimedia Commons</bdi></figcaption></figure></div>
+ <div class="src"><span><b>Sabiston 22</b> · פרק 92 עמ׳ <bdi dir="ltr">1379–1381</bdi></span><span>ענן</span></div>
+</div></section>
+
+<section class="s"><div class="card">
+ <div class="kick"><b>16</b>לפני שיוצאים</div>
+ <h2>כרטיס יציאה</h2>
+ <div class="fx n"><div class="tx"><div class="ext"><div><i>☁️</i><b>דבר אחד שאקח למחלקה</b><span>מילה או שתיים בענן המילים</span></div><div><i>🤔</i><b>מה עוד לא ברור</b><span>"לא הבנתי" באפליקציה. המרצה רואה את זה אחרי השיעור</span></div><div><i>⭐</i><b>כמה החומר עזר</b><span>דירוג 1–5 קופץ באפליקציה בסוף השיעור</span></div></div><div class="kick" style="margin:.4em 0 0"><b>↩</b>מחר במחלקה</div><div class="ward"><div><b>במיון</b><span>במטופל עם כאב אפיגסטרי שמקרין לגב שאלו על אבנים ועל אלכוהול. בדקו אם יש לו שניים משלושת הקריטריונים</span></div><div><b>במחלקה</b><span>אצל מטופל עם פנקריאטיטיס שאלו מה מאזן הנוזלים שלו ומתי הוא התחיל לאכול</span></div><div><b>בהדמיה</b><span>בקשו לראות CT של פנקריאטיטיס ושאלו את הרדיולוג/ית איך מבדילים בין אוסף נוזלים לנמק</span></div></div></div><figure class="ph "><img src="img/Sobo_1906_406.png" alt="ה-pancreas" loading="lazy"><figcaption><span class="nw"><bdi dir="ltr">lesser sac</bdi></span> <span class="nw">(<bdi>omental bursa</bdi>)</span> נפתח: הקיבה מורמת כלפי מעלה, ה-<span class="nw"><bdi dir="ltr">pancreas</bdi></span> נראה מאחוריה ומתחתיו ה-<span class="nw"><bdi dir="ltr">transverse colon</bdi></span> · <bdi>Sobotta, Atlas and Text-book of Human Anatomy</bdi> (1906), איור 406 (נחלת הכלל)</figcaption></figure></div>
+ <div class="src"><span><b>Sabiston 22</b> · פרק 92 עמ׳ <bdi dir="ltr">1381–1385</bdi></span><span>סיום</span></div>
+</div></section>
+</main>
+<div class="nav"><button id="next" aria-label="הבא">‹</button><span class="count" id="count"></span><div class="dots" id="dots"></div><button id="prev" aria-label="הקודם">›</button></div>
+<script>
+document.querySelectorAll('.hotw').forEach(function(w){w.querySelectorAll('.hz').forEach(function(z){z.addEventListener('click',function(){w.querySelectorAll('.hz').forEach(function(x){x.classList.toggle('on',x===z)});w.querySelectorAll('.hzi').forEach(function(i){i.hidden=i.dataset.hzi!==z.dataset.hz;i.style.setProperty('--c',z.style.getPropertyValue('--c'))});var h=w.querySelector('.hint');if(h)h.hidden=true;});});});
+</script>
+<script>
+(function () {
+  var deck = document.getElementById('deck'), S = [].slice.call(deck.children), dots = document.getElementById('dots'), n = S.length;
+  S.forEach(function (_, k) { var i = document.createElement('i'); i.onclick = function () { go(k); }; dots.appendChild(i); });
+  function idx() { return Math.round(Math.abs(deck.scrollLeft) / deck.clientWidth); }
+  function go(k) { k = Math.max(0, Math.min(n - 1, k)); __kgo(S[k], 1); }
+  function sync() { var k = idx(); [].forEach.call(dots.children, function (d, j) { d.className = j === k ? 'on' : ''; }); document.getElementById('count').textContent = (k + 1) + '/' + n; document.getElementById('prev').disabled = k === 0; document.getElementById('next').disabled = k === n - 1; }
+  deck.addEventListener('scroll', function () { clearTimeout(sync.t); sync.t = setTimeout(sync, 60); }, { passive: true });
+  document.getElementById('next').onclick = function () { go(idx() + 1); };
+  document.getElementById('prev').onclick = function () { go(idx() - 1); };
+  addEventListener('keydown', function (e) { if (e.key === 'ArrowLeft' || e.key === ' ') go(idx() + 1); if (e.key === 'ArrowRight') go(idx() - 1); });
+  sync();
+})();
+</script>
+<!--BRANDJS--><script>
+(function () {
+  var deck = document.getElementById('deck'), cur = 0, want = null, rt;
+  var b = document.body, m = location.search.match(/[?&]bg=([1-4])/); if (m) b.classList.add('bg-' + m[1]);
+  /* plates: a wide invisible hit area under every zone, a pulsing ring on every number */
+  var coarse = matchMedia('(pointer:coarse)').matches, NS = 'http://www.w3.org/2000/svg';
+  [].forEach.call(document.querySelectorAll('.hoti svg'), function (svg) {
+    var zs = [].slice.call(svg.querySelectorAll('.hz')); if (!zs.length) return;
+    /* thin structures (lines) are drawn above the areas, so a vessel that crosses an organ can still be tapped */
+    var ar = zs.filter(function (z) { return !z.classList.contains('ln'); }), lnz = zs.filter(function (z) { return z.classList.contains('ln'); });
+    if (ar.length && lnz.length) { var after = ar[ar.length - 1]; lnz.forEach(function (z) { if (z.compareDocumentPosition(after) & 4) { after.parentNode.insertBefore(z, after.nextSibling); after = z; } }); zs = [].slice.call(svg.querySelectorAll('.hz')); }
+    var g = document.createElementNS(NS, 'g'); g.setAttribute('class', 'hzhits'); g.setAttribute('aria-hidden', 'true'); svg.insertBefore(g, zs[0]);
+    zs.forEach(function (z) {
+      var h = z.cloneNode(false); h.removeAttribute('data-hz'); h.removeAttribute('style'); h.setAttribute('class', 'hzhit' + (z.classList.contains('ln') ? ' ln' : '')); h._z = z; g.appendChild(h);
+      h.addEventListener('click', function () { z.dispatchEvent(new MouseEvent('click', { bubbles: true })); });
+      h.addEventListener('mouseenter', function () { z.classList.add('hv'); }); h.addEventListener('mouseleave', function () { z.classList.remove('hv'); });
+    });
+    /* every number is a tap target too: matched to its zone by the number in the panel title ("3 · …"), or by its colour when that is unique */
+    var w = svg.closest('.hotw');
+    [].forEach.call(svg.querySelectorAll('.hzb'), function (g) {
+      var n = (g.textContent || '').trim(), z = null;
+      if (n && w) [].some.call(w.querySelectorAll('.hzi'), function (i) { var t = (i.querySelector('b') || i).textContent.trim(); if (t.indexOf(n + ' ·') === 0 || t.indexOf(n + ' ') === 0 && /^\S+ ·/.test(t)) { z = svg.querySelector('.hz[data-hz="' + i.dataset.hzi + '"]'); return true; } });
+      if (!z) { var c = (g.getAttribute('style') || '').replace(/\s/g, ''), m = zs.filter(function (x) { return (x.getAttribute('style') || '').replace(/\s/g, '').indexOf(c) === 0 && c; }); if (m.length === 1) z = m[0]; }
+      if (!z) return;
+      g.classList.add('tap'); var c0 = g.querySelector('circle');
+      if (c0) { var big = c0.cloneNode(false); big.setAttribute('class', 'hzbhit'); big.setAttribute('r', (parseFloat(c0.getAttribute('r')) || 10) * 1.7); g.insertBefore(big, g.firstChild); }
+      g.addEventListener('click', function () { z.dispatchEvent(new MouseEvent('click', { bubbles: true })); });
+      g.addEventListener('mouseenter', function () { z.classList.add('hv'); }); g.addEventListener('mouseleave', function () { z.classList.remove('hv'); });
+    });
+    [].forEach.call(svg.querySelectorAll('.hzb circle:not(.hzbhit)'), function (c) { var r = c.cloneNode(false); r.setAttribute('class', 'hzbr'); r.removeAttribute('style'); c.parentNode.insertBefore(r, c); });
+  });
+  function snap() { hitSize(); if (!deck) return; if (want !== null) { cur = want; want = null; } var s = deck.children[cur]; if (s && Math.abs(Math.abs(deck.scrollLeft) - cur * deck.clientWidth) > 4) __kgo(s, 0); }
+  function hitSize() {
+    [].forEach.call(document.querySelectorAll('.hoti svg'), function (svg) {
+      var vb = svg.viewBox && svg.viewBox.baseVal, w = svg.getBoundingClientRect().width; if (!vb || !vb.width || !w) return; var sc = w / vb.width;
+      [].forEach.call(svg.querySelectorAll('.hzhit'), function (h) {
+        if (h.classList.contains('ln')) { var lw = parseFloat(getComputedStyle(h._z).strokeWidth) || 9; h.style.strokeWidth = Math.max(coarse ? 38 : 26, lw * sc * 2.2) + 'px'; }
+        else h.style.strokeWidth = (coarse ? 26 : 16) + 'px';
+      });
+    });
+  }
+  hitSize(); addEventListener('load', hitSize);
+  /* full screen: by itself on the first tap or key (browsers ask for a gesture), and a button to go in and out */
+  var de = document.documentElement, req = de.requestFullscreen || de.webkitRequestFullscreen, out = document.exitFullscreen || document.webkitExitFullscreen;
+  var can = !!req && !!(document.fullscreenEnabled || document.webkitFullscreenEnabled);
+  function isFs() { return !!(document.fullscreenElement || document.webkitFullscreenElement); }
+  function enter() { try { var r = req.call(de, { navigationUI: 'hide' }); if (r && r.catch) r.catch(function () {}); } catch (e) {} }
+  if (can) {
+    var fb = document.createElement('button'); fb.className = 'fsb'; fb.type = 'button'; b.appendChild(fb);
+    function lbl() { var f = isFs(); fb.textContent = f ? '⤡' : '⤢'; fb.setAttribute('aria-label', f ? 'יציאה ממסך מלא' : 'מסך מלא'); fb.title = fb.getAttribute('aria-label'); }
+    lbl(); fb.addEventListener('click', function (e) { e.stopPropagation(); if (isFs()) { auto = false; out.call(document); } else enter(); });
+    var auto = true; try { auto = !sessionStorage.getItem('fs_off'); } catch (e) {}
+    var first = function (e) {
+      if (!auto || isFs() || (e.target.closest && e.target.closest('.fsb'))) return; auto = false;
+      /* the tap that opens full screen may also be a step in the deck: remember where it was going, the resize would cancel the scroll */
+      var t = e.target.closest && e.target.closest('#next,#prev,.dots i'), k = null;
+      if (t) k = t.id === 'next' ? cur + 1 : t.id === 'prev' ? cur - 1 : [].indexOf.call(t.parentNode.children, t);
+      else if (e.type === 'keydown') k = e.key === 'ArrowLeft' || e.key === ' ' ? cur + 1 : e.key === 'ArrowRight' ? cur - 1 : null;
+      if (k !== null && deck) want = Math.max(0, Math.min(deck.children.length - 1, k));
+      enter();
+    };
+    ['pointerup', 'touchend', 'keydown'].forEach(function (t) { document.addEventListener(t, first, true); });
+    ['fullscreenchange', 'webkitfullscreenchange'].forEach(function (t) { document.addEventListener(t, function () { lbl(); clearTimeout(rt); rt = setTimeout(snap, 250); if (!isFs()) { auto = false; try { sessionStorage.setItem('fs_off', '1'); } catch (e) {} } }); });
+  }
+  /* after a resize (full screen, rotation) stay on the same slide */
+  if (deck) {
+    deck.addEventListener('scroll', function () { clearTimeout(deck._t); deck._t = setTimeout(function () { cur = Math.round(Math.abs(deck.scrollLeft) / deck.clientWidth); }, 120); }, { passive: true });
+    addEventListener('resize', function () { clearTimeout(rt); rt = setTimeout(snap, 160); });
+  }
+})();
+</script><!--/BRANDJS-->
+
+<script>
+(function () {
+  // a stage slide whose text is taller than its column: the type gets smaller (all sizes are em), never under 70%. Nothing is cut
+  function fitx() { [].forEach.call(document.querySelectorAll('.s > .card'), function (c) { var T = c.querySelectorAll('.tx'); if (!T.length) return; c.style.fontSize = ''; if (innerWidth < 761) return;
+    var f = parseFloat(getComputedStyle(c).fontSize), f0 = f, over = function () { return [].some.call(T, function (t) { return t.scrollHeight > t.clientHeight + 2; }); };
+    while (over() && f > f0 * 0.7) { f -= f0 * 0.04; c.style.fontSize = f + 'px'; } }); }
+  addEventListener('load', function () { fitx(); setTimeout(fitx, 400); }); var ft; addEventListener('resize', function () { clearTimeout(ft); ft = setTimeout(fitx, 150); });
+  document.addEventListener('toggle', function () { setTimeout(fitx, 20); }, true);
+  // the votes: steps on the slide; in the hall (Hall.html holds the deck in a frame) each step goes to the hall, the counts come back
+  var VL = [['הצגת האפשרויות', 'המרצה מקריא את השאלה. האפשרויות עוד מוסתרות'], ['🗳️ פתיחת ההצבעה', 'הסטודנטים עונים באפליקציה, בלי שמות'], ['⏹ סגירת ההצבעה', 'רואים כמה הצביעו לכל תשובה'], ['🥁 חשיפת התשובה', 'ההצבעה סגורה. עכשיו התשובה הנכונה'], ['↺ שוב', '']], HALL = 0;
+  function hp(m) { if (window.parent === window) return; try { m.ksh = 'hallpoll'; parent.postMessage(m, '*'); } catch (e) {} }
+  function vk(v, k) { v.dataset.k = k; v.classList.remove('s0', 's1', 's2', 's3', 's4'); v.classList.add('s' + k); v.querySelector('.vt-go').textContent = VL[k][0]; v.querySelector('.vt-h').textContent = VL[k][1] + (k === 2 && !HALL ? '. הספירה מופיעה כשהמצגת רצה בחדר ההרצאות' : ''); setTimeout(fitx, 30); }
+  function big(done) { var w = document.querySelector('.vt-big') || document.body.appendChild(Object.assign(document.createElement('div'), { className: 'vt-big', innerHTML: '<b></b>' })), b = w.firstChild, x = 3;
+    (function t() { b.className = ''; void b.offsetWidth; b.textContent = x; b.className = 'go'; if (--x) setTimeout(t, 800); else setTimeout(done, 850); })(); }
+  function confetti() { var c = document.createElement('div'), col = ['#00967D', '#3DC08C', '#B5D96B', '#C9893F', '#2F6FA8']; c.className = 'vt-cf';
+    c.innerHTML = Array.apply(null, Array(46)).map(function (_, i) { return '<i style="right:' + (Math.random() * 100).toFixed(1) + '%;background:' + col[i % 5] + ';animation-delay:' + (Math.random() * .7).toFixed(2) + 's"></i>'; }).join('');
+    document.body.appendChild(c); setTimeout(function () { c.remove(); }, 3400); }
+  function reveal(v) { if (v._rv) return; v._rv = 1; big(function () { vk(v, 4); confetti(); v._rv = 0; }); }
+  function vstep(v) { var k = +v.dataset.k || 0, pi = +v.dataset.pi;
+    if (k === 0) return vk(v, 1);
+    if (k === 1) { hp({ op: 'open', i: pi }); return vk(v, 2); }
+    if (k === 2) { hp({ op: 'close', i: pi }); return vk(v, 3); }
+    if (k === 3) { hp({ op: 'reveal', i: pi }); return reveal(v); }
+    v.classList.remove('hl'); paint(v, [], 0); vk(v, 0); }
+  function paint(v, n, j) { var tot = n.reduce(function (a, b) { return a + (b || 0); }, 0), mx = Math.max.apply(null, n.concat([1])), ok = 0;
+    [].forEach.call(v.querySelectorAll('.op'), function (el, i) { var x = n[i] || 0; if (el.classList.contains('ok')) ok = x; el.querySelector('.bar').style.transform = 'scaleX(' + (x / mx * .96).toFixed(3) + ')'; el.querySelector('em').innerHTML = x + '<small>' + (tot ? Math.round(100 * x / tot) : 0) + '%</small>'; });
+    v.querySelector('.vt-m').innerHTML = '<b>' + tot + '</b>הצביעו' + (j ? ' מתוך ' + j : '') + ' · אנונימי'; v.querySelector('.vt-pct').innerHTML = '<b>' + (tot ? Math.round(100 * ok / tot) : 0) + '%</b>ענו נכון'; }
+  addEventListener('message', function (e) { var d = e.data || {}; if (d.ksh !== 'hall') return; HALL = 1; if (d.op !== 'poll' || !d.p) return;
+    var p = d.p, v = document.querySelector('.vt[data-pi="' + (+p.i) + '"]'); if (!v) return; v.classList.add('hl'); paint(v, p.n || [], +d.j || 0);
+    var k = +v.dataset.k || 0; if (p.on && k < 2) vk(v, 2); else if (p.rv && k < 4) reveal(v); else if (!p.on && !p.rv && k === 2) vk(v, 3); });
+  document.addEventListener('click', function (e) {
+    var g = e.target.closest('.vt-go'); if (g) { e.preventDefault(); return vstep(g.closest('.vt')); }
+    var b = e.target.closest('[data-rv]'); if (b) { var t = document.getElementById(b.dataset.rv); if (t) { t.classList.toggle('on'); b.textContent = t.classList.contains('on') ? 'הסתרה' : b.dataset.l; } return; }
+    var m = e.target.closest('.tmr'); if (!m) return;
+    if (m._t) { clearInterval(m._t); m._t = 0; m.className = 'tmr'; m.textContent = m.dataset.l; return; }
+    var s = +m.dataset.s, f = function (x) { return '⏱ ' + Math.floor(x / 60) + ':' + ('0' + x % 60).slice(-2); };
+    m.className = 'tmr run'; m.textContent = f(s);
+    m._t = setInterval(function () { s--; m.textContent = f(Math.max(0, s)); if (s <= 0) { clearInterval(m._t); m._t = 0; m.className = 'tmr end'; m.textContent = 'הזמן נגמר'; } }, 1000);
+  });
+})();
+</script>
+<script>(function () {
+  var P = null;
+  function S() { return document.querySelectorAll('section.s'); }
+  function box() { var s = S(); return document.getElementById('deck') || (s[0] && s[0].parentElement); }
+  function idx() { var d = box(); return d && d.clientWidth ? Math.round(Math.abs(d.scrollLeft) / d.clientWidth) : 0; }
+  function rep() { if (!P) return; try { P.postMessage({ ksh: 'hallpos', i: idx(), n: S().length }, '*'); } catch (e) {} }
+  addEventListener('message', function (e) { var d = e.data || {}; if (d.ksh !== 'hall') return; P = e.source;
+    if (d.op === 'go') document.dispatchEvent(new KeyboardEvent('keydown', { key: d.d > 0 ? 'ArrowLeft' : 'ArrowRight', bubbles: true }));
+    if (d.op === 'to') { var s = S()[Math.max(0, Math.min(S().length - 1, +d.n || 0))]; if (s) __kgo(s, 1); }
+    setTimeout(rep, 700); });
+  var t = 0; addEventListener('scroll', function () { clearTimeout(t); t = setTimeout(rep, 350); }, true);
+  if (window.parent !== window) setTimeout(function () { P = window.parent; rep(); }, 1200);
+})();
+
+(function () {
+  if (window.__kshfit) return; window.__kshfit = 1; var t = 0;
+  function cards() { return Array.prototype.slice.call(document.querySelectorAll('.s .card')).filter(function (c) { return !c.parentElement.closest('.card'); }); }
+  function fit() {
+    var W = innerWidth, H = innerHeight, L = cards(); L.forEach(function (c) { c.style.zoom = ''; }); if (W < 1100 || H < 600) return;
+    L.forEach(function (c) { var s = c.closest('.s'), cs = s ? getComputedStyle(s) : null, w = c.offsetWidth, h = c.scrollHeight; if (!w || !h) return;
+      var ph = H - (cs ? parseFloat(cs.paddingTop) + parseFloat(cs.paddingBottom) : 150) - 24, pw = W - 140, z = Math.min(pw / w, ph / h, 1.9);
+      if (z > 1.04 || z < 0.98) c.style.zoom = Math.max(z, 0.7).toFixed(3); });
+  }
+  addEventListener('resize', function () { clearTimeout(t); t = setTimeout(fit, 150); });
+  if (document.readyState === 'complete') setTimeout(fit, 60); else addEventListener('load', function () { setTimeout(fit, 60); });
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(function () { setTimeout(fit, 60); });
+  setTimeout(fit, 1500);
+  document.addEventListener('load', function (e) { if (e.target && e.target.tagName === 'IMG') { clearTimeout(t); t = setTimeout(fit, 150); } }, true);
+})();
+</script>
+<script>
+(function () { var d = document.getElementById('deck'), moved = false; if (!d) return;
+  ['pointerdown', 'keydown', 'touchstart', 'wheel'].forEach(function (t) { addEventListener(t, function () { moved = true; }, { capture: true, passive: true }); });
+  addEventListener('message', function (e) { if (e.data && e.data.ksh === 'hall') moved = true; });
+  function z() { if (!moved && d.scrollLeft !== 0) d.scrollTo({ left: 0, behavior: 'auto' }); }
+  z(); addEventListener('load', function () { setTimeout(z, 0); setTimeout(z, 400); });
+})();
+</script>
+</body>
+</html>

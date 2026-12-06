@@ -1,0 +1,716 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="theme-color" content="#0C2A35">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>מחלות <span class="nw">ה-<bdi>carotid</bdi></span> · סטודנטים</title>
+<meta name="robots" content="noindex">
+<link rel="icon" href="../emblem.jpg">
+<link href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;500;700;800;900&family=Frank+Ruhl+Libre:wght@700;900&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+<style>
+:root{--navy:#0C2A35;--navy2:#123845;--g:#00967D;--g2:#3DC08C;--g3:#0A6B5A;--lime:#B5D96B;--red:#A3402E;--amber:#C9893F;--blue:#2F6FA8;--bg:#EDF2F0;--soft:#F3F7F5;--ink:#16262C;--muted:#5C6F73;--line:#DCE6E2}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;background:var(--navy);color:var(--ink);font-family:Heebo,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+.deck{position:fixed;inset:0;display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;overscroll-behavior-x:contain}
+.deck::-webkit-scrollbar{display:none}
+.s{flex:0 0 100%;height:100%;scroll-snap-align:start;display:flex;align-items:center;justify-content:center;padding:18px 16px 84px;overflow-y:auto;position:relative}
+.s::after{content:'';position:absolute;inset:0;background:url(../ops/art/organs.webp) no-repeat 6% 40%/auto 115%;opacity:.05;filter:invert(1);pointer-events:none}
+.card{width:min(980px,100%);background:#fff;border-radius:22px;box-shadow:0 18px 50px rgba(0,0,0,.35);padding:30px 32px 22px;position:relative;overflow:hidden;z-index:1}
+.card::before{content:'';position:absolute;inset:0 0 auto 0;height:6px;background:linear-gradient(90deg,var(--g3),var(--g),var(--g2),var(--lime))}
+.kick{display:inline-flex;align-items:center;gap:8px;font-size:13px;font-weight:800;color:var(--g);letter-spacing:.3px;margin-bottom:6px}
+.kick b{background:var(--navy);color:#fff;border-radius:999px;min-width:26px;height:26px;display:grid;place-items:center;font-size:13px;padding:0 8px}
+h1,h2{font-family:'Frank Ruhl Libre',serif;color:var(--navy);margin:0 0 10px;line-height:1.15}
+h1{font-size:clamp(34px,6.4vw,60px)}h2{font-size:clamp(25px,4.4vw,36px)}
+h3{margin:0 0 6px;font-size:17px;color:var(--navy)}
+.lead{font-size:clamp(15.5px,2.3vw,18.5px);color:var(--muted);margin:0 0 16px;line-height:1.5}
+ul.b{margin:0;padding:0;list-style:none;display:grid;gap:8px}ul.b li{position:relative;padding-inline-start:20px;font-size:16.5px;line-height:1.45}ul.b li::before{content:'';position:absolute;inset-inline-start:2px;top:.62em;width:8px;height:8px;border-radius:2px;background:var(--g);transform:rotate(45deg)}
+ul.b li b{color:var(--navy)}ul.b.sm li{font-size:15px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}.grid.g3{grid-template-columns:repeat(3,1fr)}.grid.f{grid-template-columns:1.05fr .95fr;align-items:center}
+.box{background:var(--soft);border-radius:14px;padding:13px 15px;border-inline-start:4px solid var(--g);font-size:15.5px;line-height:1.45}
+.box.r{border-color:var(--red);background:#FBEDEA}.box.a{border-color:var(--amber);background:#FFF6EA}.box.n{border-color:var(--navy)}.box.b{border-color:var(--blue);background:#EEF4FB}
+.box b.t{display:block;color:var(--navy);font-size:16px;margin-bottom:4px}
+.num{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:4px 0 14px}.num div{background:var(--soft);border-radius:14px;padding:12px 10px;text-align:center}
+.num b{display:block;font-family:'Frank Ruhl Libre',serif;font-size:clamp(26px,4vw,38px);color:var(--g3);line-height:1.05}.num span{font-size:13px;color:var(--muted);line-height:1.3;display:block;margin-top:4px}
+figure{margin:0;background:#FBFCFB;border:1px solid var(--line);border-radius:16px;padding:10px;text-align:center}figure img{max-width:100%;max-height:46vh;display:block;margin:0 auto;mix-blend-mode:multiply}
+figcaption{font-size:12px;color:var(--muted);margin-top:6px;line-height:1.35}
+.ill svg{width:100%;height:auto;max-height:50vh}
+.src{margin-top:16px;padding-top:10px;border-top:1px solid var(--line);font-size:12px;color:var(--muted);display:flex;gap:10px;justify-content:space-between;flex-wrap:wrap}
+.src b{color:var(--g3)}
+.tag{display:inline-block;font-size:12px;font-weight:800;border-radius:999px;padding:2px 10px;background:#E3F4EC;color:var(--g3);margin-inline-end:4px}
+.tag.r{background:#F8E3DE;color:var(--red)}.tag.a{background:#FFF3DF;color:#8A5A14}.tag.b{background:#E8F0FA;color:var(--blue)}
+.flow{display:grid;gap:8px}.flow div{display:grid;grid-template-columns:150px 1fr;gap:10px;align-items:center;background:var(--soft);border-radius:12px;padding:9px 12px;font-size:15.5px}.flow div b{color:var(--navy)}
+.study{border:1px solid var(--line);border-radius:14px;padding:12px 14px;background:#fff}.study .y{font-size:12px;font-weight:800;color:var(--g);letter-spacing:.3px}.study b{display:block;font-size:16px;color:var(--navy);margin:2px 0}.study p{margin:4px 0 0;font-size:14.5px;line-height:1.45}.study small{display:block;margin-top:6px;font-size:11.5px;color:var(--muted)}
+.cover{background:radial-gradient(120% 90% at 85% 0%,#164B54 0%,var(--navy) 58%)}
+.cover::after{opacity:.16;background-position:2% 50%}
+.cover .card{background:transparent;box-shadow:none;color:#fff}.cover .card::before{display:none}.cover h1{color:#fff}.cover .lead{color:#C9D6DA}.cover .kick{color:var(--g2)}
+.pill{display:inline-flex;gap:6px;align-items:center;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.18);border-radius:999px;padding:6px 12px;font-weight:700;font-size:14px;color:#fff;margin:4px}
+.logo{display:flex;align-items:center;gap:10px;margin-bottom:26px}.logo img{width:48px;height:48px;border-radius:50%;background:#fff}.logo b{color:#fff;font-weight:900}.logo small{display:block;color:#A9C9C0;font-size:12px}
+.obj{counter-reset:o;list-style:none;margin:0;padding:0;display:grid;gap:10px}.obj li{counter-increment:o;display:flex;gap:12px;align-items:flex-start;font-size:16.5px;line-height:1.45}.obj li::before{content:counter(o);flex:0 0 30px;height:30px;border-radius:50%;background:var(--g);color:#fff;font-weight:800;display:grid;place-items:center}
+.nav{position:fixed;inset:auto 0 0 0;display:flex;align-items:center;justify-content:center;gap:14px;padding:12px 16px calc(14px + env(safe-area-inset-bottom));background:linear-gradient(transparent,rgba(6,20,26,.85) 40%);z-index:5}
+.nav button{width:46px;height:46px;border-radius:50%;border:1px solid rgba(255,255,255,.25);background:rgba(255,255,255,.1);color:#fff;font-size:22px;cursor:pointer}.nav button:disabled{opacity:.3}
+.dots{display:flex;gap:5px;flex-wrap:wrap;max-width:60vw;justify-content:center}.dots i{width:7px;height:7px;border-radius:50%;background:rgba(255,255,255,.3);cursor:pointer}.dots i.on{background:var(--g2);width:20px;border-radius:5px}
+.count{color:#C9D6D9;font-size:13px;font-weight:700;min-width:44px;text-align:center}
+bdi{unicode-bidi:isolate}
+.cmp{width:100%;border-collapse:separate;border-spacing:0;font-size:14px;border:1px solid var(--line);border-radius:14px;overflow:hidden}.cmp th{background:var(--navy);color:#fff;padding:9px 10px;font-size:16px;text-align:start}.cmp th small{display:block;font-weight:500;color:#A9D9C8;font-size:12px}.cmp td{padding:8px 10px;border-top:1px solid var(--line);vertical-align:top;line-height:1.4}.cmp td:first-child{background:var(--soft);font-weight:800;color:var(--navy);white-space:nowrap}.cmp tr:nth-child(odd) td:not(:first-child){background:#FBFCFB}
+figure.vid video{width:100%;max-height:34vh;border-radius:10px;background:#000;display:block}
+@media (max-width:760px){.cmp{font-size:12.5px}.cmp td,.cmp th{padding:6px}}
+
+.hotw{display:grid;grid-template-columns:1.1fr .9fr;gap:14px;align-items:start}.hoti{position:relative;border:1px solid var(--line);border-radius:16px;overflow:hidden;background:#FBFCFB}.hoti img{display:block;width:100%;mix-blend-mode:multiply}.hoti svg{position:absolute;inset:0;width:100%;height:100%}
+.hz{fill:var(--c);fill-opacity:.38;stroke:var(--c);stroke-width:2;cursor:pointer;transition:fill-opacity .2s}.hz:hover,.hz.on{fill-opacity:.62}.hzl{font:900 22px Heebo,sans-serif;fill:#fff;paint-order:stroke;stroke:rgba(0,0,0,.45);stroke-width:3px;pointer-events:none;text-anchor:middle}
+.hotp .hint{background:var(--soft);border-radius:12px;padding:10px 12px;font-weight:700;color:var(--g3);margin:0}.hzi{background:#fff;border:1px solid var(--line);border-inline-start:5px solid var(--c,var(--g));border-radius:14px;padding:12px 14px;margin-top:8px;font-size:15.5px;line-height:1.45}.hzi>b{display:block;font-size:17px;color:var(--navy);margin-bottom:4px}.hzi p{margin:0}
+figure.sm img{max-height:24vh}figure img.tall{max-height:40vh}.obj.sm li{font-size:15px}.obj.sm li::before{flex-basis:26px;height:26px;font-size:13px}.flow.sm div{grid-template-columns:130px 1fr;padding:7px 10px;font-size:14.5px}
+@media (max-width:760px){.hotw{grid-template-columns:1fr}}
+
+@media (max-width:760px){.grid,.grid.f,.grid.g3{grid-template-columns:1fr}.num{grid-template-columns:1fr 1fr}.card{padding:24px 18px 18px;border-radius:18px}.s{padding-top:12px}.flow div{grid-template-columns:1fr}figure img{max-height:34vh}}
+@media print{.nav{display:none}.deck{position:static;display:block;overflow:visible}.s{height:auto;page-break-after:always;padding:0;background:#fff}.s::after{display:none}.card{box-shadow:none}html,body{background:#fff}.cover{background:var(--navy)}}
+
+/* rolling cases (the last slides of the full deck): a case opens stage by stage, each answer opens on a tap */
+.cs-h{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-bottom:8px}.cs-h .tag{font-size:12.5px}
+.cs-p{background:var(--soft);border-radius:14px;padding:12px 15px;font-size:16.5px;line-height:1.5;border-inline-start:4px solid var(--navy)}
+.cs-st{display:grid;gap:8px;margin-top:10px}
+details.cs{border:1px solid var(--line);border-radius:14px;background:#fff;overflow:hidden}
+details.cs>summary{display:flex;gap:10px;align-items:center;padding:11px 14px;font-weight:800;font-size:16px;color:var(--navy)}
+details.cs>summary i{font-style:normal;flex:0 0 28px;height:28px;border-radius:50%;background:var(--g);color:#fff;display:grid;place-items:center;font-size:14px}
+details.cs[open]>summary{background:#F2F8F5;border-bottom:1px solid var(--line)}
+details.cs .ans{padding:11px 15px 13px;font-size:15.5px;line-height:1.5}
+details.cs .ans p{margin:0 0 6px}details.cs .ans ul{margin:4px 0 0;padding-inline-start:18px}details.cs .ans li{margin:3px 0}
+details.cs .cs-pv{margin-inline-start:auto;font-size:12px;font-weight:800;color:var(--g3);background:#E3F4EC;border-radius:999px;padding:2px 9px}
+details.cs .nx{margin-top:8px;background:#FFF6EA;border-radius:10px;padding:8px 11px;font-weight:700;color:#7A4E10}
+.cs-div{text-align:center}.cs-div h2{font-size:clamp(30px,5vw,46px)}.cs-div .lead{max-width:640px;margin-inline:auto}
+.cs-div .num{max-width:720px;margin-inline:auto;grid-template-columns:repeat(3,1fr)}
+/* the prep deck */
+.pv{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}.pv div{background:var(--soft);border-radius:14px;padding:13px 14px}.pv b{display:block;color:var(--navy);font-size:16px;margin-bottom:4px}.pv span{font-size:14.5px;line-height:1.45;color:var(--ink)}
+.rd{display:grid;gap:8px}.rd div{display:grid;grid-template-columns:auto 1fr auto;gap:12px;align-items:center;background:#fff;border:1px solid var(--line);border-radius:14px;padding:11px 14px}
+.rd div>b{font-family:'Frank Ruhl Libre',serif;font-size:22px;color:var(--g3);min-width:46px;text-align:center}.rd div>span{font-size:15.5px;line-height:1.4}.rd div>em{font-style:normal;font-size:12.5px;font-weight:800;border-radius:999px;padding:3px 10px;background:#E3F4EC;color:var(--g3);white-space:nowrap}
+.rd div>em.o{background:#F1F3F2;color:var(--muted)}
+@media (max-width:760px){.pv,.cs-div .num{grid-template-columns:1fr}.rd div{grid-template-columns:auto 1fr}.rd div>em{grid-column:2}}
+
+
+/* the flipped classroom: the reading deck */
+.flp-how{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:12px}.flp-how div{background:var(--soft);border-radius:14px;padding:13px 14px}
+.flp-how div>i{font-style:normal;font-size:26px;display:block}.flp-how div>b{display:block;color:var(--navy);font-size:16px;margin:4px 0}.flp-how div>span{font-size:14.5px;line-height:1.45}
+.flp-time{display:inline-flex;gap:8px;align-items:center;background:#E3F4EC;color:var(--g3);font-weight:800;border-radius:999px;padding:5px 13px;font-size:14px;margin-top:8px}
+.flp-beyond{display:inline-block;background:#FFF1DC;color:#7A4E10;border-radius:999px;padding:2px 10px;font-size:12.5px;font-weight:800;margin-inline-start:8px}
+.flp-read .src>span:first-child::before{content:'📖 ';}
+.flp-end .num{grid-template-columns:repeat(3,1fr)}.flp-end .num b{font-size:30px}
+.flp-done{margin-top:14px;background:linear-gradient(135deg,#0A6B5A,#00967D);color:#fff;border-radius:16px;padding:16px 18px;font-size:17px;font-weight:700;line-height:1.45}
+.flp-done b{font-size:22px;display:block;margin-bottom:4px}
+/* the class deck */
+.flc-flow{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}.flc-flow span{background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.25);border-radius:999px;padding:6px 12px;font-size:14px;font-weight:700}
+.flc-flow span b{font-family:'Frank Ruhl Libre',serif;margin-inline-end:5px}
+.cover .flc-flow span{background:var(--soft);border-color:var(--line);color:var(--navy)}
+.mode{display:inline-flex;gap:6px;align-items:center;border-radius:999px;padding:3px 11px;font-size:12.5px;font-weight:800;margin-inline-start:8px;vertical-align:middle;background:#EAF1FB;color:#1F4F80}
+.mode.p{background:#E3F4EC;color:var(--g3)}.mode.h{background:#FFF1DC;color:#7A4E10}.mode.t{background:#F6E7F4;color:#7A2C6E}
+.tiles3{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:10px}.tiles3 div{border-radius:16px;padding:14px 15px;border-top:5px solid var(--c);background:var(--cb)}
+.tiles3 div>b{display:block;font-size:22px;color:var(--c);margin-bottom:4px}.tiles3 div>span{font-size:15px;line-height:1.45}
+.c-g{--c:#0A6B5A;--cb:#EAF6F1}.c-b{--c:#2F6FA8;--cb:#EAF1FB}.c-r{--c:#A3402E;--cb:#FBEDEA}.c-a{--c:#A86A1E;--cb:#FFF4E5}.c-k{--c:#5A1A12;--cb:#F6E3DF}
+.flc-map{display:grid;grid-template-columns:1.1fr 1fr;gap:16px;align-items:center}.flc-map figure{margin:0}.flc-map img{width:100%;border-radius:14px}
+.flc-map .tiles3{grid-template-columns:1fr}
+.bignum{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:8px}.bignum div{background:var(--soft);border-radius:18px;padding:18px 14px;text-align:center}
+.bignum div>b{display:block;font-family:'Frank Ruhl Libre',serif;font-size:clamp(34px,5vw,52px);color:var(--g3);line-height:1.05;margin-bottom:8px}.bignum div>span{font-size:14.5px;line-height:1.4}
+.lanes{display:grid;gap:9px;margin-top:10px}.lanes div{display:grid;grid-template-columns:1fr auto 1.2fr;gap:12px;align-items:center;border-radius:14px;padding:12px 15px;background:var(--cb);border-inline-start:6px solid var(--c)}
+.lanes div>b{color:var(--c);font-size:16.5px}.lanes i{font-style:normal;color:var(--c);display:grid;place-items:center}.lanes div>span{font-size:15.5px;font-weight:600}
+.lanes svg{width:22px;height:22px}
+.qz{display:grid;gap:10px;margin-top:8px}.qz>div{border:1px solid var(--line);border-radius:14px;padding:11px 14px;background:#fff}
+.qz .qq{font-weight:800;color:var(--navy);font-size:16.5px;margin-bottom:8px;display:flex;gap:8px;align-items:flex-start}.qz .qq i{font-style:normal;flex:0 0 26px;height:26px;border-radius:50%;background:var(--g);color:#fff;display:grid;place-items:center;font-size:13px}
+.po{display:grid;grid-template-columns:repeat(4,1fr);gap:7px}.po span{border:1px solid var(--line);border-radius:10px;padding:8px 10px;font-size:14.5px;background:var(--soft);transition:background .3s,color .3s}
+.po span u{text-decoration:none;font-weight:800;color:var(--g3);margin-inline-end:6px}
+.po.on span.ok{background:#0A6B5A;color:#fff;border-color:#0A6B5A}.po.on span.ok u{color:#fff}.po.on span:not(.ok){opacity:.55}
+.why{display:none;margin-top:7px;font-size:14px;color:var(--muted)}.po.on+.why{display:block}
+.rvb{border:0;border-radius:999px;background:var(--navy);color:#fff;font:inherit;font-weight:800;font-size:13.5px;padding:7px 14px;cursor:pointer;margin-top:8px}
+.tmr{border:0;border-radius:999px;background:#FFF1DC;color:#7A4E10;font:inherit;font-weight:800;font-size:15px;padding:6px 14px;cursor:pointer;font-variant-numeric:tabular-nums}
+.tmr.run{background:#7A4E10;color:#fff}.tmr.end{background:#A3402E;color:#fff}
+.hrow{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin:-2px 0 10px}
+.imgq{display:grid;grid-template-columns:1.2fr 1fr;gap:16px;align-items:start}.imgq figure{margin:0}.imgq img{width:100%;border-radius:14px}
+.imgq ol{margin:0;padding-inline-start:20px;font-size:16px;line-height:1.6}
+details.rv{margin-top:10px;border:1px solid var(--line);border-radius:14px;overflow:hidden;background:#fff}
+details.rv>summary{padding:10px 14px;font-weight:800;color:var(--navy);cursor:pointer}details.rv[open]>summary{background:#F2F8F5;border-bottom:1px solid var(--line)}
+details.rv>div{padding:10px 15px;font-size:15.5px;line-height:1.5}details.rv ul{margin:0;padding-inline-start:18px}
+.scene{background:var(--soft);border-radius:16px;padding:16px 18px;font-size:19px;line-height:1.5;border-inline-start:5px solid var(--amber)}
+.tps{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;margin-top:12px}.tps div{border-radius:14px;padding:11px 13px;background:#fff;border:1px solid var(--line);font-size:15px}.tps div>b{display:block;font-family:'Frank Ruhl Libre',serif;font-size:26px;color:var(--amber)}
+.stn{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}.stn div{display:grid;grid-template-columns:44px 1fr;gap:10px;background:var(--soft);border-radius:14px;padding:12px 13px;align-items:start}
+.stn i{font-style:normal;font-size:28px;line-height:1}.stn div>div>b{display:block;color:var(--navy);margin-bottom:3px}.stn div>div>span{font-size:14.5px;line-height:1.45}
+.crd{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;margin-top:10px}.crd div{border:2px dashed #C9D8D2;border-radius:14px;padding:12px;font-size:15px;font-weight:600;background:#fff;display:flex;gap:9px;align-items:flex-start}
+.crd div u{text-decoration:none;flex:0 0 28px;height:28px;border-radius:8px;background:var(--navy);color:#fff;display:grid;place-items:center;font-weight:800}
+.crd.on div{border-style:solid;border-color:var(--g)}.crd div em{display:none;font-style:normal;margin-inline-start:auto;font-weight:800;color:var(--g3);font-family:'Frank Ruhl Libre',serif;font-size:22px}.crd.on div em{display:block}
+.cloudq{font-size:clamp(24px,3.4vw,34px);font-weight:800;color:var(--navy);line-height:1.3;margin:8px 0 14px}
+.words{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;padding:18px;background:var(--soft);border-radius:18px}.words span{font-weight:800;color:var(--g3)}
+.words span:nth-child(1){font-size:34px}.words span:nth-child(2){font-size:26px;color:var(--blue)}.words span:nth-child(3){font-size:30px;color:var(--red)}.words span:nth-child(4){font-size:22px}.words span:nth-child(5){font-size:28px;color:var(--amber)}
+.ext{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}.ext div{background:var(--soft);border-radius:16px;padding:16px;text-align:center}.ext i{font-style:normal;font-size:34px;display:block}.ext div>b{display:block;color:var(--navy);font-size:17px;margin:6px 0 4px}.ext div>span{font-size:14.5px}
+/* 2/12/2026 (Dr. Gozani: "דרוס, לא נראה טוב"): the seminar deck is projected, so a stage, not a card in the middle of a dark screen.
+   Every slide fills the screen, the type reads from the back row, one idea per slide and a large image on almost every one */
+body[data-flip=class] .s{padding:58px 2.2vw 80px}
+body[data-flip=class] .s>.card{width:min(1560px,100%);height:calc(100vh - 140px);min-height:520px;display:flex;flex-direction:column;padding:clamp(22px,2.4vw,40px) clamp(24px,2.8vw,48px) 16px;border-radius:26px;font-size:clamp(16px,1.32vw,23px)}
+body[data-flip=class] .s>.card>h2{font-size:clamp(30px,3.1vw,54px);margin-bottom:.35em}
+body[data-flip=class] .s>.card>.kick{font-size:clamp(13px,1.02vw,17px)}
+body[data-flip=class] .s>.card>.src{margin-top:auto;font-size:clamp(11.5px,.82vw,14px)}
+body[data-flip=class] .cover>.card{height:auto;min-height:0;background:transparent}
+.fx{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.08fr);gap:clamp(18px,2vw,34px);flex:1;min-height:0;align-items:stretch;margin-bottom:12px}
+.fx.w{grid-template-columns:minmax(0,.82fr) minmax(0,1.25fr)}.fx.n{grid-template-columns:minmax(0,1.25fr) minmax(0,.8fr)}
+.fx>.tx{display:flex;flex-direction:column;gap:.7em;min-height:0;overflow:auto;justify-content:center;justify-content:safe center}
+.ph{position:relative;margin:0;border-radius:20px;overflow:hidden;background:#fff;border:1px solid var(--line);min-height:0;display:flex;flex-direction:column}
+.ph img{flex:1;min-height:0;width:100%;object-fit:contain;display:block;padding:10px;box-sizing:border-box;mix-blend-mode:multiply;max-height:none}
+.ph.ph-f{background:#0B1F27;border:0}.ph.ph-f img{object-fit:cover;padding:0;mix-blend-mode:normal}
+.ph figcaption{font-size:clamp(11px,.78vw,13.5px);color:var(--muted);padding:7px 14px 9px;line-height:1.35;margin:0;background:#fff;border-top:1px solid var(--line)}
+.ph.ph-f figcaption{position:absolute;inset:auto 0 0 0;background:linear-gradient(transparent,rgba(5,18,24,.86) 45%);color:#E3ECEA;border:0;padding:26px 16px 10px}
+.phs{display:grid;gap:12px;min-height:0;grid-template-rows:1fr 1fr}
+.fx .po{grid-template-columns:1fr 1fr;gap:.55em}.fx .po span{font-size:1.08em;padding:.75em .9em;border-radius:14px;display:flex;align-items:center;gap:.5em;font-weight:600}
+.fx .po span u{flex:0 0 1.75em;height:1.75em;border-radius:50%;background:#fff;border:1.5px solid var(--line);display:grid;place-items:center;margin:0}
+.fx .po.on span.ok u{background:transparent;border-color:rgba(255,255,255,.6)}
+.bq{font-family:'Frank Ruhl Libre',serif;font-weight:700;color:var(--navy);font-size:1.6em;line-height:1.25;margin:0}
+.fx .why{font-size:.92em;line-height:1.45}.fx .rvb,.fx .tmr{font-size:.82em;align-self:flex-start;padding:.5em 1.1em}
+.fx .scene{font-size:1.15em}.fx .tps{grid-template-columns:1fr;gap:.45em;margin:0}.fx .tps div{font-size:.95em;display:flex;gap:.6em;align-items:center}.fx .tps div>b{font-size:1.5em}
+.fx .tiles3{grid-template-columns:1fr;gap:.6em;margin:0}.fx .tiles3 div>b{font-size:1.4em}.fx .tiles3 div>span{font-size:1em}
+.big4{display:grid;grid-template-columns:1fr 1fr;gap:.7em}.big4 div{background:var(--soft);border-radius:18px;padding:.8em 1em}
+.big4 div>b{display:block;font-family:'Frank Ruhl Libre',serif;font-size:2.6em;color:var(--g3);line-height:1;margin-bottom:.15em}.big4 div>span{font-size:.98em;line-height:1.4}
+.lanes2{display:grid;gap:.55em;flex:1;min-height:0;grid-auto-rows:1fr;margin-bottom:12px}
+.lanes2>div{display:grid;grid-template-columns:clamp(90px,9vw,150px) minmax(0,1fr) 30px minmax(0,1.25fr);gap:clamp(12px,1.4vw,22px);align-items:center;border-radius:18px;background:var(--cb);border-inline-start:7px solid var(--c);overflow:hidden;min-height:0}
+.lanes2 img{width:100%;height:100%;object-fit:cover;object-position:50% 35%;display:block;max-height:none;contain:size;align-self:stretch}.lanes2 b{color:var(--c);font-size:1.12em;line-height:1.3}.lanes2 span{font-size:1.02em;font-weight:600;line-height:1.35;padding-inline-end:1em}
+.lanes2 i{font-style:normal;color:var(--c)}.lanes2 svg{width:26px;height:26px}
+.cs3{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(12px,1.4vw,24px);flex:1;min-height:0;margin-bottom:12px}
+.cs3>div{display:flex;flex-direction:column;border-radius:20px;overflow:hidden;background:var(--soft);min-height:0}
+.cs3 img{flex:1;min-height:0;width:100%;object-fit:cover;display:block;max-height:none}.cs3 div>div{padding:.7em 1em .9em}.cs3 div>div>b{font-family:'Frank Ruhl Libre',serif;font-size:2em;color:var(--g3);line-height:1}.cs3 div>div>span{display:block;font-weight:700;font-size:1.05em;margin-top:.2em}
+.fx .cs-p{font-size:1.08em;line-height:1.5}.fx .cs-st{display:grid;gap:.45em}.fx details.cs>summary{font-size:1em;padding:.6em .9em}.fx details.cs .ans{font-size:.95em}
+.fx .stn{grid-template-columns:1fr;gap:.5em}.fx .stn>div{grid-template-columns:2em minmax(0,1fr);padding:.65em .9em}.fx .stn>div>div{display:block;padding:0;background:none}.fx .stn i{font-size:1.5em}.fx .stn>div>div>span{font-size:.93em}
+.fx .crd{grid-template-columns:1fr 1fr;gap:.55em;margin:0}.fx .crd div{font-size:.98em;padding:.7em}
+.fx .ext{grid-template-columns:1fr;gap:.55em}.fx .ext div{display:grid;grid-template-columns:2em 1fr;text-align:start;gap:.2em .7em;padding:.8em 1em}.fx .ext i{font-size:1.7em;grid-row:span 2}.fx .ext div>b{margin:0}
+.ward{display:grid;gap:.5em}.ward div{background:#fff;border:1px solid var(--line);border-radius:14px;padding:.7em 1em}.ward div>b{display:block;color:var(--g3)}.ward div>span{font-size:.95em}
+/* 6/12/2026: in "מה הייתם עושים" the three steps sit in a row, so "מה הספר אומר" is on the screen */
+.fx.w .tps{grid-template-columns:repeat(3,1fr);gap:.4em}.fx.w .tps div{padding:.45em .6em;font-size:.86em;line-height:1.3;align-items:flex-start}.fx.w .tps div>b{font-size:1.25em}
+/* 6/12/2026: the exit card (three items + three for the ward) was taller than a 720 screen: the items sit in a row, the ward lines tighter */
+.fx.n .ext{grid-template-columns:repeat(3,1fr);gap:.45em}.fx.n .ext div{grid-template-columns:1fr;text-align:center;padding:.55em .6em;gap:.1em}.fx.n .ext i{font-size:1.35em;grid-row:auto}.fx.n .ext div>b{font-size:.98em}.fx.n .ext div>span{font-size:.82em;line-height:1.3}.fx.n .ward{gap:.35em}.fx.n .ward div{padding:.4em .9em;line-height:1.35}
+body[data-flip=class] .cover>.card.cvx{display:grid;max-width:none}
+.cvx{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:clamp(20px,3vw,56px);align-items:center;width:min(1500px,100%)}
+.cvx .ph{height:min(62vh,620px);border:0;box-shadow:0 30px 80px rgba(0,0,0,.45)}
+.cvx .ph img{mix-blend-mode:normal}
+/* a vote with a reveal (2/12/2026, Dr. Gozani's sketch): the question, the options open, the vote opens (counts from the hall, anonymous), it closes (a drumroll), the right answer.
+   The lecturer clicks the button on the slide (a mouse is enough). In the hall the counts come live; outside it the steps still run, without counts */
+.vt{display:flex;flex-direction:column;gap:.5em;position:relative;margin-top:.3em}
+.vt-ops{display:grid;gap:.45em}
+.vt .op{position:relative;display:grid;grid-template-columns:2em minmax(0,1fr) auto;align-items:center;gap:.7em;border:2px solid var(--line);border-radius:16px;padding:.62em .9em;background:var(--soft);overflow:hidden;opacity:0;transform:translateY(14px);transition:opacity .45s,transform .45s,border-color .5s,background .5s,box-shadow .5s}
+.vt:not(.s0) .op{opacity:1;transform:none}.vt .op:nth-child(2){transition-delay:.1s}.vt .op:nth-child(3){transition-delay:.2s}.vt .op:nth-child(4){transition-delay:.3s}
+.vt .op u{text-decoration:none;width:1.9em;height:1.9em;border-radius:50%;background:#fff;border:2px solid var(--line);display:grid;place-items:center;font-weight:800;color:var(--g3);position:relative;z-index:1}
+.vt .op>span{font-size:1.06em;font-weight:700;line-height:1.3;position:relative;z-index:1}
+.vt .op em{font-style:normal;font-weight:800;font-size:1.08em;color:var(--navy);position:relative;z-index:1;font-variant-numeric:tabular-nums;display:flex;align-items:baseline;gap:.45em;opacity:0;transition:opacity .3s}
+.vt .op em small{font-size:.68em;color:var(--muted);font-weight:700;border-inline-start:1px solid #C9D8D2;padding-inline-start:.45em}
+.vt.hl.s2 .op em,.vt.hl.s3 .op em,.vt.hl.s4 .op em{opacity:1}
+.vt .op .bar{position:absolute;inset:0;background:linear-gradient(270deg,rgba(0,150,125,.22),rgba(0,150,125,.07));transform-origin:right;transform:scaleX(0);transition:transform .7s cubic-bezier(.2,.8,.2,1)}
+.vt.s3 .vt-ops{animation:vtdrum .5s ease-in-out 3}@keyframes vtdrum{25%{transform:translateX(-3px)}75%{transform:translateX(3px)}}
+.vt.s4 .op:not(.ok){opacity:.42;transform:scale(.98)}
+.vt.s4 .op.ok{border-color:var(--g);background:#E6F6F0;transform:scale(1.03);box-shadow:0 10px 30px rgba(0,150,125,.28)}
+.vt.s4 .op.ok u{background:var(--g);border-color:var(--g);color:#fff}
+.vt .op .tk{position:absolute;inset-inline-end:.4em;top:50%;font-size:1.45em;font-style:normal;transform:translateY(-50%) scale(0);transition:transform .5s cubic-bezier(.3,1.6,.5,1) .25s;z-index:2}
+.vt.s4 .op.ok .tk{transform:translateY(-50%) scale(1)}.vt.s4 .op.ok em{margin-inline-end:1.8em}
+.vt-bar{display:flex;align-items:center;flex-wrap:wrap;gap:.5em .8em}
+.vt-go{border:0;border-radius:999px;padding:.6em 1.4em;font:inherit;font-weight:800;font-size:.95em;cursor:pointer;background:var(--navy);color:#fff;box-shadow:0 6px 18px rgba(12,42,53,.25);transition:transform .15s}.vt-go:hover{transform:translateY(-2px)}
+.vt.s1 .vt-go{background:var(--g)}.vt.s2 .vt-go{background:var(--red)}.vt.s3 .vt-go{background:linear-gradient(135deg,#C9893F,#E0A85A);color:#2B1A05}.vt.s4 .vt-go{background:var(--soft);color:var(--navy);box-shadow:none;border:1px solid var(--line);font-size:.8em}
+.vt-m{display:none;align-items:center;gap:.45em;font-weight:800;color:var(--navy);font-size:.9em}.vt-m b{font-family:'Frank Ruhl Libre',serif;font-size:1.5em;font-variant-numeric:tabular-nums}
+.vt.s2 .vt-m,.vt.s3 .vt-m,.vt.hl.s4 .vt-m{display:inline-flex}
+.vt-live{display:none;align-items:center;gap:.45em;background:#FBEDEA;color:var(--red);border-radius:999px;padding:.2em .8em;font-weight:800;font-size:.85em}.vt-live i{width:.6em;height:.6em;border-radius:50%;background:var(--red);animation:vtp 1.2s infinite}
+@keyframes vtp{50%{opacity:.25;transform:scale(.7)}}.vt.s2 .vt-live{display:inline-flex}
+.vt-h{color:var(--muted);font-size:.78em}
+.vt-pct{display:none;background:var(--g);color:#fff;border-radius:14px;padding:.35em .8em;font-weight:800;font-size:.9em}.vt-pct b{font-family:'Frank Ruhl Libre',serif;font-size:1.4em;margin-inline-end:.25em}
+.vt.hl.s4 .vt-pct{display:inline-block;animation:vtin .5s .6s both}@keyframes vtin{from{opacity:0;transform:translateY(-6px) scale(.9)}to{opacity:1;transform:none}}
+.vt .why,.vt .vt-after{display:none}.vt.s4 .why,.vt.s4 .vt-after{display:block;animation:vtin .5s .5s both}
+.vt .why{border-inline-start:6px solid var(--g);background:var(--soft);border-radius:14px;padding:.6em .9em;font-size:.9em;line-height:1.5;color:var(--ink)}
+.vt-big{position:fixed;inset:0;display:grid;place-items:center;pointer-events:none;z-index:50}.vt-big b{font-family:'Frank Ruhl Libre',serif;font-weight:900;font-size:min(22vw,260px);color:var(--navy);opacity:0}
+.vt-big b.go{animation:vtcnt .9s ease-out forwards}@keyframes vtcnt{0%{opacity:0;transform:scale(1.6)}30%{opacity:.9;transform:scale(1)}100%{opacity:0;transform:scale(.7)}}
+.vt-cf{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:49}.vt-cf i{position:absolute;top:-20px;width:10px;height:16px;border-radius:3px;opacity:0;animation:vtfall 2.4s ease-in forwards}
+@keyframes vtfall{0%{opacity:1;transform:translateY(0) rotate(0)}100%{opacity:0;transform:translateY(105vh) rotate(540deg)}}
+.cs .ans .vt{margin:.2em 0 .6em}
+@media (max-width:760px){body[data-flip=class] .s>.card{height:auto;min-height:0;font-size:16px}.fx,.fx.w,.fx.n,.cvx,.cs3{grid-template-columns:1fr}.ph{height:42vh}.phs{grid-template-rows:auto}.lanes2>div{grid-template-columns:80px 1fr}.lanes2 i,.lanes2 span{grid-column:2}.fx .po{grid-template-columns:1fr}.cvx .ph{height:34vh}}
+@media (max-width:760px){.flp-how,.flp-end .num,.tiles3,.bignum,.po,.tps,.stn,.crd,.ext,.imgq,.flc-map{grid-template-columns:1fr}.lanes div{grid-template-columns:1fr}.lanes i{display:none}.bignum{grid-template-columns:1fr 1fr}}
+
+/*BRAND*/
+.brandbar{position:fixed;top:calc(10px + env(safe-area-inset-top));left:16px;z-index:6;display:flex;align-items:center;gap:10px;padding:5px 12px 5px 6px;border-radius:999px;background:rgba(6,22,28,.55);border:1px solid rgba(255,255,255,.12);backdrop-filter:blur(6px)}
+.brandbar img{display:block;height:26px;width:auto}.brandbar img.em{width:28px;height:28px;border-radius:50%;background:#fff}.brandbar i{width:1px;height:20px;background:rgba(255,255,255,.25)}
+.s{padding-top:58px}
+.cover .card{display:flex;flex-direction:column;gap:6px;max-width:980px}
+.cvhead{display:flex;align-items:center;gap:16px;margin-bottom:30px}.cvhead img.em{width:74px;height:74px;border-radius:50%;background:#fff;box-shadow:0 0 0 3px rgba(61,192,140,.55)}
+.cvhead b{display:block;font-family:'Frank Ruhl Libre',serif;font-size:clamp(24px,3.4vw,34px);color:#fff;line-height:1.1}.cvhead span{display:block;font-size:clamp(15px,2vw,19px);color:#A9D9C8;font-weight:700;margin-top:4px}
+.cover h1{font-size:clamp(38px,6.6vw,66px);margin:6px 0 8px}.cover .kick{font-size:14px;letter-spacing:.06em}
+.cvmeta{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.cvsrc{margin-top:16px;display:grid;gap:6px;justify-items:start}.cvsrc small{font-size:12.5px;font-weight:800;letter-spacing:.08em;color:#8FB3AA}
+.cvsrc>b{font-size:clamp(16px,2.4vw,19px);color:#fff;font-weight:700}.cvsrc>b bdi{font-weight:800}
+.cvch{display:flex;flex-wrap:wrap;gap:6px;margin-top:2px}.cvch span{display:inline-flex;align-items:center;gap:5px;background:rgba(61,192,140,.14);border:1px solid rgba(61,192,140,.45);color:#E6F5EE;border-radius:10px;padding:5px 11px;font-size:14px;font-weight:700;white-space:nowrap}.cvch bdi{font-weight:900;color:#6FD3A8}
+.cvsrc em{font-style:normal;font-size:13.5px;color:#A9C9C0}
+
+.cvlogos{display:flex;align-items:center;gap:18px;margin-top:34px;padding-top:18px;border-top:1px solid rgba(255,255,255,.14)}.cvlogos img{height:44px;width:auto}.cvlogos small{margin-inline-start:auto;color:#8FB3AA;font-size:12.5px;font-weight:700;letter-spacing:.08em}
+.cover .brandbar{display:none}
+@media (max-width:760px){.brandbar{left:10px;gap:7px;padding:4px 9px 4px 4px}.brandbar img{height:20px}.brandbar img.em{width:22px;height:22px}.s{padding-top:48px}.cvhead img.em{width:56px;height:56px}.cvlogos img{height:34px}.cvlogos small{display:none}}
+/* numbered lists: a bold word inside an item stays inline */
+.obj li,.steps li{display:block;position:relative;padding-inline-start:42px;min-height:30px}.obj li::before,.steps li::before{position:absolute;inset-inline-start:0;top:-2px;width:30px;height:30px;line-height:1;font-size:15px}.obj.sm li{padding-inline-start:36px}.obj.sm li::before{width:26px;height:26px;font-size:13px;top:-1px}
+/* bold inside a study's text stays in the sentence (only the study title is a block) */
+.study p b,.study li b,.study small b{display:inline;font-size:inherit;margin:0}
+/* an English title or a range in Hebrew text stays one clean unit instead of being split across lines */
+.card bdi{display:inline-block;max-width:100%}
+.nw{white-space:nowrap}.nw bdi{white-space:normal;display:inline}
+.grid.tight figure img{max-height:24vh}
+/* fit: a tall slide scrolls from its top (no centring cut), nothing hides under the bottom bar or the logos */
+.s{align-items:flex-start;padding-bottom:calc(96px + env(safe-area-inset-bottom))}.s>.card{margin-block:auto}
+.card{overflow-wrap:break-word}.card img,.card video,.card svg{max-width:100%}
+@media (max-width:760px),(max-height:500px) and (max-width:1000px){
+ .brandbar{left:0;right:0;top:0;border-radius:0;border:0;border-bottom:1px solid rgba(255,255,255,.1);padding:calc(6px + env(safe-area-inset-top)) 12px 6px;background:rgba(6,22,28,.94);justify-content:flex-start}
+ .s{padding:calc(50px + env(safe-area-inset-top)) 10px calc(92px + env(safe-area-inset-bottom))}
+ .card{padding:22px 16px 16px}
+ .flow.sm div,.flow div{grid-template-columns:1fr}
+ .cmp td:first-child{white-space:normal}
+ .cmp{display:block;overflow-x:auto}
+ .card div:has(> table){max-width:100%;overflow-x:auto}.card table{font-size:12.5px!important}.card td,.card th{padding:5px!important;overflow-wrap:anywhere}
+ .num{grid-template-columns:1fr 1fr}
+ .hzl{font-size:18px}
+}
+/* interactive plates, one look everywhere: precise shapes on the structure itself, a small numbered badge, a cue on top */
+.hoti{position:relative}
+.hoti::before{content:'👆 לחצו על אזור מודגש';position:absolute;top:8px;inset-inline-start:50%;transform:translateX(50%);z-index:3;background:rgba(12,42,53,.88);color:#fff;font:800 12.5px Heebo,sans-serif;padding:5px 12px;border-radius:999px;white-space:nowrap;box-shadow:0 4px 12px rgba(0,0,0,.18);pointer-events:none;transition:opacity .25s}
+.hoti:has(.hz.on)::before{opacity:0}
+.hz{fill:var(--c);fill-opacity:.2;stroke:var(--c);stroke-width:1.6;stroke-opacity:.9;stroke-linejoin:round;cursor:pointer;transition:fill-opacity .2s,stroke-width .2s,opacity .2s;vector-effect:non-scaling-stroke}
+.hz.ln{fill:none;stroke-width:var(--lw,9);stroke-opacity:var(--li,.55);stroke-linecap:round;vector-effect:none}
+.hz:hover{fill-opacity:.38}.hz.ln:hover{stroke-opacity:var(--lh,.8)}
+.hz.on{fill-opacity:.45;stroke-width:2.6;filter:drop-shadow(0 0 4px var(--c))}.hz.ln.on{stroke-opacity:var(--lo,.62);stroke-width:calc(var(--lw,9) * 1.3)}
+.hoti svg:has(.hz.on) .hz:not(.on){opacity:.3}
+.hzb{pointer-events:none}.hzb circle{fill:var(--c);stroke:#fff;stroke-width:2;vector-effect:non-scaling-stroke}.hzb text{font:900 var(--bf,13px) Heebo,sans-serif;fill:#fff;text-anchor:middle;dominant-baseline:central}
+.hotp .hint{display:none}
+/* the thick-line opacity is set per plate by brand.py (--li/--lh/--lo) */
+/* the bottom bar: forward is the left button (pointing left), back is the right one; dots still run right to left */
+.nav{direction:ltr}.nav .dots{direction:rtl}
+/* taps: no blue tap squares or focus boxes after a click or a tap; a calm ring only for the keyboard */
+html,body,*{-webkit-tap-highlight-color:transparent}
+.hoti,.hoti svg,summary,.nav button,.fsb{touch-action:manipulation}
+summary{list-style:none;cursor:pointer;-webkit-user-select:none;user-select:none}summary::-webkit-details-marker{display:none}summary::marker{content:''}
+summary:focus,.hz:focus,.hzhit:focus,svg:focus{outline:none}summary:focus-visible{outline:2px solid var(--g2);outline-offset:3px;border-radius:10px}
+.nav button:focus:not(:focus-visible),.fsb:focus:not(:focus-visible){outline:none}
+details>summary:hover{color:var(--g3)}
+/* the small tap hand beside everything that opens on a click */
+summary::after{content:'👆';display:inline-block;margin-inline-start:8px;font-size:.8em;line-height:1;opacity:.55;vertical-align:.04em;animation:tapn 3.2s ease-in-out infinite}
+details[open]>summary::after{content:none}
+@keyframes tapn{0%,72%,100%{transform:none}80%{transform:translateY(-3px)}88%{transform:translateY(1px)}}
+/* interactive plates: every zone softly coloured and breathing until one is chosen, wide invisible hit areas, a pulsing ring on the numbers */
+.hz{fill-opacity:.24}
+.hoti svg:not(:has(.hz.on)) .hz:not(.ln){animation:hzp 2.8s ease-in-out infinite}
+.hoti svg:not(:has(.hz.on)) .hz.ln{animation:hzpl 2.8s ease-in-out infinite}
+@keyframes hzp{0%,100%{fill-opacity:.18}50%{fill-opacity:.36}}
+@keyframes hzpl{0%,100%{stroke-opacity:var(--li,.55)}50%{stroke-opacity:var(--lh,.8)}}
+.hoti svg:not(:has(.hz.on)) .hz:hover,.hoti svg:not(:has(.hz.on)) .hz.hv{animation:none}
+.hz.hv{fill-opacity:.4}.hz.ln.hv{stroke-opacity:var(--lh,.8)}
+.hzhit{fill:transparent;stroke:transparent;cursor:pointer;pointer-events:all;vector-effect:non-scaling-stroke;stroke-linecap:round;stroke-linejoin:round;stroke-width:18px}
+.hzb.tap{pointer-events:auto;cursor:pointer}.hzb .hzbhit{fill:transparent!important;stroke:none!important}.hzb.tap text{pointer-events:none}
+.hzbr{fill:none;stroke:var(--c);stroke-width:2;vector-effect:non-scaling-stroke;transform-box:fill-box;transform-origin:center;opacity:0;animation:hzr 2.8s ease-out infinite}
+.hoti svg:has(.hz.on) .hzbr{animation:none;opacity:0}
+@keyframes hzr{0%{transform:scale(1);opacity:.75}70%,100%{transform:scale(1.9);opacity:0}}
+@media (prefers-reduced-motion:reduce){summary::after,.hz,.hzbr{animation:none!important}}
+/* full screen button (only where the browser can) */
+.fsb{position:fixed;top:calc(10px + env(safe-area-inset-top));right:14px;z-index:8;width:38px;height:38px;border-radius:50%;border:1px solid rgba(255,255,255,.22);background:rgba(6,22,28,.55);color:#fff;font:700 19px/1 Heebo,sans-serif;display:grid;place-items:center;cursor:pointer;backdrop-filter:blur(6px);opacity:.8;transition:opacity .2s}
+.fsb:hover{opacity:1}.fsb[hidden]{display:none}
+@media (max-width:760px),(max-height:500px) and (max-width:1000px){.fsb{right:auto;left:8px;top:calc(4px + env(safe-area-inset-top));width:32px;height:32px;font-size:16px}}
+/* backgrounds to choose from: body.bg-1 … bg-4 (or ?bg=1 … 4 in the address). Without a class the slide keeps today's look */
+body.bg-1,body.bg-3{background:#0A222B}
+body.bg-1 .s:not(.cover){background:linear-gradient(rgba(111,211,168,.05) 1px,transparent 1px) 0 0/30px 30px,linear-gradient(90deg,rgba(111,211,168,.05) 1px,transparent 1px) 0 0/30px 30px,radial-gradient(120% 90% at 88% 6%,#15434D 0%,#0B2530 58%,#081C24 100%)}
+body.bg-1 .s::after,body.bg-3 .s::after{filter:none;opacity:.2}
+body.bg-1 .s:nth-child(5n+1)::after,body.bg-2 .s:nth-child(5n+1)::after,body.bg-4 .s:nth-child(5n+1)::after{background-image:url(../ops/art/organs.webp)}
+body.bg-1 .s:nth-child(5n+2)::after,body.bg-2 .s:nth-child(5n+2)::after,body.bg-4 .s:nth-child(5n+2)::after{background-image:url(../ops/art/heart.webp);background-position:96% 60%}
+body.bg-1 .s:nth-child(5n+3)::after,body.bg-2 .s:nth-child(5n+3)::after,body.bg-4 .s:nth-child(5n+3)::after{background-image:url(../ops/art/gi.webp)}
+body.bg-1 .s:nth-child(5n+4)::after,body.bg-2 .s:nth-child(5n+4)::after,body.bg-4 .s:nth-child(5n+4)::after{background-image:url(../ops/art/vessels.webp);background-position:96% 50%}
+body.bg-1 .s:nth-child(5n)::after,body.bg-2 .s:nth-child(5n)::after,body.bg-4 .s:nth-child(5n)::after{background-image:url(../ops/art/tools.webp)}
+body.bg-2,body.bg-4{background:#E6ECE9}
+body.bg-2 .s:not(.cover){background:radial-gradient(90% 70% at 90% 0%,#FBF9F3 0%,rgba(251,249,243,0) 70%),radial-gradient(80% 70% at 0% 100%,#DCE7E1 0%,rgba(220,231,225,0) 70%),#ECEFEA}
+body.bg-4 .s:not(.cover){background:radial-gradient(rgba(12,42,53,.13) 1.1px,transparent 1.5px) 0 0/22px 22px,linear-gradient(180deg,#F5F8F6,#E2EAE6)}
+body.bg-2 .s:not(.cover)::after{filter:invert(1) sepia(.5) hue-rotate(110deg);opacity:.2;mix-blend-mode:multiply}
+body.bg-4 .s:not(.cover)::after{filter:invert(1);opacity:.13;mix-blend-mode:multiply}
+body.bg-2 .card:not(.cover .card),body.bg-4 .card:not(.cover .card){box-shadow:0 14px 40px rgba(12,42,53,.14),0 1px 0 rgba(12,42,53,.04);border:1px solid rgba(12,42,53,.07)}
+body.bg-2 .nav,body.bg-4 .nav{background:linear-gradient(rgba(230,236,233,0),rgba(230,236,233,.94) 45%)}
+body.bg-2 .nav button,body.bg-4 .nav button{color:var(--navy);background:rgba(12,42,53,.06);border-color:rgba(12,42,53,.22)}
+body.bg-2 .dots i,body.bg-4 .dots i{background:rgba(12,42,53,.22)}body.bg-2 .dots i.on,body.bg-4 .dots i.on{background:var(--g)}
+body.bg-2 .count,body.bg-4 .count{color:var(--muted)}
+body.bg-3 .s:not(.cover){background:radial-gradient(55% 45% at 6% 96%,rgba(61,192,140,.2),rgba(61,192,140,0) 70%),radial-gradient(60% 55% at 98% 2%,rgba(47,111,168,.26),rgba(47,111,168,0) 72%),linear-gradient(165deg,#113A46 0%,#0B2530 55%,#081B22 100%)}
+body.bg-3 .s:not(.cover)::after{background:url(../ops/art/organs.webp) no-repeat 97% 40%/auto 125%;opacity:.22}
+@media print{.brandbar{display:none}}
+/*/BRAND*/
+</style>
+</head>
+<body data-flip="read">
+<div class="brandbar" aria-hidden="true"><img class="em" src="brand/emblem.jpg" alt=""><i></i><img src="brand/logo_k.webp" alt=""><img src="brand/logo_c.webp" alt=""></div>
+<script>var __kgo = function (s, sm) { (window.__kgo2 = window.__kgo2 || (function(){var d=document.getElementById('deck');return function(s,sm){var i=[].indexOf.call(d.children,s);d.scrollTo({left:(getComputedStyle(d).direction==='rtl'?-1:1)*i*d.clientWidth,behavior:sm?'smooth':'auto'});};})())(s, sm); };</script>
+<main class="deck flp-read" id="deck">
+<section class="s cover"><div class="card">
+ <div class="cvhead"><img class="em" src="brand/emblem.jpg" alt=""><div><b>המערך לכירורגיה כללית</b><span>המרכז הרפואי קפלן</span></div></div>
+ <div class="kick">סטודנטים · חומר רקע לשיעור · שבוע 5</div>
+ <h1>מחלות הקרוטיס</h1>
+ <p class="lead">חומר הרקע לשיעור: קוראים בבית, בקצב שלכם. בשיעור לא חוזרים על זה: מחליטים יחד על שלושה מטופלים חדשים</p>
+ <span class="flp-time">⏱ כ-30 דקות קריאה</span>
+ <div class="cvsrc"><small>מבוסס על</small><b><bdi dir="ltr">Sabiston Textbook of Surgery</bdi> · מהדורה 22</b><div class="cvch"><span>פרק <bdi dir="ltr">101</bdi></span></div></div>
+ <div class="cvlogos"><img src="brand/logo_k.webp" alt="המרכז הרפואי קפלן"><img src="brand/logo_c.webp" alt="כללית"><small>הסבב בכירורגיה · האוניברסיטה העברית</small></div>
+</div></section>
+
+<section class="s"><div class="card">
+ <div class="kick"><b>א</b>איך קוראים</div>
+ <h2>הפרקים, העמודים ואיך זה עובד</h2>
+ <div class="rd"><div><b>101</b><span>מבוא, התמונה הקלינית והבדיקה הגופנית</span><em>עמ׳ <bdi dir="ltr">1603–1604</bdi></em></div><div><b>101</b><span>הדמיה: דופלקס, <span class="nw"><bdi dir="ltr">CTA</bdi></span>, <span class="nw"><bdi dir="ltr">MRA</bdi></span> ואנגיוגרפיה</span><em>עמ׳ <bdi dir="ltr">1605–1606</bdi></em></div><div><b>101</b><span>טיפול תרופתי וניסויי ההתערבות (טבלאות 101.2 ו-101.3)</span><em>עמ׳ <bdi dir="ltr">1606–1607</bdi></em></div><div><b>101</b><span>אנדארטרקטומיה: שלבי הניתוח, טיפול אחריו וסיבוכים</span><em>עמ׳ <bdi dir="ltr">1607–1610</bdi></em></div><div><b>101</b><span>סטנט, דיסקציה ו-<span class="nw"><bdi dir="ltr">FMD</bdi></span></span><em class="o">רשות · עמ׳ <bdi dir="ltr">1610–1617</bdi></em></div></div>
+ <div class="flp-how"><div><i>📖</i><b>קודם הספר</b><span>פרק 101 בעמודים שלמעלה. המצגת לא מחליפה אותם, היא מפה אליהם</span></div><div><i>🗂️</i><b>כל שקף עם עמוד</b><span>בתחתית כל שקף כתוב מאיזה פרק ועמוד הוא לקוח. לא הבנתם? חוזרים לעמוד</span></div><div><i>✓</i><b>בסוף מסמנים</b><span>בשקף האחרון לוחצים "✓ קראתי" באפליקציה. המרצה רואה מי מוכן ומתכנן את השיעור לפי זה</span></div></div>
+ <div class="src"><span><b>Sabiston 22</b> · <bdi dir="ltr">Sabiston Textbook of Surgery</bdi>, מהדורה 22</span><span>קריאה</span></div>
+</div></section>
+
+<section class="s"><div class="card">
+ <div class="kick"><b>1</b>מטרות הלמידה</div>
+ <h2>בסוף המפגש תדעו</h2>
+ <ol class="obj">
+  <li>להבחין בין היצרות <bdi>carotid</bdi> עם תסמינים לבלי תסמינים ולזהות אמאורוזיס פוגקס, <bdi>TIA</bdi> ושבץ</li>
+  <li>להאזין לאוושה בצוואר ולהבין את מגבלות הבדיקה</li>
+  <li>לפרש דופלקס של <span class="nw">ה-<bdi>carotid</bdi></span> ולהכיר את מקומם של <span class="nw"><bdi>CTA</bdi>,</span> <bdi>MRA</bdi> ואנגיוגרפיה</li>
+  <li>לדעת מתי מטפלים בתרופות בלבד ומתי מוסיפים התערבות, לפי אחוז ההיצרות והתסמינים</li>
+  <li>להכיר את שלבי האנדארטרקטומיה, את חלופות הסטנט ואת הסיבוכים אחרי הניתוח</li>
+ </ol>
+ <div class="src"><span>קריאה: <b>Sabiston 22</b> · פרק 101 (עמ׳ <span class="nw"><bdi dir="ltr">1603–1619</bdi>)</span></span><span>סטודנטים · קפלן</span></div>
+</div></section>
+
+<section class="s"><div class="card">
+ <div class="kick"><b>2</b>רקע</div>
+ <h2>למה <span class="nw">ה-<bdi>carotid</bdi></span> חשוב?</h2>
+ <div class="num">
+  <div><b dir="ltr">1.5%</b><span>מהאוכלוסייה בעולם עם מחלה חוסמת <span class="nw">ב-<bdi>carotid</bdi></span></span></div>
+  <div><b dir="ltr">5</b><span>שבץ: סיבת המוות החמישית בארה״ב</span></div>
+  <div><b dir="ltr">~100,000</b><span>התערבויות <span class="nw">ב-<bdi>carotid</bdi></span> בשנה בארה״ב</span></div>
+  <div><b dir="ltr">6</b><span>חודשים: חלון הזמן שבו היצרות נחשבת "עם תסמינים"</span></div>
+ </div>
+ <div class="grid">
+  <ul class="b">
+   <li>טרשת עורקים מתחילה כבר בעשור השלישי לחיים</li>
+   <li><b>ההתפצלות של <span class="nw">ה-<bdi>carotid</bdi></span></b> חשופה לזרימה סוערת. לכן נוצר בה רובד</li>
+   <li>הרובד מצר את העורק, אבל הסכנה העיקרית היא <b>קריש שנוצר עליו ומתסחף</b> למוח או לעין</li>
+   <li>גורמי סיכון: עישון, יתר לחץ דם, דיסליפידמיה וסוכרת</li>
+  </ul>
+  <figure><img style="max-height:36vh" src="img/carotid-plaque-specimen.jpg" alt="רובד טרשתי מאנדארטרקטומיה"><figcaption>רובד שהוצא באנדארטרקטומיה. רואים את ההתפצלות: <span class="nw">ה-<bdi>common, internal & external carotid</bdi></span> · <span class="nw"><bdi>Ed Uthman, MD</bdi>,</span> CC BY 2.0, <bdi>Wikimedia Commons</bdi></figcaption></figure>
+ </div>
+ <div class="src"><span><b>Sabiston 22</b> · פרק 101 עמ׳ <bdi dir="ltr">1603</bdi></span><span>רקע</span></div>
+</div></section>
+
+<section class="s"><div class="card">
+ <div class="kick"><b>3</b>אנטומיה · אינטראקטיבי</div>
+ <h2>מה רואים בחתך של אנדארטרקטומיה</h2>
+ <div class="hotw"><div class="hoti" style="max-width:360px;width:100%;justify-self:center"><img src="img/carotid-sobotta-neck.jpg" alt="הצוואר במבט צדי אחרי הסרת ה-sternocleidomastoid וה-internal jugular vein"><svg viewBox="0 0 700 950" preserveAspectRatio="none" style="--lw:11;--bf:23px">
+   <path class="hz" data-hz="cca" d="M220,345 C224.7,335.5 233.7,343 240,343 C246.3,343 255.3,335.5 258,345 C260.7,354.5 257,374.2 256,400 C255,425.8 253.8,466.7 252,500 C250.2,533.3 247.5,566.7 245,600 C242.5,633.3 239.8,666.7 237,700 C234.2,733.3 230.3,769.7 228,800 C225.7,830.3 226.8,867.7 223,882 C219.2,896.3 210.8,886 205,886 C199.2,886 190.5,896.3 188,882 C185.5,867.7 188.8,830.3 190,800 C191.2,769.7 193.3,733.3 195,700 C196.7,666.7 198.3,633.3 200,600 C201.7,566.7 203,533.3 205,500 C207,466.7 209.5,425.8 212,400 C214.5,374.2 215.3,354.5 220,345 Z" style="--c:#D63C32"/>
+   <path class="hz" data-hz="bulb" d="M224,293 C227.5,287.8 234.7,288.7 240,287 C245.3,285.3 250.7,283.5 256,283 C261.3,282.5 268.7,281.2 272,284 C275.3,286.8 276.7,293.7 276,300 C275.3,306.3 271,314.5 268,322 C265,329.5 262.7,341.5 258,345 C253.3,348.5 246.3,343 240,343 C233.7,343 223.5,349.2 220,345 C216.5,340.8 218.3,326.7 219,318 C219.7,309.3 220.5,298.2 224,293 Z" style="--c:#7A5BD6"/>
+   <path class="hz ln" data-hz="vag" d="M270,325 C269,337.5 266.3,370.8 264,400 C261.7,429.2 258.7,466.7 256,500 C253.3,533.3 250.7,566.7 248,600 C245.3,633.3 243,666.7 240,700 C237,733.3 232.5,772.2 230,800 C227.5,827.8 225.8,855.8 225,867" style="--c:#2EAA5A"/>
+   <path class="hz ln" data-hz="xii" d="M232,286 C234.2,285.2 238.7,282.5 245,281 C251.3,279.5 260.8,278.8 270,277 C279.2,275.2 292.3,272 300,270 C307.7,268 313.3,265.8 316,265" style="--c:#F0961E"/>
+   <g class="hzb" style="--c:#D63C32"><circle cx="176" cy="640" r="19.6"/><text x="176" y="640">1</text></g>
+   <g class="hzb" style="--c:#7A5BD6"><circle cx="200" cy="300" r="19.6"/><text x="200" y="300">2</text></g>
+   <g class="hzb" style="--c:#2EAA5A"><circle cx="278" cy="560" r="19.6"/><text x="278" y="560">3</text></g>
+   <g class="hzb" style="--c:#F0961E"><circle cx="302" cy="246" r="19.6"/><text x="302" y="246">4</text></g>
+  </svg></div>
+ <div class="hotp"><p class="hint">👆 לחצו על מספר בציור כדי לקרוא עליו</p>
+  <div class="hzi" data-hzi="cca" hidden><b>1 · <bdi>common carotid artery</bdi></b><p>בחלק התחתון של החתך, לאורך הגבול הקדמי של <span class="nw">ה-<bdi>sternocleidomastoid</bdi>.</span> כאן קל למצוא אותו ולשלוט עליו בלולאה. בציור <span class="nw">ה-<bdi>internal jugular vein</bdi></span> הוסר (הגדמים הכחולים): בניתוח מזיזים אותו לטרלית.</p></div>
+  <div class="hzi" data-hzi="bulb" hidden><b>2 · ההתפצלות <span class="nw">וה-<bdi>carotid bulb</bdi></span></b><p>כאן הזרימה סוערת וכאן נוצר הרובד. <span class="nw">ה-<bdi>facial vein</bdi></span> מסמן בדרך כלל את הגובה. לא ממשמשים את <span class="nw">ה-<bdi>bulb</bdi>:</span> תסחיף מהרובד וברדיקרדיה מהברורצפטורים (אפשר להזריק מעט לידוקאין 1%). <span class="nw">ה-<bdi>external carotid</bdi></span> פונה לכיוון הפנים. <span class="nw">ה-<bdi>internal carotid</bdi></span> ממשיך למעלה ואחורה <span class="nw">ל-<bdi>skull base</bdi>.</span></p></div>
+  <div class="hzi" data-hzi="vag" hidden><b>3 · <bdi>vagus nerve</bdi></b><p>בדרך כלל מאחורי <span class="nw">ה-<bdi>carotid</bdi></span> ולטרלית לו, לפעמים על פניו הקדמיים. נזהרים בניתוח ובהצבת המלחציים. לא להתבלבל עם ענפי <span class="nw">ה-<bdi>ansa cervicalis</bdi></span> הדקים שעל העורק, שמותר לקשור. שימו לב <span class="nw">ל-<bdi>non-recurrent laryngeal nerve</bdi>,</span> שיוצא <span class="nw">מה-<bdi>vagus</bdi></span> בצוואר.</p></div>
+  <div class="hzi" data-hzi="xii" hidden><b>4 · <bdi>hypoglossal nerve</bdi></b><p>חוצה את <span class="nw">ה-<bdi>internal & external carotid</bdi></span> בחלק העליון של החתך. מזהים אותו ושומרים עליו. בחלק הזה של הניתוח מפשק קבוע עוזר לחשיפה.</p></div>
+ </div></div>
+ <div class="src"><span><b>Sabiston 22</b> · פרק 101 עמ׳ <bdi dir="ltr">1603, 1608</bdi></span><span>הצוואר מהצד · <span class="nw"><bdi>Sobotta</bdi>,</span> 1909, איור 539 (נחלת הכלל), חתוך · אזורים: סטודנטים</span></div>
+</div></section>
+
+<section class="s"><div class="card">
+ <div class="kick"><b>4</b>התמונה הקלינית</div>
+ <h2>עם תסמינים או בלי? זו השאלה</h2>
+ <div class="grid">
+  <div>
+   <div class="box r"><b class="t">היצרות עם תסמינים</b>אירוע ב-<b>6 החודשים האחרונים</b> בצד של ההיצרות:
+    <ul class="b sm" style="margin-top:6px"><li><b>אמאורוזיס פוגקס:</b> עיוורון חולף בעין אחת</li><li><b><bdi>TIA</bdi> קורטיקלי:</b> חסר שחולף תוך 24 שעות</li><li><b>שבץ:</b> חסר שנמשך יותר, או שרואים אוטם <span class="nw">ב-<bdi>MRI</bdi></span></li></ul></div>
+   <div class="box a" style="margin-top:10px"><b class="t">לא תמיד מגיעים למיון</b>הפרעה בראייה יכולה להגיע לרופא המשפחה או לרופא העיניים. צריך חשד קליני גבוה</div>
+  </div>
+  <div>
+   <div class="box n"><b class="t">היצרות בלי תסמינים</b>כוח המשימה האמריקאי <b>לא ממליץ על סקר</b> באוכלוסייה. רוב ההיצרויות האלה מתגלות במקרה, בבדיקה שנעשתה מסיבה אחרת. לפעמים בודקים בגלל אוושה, מחלה וסקולרית במקומות אחרים או ריבוי גורמי סיכון</div>
+   <div class="box" style="margin-top:10px"><b class="t">באנמנזה</b>אירועים קודמים בעין, בקורטקס או באזור <span class="nw">ה-<bdi>vertebrobasilar</bdi>.</span> <b>פרפור פרוזדורים</b>: סיבה אחרת אפשרית <span class="nw">ל-<bdi>TIA</bdi></span> ולשבץ</div>
+  </div>
+ </div>
+ <div class="src"><span><b>Sabiston 22</b> · פרק 101 עמ׳ <bdi dir="ltr">1603–1604</bdi></span><span>קליניקה</span></div>
+</div></section>
+
+<section class="s"><div class="card">
+ <div class="kick"><b>5</b>בדיקה גופנית</div>
+ <h2>האזנה לאוושה בצוואר</h2>
+ <div class="grid f">
+  <div>
+   <ul class="b">
+    <li><b>אוושה</b> <span class="nw">(<bdi>bruit</bdi>)</span> היא הקול של זרימה סוערת בעורק צר. שומעים אותה בסטטוסקופ מעל <span class="nw">ה-<bdi>carotid</bdi></span></li>
+    <li><b>שלילית כוזבת:</b> בהיצרות קריטית עוברת כל כך מעט זרימה שאין סערה ואין אוושה</li>
+    <li><b>חיובית כוזבת:</b> אוושה יכולה לבוא מהיצרות ב-<b><bdi>external carotid</bdi></b>, שאינה מסוכנת באותה מידה</li>
+    <li>לכן תמיד משלבים את הבדיקה עם הדמיה</li>
+    <li>בכל מטופל עם מחלה וסקולרית מקשיבים גם לבטן ולמפשעה. ממששים את כל הדפקים</li>
+   </ul>
+   <div class="box b" style="margin-top:12px"><b class="t">במחלקה השבוע</b>האזינו לצוואר של שני מטופלים עם מחלה וסקולרית, בשני הצדדים. השוו למה שהדופלקס הראה. אם יש מטופל אחרי אנדארטרקטומיה: בדקו את הצלקת ואת המצב הנוירולוגי</div>
+  </div>
+  <figure><img src="img/carotid-pulse-neck.jpg" alt="מישוש הדופק ב-carotid בצוואר"><figcaption><span class="nw">ה-<bdi>carotid</bdi></span> בצוואר: כאן ממששים את הדופק. באותו מקום מניחים את הסטטוסקופ כדי לחפש אוושה · <span class="nw"><bdi>BruceBlaus</bdi>,</span> CC BY-SA 4.0, <bdi>Wikimedia Commons</bdi></figcaption></figure>
+ </div>
+ <div class="src"><span><b>Sabiston 22</b> · פרק 101 עמ׳ <bdi dir="ltr">1604</bdi> · פרק 103 עמ׳ <bdi dir="ltr">1647</bdi></span><span>בדיקה</span></div>
+</div></section>
+
+<section class="s"><div class="card">
+ <div class="kick"><b>6</b>הדמיה</div>
+ <h2>דופלקס קודם</h2>
+ <div class="grid">
+  <div>
+   <h3>קריטריונים בדופלקס <span class="nw">ל-<bdi>internal carotid</bdi></span></h3>
+   <div class="flow sm">
+    <div><b>תקין</b><span>מהירות שיא מתחת ל-125 ס״מ/שנ׳, בלי רובד</span></div>
+    <div><b dir="ltr">&lt;50%</b><span>מתחת ל-125 ס״מ/שנ׳, יש רובד</span></div>
+    <div><b dir="ltr">50–69%</b><span><bdi dir="ltr">125–230</bdi> ס״מ/שנ׳. יחס פנימי/משותף <span class="nw"><bdi dir="ltr">2–4</bdi>.</span> בסוף הדיאסטולה <bdi dir="ltr">40–100</bdi></span></div>
+    <div><b dir="ltr">≥70%</b><span>מעל 230 ס״מ/שנ׳. יחס מעל 4. בסוף הדיאסטולה מעל 100</span></div>
+   </div>
+   <p style="font-size:14px;color:var(--muted);margin:8px 0 0">המגבלה הגדולה: תלוי במיומנות הבודק. הסתיידות יכולה להסתיר היצרות קשה</p>
+  </div>
+  <div>
+   <div class="flow sm">
+    <div><b>דופלקס</b><span>מהיר, זול, ליד המיטה. בדיקה ראשונה ובדיקת המעקב</span></div>
+    <div><b><bdi>CTA</bdi></b><span>מהקשת ועד מעגל וויליס: נגעים נוספים, נגע גבוה, אנטומיה של הקשת לפני סטנט. חומר ניגוד וקרינה</span></div>
+    <div><b><bdi>MRA</bdi></b><span>בלי קרינה. מראה את מבנה הרובד ודימום בתוכו. יקר, לא לסקר</span></div>
+    <div><b>אנגיוגרפיה</b><span>הייתה תקן הזהב. סיבוכים נוירולוגיים ב-2.6%. היום רק כשהבדיקות האחרות סותרות</span></div>
+   </div>
+   <figure class="sm" style="margin-top:10px"><img src="img/carotid-us-stenosis.jpg" alt="דופלקס של היצרות ב-internal carotid"><figcaption>אולטרסאונד בחתך רוחבי של <span class="nw">ה-<bdi>right internal carotid</bdi>:</span> רובד (החץ) שגורם להיצרות של כ-70% · <span class="nw"><bdi>James Heilman, MD</bdi>,</span> CC BY-SA 4.0, <bdi>Wikimedia Commons</bdi></figcaption></figure>
+  </div>
+ </div>
+ <div class="src"><span><b>Sabiston 22</b> · פרק 101 עמ׳ <bdi dir="ltr">1604–1606</bdi> (טבלה <span class="nw"><bdi>101.1</bdi>)</span></span><span>הדמיה</span></div>
+</div></section>
+
+<section class="s"><div class="card">
+ <div class="kick"><b>7</b>ההחלטה</div>
+ <h2>תרופות בלבד או גם התערבות?</h2>
+ <div class="grid">
+  <div>
+   <div class="flow sm">
+    <div><b>עם תסמינים, מעל 70%</b><span><span class="nw"><bdi>NASCET</bdi>:</span> שבץ בצד ההיצרות תוך שנתיים <b>26% עם אספירין לעומת 9% אחרי ניתוח</b></span></div>
+    <div><b>עם תסמינים, <bdi dir="ltr">50–69%</bdi></b><span>תועלת קטנה יותר: 22.2% לעומת 15.7% ב-5 שנים</span></div>
+    <div><b>עם תסמינים, מתחת ל-50%</b><span>הניתוח לא מוריד אירועים. תרופות בלבד</span></div>
+    <div><b>בלי תסמינים, מעל 70%</b><span>ניתוח עם טיפול תרופתי מרבי (רמת ראיות <span class="nw"><bdi>1B</bdi>).</span> <bdi>ACAS</bdi> <span class="nw">ו-<bdi>ACST</bdi>:</span> שבץ או מוות ב-5 שנים 4.1% לעומת 10%</span></div>
+   </div>
+  </div>
+  <div>
+   <div class="box a"><b class="t">הוויכוח של היום</b>הניסויים הגדולים נעשו לפני הטיפול התרופתי המודרני. יש מי שטוען שבלי תסמינים כבר אין צורך בניתוח. אחרים מצביעים על סיכון גבוה לשבץ בהיצרות קשה גם בלי תסמינים. <bdi>CREST-2</bdi> נבנה כדי לענות על השאלה (ראו "מה חדש")</div>
+   <div class="box n" style="margin-top:10px"><b class="t">טיפול תרופתי לכולם</b>נוגד טסיות (בדרך כלל אספירין), <b>סטטין בעוצמה גבוהה</b>, הפסקת עישון, איזון לחץ דם וסוכרת. הסטטין מוריד שבץ לאורך זמן בהיצרות עם תסמינים</div>
+  </div>
+ </div>
+ <div class="src"><span><b>Sabiston 22</b> · פרק 101 עמ׳ <bdi dir="ltr">1604, 1606–1607</bdi> (טבלה <span class="nw"><bdi>101.2</bdi>)</span></span><span>החלטה</span></div>
+</div></section>
+
+<section class="s"><div class="card">
+ <div class="kick"><b>8</b>הניתוח</div>
+ <h2>אנדארטרקטומיה של <span class="nw">ה-<bdi>carotid</bdi></span> <span class="nw">(<bdi>CEA</bdi>)</span></h2>
+ <div class="grid f">
+  <div>
+   <ol class="obj sm">
+    <li><b>תנוחה:</b> שכיבה, כרית מתחת לכתפיים, ראש מסובב לצד השני. קו עורקי לניטור לחץ הדם</li>
+    <li><b>חתך</b> לאורך הגבול הקדמי של <span class="nw">ה-<bdi>sternocleidomastoid</bdi>.</span> דרך <span class="nw">ה-<bdi>platysma</bdi></span> אל <span class="nw">ה-<bdi>carotid sheath</bdi></span></li>
+    <li><span class="nw">ה-<bdi>internal jugular vein</bdi></span> לטרלית. <b><span class="nw">ה-<bdi>facial vein</bdi></span></b> מסמן בדרך כלל את גובה ההתפצלות</li>
+    <li>שומרים על <b><span class="nw">ה-<bdi>vagus</bdi></span></b> (מאחור ולטרלית) ועל <b><span class="nw">ה-<bdi>hypoglossal nerve</bdi></span></b> (למעלה). לא ממשמשים את <span class="nw">ה-<bdi>bulb</bdi>:</span> תסחיף וברדיקרדיה</li>
+    <li>הפרין ואז מלחציים: <b>קודם על <span class="nw">ה-<bdi>internal carotid</bdi></span></b>. פותחים לאורך, מוציאים את הרובד ותופרים <b>טלאי</b>. חלופה: אנדארטרקטומיה בהיפוך <span class="nw">(<bdi>eversion</bdi>)</span></li>
+    <li><b>הגנה על המוח:</b> שאנט, <span class="nw"><bdi>EEG</bdi>,</span> מדידת לחץ בגדם, או ניתוח בהרדמה מקומית עם מטופל ער</li>
+    <li>בדיקת סיום בדופלקס. מעירים את המטופל בחדר ניתוח ובודקים מצב נוירולוגי</li>
+   </ol>
+  </div>
+  <figure><img src="img/carotid-cea-blausen.jpg" alt="איור של אנדארטרקטומיה של ה-carotid"><figcaption>אנדארטרקטומיה של <span class="nw">ה-<bdi>carotid</bdi>:</span> פתיחת העורק והוצאת הרובד · <span class="nw"><bdi>Blausen.com staff (2014), "Medical gallery of Blausen Medical 2014", WikiJournal of Medicine</bdi>,</span> CC BY 3.0</figcaption></figure>
+ </div>
+ <div class="src"><span><b>Sabiston 22</b> · פרק 101 עמ׳ <bdi dir="ltr">1607–1610</bdi></span><span>ניתוח</span></div>
+</div></section>
+
+<section class="s"><div class="card">
+ <div class="kick"><b>9</b>אחרי הניתוח</div>
+ <h2>סיבוכים שהסטודנט צריך לזהות</h2>
+ <div class="grid">
+  <div class="box r"><b class="t">המטומה בצוואר מתרחבת</b>מצב חירום. סימנים: צרידות חדשה, קוצר נשימה, סטייה של <span class="nw">ה-<bdi>trachea</bdi></span> ונפיחות. יכולה לחסום את דרכי האוויר במהירות. אינטובציה קשה: מרדים מנוסה, אינטובציה בהכרה בסיב אופטי ומוכנות לדרך אוויר כירורגית. רק אחר כך פותחים את הפצע</div>
+  <div class="box r"><b class="t">שבץ</b>הסיבוך המפחיד ביותר. חסר חדש מיד אחרי הניתוח: פקקת בעורק, דש של דיסקציה או תסחיף. הדמיה מהירה (דופלקס או <span class="nw"><bdi>CTA</bdi>)</span> או חזרה לחדר ניתוח</div>
+  <div class="box a"><b class="t">תסמונת היפרפרפוזיה</b>כלי הדם במוח היו מורחבים מאחורי ההיצרות. אחרי הפתיחה: זרימת יתר, פרכוסים ודימום מוחי. <b>הסימן הראשון: כאב ראש</b> באותו צד. בודקים, מאזנים לחץ דם בקפידה</div>
+  <div class="box n"><b class="t">עוד</b>תנודות בלחץ הדם עד שהברורצפטורים מתאזנים. תת לחץ דם עמיד: לחשוב על איסכמיה בלב. רוב המטופלים משתחררים ביום שאחרי הניתוח. היצרות חוזרת <span class="nw">ב-<bdi dir="ltr">10–15%</bdi></span> לאורך השנים</div>
+ </div>
+ <div class="src"><span><b>Sabiston 22</b> · פרק 101 עמ׳ <bdi dir="ltr">1610, 1617</bdi></span><span>סיבוכים</span></div>
+</div></section>
+
+<section class="s"><div class="card">
+ <div class="kick"><b>10</b>חלופות לניתוח</div>
+ <h2>סטנט: דרך המפשעה או דרך הצוואר</h2>
+ <div class="grid">
+  <div class="box b"><b class="t">סטנט דרך <span class="nw">ה-<bdi>femoral artery</bdi></span> <span class="nw">(<bdi>TFCAS</bdi>)</span></b>
+   <ul class="b sm"><li>דרך הקשת. מסנן להגנה מתסחיף במהלך הפעולה</li><li>בהרדמה מקומית, כדי לעקוב אחרי הדיבור והתנועה</li><li>לא מתאים לקשת מסוג <bdi>III</bdi> או לקשת מסוידת וחולה. גם לא לנגע עם קריש</li><li>מעל גיל 70: יותר שבץ ומוות מאשר בניתוח</li><li>לפני: לפחות שבוע של שני נוגדי טסיות וסטטין</li></ul></div>
+  <div class="box"><b class="t">דרך הצוואר עם היפוך זרימה <span class="nw">(<bdi>TCAR</bdi>)</span></b>
+   <ul class="b sm"><li>חתך קטן בבסיס הצוואר, סוגרים את <span class="nw">ה-<bdi>common carotid</bdi>.</span> הדם זורם הפוך מהמוח <span class="nw">ל-<bdi>femoral vein</bdi></span> דרך מסנן</li><li>לא נוגעים <span class="nw">ב-<bdi>aortic arch</bdi></span></li><li><span class="nw"><bdi>ROADSTER</bdi>:</span> שבץ ב-1.4% ב-30 יום</li></ul></div>
+ </div>
+ <div class="box a" style="margin-top:12px"><b class="t">ניתוח מול סטנט בניסויים</b><span class="nw"><bdi>CREST</bdi>:</span> בסטנט יותר שבץ, בניתוח יותר אוטם. אחרי 10 שנים לא היה הבדל בתוצאה המשולבת. <bdi>EVA-3S</bdi> (עם תסמינים): יותר שבץ או מוות בסטנט. <b>הניתוח מתאים כמעט לכל מטופל.</b> סטנט שוקלים בצוואר "עוין": קרינה או ניתוח קודם, טרכאוסטומיה, נגע מעל <span class="nw"><bdi>C2</bdi>,</span> פגיעה <span class="nw">ב-<bdi>recurrent laryngeal nerve</bdi></span> בצד השני</div>
+ <div class="src"><span><b>Sabiston 22</b> · פרק 101 עמ׳ <bdi dir="ltr">1607, 1610–1616</bdi> (טבלאות <span class="nw"><bdi>101.3–101.6</bdi>)</span></span><span>סטנט</span></div>
+</div></section>
+
+<section class="s"><div class="card">
+ <div class="kick"><b>11</b>לא רק טרשת</div>
+ <h2>דיסקציה, <bdi>FMD</bdi> ומפרצת</h2>
+ <div class="grid g3">
+  <div class="box"><b class="t">דיסקציה של <span class="nw">ה-<bdi>carotid</bdi></span></b>ספונטנית, אחרי חבלה (כ-1% מהחבלות הקהות) או יאטרוגנית. כאב ראש או <span class="nw"><bdi>Horner</bdi>.</span> עד 50% מגיעים עם שבץ או <span class="nw"><bdi>TIA</bdi>.</span> טיפול: <b>נוגדי טסיות או נוגדי קרישה</b>. התערבות רק כשהמצב הנוירולוגי מחמיר</div>
+  <div class="box"><b class="t">דיספלזיה פיברומוסקולרית</b>לא טרשתית ולא דלקתית, בעיקר בנשים. "מחרוזת חרוזים" בהדמיה. כאבי ראש, <span class="nw"><bdi>TIA</bdi>,</span> שבץ, טנטון פועם. כמעט מחצית מגיעות עם מפרצת או דיסקציה. טיפול: נוגדי טסיות, לעיתים אנגיופלסטיה</div>
+  <div class="box r"><b class="t">מפרצת של <span class="nw">ה-<bdi>carotid</bdi></span></b>נדירה: זיהום, חבלה, טרשת או ניתוח קודם. גוש פועם בצוואר, <span class="nw"><bdi>TIA</bdi>,</span> שבץ, חסר בעצבים או קושי בבליעה. <b>מטפלים כשמגלים</b>, בגלל סיכון גבוה לשבץ ולקרע</div>
+ </div>
+ <div class="src"><span><b>Sabiston 22</b> · פרק 101 עמ׳ <bdi dir="ltr">1617</bdi></span><span>מחלות אחרות</span></div>
+</div></section>
+
+<section class="s"><div class="card">
+ <div class="kick"><b>12</b>מה חדש בתחום · <bdi dir="ltr">2021–2025</bdi></div>
+ <h2>שלושה ניסויים שמשנים את השיחה</h2>
+ <div class="grid g3">
+  <div class="study"><div class="y"><bdi>NEJM</bdi> 2025 · שני ניסויים מקבילים</div><b><span class="nw"><bdi>CREST-2</bdi>:</span> היצרות קשה בלי תסמינים</b>
+   <p>היצרות של 70% ומעלה בלי תסמינים, 155 מרכזים. <b>סטנט</b> (1,245 מטופלים): שבץ או מוות ב-4 שנים 2.8% לעומת 6.0% בטיפול תרופתי אינטנסיבי בלבד, הבדל מובהק. <b>ניתוח</b> (1,240 מטופלים): 3.7% לעומת 5.3%, הבדל לא מובהק</p>
+   <small><bdi dir="ltr">Brott TG et al. N Engl J Med 2026;394:219-31 (online Nov 2025)</bdi></small></div>
+  <div class="study"><div class="y"><bdi>Lancet Neurol</bdi> 2025 · ניסוי אקראי</div><b><span class="nw"><bdi>ECST-2</bdi>:</span> היצרות בסיכון נמוך</b>
+   <p>429 מטופלים עם היצרות של 50% ומעלה (עם או בלי תסמינים) וסיכון מחושב נמוך לשבץ. טיפול תרופתי אופטימלי לבד מול טיפול תרופתי והתערבות: <b>אין יתרון</b> לאחד מהם אחרי שנתיים</p>
+   <small><bdi dir="ltr">Donners SJA et al. Lancet Neurol 2025;24:389-99</bdi></small></div>
+  <div class="study"><div class="y"><bdi>Lancet</bdi> 2021 · ניסוי אקראי</div><b><span class="nw"><bdi>ACST-2</bdi>:</span> סטנט מול ניתוח בלי תסמינים</b>
+   <p>3,625 מטופלים, 130 מרכזים, מעקב של 5 שנים. שבץ או מוות משבית בפעולה: 1% בשתי הקבוצות. שבץ כלשהו אחרי הפעולה ב-5 שנים: 5.3% בסטנט לעומת 4.5% בניתוח, הבדל לא מובהק</p>
+   <small><bdi dir="ltr">Halliday A et al. Lancet 2021;398:1065-73</bdi></small></div>
+ </div>
+ <div class="src"><span>מחקרים מהשנים האחרונות, מעבר לספר · מקורות בתחתית כל כרטיס</span><span>מה חדש</span></div>
+</div></section>
+
+<section class="s"><div class="card">
+ <div class="kick"><b>13</b>לסיכום</div>
+ <h2>חמישה דברים לקחת למחלקה</h2>
+ <ol class="obj">
+  <li>הסכנה <span class="nw">ב-<bdi>carotid</bdi></span> היא תסחיף מהרובד. עין אחת שמחשיכה לרגע היא <bdi>TIA</bdi> של <span class="nw">ה-<bdi>carotid</bdi></span></li>
+  <li>"עם תסמינים" = אירוע בצד ההיצרות ב-6 החודשים האחרונים. ההבחנה הזו קובעת את הטיפול</li>
+  <li>אוושה לא מספיקה לאבחנה. דופלקס הוא הבדיקה הראשונה</li>
+  <li>עם תסמינים ו-50% ומעלה: התערבות. מתחת ל-50%: תרופות. בלי תסמינים: ויכוח פתוח. הטיפול התרופתי חובה לכולם</li>
+  <li>אחרי אנדארטרקטומיה: המטומה בצוואר היא בעיה של דרכי אוויר. כאב ראש יכול להיות היפרפרפוזיה</li>
+ </ol>
+ <div class="box" style="margin-top:14px"><b class="t">לקריאה לפני המפגש הבא</b><span class="nw"><bdi>Sabiston Textbook of Surgery</bdi>,</span> מהדורה 22: פרק 101 <bdi>Contemporary Management of Carotid Disease</bdi> (עמ׳ <span class="nw"><bdi dir="ltr">1603–1619</bdi>)</span></div>
+ <div class="src"><span>איורים: <bdi>Sobotta</bdi> (1909, נחלת הכלל) · <bdi>Blausen Medical</bdi> (CC BY) · תמונות <span class="nw">מ-<bdi>Wikimedia Commons</bdi></span> לפי הרישיון בכל כיתוב · ציור הרקע: לאונרדו דה וינצ׳י (נחלת הכלל)</span><span>סטודנטים · קפלן</span></div>
+</div></section>
+
+<section class="s flp-end"><div class="card cs-div">
+ <div class="kick"><b>✓</b>סוף חומר הרקע</div>
+ <h2>סיימתם. נתראה בשיעור</h2>
+ <p class="lead">בשיעור לא תהיה הרצאה. יהיו שלושה מטופלים, הצבעות מהטלפון ותחנה של דופלקס והאזנה לצוואר</p>
+ <div class="num"><div><b>1</b><span>עין אחת שהחשיכה לכמה דקות</span></div><div><b>2</b><span>היצרות שהתגלתה במקרה</span></div><div><b>3</b><span>כאב בצוואר ועפעף שצנח</span></div></div>
+ <div class="flp-done"><b>✓ קראתי</b>חזרו לאפליקציה ולחצו "קראתי". להביא טלפון טעון עם האפליקציה. מה שלא היה ברור כותבים ב"לא הבנתי" בשיעור</div>
+ <div class="src"><span>המקרים בדויים ונכתבו לפי <b>Sabiston 22</b>, בלי פרטי מטופלים</span><span>בשיעור</span></div>
+</div></section>
+</main>
+<div class="nav"><button id="next" aria-label="הבא">‹</button><span class="count" id="count"></span><div class="dots" id="dots"></div><button id="prev" aria-label="הקודם">›</button></div>
+<script>
+document.querySelectorAll('.hotw').forEach(function(w){w.querySelectorAll('.hz').forEach(function(z){z.addEventListener('click',function(){w.querySelectorAll('.hz').forEach(function(x){x.classList.toggle('on',x===z)});w.querySelectorAll('.hzi').forEach(function(i){i.hidden=i.dataset.hzi!==z.dataset.hz;i.style.setProperty('--c',z.style.getPropertyValue('--c'))});var h=w.querySelector('.hint');if(h)h.hidden=true;});});});
+</script>
+<script>
+(function () {
+  var deck = document.getElementById('deck'), S = [].slice.call(deck.children), dots = document.getElementById('dots'), n = S.length;
+  S.forEach(function (_, k) { var i = document.createElement('i'); i.onclick = function () { go(k); }; dots.appendChild(i); });
+  function idx() { return Math.round(Math.abs(deck.scrollLeft) / deck.clientWidth); }
+  function go(k) { k = Math.max(0, Math.min(n - 1, k)); __kgo(S[k], 1); }
+  function sync() { var k = idx(); [].forEach.call(dots.children, function (d, j) { d.className = j === k ? 'on' : ''; }); document.getElementById('count').textContent = (k + 1) + '/' + n; document.getElementById('prev').disabled = k === 0; document.getElementById('next').disabled = k === n - 1; }
+  deck.addEventListener('scroll', function () { clearTimeout(sync.t); sync.t = setTimeout(sync, 60); }, { passive: true });
+  document.getElementById('next').onclick = function () { go(idx() + 1); };
+  document.getElementById('prev').onclick = function () { go(idx() - 1); };
+  addEventListener('keydown', function (e) { if (e.key === 'ArrowLeft' || e.key === ' ') go(idx() + 1); if (e.key === 'ArrowRight') go(idx() - 1); });
+  sync();
+})();
+</script>
+<!--BRANDJS--><script>
+(function () {
+  var deck = document.getElementById('deck'), cur = 0, want = null, rt;
+  var b = document.body, m = location.search.match(/[?&]bg=([1-4])/); if (m) b.classList.add('bg-' + m[1]);
+  /* plates: a wide invisible hit area under every zone, a pulsing ring on every number */
+  var coarse = matchMedia('(pointer:coarse)').matches, NS = 'http://www.w3.org/2000/svg';
+  [].forEach.call(document.querySelectorAll('.hoti svg'), function (svg) {
+    var zs = [].slice.call(svg.querySelectorAll('.hz')); if (!zs.length) return;
+    /* thin structures (lines) are drawn above the areas, so a vessel that crosses an organ can still be tapped */
+    var ar = zs.filter(function (z) { return !z.classList.contains('ln'); }), lnz = zs.filter(function (z) { return z.classList.contains('ln'); });
+    if (ar.length && lnz.length) { var after = ar[ar.length - 1]; lnz.forEach(function (z) { if (z.compareDocumentPosition(after) & 4) { after.parentNode.insertBefore(z, after.nextSibling); after = z; } }); zs = [].slice.call(svg.querySelectorAll('.hz')); }
+    var g = document.createElementNS(NS, 'g'); g.setAttribute('class', 'hzhits'); g.setAttribute('aria-hidden', 'true'); svg.insertBefore(g, zs[0]);
+    zs.forEach(function (z) {
+      var h = z.cloneNode(false); h.removeAttribute('data-hz'); h.removeAttribute('style'); h.setAttribute('class', 'hzhit' + (z.classList.contains('ln') ? ' ln' : '')); h._z = z; g.appendChild(h);
+      h.addEventListener('click', function () { z.dispatchEvent(new MouseEvent('click', { bubbles: true })); });
+      h.addEventListener('mouseenter', function () { z.classList.add('hv'); }); h.addEventListener('mouseleave', function () { z.classList.remove('hv'); });
+    });
+    /* every number is a tap target too: matched to its zone by the number in the panel title ("3 · …"), or by its colour when that is unique */
+    var w = svg.closest('.hotw');
+    [].forEach.call(svg.querySelectorAll('.hzb'), function (g) {
+      var n = (g.textContent || '').trim(), z = null;
+      if (n && w) [].some.call(w.querySelectorAll('.hzi'), function (i) { var t = (i.querySelector('b') || i).textContent.trim(); if (t.indexOf(n + ' ·') === 0 || t.indexOf(n + ' ') === 0 && /^\S+ ·/.test(t)) { z = svg.querySelector('.hz[data-hz="' + i.dataset.hzi + '"]'); return true; } });
+      if (!z) { var c = (g.getAttribute('style') || '').replace(/\s/g, ''), m = zs.filter(function (x) { return (x.getAttribute('style') || '').replace(/\s/g, '').indexOf(c) === 0 && c; }); if (m.length === 1) z = m[0]; }
+      if (!z) return;
+      g.classList.add('tap'); var c0 = g.querySelector('circle');
+      if (c0) { var big = c0.cloneNode(false); big.setAttribute('class', 'hzbhit'); big.setAttribute('r', (parseFloat(c0.getAttribute('r')) || 10) * 1.7); g.insertBefore(big, g.firstChild); }
+      g.addEventListener('click', function () { z.dispatchEvent(new MouseEvent('click', { bubbles: true })); });
+      g.addEventListener('mouseenter', function () { z.classList.add('hv'); }); g.addEventListener('mouseleave', function () { z.classList.remove('hv'); });
+    });
+    [].forEach.call(svg.querySelectorAll('.hzb circle:not(.hzbhit)'), function (c) { var r = c.cloneNode(false); r.setAttribute('class', 'hzbr'); r.removeAttribute('style'); c.parentNode.insertBefore(r, c); });
+  });
+  function snap() { hitSize(); if (!deck) return; if (want !== null) { cur = want; want = null; } var s = deck.children[cur]; if (s && Math.abs(Math.abs(deck.scrollLeft) - cur * deck.clientWidth) > 4) __kgo(s, 0); }
+  function hitSize() {
+    [].forEach.call(document.querySelectorAll('.hoti svg'), function (svg) {
+      var vb = svg.viewBox && svg.viewBox.baseVal, w = svg.getBoundingClientRect().width; if (!vb || !vb.width || !w) return; var sc = w / vb.width;
+      [].forEach.call(svg.querySelectorAll('.hzhit'), function (h) {
+        if (h.classList.contains('ln')) { var lw = parseFloat(getComputedStyle(h._z).strokeWidth) || 9; h.style.strokeWidth = Math.max(coarse ? 38 : 26, lw * sc * 2.2) + 'px'; }
+        else h.style.strokeWidth = (coarse ? 26 : 16) + 'px';
+      });
+    });
+  }
+  hitSize(); addEventListener('load', hitSize);
+  /* full screen: by itself on the first tap or key (browsers ask for a gesture), and a button to go in and out */
+  var de = document.documentElement, req = de.requestFullscreen || de.webkitRequestFullscreen, out = document.exitFullscreen || document.webkitExitFullscreen;
+  var can = !!req && !!(document.fullscreenEnabled || document.webkitFullscreenEnabled);
+  function isFs() { return !!(document.fullscreenElement || document.webkitFullscreenElement); }
+  function enter() { try { var r = req.call(de, { navigationUI: 'hide' }); if (r && r.catch) r.catch(function () {}); } catch (e) {} }
+  if (can) {
+    var fb = document.createElement('button'); fb.className = 'fsb'; fb.type = 'button'; b.appendChild(fb);
+    function lbl() { var f = isFs(); fb.textContent = f ? '⤡' : '⤢'; fb.setAttribute('aria-label', f ? 'יציאה ממסך מלא' : 'מסך מלא'); fb.title = fb.getAttribute('aria-label'); }
+    lbl(); fb.addEventListener('click', function (e) { e.stopPropagation(); if (isFs()) { auto = false; out.call(document); } else enter(); });
+    var auto = true; try { auto = !sessionStorage.getItem('fs_off'); } catch (e) {}
+    var first = function (e) {
+      if (!auto || isFs() || (e.target.closest && e.target.closest('.fsb'))) return; auto = false;
+      /* the tap that opens full screen may also be a step in the deck: remember where it was going, the resize would cancel the scroll */
+      var t = e.target.closest && e.target.closest('#next,#prev,.dots i'), k = null;
+      if (t) k = t.id === 'next' ? cur + 1 : t.id === 'prev' ? cur - 1 : [].indexOf.call(t.parentNode.children, t);
+      else if (e.type === 'keydown') k = e.key === 'ArrowLeft' || e.key === ' ' ? cur + 1 : e.key === 'ArrowRight' ? cur - 1 : null;
+      if (k !== null && deck) want = Math.max(0, Math.min(deck.children.length - 1, k));
+      enter();
+    };
+    ['pointerup', 'touchend', 'keydown'].forEach(function (t) { document.addEventListener(t, first, true); });
+    ['fullscreenchange', 'webkitfullscreenchange'].forEach(function (t) { document.addEventListener(t, function () { lbl(); clearTimeout(rt); rt = setTimeout(snap, 250); if (!isFs()) { auto = false; try { sessionStorage.setItem('fs_off', '1'); } catch (e) {} } }); });
+  }
+  /* after a resize (full screen, rotation) stay on the same slide */
+  if (deck) {
+    deck.addEventListener('scroll', function () { clearTimeout(deck._t); deck._t = setTimeout(function () { cur = Math.round(Math.abs(deck.scrollLeft) / deck.clientWidth); }, 120); }, { passive: true });
+    addEventListener('resize', function () { clearTimeout(rt); rt = setTimeout(snap, 160); });
+  }
+})();
+</script><!--/BRANDJS-->
+<script>(function () {
+  var P = null;
+  function S() { return document.querySelectorAll('section.s'); }
+  function box() { var s = S(); return document.getElementById('deck') || (s[0] && s[0].parentElement); }
+  function idx() { var d = box(); return d && d.clientWidth ? Math.round(Math.abs(d.scrollLeft) / d.clientWidth) : 0; }
+  function rep() { if (!P) return; try { P.postMessage({ ksh: 'hallpos', i: idx(), n: S().length }, '*'); } catch (e) {} }
+  addEventListener('message', function (e) { var d = e.data || {}; if (d.ksh !== 'hall') return; P = e.source;
+    if (d.op === 'go') document.dispatchEvent(new KeyboardEvent('keydown', { key: d.d > 0 ? 'ArrowLeft' : 'ArrowRight', bubbles: true }));
+    if (d.op === 'to') { var s = S()[Math.max(0, Math.min(S().length - 1, +d.n || 0))]; if (s) __kgo(s, 1); }
+    setTimeout(rep, 700); });
+  var t = 0; addEventListener('scroll', function () { clearTimeout(t); t = setTimeout(rep, 350); }, true);
+  if (window.parent !== window) setTimeout(function () { P = window.parent; rep(); }, 1200);
+})();
+
+(function () {
+  if (window.__kshfit) return; window.__kshfit = 1; var t = 0;
+  function cards() { return Array.prototype.slice.call(document.querySelectorAll('.s .card')).filter(function (c) { return !c.parentElement.closest('.card'); }); }
+  function fit() {
+    var W = innerWidth, H = innerHeight, L = cards(); L.forEach(function (c) { c.style.zoom = ''; }); if (W < 1100 || H < 600) return;
+    L.forEach(function (c) { var s = c.closest('.s'), cs = s ? getComputedStyle(s) : null, w = c.offsetWidth, h = c.scrollHeight; if (!w || !h) return;
+      var ph = H - (cs ? parseFloat(cs.paddingTop) + parseFloat(cs.paddingBottom) : 150) - 24, pw = W - 140, z = Math.min(pw / w, ph / h, 1.9);
+      if (z > 1.04 || z < 0.98) c.style.zoom = Math.max(z, 0.7).toFixed(3); });
+  }
+  addEventListener('resize', function () { clearTimeout(t); t = setTimeout(fit, 150); });
+  if (document.readyState === 'complete') setTimeout(fit, 60); else addEventListener('load', function () { setTimeout(fit, 60); });
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(function () { setTimeout(fit, 60); });
+  setTimeout(fit, 1500);
+  document.addEventListener('load', function (e) { if (e.target && e.target.tagName === 'IMG') { clearTimeout(t); t = setTimeout(fit, 150); } }, true);
+})();
+</script>
+<script>
+(function () { var d = document.getElementById('deck'), moved = false; if (!d) return;
+  ['pointerdown', 'keydown', 'touchstart', 'wheel'].forEach(function (t) { addEventListener(t, function () { moved = true; }, { capture: true, passive: true }); });
+  addEventListener('message', function (e) { if (e.data && e.data.ksh === 'hall') moved = true; });
+  function z() { if (!moved && d.scrollLeft !== 0) d.scrollTo({ left: 0, behavior: 'auto' }); }
+  z(); addEventListener('load', function () { setTimeout(z, 0); setTimeout(z, 400); });
+})();
+</script>
+</body>
+</html>
