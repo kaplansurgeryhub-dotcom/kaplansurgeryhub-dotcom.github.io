@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="he" dir="rtl">
-<head><meta name="ksh-ver" content="196a429b3ca1"><script>(function () { function f() { var ua = navigator.userAgent, m = document.querySelector('meta[name="viewport"]'); if (m && (/iP(hone|ad|od)/.test(ua) || (/Macintosh/.test(ua) && navigator.maxTouchPoints > 1)) && !/maximum-scale/.test(m.content)) m.setAttribute('content', m.content.replace(/\s*$/, '') + ', maximum-scale=1'); } if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', f); else f(); })();
+<head><meta name="ksh-ver" content="4ea7cb95f26e"><script>(function () { function f() { var ua = navigator.userAgent, m = document.querySelector('meta[name="viewport"]'); if (m && (/iP(hone|ad|od)/.test(ua) || (/Macintosh/.test(ua) && navigator.maxTouchPoints > 1)) && !/maximum-scale/.test(m.content)) m.setAttribute('content', m.content.replace(/\s*$/, '') + ', maximum-scale=1'); } if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', f); else f(); })();
 (function () {
   var EXEC = 'https://script.google.com/macros/s/AKfycbwTfpoil9lWq372tN0cw8tndmPNp2o3q2SHFYN1ZDMYSRdO222LdOoSZGD5rB-Nu_w2GQ/exec', bad = 0, okOnce = 0;
   var Q = [], T = 0, BATCH = 1;
@@ -1513,11 +1513,11 @@ html.wklon,html.wklon body{overflow:hidden!important}
       return { iso, dn: DN[i], n: x.getDate() + '.' + (x.getMonth() + 1), t: iso === today, we: i >= 5, past: iso < today, chips: fill(iso, i) || [] }; }); };
 
   // which scores have a meeting: a word in the morning meetings' text and the calculator it opens
-  window.KZB_W = [[/capr?ini|קפריני/i, 'caprini', 'Caprini', 'מניעת VTE במנותח'], [/alvarado|אלוורדו/i, 'alv', 'Alvarado', 'כאב בטן · חשד לדלקת תוספתן'], [/qsofa/i, 'qsofa', 'qSOFA', 'אלח דם'], [/ranson|רנסון/i, 'ranson', 'Ranson', 'דלקת לבלב חריפה'], [/bisap/i, 'bisap', 'BISAP', 'דלקת לבלב חריפה'], [/wells|וולס/i, 'wdvt', 'Wells', 'DVT ו-PE']];
+  window.KZB_W = [[/capr?ini|קפריני/i, 'caprini', 'Caprini', 'מניעת VTE במנותח'], [/alvarado|אלוורדו/i, 'alv', 'Alvarado', 'כאב בטן · חשד לדלקת תוספתן'], [/qsofa/i, 'qsofa', 'qSOFA', 'אלח דם'], [/child[- ]?pugh|צ׳יילד|צ'יילד/i, 'cp', 'Child-Pugh', 'ניתוח בחולה כבד'], [/forrest|פורסט/i, 'forrest', 'Forrest', 'דימום מכיב פפטי']];
   // the banner: from two days before the meeting until 10:00 on its day. day = 'yyyy-mm-dd', txt = that day's morning meetings, dn = the day's name
   window.kzbHtml = (day, txt, today, hour, dn) => { if (!day || !txt) return ''; const m = KZB_W.find(w => w[0].test(txt)); if (!m) return '';
     const p = s => { const a = s.split('-'); return new Date(+a[0], +a[1] - 1, +a[2]); }, gap = Math.round((p(day) - p(today)) / 864e5); if (gap < 0 || gap > 3 || (gap === 0 && hour >= 10)) return '';
-    const tm = (String(txt).match(/(\d{1,2}:\d\d)[^\n]*(?:capr?ini|קפריני|alvarado|qsofa|ranson|bisap|wells)/i) || [])[1] || '';
+    const tm = (String(txt).match(/(\d{1,2}:\d\d)[^\n]*(?:capr?ini|קפריני|alvarado|qsofa|child[- ]?pugh|forrest)/i) || [])[1] || '';
     const when = gap === 0 ? 'היום' : gap === 1 ? 'מחר' : 'ביום ' + dn;
     return `<button type="button" class="kzb" data-kzb="${m[1]}"><span class="kzi"><svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="3" width="14" height="18" rx="2.5"/><path d="M8 7h8M8 11h2M12 11h2M16 11h0M8 15h2M12 15h2M8 18.5h8"/></svg></span><span class="kzt"><small>לקראת ישיבת הבוקר ${when}${tm ? ' · ' + tm : ''}</small><b>מחשבון ${m[2]} בכיס</b><span>${m[3]}</span></span><span class="kzg">למחשבון ←</span></button>`; };
   window.mwRange = days => days.length ? `⁦${days[0].n}–${days[6].n}⁩` : '';
@@ -3969,6 +3969,8 @@ const KZ_IC = {
   vial: '<path d="M9 3h6M10 3v15a2 2 0 0 0 4 0V3"/><path d="M10 10h4"/>',
   leg: '<path d="M10 3v8c0 2-1 4-1 6v3h6"/><path d="M14 3v8"/><path d="M11 13c1 1 3 1 4 0"/>',
   lungs: '<path d="M12 4v8M12 12c-2 0-3 1-4 3s-2 5-4 5c-1 0-1-2-1-5 0-4 2-8 4-8s3 2 3 5M12 12c2 0 3 1 4 3s2 5 4 5c1 0 1-2 1-5 0-4-2-8-4-8s-3 2-3 5"/>',
+  liver: '<path d="M3 9c0-3 3-5 8-5 5 0 10 1 10 4 0 4-5 8-10 11-2 1-3 0-3-2 0-3-5-3-5-8z"/><path d="M11 4c1 3 1 7-1 11"/>',
+  ulcer: '<path d="M8 3c0 3 1 4 1 6 0 4-5 4-5 8a4 4 0 0 0 8 1c1-3 4-2 6-4s2-5 0-7"/><circle cx="12" cy="13" r="1.6"/>',
   calc: '<rect x="5" y="3" width="14" height="18" rx="2"/><path d="M8 7h8M8 12h2M12 12h0M15 12h1M8 16h2M12 16h0M15 16h1"/>'
 };
 const kzI = k => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${KZ_IC[k] || ''}</svg>`;
@@ -4004,27 +4006,6 @@ const KZ_SC = {
     src: [['Teasdale G, Jennett B. Assessment of coma and impaired consciousness. A practical scale. Lancet 1974;2(7872):81–84.', '10.1016/s0140-6736(74)91639-0'],
       ['Teasdale G, et al. The Glasgow Coma Scale at 40 years: standing the test of time. Lancet Neurol 2014;13(8):844–854.', '10.1016/S1474-4422(14)70120-6'],
       ['American College of Surgeons. ATLS Student Course Manual, 10th ed. Chicago: ACS; 2018 (13–15 mild, 9–12 moderate, 3–8 severe; GCS ≤ 8 definitive airway).', '—']] },
-  ranson: { t: 'Ranson', s: 'דלקת לבלב · 48 השעות הראשונות', k: 'RANSON', c: '#2D6BA6', ic: 'flask', 
-    md: [['nb', 'לא ביליארית (1974)'], ['bil', 'ביליארית (1982)']],
-    g: m => m === 'bil' ? [
-      { h: 'בקבלה', items: [['גיל מעל 70', 1], ['לויקוציטים מעל 18,000', 1], ['גלוקוז מעל 220 מ״ג/ד״ל', 1], ['LDH מעל 400', 1], ['AST מעל 250', 1]] },
-      { h: 'תוך 48 שעות', items: [['ירידה בהמטוקריט מעל 10%', 1], ['עלייה ב-BUN מעל 2 מ״ג/ד״ל', 1], ['סידן מתחת ל-8 מ״ג/ד״ל', 1], ['חוסר בסיס מעל 5', 1], ['הצטברות נוזלים מעל 4 ליטר', 1]] }] : [
-      { h: 'בקבלה', items: [['גיל מעל 55', 1], ['לויקוציטים מעל 16,000', 1], ['גלוקוז מעל 200 מ״ג/ד״ל', 1], ['LDH מעל 350', 1], ['AST מעל 250', 1]] },
-      { h: 'תוך 48 שעות', items: [['ירידה בהמטוקריט מעל 10%', 1], ['עלייה ב-BUN מעל 5 מ״ג/ד״ל', 1], ['סידן מתחת ל-8 מ״ג/ד״ל', 1], ['PaO₂ מתחת ל-60', 1], ['חוסר בסיס מעל 4', 1], ['הצטברות נוזלים מעל 6 ליטר', 1]] }],
-    b: [[3, 999, 'צפויה מחלה קשה', KZ_R, ['השגחה צמודה, לשקול טיפול נמרץ', 'לחפש כשל איברים (Marshall) ולהעריך שוב', 'נוזלים במתינות, לפי הכרטיס "דלקת לבלב חריפה"']],
-      [0, 2, 'צפויה מחלה קלה', KZ_G, ['להמשיך לפי Atlanta: לחפש כשל איברים', 'ביליארית וקלה: כריתת כיס מרה באותו אשפוז']]],
-    note: 'הציון המלא רק אחרי 48 שעות. לפי Atlanta 2012 החומרה עצמה נקבעת לפי כשל איברים, לא לפי הציון.',
-    src: [['Ranson JH, et al. Prognostic signs and the role of operative management in acute pancreatitis. Surg Gynecol Obstet 1974;139(1):69–81. PMID 4834279.', '—'],
-      ['Ranson JH. Etiological and prognostic factors in human acute pancreatitis: a review. Am J Gastroenterol 1982;77(9):633–638. PMID 7051819.', '—'],
-      ['Banks PA, et al. Classification of acute pancreatitis 2012: revision of the Atlanta classification. Gut 2013;62(1):102–111.', '10.1136/gutjnl-2012-302779']] },
-  bisap: { t: 'BISAP', s: 'דלקת לבלב · 24 השעות הראשונות', k: 'BISAP', c: '#2D6BA6', ic: 'flask', 
-    g: [{ h: 'ב-24 השעות הראשונות', items: [['BUN מעל 25 מ״ג/ד״ל', 1], ['שינוי במצב ההכרה', 1, 'GCS מתחת ל-15'], ['SIRS', 1, '2 ומעלה: חום מעל 38 או מתחת ל-36, דופק מעל 90, נשימות מעל 20 או PaCO₂ מתחת ל-32, לויקוציטים מעל 12,000 או מתחת ל-4,000 או מעל 10% צעירים'], ['גיל מעל 60', 1], ['תפליט פלאורלי בהדמיה', 1]] }],
-    b: [[3, 5, 'סיכון מוגבר', KZ_R, ['סיכון גבוה יותר לכשל איברים, כשל מתמשך ונמק (Singh 2009)', 'השגחה צמודה, לשקול טיפול נמרץ', 'להעריך שוב ב-24–48 שעות']],
-      [0, 2, 'סיכון נמוך יחסית', KZ_G, ['להמשיך לפי Atlanta: לחפש כשל איברים', 'להעריך שוב ב-24–48 שעות']]],
-    note: 'התמותה עולה עם הציון: מפחות מ-1% בקבוצה הנמוכה ליותר מ-20% בגבוהה (Wu 2008).',
-    src: [['Wu BU, et al. The early prediction of mortality in acute pancreatitis: a large population-based study. Gut 2008;57(12):1698–1703.', '10.1136/gut.2008.152702'],
-      ['Singh VK, et al. A prospective evaluation of the BISAP score in acute pancreatitis. Am J Gastroenterol 2009;104(4):966–971.', '10.1038/ajg.2009.28'],
-      ['Bone RC, et al. Definitions for sepsis and organ failure (ACCP/SCCM consensus, SIRS). Chest 1992;101(6):1644–1655.', '10.1378/chest.101.6.1644']] },
   caprini: { t: 'Caprini', s: 'VTE · מניעה במנותח', k: 'CAPRINI · ACCP', c: '#1D3047', ic: 'vial', nomax: 1,
     g: [{ h: 'גיל', one: 1, items: [['40 ומטה', 0], ['41–60', 1], ['61–74', 2], ['75 ומעלה', 3]] },
       { h: 'הניתוח והמצב עכשיו', items: [['ניתוח קטן', 1], ['ניתוח פתוח גדול, מעל 45 דקות', 2], ['ניתוח לפרוסקופי, מעל 45 דקות', 2], ['ארתרוסקופיה', 2], ['מרותק/ת למיטה מעל 72 שעות', 2], ['גבס מקבע', 2], ['צנתר ורידי מרכזי', 2], ['ממאירות (עכשיו או בעבר)', 2], ['מטופל/ת פנימי/ת במנוחה במיטה', 1]] },
@@ -4038,31 +4019,42 @@ const KZ_SC = {
     note: 'אחרי הציון בודקים את סיכון הדימום: כשהוא גבוה, מכני (IPC) עד שאפשר תרופתי. המינון לפי הנוהל של בית החולים. כאן לא מחשבים מינונים.',
     src: [['Caprini JA. Thrombosis risk assessment as a guide to quality patient care. Dis Mon 2005;51(2–3):70–78.', '10.1016/j.disamonth.2005.02.003'],
       ['Gould MK, et al. Prevention of VTE in nonorthopedic surgical patients: ACCP Evidence-Based Clinical Practice Guidelines, 9th ed. Chest 2012;141(2 Suppl):e227S–e277S.', '10.1378/chest.11-2297']] },
-  wdvt: { t: 'Wells · DVT', s: 'חשד לפקקת ורידים ברגל', k: 'WELLS 2003', c: '#2D6BA6', ic: 'leg',
-    g: [{ h: 'סיפור', items: [['סרטן פעיל', 1, 'טיפול ב-6 החודשים האחרונים או פליאטיבי'], ['שיתוק, חולשה או גבס ברגל', 1], ['מרותק/ת למיטה מעל 3 ימים, או ניתוח גדול ב-12 השבועות האחרונים', 1], ['DVT מתועד בעבר', 1]] },
-      { h: 'בדיקה', items: [['רגישות לאורך הוורידים העמוקים', 1], ['כל הרגל נפוחה', 1], ['השוק נפוחה ביותר מ-3 ס״מ לעומת הצד השני', 1], ['בצקת שוקעת רק ברגל הזו', 1], ['ורידים שטחיים צדדיים (לא דליות)', 1]] },
-      { h: 'חלופה', items: [['אבחנה אחרת סבירה לפחות כמו DVT', -2]] }],
-    b: [[2, 999, 'DVT סביר', KZ_R, ['אולטרסאונד ורידים', 'לעדכן את הבכיר/ה']],
-      [-9, 1, 'DVT לא סביר', KZ_G, ['D-dimer: שלילי = נשלל, בלי אולטרסאונד', 'חיובי: אולטרסאונד']]],
-    note: 'החלוקה ל"סביר" (2 ומעלה) ול"לא סביר" (1 ומטה) והשלילה עם D-dimer מהניסוי של Wells 2003.',
-    src: [['Wells PS, et al. Evaluation of D-dimer in the diagnosis of suspected deep-vein thrombosis. N Engl J Med 2003;349(13):1227–1235.', '10.1056/NEJMoa023153']] },
-  wpe: { t: 'Wells · PE', s: 'חשד לתסחיף ריאתי', k: 'WELLS 2000', c: '#2D6BA6', ic: 'lungs', 
-    g: [{ h: 'הקריטריונים', items: [['סימנים קליניים של DVT', 3], ['אבחנה אחרת פחות סבירה מ-PE', 3], ['דופק מעל 100', 1.5], ['קיבוע או ניתוח ב-4 השבועות האחרונים', 1.5], ['DVT או PE בעבר', 1.5], ['שיעול דמי', 1], ['ממאירות', 1]] }],
-    b: [[4.5, 999, 'PE סביר', KZ_R, ['CTPA', 'לעדכן את הבכיר/ה']],
-      [0, 4, 'PE לא סביר', KZ_G, ['D-dimer: תקין = נשלל', 'לא תקין: CTPA']]],
-    x2: v => 'בשלוש דרגות: ' + (v < 2 ? 'נמוכה (מתחת ל-2)' : v <= 6 ? 'בינונית (2–6)' : 'גבוהה (מעל 6)'),
-    note: 'השלילה ב"לא סביר" עם D-dimer תקין נבדקה בניסוי Christopher (van Belle 2006).',
-    src: [['Wells PS, et al. Derivation of a simple clinical model to categorize patients probability of pulmonary embolism. Thromb Haemost 2000;83(3):416–420. PMID 10744147.', '—'],
-      ['van Belle A, et al. Effectiveness of managing suspected PE using an algorithm combining clinical probability, D-dimer testing and CT. JAMA 2006;295(2):172–179.', '10.1001/jama.295.2.172']] }
+  // 7/12/2026 (Dr. Gozani): instead of Ranson, BISAP and Wells. Child-Pugh (Pugh's modification of Child-Turcotte) for surgery in a cirrhotic
+  // patient, and Forrest for the ulcer seen in endoscopy
+  cp: { t: 'Child-Pugh', s: 'ניתוח בחולה כבד · שחמת', k: 'PUGH 1973', c: '#8E5F1E', ic: 'liver', all: 1,
+    md: [['std', 'רגיל'], ['chol', 'מחלה כולסטטית (PBC, PSC)']],
+    g: m => [
+      { h: 'בילירובין', one: 1, items: m === 'chol' ? [['מתחת ל-4 מ״ג/ד״ל', 1], ['4–10 מ״ג/ד״ל', 2], ['מעל 10 מ״ג/ד״ל', 3]] : [['מתחת ל-2 מ״ג/ד״ל', 1, 'מתחת ל-34 µmol/L'], ['2–3 מ״ג/ד״ל', 2, '34–50 µmol/L'], ['מעל 3 מ״ג/ד״ל', 3, 'מעל 50 µmol/L']] },
+      { h: 'אלבומין', one: 1, items: [['מעל 3.5 ג׳/ד״ל', 1], ['2.8–3.5 ג׳/ד״ל', 2], ['מתחת ל-2.8 ג׳/ד״ל', 3]] },
+      { h: 'INR', one: 1, items: [['מתחת ל-1.7', 1], ['1.7–2.3', 2], ['מעל 2.3', 3]] },
+      { h: 'מיימת', one: 1, items: [['אין', 1], ['קלה, או נשלטת בתרופות', 2], ['בינונית עד קשה, או עמידה לטיפול', 3]] },
+      { h: 'אנצפלופתיה כבדית', one: 1, items: [['אין', 1], ['דרגה 1–2, או נשלטת בתרופות', 2], ['דרגה 3–4, או עמידה לטיפול', 3]] }],
+    b: [[10, 15, 'Child C', KZ_R, ['תמותה בניתוח בטני: כ-80% (Mansour 1997)', 'ניתוח אלקטיבי: לא', 'דחוף בלבד, עם הבכיר/ה, הרדמה וכבד']],
+      [7, 9, 'Child B', KZ_O, ['תמותה בניתוח בטני: כ-30% (Mansour 1997)', 'אלקטיבי רק אחרי שיפור המצב (מיימת, קרישה, תזונה), עם הכבד', 'לחשב גם MELD']],
+      [5, 6, 'Child A', KZ_G, ['תמותה בניתוח בטני: כ-10% (Mansour 1997)', 'בדרך כלל אפשר לנתח', 'לחשב גם MELD']]],
+    note: 'Pugh 1973 החליף את מצב התזונה של Child-Turcotte בזמן הפרותרומבין. היום משתמשים ב-INR. בניתוח דחוף התמותה גבוהה יותר בכל דרגה, ו-MELD משלים את ההערכה (Teh 2007).',
+    src: [['Pugh RN, et al. Transection of the oesophagus for bleeding oesophageal varices. Br J Surg 1973;60(8):646–649.', '10.1002/bjs.1800600817'],
+      ['Mansour A, et al. Abdominal operations in patients with cirrhosis: still a major surgical challenge. Surgery 1997;122(4):730–735.', '10.1016/s0039-6060(97)90080-5'],
+      ['Teh SH, et al. Risk factors for mortality after surgery in patients with cirrhosis. Gastroenterology 2007;132(4):1261–1269.', '10.1053/j.gastro.2007.01.040']] },
+  forrest: { t: 'Forrest', s: 'דימום מכיב פפטי · בגסטרוסקופיה', k: 'FORREST · ESGE 2021', c: KZ_R, ic: 'ulcer', all: 1, lab: v => ['', 'III', 'IIc', 'IIb', 'IIa', 'Ib', 'Ia'][v] || '',
+    g: [{ h: 'מה רואים בבסיס הכיב', one: 1, nopts: 1, items: [['Ia · דימום פועם (סילון)', 6], ['Ib · דימום מחלחל', 5], ['IIa · כלי דם גלוי שלא מדמם', 4], ['IIb · קריש דבוק', 3], ['IIc · כתם שטוח כהה', 2], ['III · בסיס נקי', 1]] }],
+    b: [[5, 6, 'דימום פעיל', KZ_R, ['סיכון לדימום חוזר בלי טיפול: כ-55% (Laine 1994)', 'טיפול אנדוסקופי: שילוב, לא אדרנלין לבד', 'PPI במינון גבוה 72 שעות']],
+      [4, 4, 'כלי דם גלוי', KZ_R, ['סיכון לדימום חוזר: כ-43%', 'טיפול אנדוסקופי', 'PPI במינון גבוה 72 שעות']],
+      [3, 3, 'קריש דבוק', KZ_O, ['סיכון לדימום חוזר: כ-22%', 'לשקול הסרת הקריש וטיפול במה שמתחתיו', 'PPI במינון גבוה']],
+      [1, 2, 'סיכון נמוך', KZ_G, ['סיכון לדימום חוזר: 5–10%', 'בלי טיפול אנדוסקופי', 'PPI במינון רגיל, אוכל מוקדם']]],
+    note: 'הסיכון לדימום חוזר לכל דרגה מ-Laine 1994. הטיפול לפי ESGE 2021. מינון ה-PPI לפי הנוהל של בית החולים. כאן לא מחשבים מינונים.',
+    src: [['Forrest JA, et al. Endoscopy in gastrointestinal bleeding. Lancet 1974;2(7877):394–397.', '10.1016/s0140-6736(74)91770-x'],
+      ['Laine L, Peterson WL. Bleeding peptic ulcer. N Engl J Med 1994;331(11):717–727.', '10.1056/NEJM199409153311107'],
+      ['Gralnek IM, et al. Endoscopic diagnosis and management of nonvariceal upper GI hemorrhage: ESGE Guideline update 2021. Endoscopy 2021;53(3):300–332.', '10.1055/a-1369-5274']] }
 };
-const KZ_LIST = [['alv', 'appx'], ['qsofa', 'bug'], ['gcs', 'brain'], ['ranson', 'flask'], ['bisap', 'flask'], ['caprini', 'vial'], ['wdvt', 'leg'], ['wpe', 'lungs']];
+const KZ_LIST = [['alv', 'appx'], ['qsofa', 'bug'], ['gcs', 'brain'], ['caprini', 'vial'], ['cp', 'liver'], ['forrest', 'ulcer']];
 // what was clicked: only in memory, and cleared whenever the list is drawn (leaving a score clears it)
 const KZ = { v: {}, m: {} };
 const kzG = id => { const S = KZ_SC[id]; return typeof S.g === 'function' ? S.g(KZ.m[id] || S.md[0][0]) : S.g; };
 const kzF = n => (Math.round(n * 10) / 10).toString();
 // the range of a score, from its items: the lowest and the highest total possible
 const kzRange = id => kzG(id).reduce((a, g) => { const P = g.items.map(x => x[1]); if (g.one) return [a[0] + Math.min(...P), a[1] + Math.max(...P)]; return [a[0] + P.filter(x => x < 0).reduce((u, x) => u + x, 0), a[1] + P.filter(x => x > 0).reduce((u, x) => u + x, 0)]; }, [0, 0]);
-const kzBand = b => b[1] >= 99 ? kzF(b[0]) + '+' : b[0] < -5 ? kzF(b[1]) + '−' : b[0] === b[1] ? kzF(b[0]) : kzF(b[0]) + '–' + kzF(b[1]);
+const kzBand = (b, S) => S && S.lab ? (b[0] === b[1] ? S.lab(b[0]) : S.lab(b[1]) + '–' + S.lab(b[0])) : b[1] >= 99 ? kzF(b[0]) + '+' : b[0] < -5 ? kzF(b[1]) + '−' : b[0] === b[1] ? kzF(b[0]) : kzF(b[0]) + '–' + kzF(b[1]);
 function kzCalc(id) {
   const S = KZ_SC[id], G = kzG(id), V = KZ.v[id] || {}; let t = 0, need = 0, parts = [];
   G.forEach((g, gi) => { if (g.one) { const i = V[gi]; if (i == null) need++; else { t += g.items[i][1]; if (g.tag) parts.push(g.tag + g.items[i][1]); } } else g.items.forEach((x, i) => { if (V[gi + ':' + i]) t += x[1]; }); });
@@ -4077,20 +4069,20 @@ function kzTiles(q) {
 }
 function kzResHtml(id) {
   const S = KZ_SC[id], R = kzCalc(id), c = R.band ? R.band[3] : '#B9AA92';
-  const num = R.done ? kzF(R.t) : '–', sub = R.parts.length ? R.parts.join(' ') : '';
-  return `<div class="kzres" style="--c:${c}" aria-live="polite"><div class="n"><b>${num}</b><small>${sub ? bkE(sub) + ' · ' : ''}${S.nomax ? '' : (() => { const r = kzRange(id); return r[0] < 0 ? kzF(r[0]) + ' עד ' + kzF(r[1]) : 'מתוך ' + kzF(r[1]); })()}</small></div>
+  const num = R.done ? (S.lab ? S.lab(R.t) : kzF(R.t)) : '–', sub = R.parts.length ? R.parts.join(' ') : '';
+  return `<div class="kzres" style="--c:${c}" aria-live="polite"><div class="n"><b>${num}</b><small>${sub ? bkE(sub) + ' · ' : ''}${S.nomax || S.lab ? '' : (() => { const r = kzRange(id); return r[0] < 0 ? kzF(r[0]) + ' עד ' + kzF(r[1]) : 'מתוך ' + kzF(r[1]); })()}</small></div>
     ${R.band ? `<span class="lv">${bkE(R.band[2])}</span>${S.x2 ? `<div class="x2">${bkT(S.x2(R.t))}</div>` : ''}<ul>${R.band[4].map(x => `<li>${bkT(x)}</li>`).join('')}</ul>` : `<div class="wait">${R.need ? 'בחרו את כל הרכיבים (עוד ' + R.need + ')' : ''}</div>`}
     <button type="button" class="rs" data-kzrs="${id}">איפוס</button></div>
-    <div class="kzbands">${S.b.slice().reverse().map(b => `<div style="--c:${b[3]}" class="${R.band === b ? 'on' : ''}"><b>${kzBand(b)}</b><span>${bkE(b[2])}</span></div>`).join('')}</div>
+    <div class="kzbands">${S.b.slice().reverse().map(b => `<div style="--c:${b[3]}" class="${R.band === b ? 'on' : ''}"><b>${kzBand(b, S)}</b><span>${bkE(b[2])}</span></div>`).join('')}</div>
     <p class="kznote">${bkT(S.note)}</p><div class="kzpriv">הערכים לא נשמרים ונמחקים כשיוצאים מהמסך. ההחלטה עם הבכיר/ה.</div>`;
 }
-function kzMini(id) { const R = kzCalc(id); return `<b>${R.done ? kzF(R.t) : '–'}</b><span>${R.band ? bkE(R.band[2]) : R.need ? 'עוד ' + R.need + ' רכיבים' : ''}</span><button type="button" data-kzup="1">להמלצה ↑</button>`; }
+function kzMini(id) { const R = kzCalc(id), S = KZ_SC[id]; return `<b>${R.done ? (S.lab ? S.lab(R.t) : kzF(R.t)) : '–'}</b><span>${R.band ? bkE(R.band[2]) : R.need ? 'עוד ' + R.need + ' רכיבים' : ''}</span><button type="button" data-kzup="1">להמלצה ↑</button>`; }
 function kzHtml(id) {
   const S = KZ_SC[id]; if (!S) return ''; const V = KZ.v[id] || {}, m = KZ.m[id] || (S.md ? S.md[0][0] : '');
   return `<article class="kz"><header class="kzh"><span class="ic">${kzI(S.ic)}</span><div><h2 dir="auto">${bkE(S.t)}</h2><p>${bkE(S.s)}</p></div><span class="kk">${bkE(S.k)}</span></header>
     <div class="kzbody"><div class="kzin"><div class="kzmini" id="kzMini" style="--c:${(kzCalc(id).band || [])[3] || '#B9AA92'}">${kzMini(id)}</div>${S.md ? `<div class="kzmd">${S.md.map(([k, l]) => `<button type="button" class="${k === m ? 'on' : ''}" data-kzmd="${id}:${k}">${bkE(l)}</button>`).join('')}</div>` : ''}
       ${kzG(id).map((g, gi) => `<div class="kzg"><h4>${bkE(g.h)}${g.tag ? `<u>${g.tag}</u>` : ''}</h4>${g.items.map(([l, p, h], i) => { const on = g.one ? V[gi] === i : !!V[gi + ':' + i];
-        return `<button type="button" class="kzo${g.one ? ' r' : ''}${on ? ' on' : ''}" role="${g.one ? 'radio' : 'checkbox'}" aria-checked="${on}" data-kzo="${id}|${gi}|${i}"><i class="bx">${on ? '✓' : ''}</i><span>${bkT(l)}${h ? `<small>${bkT(h)}</small>` : ''}</span><em>${p > 0 && !g.one ? '+' : ''}${kzF(p)}</em></button>`; }).join('')}</div>`).join('')}</div>
+        return `<button type="button" class="kzo${g.one ? ' r' : ''}${on ? ' on' : ''}" role="${g.one ? 'radio' : 'checkbox'}" aria-checked="${on}" data-kzo="${id}|${gi}|${i}"><i class="bx">${on ? '✓' : ''}</i><span>${bkT(l)}${h ? `<small>${bkT(h)}</small>` : ''}</span>${g.nopts ? '' : `<em>${p > 0 && !g.one ? '+' : ''}${kzF(p)}</em>`}</button>`; }).join('')}</div>`).join('')}</div>
       <div class="kzout" id="kzOut">${kzResHtml(id)}</div></div>
     <footer class="kzsrc"><b>References</b><br>${S.src.map(([t, doi]) => `${bkE(t)}${doi && doi !== '—' ? ' doi:' + bkE(doi) : ''}`).join('<br>')}</footer></article>`;
 }
