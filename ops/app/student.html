@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="he" dir="rtl">
-<head><meta name="ksh-ver" content="0b85672b2149"><script>(function () { function f() { var ua = navigator.userAgent, m = document.querySelector('meta[name="viewport"]'); if (m && (/iP(hone|ad|od)/.test(ua) || (/Macintosh/.test(ua) && navigator.maxTouchPoints > 1)) && !/maximum-scale/.test(m.content)) m.setAttribute('content', m.content.replace(/\s*$/, '') + ', maximum-scale=1'); } if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', f); else f(); })();
+<head><meta name="ksh-ver" content="a77f679e9f27"><script>(function () { function f() { var ua = navigator.userAgent, m = document.querySelector('meta[name="viewport"]'); if (m && (/iP(hone|ad|od)/.test(ua) || (/Macintosh/.test(ua) && navigator.maxTouchPoints > 1)) && !/maximum-scale/.test(m.content)) m.setAttribute('content', m.content.replace(/\s*$/, '') + ', maximum-scale=1'); } if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', f); else f(); })();
 (function () {
   var EXEC = 'https://script.google.com/macros/s/AKfycbwTfpoil9lWq372tN0cw8tndmPNp2o3q2SHFYN1ZDMYSRdO222LdOoSZGD5rB-Nu_w2GQ/exec', bad = 0, okOnce = 0;
   var Q = [], T = 0, BATCH = 1;
@@ -983,6 +983,11 @@ html.ui2 body .wmx.wmx .wmt.wcut{width:calc(var(--wrl) + (100% - var(--wrl)) * v
 html.ui2 body .wmx.wmx td.wcl .pk .lki{top:auto!important;bottom:2px;left:3px}
 html.ui2 body .wmx.wmx td.wcl .pk.lk b,html.ui2 body .wmx.wmx td.wcl [data-dg] b{padding-inline-end:15px}
 html.ui2 body .wmx.wmx .wdh .pahr{color:rgba(255,255,255,.82)!important;-webkit-text-fill-color:rgba(255,255,255,.82)!important;font-size:11px}
+
+
+html.ui2 .mh.sphd small{color:#E6D6AE}
+html.ui2 .mh.sphd #spX{color:#F9F7F2;background:rgba(255,255,255,.1);border:1.5px solid rgba(255,255,255,.55);min-width:40px;min-height:40px;font-size:17px}
+html.ui2 .mh.sphd #spX:hover{background:rgba(255,255,255,.2)}
 </style>
 <script>(function () {
   /* the new look is the only look (7/11/2026, Dr. Gozani): no switch, no per-device choice */
@@ -2046,13 +2051,15 @@ function vFb() {
     ${row('post', 'שאלון סיום', M.post ? 'נשלח ' + dm(M.post.at.slice(0, 10)) : 'נפתח ביום האחרון, ' + dm(lastDay()), !!M.post, t >= lastDay())}</div>`;
 }
 // my tutor, the admissions he reviewed (of 10) and my seminar: I upload it, he approves or sends feedback (4/12/2026)
+// 7/12/2026 (Dr. Gozani): the students do not prepare a seminar for now; the seminar parts are set aside (kept in the code, not shown)
+const STU_SEM_ON = 0;
 function tutCard() { const T = D.tut || { adm: [], need: 10 }, A = T.adm || [], need = T.need || 10, sem = D.mine.sem, rv = T.rev, st = !sem ? ['', 'עוד לא הועלה'] : rv && rv.at > sem.at ? (rv.st === 'ok' ? ['ok', '✓ אושר'] : ['fix', '🛠 הוחזר לתיקון']) : ['wait', '⏳ אצל הטיוטור/ית'];
-  return `<div class="card tuc"><h2>🧑‍🏫 הטיוטור/ית שלי${T.name ? ' · ' + esc(T.name) : ''}</h2><p class="cap">${T.name ? 'מלווה אותך לאורך הסבב, בודק/ת את הקבלות ואת הסמינר' : 'עוד לא שובץ/ה לך טיוטור/ית'}</p>
+  return `<div class="card tuc"><h2>🧑‍🏫 הטיוטור/ית שלי${T.name ? ' · ' + esc(T.name) : ''}</h2><p class="cap">${T.name ? 'מלווה אותך לאורך הסבב ובודק/ת את הקבלות' + (STU_SEM_ON ? ' ואת הסמינר' : '') : 'עוד לא שובץ/ה לך טיוטור/ית'}</p>
    <div class="tuh">🩺 קבלות חולים <span>${A.length} מתוך ${need}</span></div><div class="tub"><u style="width:${Math.min(100, Math.round(100 * A.length / need))}%"></u></div>
    ${A.map((a, i) => `<div class="tua"><b>${i + 1}. ${esc(a.t)}</b><small>${dm(a.d)}${a.by ? ' · ' + esc(a.by) : ''}</small>${a.fb ? `<small>💬 ${esc(a.fb)}</small>` : ''}</div>`).join('')}
-   <div class="tuh">🎤 הסמינר שלי <span class="tup ${st[0]}">${st[1]}</span></div>
+   ${STU_SEM_ON ? `<div class="tuh">🎤 הסמינר שלי <span class="tup ${st[0]}">${st[1]}</span></div>
    ${sem ? `<div class="tus ${st[0]}"><b>${esc(sem.topic)}</b>${sem.d ? ' · ' + dm(sem.d) : ''}${sem.url ? ` · <a href="${esc(sem.url)}" target="_blank" rel="noopener">פתיחה</a>` : sem.fid ? ` · <a href="#" data-fid="${esc(sem.fid)}">פתיחה</a>` : ''}${rv && rv.at > sem.at && rv.fb ? `<div style="margin-top:4px">💬 ${esc(rv.fb)} <small class="cap">· ${esc(rv.by || '')}</small></div>` : ''}</div>` : ''}
-   <button class="go${sem ? ' lt' : ''}" id="semUp">${sem ? '✎ עדכון הסמינר' : '⬆ העלאת הסמינר'}</button></div>`; }
+   <button class="go${sem ? ' lt' : ''}" id="semUp">${sem ? '✎ עדכון הסמינר' : '⬆ העלאת הסמינר'}</button>` : ''}</div>`; }
 function semSheet() { const o = Object.assign({ topic: '', d: '', url: '' }, D.mine.sem || {});
   sheet(`<h3>🎤 הסמינר שלי</h3><p class="cap">קישור לקובץ (Google Drive, OneDrive) או PDF קטן עד 35KB. בלי פרטים מזהים של מטופלים</p><div class="q">הנושא</div><input class="in" id="smT" maxlength="120" value="${esc(o.topic)}"><div class="q">מתי אני מציג/ה (לא חובה)</div><input class="in" type="date" id="smD" value="${esc(o.d)}"><div class="q">קישור</div><input class="in" id="smU" dir="ltr" inputmode="url" placeholder="${'https:' + '/' + '/'}" value="${esc(o.url)}"><div class="q">או קובץ PDF קטן</div><input class="in" type="file" id="smF" accept="application/pdf,image/png,image/jpeg">
     <button class="go" id="ok">שליחה לטיוטור/ית</button>${D.mine.sem ? '<button class="go lt" id="del">מחיקה</button>' : ''}`,
