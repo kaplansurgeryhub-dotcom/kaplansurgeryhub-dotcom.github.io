@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="he" dir="rtl">
-<head><meta name="ksh-ver" content="1400a1e44dc4"><script>(function () { function f() { var ua = navigator.userAgent, m = document.querySelector('meta[name="viewport"]'); if (m && (/iP(hone|ad|od)/.test(ua) || (/Macintosh/.test(ua) && navigator.maxTouchPoints > 1)) && !/maximum-scale/.test(m.content)) m.setAttribute('content', m.content.replace(/\s*$/, '') + ', maximum-scale=1'); } if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', f); else f(); })();
+<head><meta name="ksh-ver" content="196a429b3ca1"><script>(function () { function f() { var ua = navigator.userAgent, m = document.querySelector('meta[name="viewport"]'); if (m && (/iP(hone|ad|od)/.test(ua) || (/Macintosh/.test(ua) && navigator.maxTouchPoints > 1)) && !/maximum-scale/.test(m.content)) m.setAttribute('content', m.content.replace(/\s*$/, '') + ', maximum-scale=1'); } if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', f); else f(); })();
 (function () {
   var EXEC = 'https://script.google.com/macros/s/AKfycbwTfpoil9lWq372tN0cw8tndmPNp2o3q2SHFYN1ZDMYSRdO222LdOoSZGD5rB-Nu_w2GQ/exec', bad = 0, okOnce = 0;
   var Q = [], T = 0, BATCH = 1;
@@ -3931,7 +3931,7 @@ async function call(fn, ...a) { if (!CALL_GATE && CALL_LATER.test(fn)) { await n
 // ---------- load on demand (13/11/2026, speed, Dr. Gozani): the big features are not in the page any more. The OR (gear), the interns (int),
 // the academy and the residents (acad) and the PAs (pa) come from the server (ops_mods in Lazy.js) when a screen first needs them, or quietly
 // a few seconds after the home is up. A phone keeps them in IndexedDB by version (MOD_VER), so the next opening does not ask again
-const KL = { v: (() => { const v = '1400a1e44dc4'; return v && v.indexOf('<' + '?') !== 0 ? v : 'dev'; })(), have: {}, p: {}, q: {}, db: null, err: [] };
+const KL = { v: (() => { const v = '196a429b3ca1'; return v && v.indexOf('<' + '?') !== 0 ? v : 'dev'; })(), have: {}, p: {}, q: {}, db: null, err: [] };
 const KL_VIEW = { gear: /^(gplan|gday|gweek|gprep|gcards|gequip|gor|gmsg|gpack|orplan)$/, int: /^(inhome|inppl|induty|bint|inweek|inlog|innote|inlearn|inmon|intalk)$/, acad: /^(achall|achome|acdeck|acscrub|acjc|acres|acrev|acroom|acint|acsem|acbook|rwboard|rwmen|rwhome|rwp|rwsyl|rwcrs|rwsim|rwrot|rwedu|rwext|sclib|rwbook|inlearn)$/, pa: /^(bpa|pa|pab2|pahome|pafb|pateam|pas|auto)$/, cal: /^(scplan|lpick)$/, nurse: /^(nurse|carestaff)$/ };
 const klOf = v => Object.keys(KL_VIEW).filter(g => KL_VIEW[g].test(String(v || '')));
 function klDb() { if (KL.db) return KL.db; KL.db = new Promise(res => { let done = 0; const fin = x => { if (!done) { done = 1; res(x); } }; setTimeout(() => fin(null), 1500);
@@ -5193,7 +5193,6 @@ const PROCS = {
 // so old plans keep working. Breast, anorectal and a few small procedures have no approach buttons
 const AP = [['L', 'לפרוסקופי'], ['R', 'רובוטי'], ['O', 'פתוח']], APN = { L: 'לפרוסקופי', R: 'רובוטי', O: 'פתוח' };
 const AP_NO_CAT = ['שד', 'אנו-רקטלי'], AP_NO = ['הכנסת פורט', 'כריתת גוש עור'];
-const pName = q => String(q || '').split('@')[0], pAp = q => String(q || '').split('@')[1] || '';
 const apOk = q => { const n = pName(q); if (AP_NO.indexOf(n) >= 0) return false; const c = Object.keys(PROCS).find(k => PROCS[k].indexOf(n) >= 0); return c ? AP_NO_CAT.indexOf(c) < 0 : !/טחור|פיסור|פיסטול|פילונ|שד|בית שחי/.test(n); };
 const pTxt = q => pName(q) + (pAp(q) ? ' · ' + APN[pAp(q)] : '');
 // cases in a room, in order (1, 2, 3); at most three a room a day
@@ -5254,12 +5253,6 @@ function erDrop(k, d, o) {
   return (X.erlead || []).length && !(X.erlead || []).some(y => y.id === o.pid) ? 'er' : 'erlead';
 }
 // the case numbers of a surgeon in a room: kept on the entry (cs), or read from an older note ("ניתוח 1 גזיאנץ", "ניתוחים 2–3 מילר")
-function casesOf(room, id) {
-  const y = (room.ids || []).find(x => x.id === id); if (y && (y.cs || []).length) return y.cs;
-  const nm = P(id).name, out = [];
-  String(room.note || '').split(/[·\n]/).forEach(part => { if (part.indexOf(nm) < 0) return; const m = part.match(/ניתוח(?:ים)?\s*(\d)(?:\s*[–-]\s*(\d))?/); if (m) { for (let n = +m[1]; n <= +(m[2] || m[1]); n++) out.push(n); } });
-  return out;
-}
 // the room in order (8/11/2026, Dr. Gozani): a row per case (1, 2, 3...) with its own team, and "all day" for whoever is in every case.
 // A person's cases: ids[].cs, an old note, or the case teams (cx[j].s); in none of them, or in all of them = all day
 // OR timing marks (15/11/2026, Dr Gozani): what the doctors marked in the room (in, positioned, incision, closing, out, cancelled, delay)
@@ -5270,15 +5263,6 @@ function orlTag(d, ri, j) { const ws = sunday(d), x = (((ORL[ws] || {}).v || {})
   if (x.cx) return '<i class="orlt cx" title="סומן כמבוטל">בוטל</i>'; const k = ['out', 'close', 'cut', 'pos', 'in'].find(s => x.st && x.st[s]); if (!k && !x.dl) return '';
   const t = k ? new Date(x.st[k]) : null, hm = t && !isNaN(t) ? ' ' + String(t.getHours()).padStart(2, '0') + ':' + String(t.getMinutes()).padStart(2, '0') : '';
   return `<i class="orlt ${k || 'dl'}" title="סימון מחדר הניתוח">${k ? ORL_LAB[k] + hm : ''}${x.dl ? ' ⏳' : ''}</i>`; }
-function orSeq(r) {
-  const Q = r.proc || [], ids = (r.ids || []).filter(y => y && y.id), n = Q.length, cx = j => ((r.cx || [])[j] || {}).s || [];
-  const ro = id => ROLE_ORDER[(P(id) || {}).role] == null ? 9 : ROLE_ORDER[(P(id) || {}).role], srt = a => a.sort((x, y) => ro(x) - ro(y));
-  const csOf = id => { const c = casesOf(r, id).filter(k => k >= 1 && k <= n); if (c.length) return c; const f = []; for (let j = 0; j < n; j++) if (cx(j).indexOf(id) >= 0) f.push(j + 1); return f; };
-  const all = [], C = Q.map((q, j) => ({ n: j + 1, q, ids: [] })), seen = {};
-  ids.forEach(y => { seen[y.id] = 1; const c = n === 1 ? [1] : n ? csOf(y.id) : []; if (!c.length || c.length === n && n > 1 && !(y.cs || []).length) all.push(y.id); else c.forEach(k => C[k - 1].ids.push(y.id)); });
-  C.forEach((c, j) => cx(j).forEach(id => { if (!seen[id] && P(id) && P(id).id && c.ids.indexOf(id) < 0) c.ids.push(id); }));
-  C.forEach(c => srt(c.ids)); return { all: srt(all), cases: C };
-}
 const OR_APC = { L: ['לפרו', '#111'], R: ['רובוטי', '#111'], O: ['פתוח', '#111'] };
 const noteLeft = room => String(room.note || '').split(/[·\n]/).map(x => x.trim()).filter(x => x && !/^ניתוח(?:ים)?\s*\d/.test(x)).join(' · ');
 // who is in which case (8/11/2026, Dr. Gozani): one grid per room. A row per senior or resident, a column per case and "all day".
@@ -6101,134 +6085,16 @@ function weekSheet(W, ws, portrait, full) {
 // the week on one landscape A4 page (14/11/2026, Dr. Gozani: the department head takes it printed to meetings and writes on it).
 // Its own plain layout: names as text with a role dot, rooms as short lines, Friday and Saturday as two narrow columns; one type size (--a4f) for all of it
 function weekA4(W, ws) {
-  // 25/11/2026 (Dr. Gozani, option A of three): the print is its own plain sheet, not the board. Black on white, days as columns, names as bold text
-  // a size above the rest (the cases, discharges and times are smaller), the rooms with their team and the numbered cases, the night in two columns,
-  // Friday and Saturday in one strip at the bottom. One size (--a4f) for everything, as large as the week allows (weekFitA4)
-  const days = [0, 1, 2, 3, 4, 5, 6].map(i => add(ws, i)), wd = days.slice(0, 5), we = days.slice(5), D = d => ((W && W.days) || {})[d] || {};
-  const RC = { senior: 's', resident: 'r', house: 'r', extern: 'x', pa: 'p' }, nm = id => esc((P(id) || {}).name || '');
-  const n1 = (id, x) => `<span class="wpn ${RC[(P(id) || {}).role] || ''}">${nm(id)}${x || ''}</span>`, ns = a => (a || []).map(x => n1(x && x.id ? x.id : x)).join(' ');
-  const lines = t => txLines(t).map(x => `<div class="wpl">${x.t ? `<b class="wpt">${esc(x.t)}</b> ` : ''}${esc(x.s)}</div>`).join('');
-  const AP = { L: 'LAP', R: 'ROB', O: 'OPEN' };
-  const rooms = d => (D(d).or || []).filter(r => (r.ids || []).length || (r.proc || []).length).map(r => { const sq = orSeq(r), all = sq.cases.length ? sq.all : (r.ids || []).map(y => y.id);
-    return `<div class="wprm"><div class="wprh"><b>${esc(r.n)}</b>${ns(all)}</div>${sq.cases.map(c => `<div class="wpcs"><i>${c.n}</i><bdi>${esc(pName(c.q))}</bdi>${AP[pAp(c.q)] ? ` <em>${AP[pAp(c.q)]}</em>` : ''}${c.ids.length ? ' · ' + c.ids.map(nm).join(', ') : ''}</div>`).join('')}</div>`; }).join('');
-  const clin = d => clinOf(D(d)).map(c => `<div class="wpl"><b class="wpt">${esc(c.t || '')}</b> ${esc(c.n || 'מרפאה')}${(c.ids || []).length ? `<div>${c.ids.map(x => x.until ? `<span class="wpn bl">${nm(x.id)}</span>` : n1(x.id)).join(' ')}</div>` : ''}</div>`).join('') || (D(d).clinicTx ? lines(D(d).clinicTx) : '') + ns(D(d).clinic);
-  const early = days.some(d => clinOf(D(d)).some(c => (c.ids || []).some(x => x.until)));
-  const dc = (d, k) => { const L = dcOf(D(d), k); return L.length ? `<div class="wpdc">שחרורים: ${L.map(nm).join(', ')}</div>` : ''; };
-  const er = d => (D(d).erlead || []).map(y => n1(y.id, ' <small>אחראי</small>')).join(' ') + ' ' + ns(D(d).er);
-  const night = d => { const y = dutyDay(d), c = callDay(d); const L = FZ.filter(([k]) => (k in y ? y[k] : c[k])).map(([k, , sh]) => `<span class="wpz"><i>${sh}</i>${nm(y[k] || c[k])}</span>`); if (c.trauma) L.push(`<span class="wpz"><i>טראומה</i>${esc(c.trauma)}</span>`); return L.join(''); };
-  const away = d => { const seen = {}, o = [], put = (id, t) => { if (seen[id]) return; seen[id] = 1; o.push(n1(id, t ? ` <small>${t}</small>` : '')); };
-    awayPost(d).forEach(id => put(id, 'אחרי תורנות')); onLeave(d).filter(id => AWAY_R.indexOf(P(id).role) >= 0).forEach(id => put(id, 'חופשה')); absShow(D(d).abs, d).forEach(y => put(y.id, '')); return o.join(' '); };
-  const wing = d => { const w = wingName(wingOf(d, S.cache['duty:' + monthOf(d)])); return `<em class="wpw ${w === 'צפון' ? 'n' : 's'}">${w}</em>`; };
-  const DN = d => DAYS[pd(d).getDay()], at = weekAtt(W), atN = id => id && P(id) && P(id).name && P(id).name !== '?' ? nm(id) : 'טרם נקבע';
-  const ROWS = [['ישיבת בוקר', d => lines(D(d).morning) + (pd(d).getDay() === 4 && (D(d).preop || []).length ? `<div class="wpl"><b class="wpt">07:30</b> ישיבת טרום ניתוח: ${ns(D(d).preop)}</div>` : '')],
-    ['ביקור צפון', d => ns(D(d).rn) + dc(d, 'rn')], ['ביקור דרום', d => ns(D(d).rs) + dc(d, 'rs')], ['ייעוצים', d => ns(D(d).consult)], ['מיון', er],
-    ['מרפאות', clin], ['ישיבות', d => lines(D(d).meet)], ['ישיבת לימודים', d => ns(D(d).study)],
-    ['לימוד סטודנטים', d => studOn(d).map(x => `<div class="wpl"><b class="wpt">${studHrs(x)}</b> ${esc(studWho(x) || 'מחכה למלמד/ת')}${x.title ? ' · ' + esc(x.title) : ''}</div>`).join('')],
-    ['טרום ניתוח', d => pd(d).getDay() === 4 ? '' : ns(D(d).preop)], ['אשפוז יום', d => ns(D(d).day)], ['חדרי ניתוח', rooms]].filter(([, f]) => wd.some(d => f(d)));
-  // 27/11/2026 (Dr. Gozani): Friday and Saturday show only who is on (the night), not who is away: more room, so the whole sheet comes out larger
-  // 2/12/2026 (Dr. Gozani): Friday and Saturday in two halves with a line between them; the names wrap inside their own half and the type shrinks
-  // with the rest of the sheet, nothing runs into the other day or out of the page
-  const weS = `<div class="wpwe">${we.map(d => `<div><span class="wpwh"><b class="wpwd">${DN(d)} ${dm(d)}</b> ${wing(d)}</span>${night(d)}</div>`).join('')}</div>`;
-  return `<div class="wsheet wsa4 wpA" dir="rtl"><div class="wph"><b>תוכנית שבועית · מערך כירורגיה כללית</b><span>⁦${dm(ws)}–${dm(add(ws, 6))}⁩</span><span class="spacer"></span><span class="wpat">אטנדינג השבוע: צפון <b>${atN(at.n)}</b> · דרום <b>${atN(at.s)}</b></span></div>
-    <table class="wpt0"><colgroup><col class="wpc0">${wd.map(() => '<col>').join('')}</colgroup><thead><tr><th></th>${wd.map(d => `<th>${DN(d)} ${dm(d)} ${wing(d)}</th>`).join('')}</tr></thead><tbody>
-    ${ROWS.map(([l, f]) => `<tr><th>${l}</th>${wd.map(d => `<td>${f(d)}</td>`).join('')}</tr>`).join('')}
-    <tr><th>תורנים · כוננים</th>${wd.map(d => `<td><div class="wpng">${night(d)}</div></td>`).join('')}</tr>
-    ${wd.some(away) ? `<tr><th>לא נמצאים</th>${wd.map(d => `<td>${away(d)}</td>`).join('')}</tr>` : ''}</tbody></table>${weS}
-    <div class="wpf"><span>${early ? '<span class="wpn bl">בכחול: עוזב/ת את המרפאה מוקדם</span>' : ''}</span><span>Kaplan Surgical Hub · הודפס ${new Date().toLocaleDateString('he-IL', { day: 'numeric', month: 'numeric', year: 'numeric' })}</span></div></div>`;
+  return weekA4Html(W, ws, { att: weekAtt(W), wing: d => wingName(wingOf(d, S.cache['duty:' + monthOf(d)])),
+    away: d => awayPost(d).map(id => [id, 'אחרי תורנות']).concat(onLeave(d).filter(id => AWAY_R.indexOf(P(id).role) >= 0).map(id => [id, 'חופשה']), absShow(((W && W.days) || {})[d] && W.days[d].abs, d).map(y => [y.id, ''])),
+    stud: d => studOn(d).map(x => ({ h: studHrs(x), who: studWho(x), t: x.title })) });
 }
 // the A4 sheet is 1077x748 css px (A4 landscape less 6mm margins); the type steps down until the week fits, and only below 7px is the page scaled
-const A4W = 1077, A4H = 730;
 // scr: the preview on the screen (17/11/2026, Dr. Gozani: the text larger and clearer). There the sheet may run up to 30% taller than a page
 // and the text never goes under 11px; the print and the phone keep exactly one A4 page
-function weekFitA4(sh, scr) {
-  if (!sh || !sh.classList.contains('wsa4')) return; sh.style.transform = ''; sh.style.height = ''; let f = sh.classList.contains('wpA') ? 19 : scr ? 15 : 13.5; const H = scr ? Math.round(A4H * 1.3) : A4H, lo = scr ? 11 : 7;
-  const over = () => sh.scrollHeight > H || [...sh.querySelectorAll('.wpwe>div')].some(x => x.scrollWidth > x.clientWidth + 1);
-  sh.style.setProperty('--a4f', f + 'px'); while (over() && f > lo) { f -= 0.5; sh.style.setProperty('--a4f', f + 'px'); }
-  const h = sh.scrollHeight; if (scr) { sh.style.height = Math.max(h, A4H) + 'px'; sh.dataset.f = f; return; } if (h > A4H) { sh.style.transformOrigin = 'top right'; sh.style.transform = `scale(${A4H / h})`; sh.style.height = h + 'px'; sh.dataset.k = (A4H / h).toFixed(2); } else sh.style.height = A4H + 'px';
-  sh.dataset.f = f;
-}
 // the whole week, edge to edge: the sheet fills the screen (a portrait phone gets it turned 90°); one small ✕ at the bottom brings the app back
 // 14/11/2026 (Dr. Gozani): the week opens as a still picture. Two fingers enlarge it and one finger moves it, like a photo; nothing is laid
 // out again and nothing reloads, the sheet never leaves the screen and at full size the whole week is back. A double tap enlarges or returns
-function wklPinch(bg, r, base, b) {
-  let s = 1, tx = 0, ty = 0, st = null, tap = 0;
-  const paint = () => { const W = bg.clientWidth, H = bg.clientHeight; s = Math.min(4, Math.max(1, s)); if (s < 1.01) { s = 1; tx = 0; ty = 0; }
-    tx = Math.min(0, Math.max(W - W * s, tx)); ty = Math.min(0, Math.max(H - H * s, ty));
-    r.style.transform = (s > 1 ? `translate(${tx}px,${ty}px) scale(${s}) ` : '') + (base() || (s > 1 ? '' : 'none')); bg.classList.toggle('wkzm', s > 1); };
-  const pts = e => [...e.touches].map(t => [t.clientX, t.clientY]);
-  const at = (x, y, ns) => { tx = x - (x - tx) * ns / s; ty = y - (y - ty) * ns / s; s = ns; paint(); };
-  bg.addEventListener('touchstart', e => { if (e.target.closest('.wkl-x,.wkl-tabs')) { st = null; return; } const p = pts(e); st = { p, s, tx, ty };
-    if (p.length === 1) { const now = Date.now(); if (now - tap < 320) { at(p[0][0], p[0][1], s > 1.2 ? 1 : 2.5); tap = 0; st = null; if (e.cancelable) e.preventDefault(); return; } tap = now; } else tap = 0; }, { passive: false });
-  bg.addEventListener('touchmove', e => { if (!st) return; const p = pts(e);
-    // one finger on the whole sheet: a scrolling (tall) week scrolls as before; otherwise nothing moves
-    if (p.length === 1 && st.p.length === 1 && s <= 1) { if (!(b && b.scrollHeight > b.clientHeight + 2) && e.cancelable) e.preventDefault(); return; }
-    if (e.cancelable) e.preventDefault(); tap = 0;
-    if (p.length >= 2) { if (st.p.length < 2) { st = { p, s, tx, ty }; return; }
-      const d0 = Math.hypot(st.p[0][0] - st.p[1][0], st.p[0][1] - st.p[1][1]) || 1, d1 = Math.hypot(p[0][0] - p[1][0], p[0][1] - p[1][1]);
-      const m0 = [(st.p[0][0] + st.p[1][0]) / 2, (st.p[0][1] + st.p[1][1]) / 2], m1 = [(p[0][0] + p[1][0]) / 2, (p[0][1] + p[1][1]) / 2], ns = Math.min(4, Math.max(1, st.s * d1 / d0));
-      s = ns; tx = m1[0] - (m0[0] - st.tx) * ns / st.s; ty = m1[1] - (m0[1] - st.ty) * ns / st.s; paint(); }
-    else if (st.p.length === 1) { tx = st.tx + p[0][0] - st.p[0][0]; ty = st.ty + p[0][1] - st.p[0][1]; paint(); } }, { passive: false });
-  bg.addEventListener('touchend', e => { st = e.touches.length ? { p: pts(e), s, tx, ty } : null; });
-  ['gesturestart', 'gesturechange', 'gestureend'].forEach(ev => bg.addEventListener(ev, e => e.preventDefault()));
-  // a trackpad pinch (ctrl + wheel) zooms at the pointer; when enlarged, the wheel moves the picture
-  bg.addEventListener('wheel', e => { if (!e.ctrlKey && s <= 1) return; e.preventDefault(); if (e.ctrlKey) at(e.clientX, e.clientY, Math.min(4, Math.max(1, s * Math.exp(-e.deltaY / 120)))); else { tx -= e.deltaX; ty -= e.deltaY; paint(); } }, { passive: false });
-  bg.addEventListener('dblclick', e => { if (e.target.closest('.wkl-x,.wkl-tabs')) return; at(e.clientX, e.clientY, s > 1.2 ? 1 : 2.5); });
-  return { reset: () => { s = 1; tx = 0; ty = 0; paint(); } };
-}
-function wkLand(html, title, sub, a4) {
-  const bg = document.createElement('div'); bg.className = 'wkl';
-  bg.innerHTML = `<div class="wkl-r"><div class="wkl-b"><div class="wkl-s"><div class="wkl-z">${html}</div></div></div><button class="wkl-x" aria-label="סגירה" title="סגירה"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>`;
-  document.body.appendChild(bg); document.documentElement.classList.add('wklon');
-  // the ✕ lives on the screen itself, not on the turned sheet: on an upright phone the sheet's corner sat under the clock (1/11/2026)
-  { const X = bg.querySelector('.wkl-x'); if (X) { X.classList.add('wkl-xf'); bg.appendChild(X); } }
-  const r = bg.querySelector('.wkl-r'), b = bg.querySelector('.wkl-b'), s = bg.querySelector('.wkl-s'), z = bg.querySelector('.wkl-z'), sh = z.firstElementChild;
-  let RB = '', PZ = null;
-  let zoom = false, tall = false;
-  // 14/11/2026 (Dr. Gozani): "תצוגה שבועית" on a phone is the print page itself (weekA4), the whole sheet on the whole screen
-  if (a4) { sh.style.setProperty('--a4f', '12px'); sh.style.transform = ''; sh.style.height = 'auto'; sh.style.minHeight = '0'; }
-  // 15/11/2026 (Dr. Gozani): the sheet kept its own shape and half the screen stayed white. Now the ✕ has a narrow strip along the screen's long side
-  // (its left side turned or upright: the frame's left when upright, the frame's right when turned) and the sheet takes all the rest, rows growing
-  const XR = 50; b.style.boxSizing = 'border-box';
-  const ST = () => [...sh.querySelectorAll('table, .wp-grid')].filter(x => x.offsetHeight).sort((p, q) => q.offsetHeight - p.offsetHeight)[0];
-  const fit = () => {
-    const W = bg.clientWidth || innerWidth, H = bg.clientHeight || innerHeight, rot = H > W, w = rot ? H : W, h = rot ? W : H;
-    bg.classList.toggle('rot', rot); r.style.width = w + 'px'; r.style.height = h + 'px'; RB = rot ? `translate(${W}px,0) rotate(90deg)` : ''; if (PZ) PZ.reset(); else r.style.transform = RB || 'none';
-    b.style.padding = rot ? `0 ${XR}px 0 0` : `0 0 0 ${XR}px`;
-    sh.querySelectorAll('[data-wst]').forEach(x => { x.style.height = ''; x.removeAttribute('data-wst'); });
-    // the layout width whose shape is closest to the free area gives the biggest type; then the sheet is laid out at exactly the area's shape at that scale
-    const M = 3, bw = b.clientWidth - 2 * M - XR, bh = b.clientHeight - 2 * M;
-    let k = 1;
-    if (!zoom) { let best = null; for (let lw = 560; lw <= 2400; lw += 20) { sh.style.width = lw + 'px'; const q = Math.min(bw / lw, bh / sh.offsetHeight); if (!best || q > best.q) best = { lw: lw, q: q }; }
-      // a week too tall to read on one screen (a long plan on a phone held sideways) fills the width and scrolls down instead of shrinking (1/11/2026)
-      tall = !a4 && best.q < 0.7; k = tall ? 0.85 : best.q; sh.style.width = Math.max(560, Math.floor(bw / k)) + 'px'; }
-    else sh.style.width = Math.max(640, Math.round(bw / 1.4)) + 'px';
-    // a table wider than its sheet (long names in a day) spilled out on the left and Saturday was cut (13/11/2026): the sheet takes the table's own width
-    { const tb = sh.querySelector('table'), ww = Math.max(sh.scrollWidth, tb ? tb.scrollWidth : 0); if (ww > sh.offsetWidth + 1) sh.style.width = ww + 'px'; }
-    k = zoom || tall ? bw / sh.offsetWidth : Math.min(bw / sh.offsetWidth, bh / sh.offsetHeight);
-    if (!zoom && !tall) { if (bw / k > sh.offsetWidth + 1) sh.style.width = Math.floor(bw / k) + 'px';
-      // the rows grow until the sheet is exactly as tall as the screen
-      const st = ST(), ex = Math.floor(bh / k - sh.offsetHeight); if (st && ex > 0) { st.style.height = st.offsetHeight + ex + 'px'; st.setAttribute('data-wst', '1'); }
-      k = Math.min(bw / sh.offsetWidth, bh / sh.offsetHeight); }
-    const sw = sh.offsetWidth, shh = sh.offsetHeight;
-    z.style.transform = `scale(${k})`; s.style.width = sw * k + 'px'; s.style.height = shh * k + 'px'; s.style.marginTop = zoom || tall ? '0' : M + Math.max(0, (bh - shh * k) / 2) + 'px'; b.style.overflow = zoom || tall ? 'auto' : 'hidden'; curK = k; pin();
-  };
-  // the row of days stays at the top while the week scrolls (sticky does not work inside the scaled sheet)
-  let curK = 1; const hr = sh.querySelector('table tr:first-child'), hcells = hr ? [...hr.children] : [];
-  const pin = () => { if (!hr) return; const y = Math.max(0, b.scrollTop / curK - hr.offsetTop); hcells.forEach(c => { c.style.position = 'relative'; c.style.zIndex = '3'; c.style.transform = y ? `translateY(${y}px)` : ''; }); };
-  b.addEventListener('scroll', pin, { passive: true });
-  const close = () => { removeEventListener('resize', refit); removeEventListener('orientationchange', refit); try { if (window.visualViewport) visualViewport.removeEventListener('resize', refit); } catch (e) {} removeEventListener('keydown', esc_);
-    try { if (screen.orientation && screen.orientation.unlock) screen.orientation.unlock(); } catch (e) {}
-    try { if (document.fullscreenElement && document.exitFullscreen) document.exitFullscreen().catch(() => {}); } catch (e) {}
-    bg.style.transition = 'opacity .14s'; bg.style.opacity = '0'; setTimeout(() => { bg.remove(); document.documentElement.classList.remove('wklon'); }, 140); };
-  PZ = wklPinch(bg, r, () => RB, b);
-  const esc_ = e => { if (e.key === 'Escape') close(); };
-  bg.querySelector('.wkl-x').onclick = close; 
-  let lastSz = bg.clientWidth + 'x' + bg.clientHeight; const refit = () => { const go = () => { if (!bg.isConnected) return; const sz = bg.clientWidth + 'x' + bg.clientHeight; if (sz === lastSz) return; lastSz = sz; fit(); }; go(); [120, 450, 900].forEach(t => setTimeout(go, t)); }; addEventListener('resize', refit); addEventListener('orientationchange', refit); try { if (window.visualViewport) visualViewport.addEventListener('resize', refit); } catch (e) {} addEventListener('keydown', esc_);
-  fit(); requestAnimationFrame(fit); setTimeout(fit, 350);
-  // Android: real full screen and landscape where the browser allows it; iPhone keeps the turned sheet
-  if (matchMedia('(pointer:coarse)').matches && innerHeight > innerWidth && document.documentElement.requestFullscreen && screen.orientation && screen.orientation.lock) {
-    document.documentElement.requestFullscreen({ navigationUI: 'hide' }).then(() => screen.orientation.lock('landscape')).then(() => setTimeout(fit, 200)).catch(() => {}); }
-}
 const weekView = (W, ws) => PHONE() ? wkLand(weekA4(W, ws), 'תוכנית שבועית', `${dm(ws)} – ${dm(add(ws, 6))}`, true) : weekPreview(W, ws);
 function weekPreview(W, ws) {
   const bg = document.createElement('div'); bg.className = 'mbg wsp';
@@ -10332,10 +10198,10 @@ async function finCard(m) {
   const hrs = (v, a, b) => [...Array(b - a + 1)].map((_, i) => `<option value="${a + i}"${v === a + i ? ' selected' : ''}>${String(a + i).padStart(2, '0')}:00</option>`).join('');
   const when = x => !x ? '<span style="color:#8A96A0">—</span>' : x === 'before' ? '<span style="color:#8A96A0">לפני ההפעלה</span>' : '✓ <bdi>' + esc(new Date(x).toLocaleString('he-IL', { day: 'numeric', month: 'numeric', hour: '2-digit', minute: '2-digit' })) + '</bdi>';
   const sec = 'border:1px solid var(--line,#E3E7EA);border-radius:12px;padding:12px 14px;margin-top:12px', row = 'display:flex;gap:8px;align-items:center;flex-wrap:wrap', two = 'display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px;margin-top:8px';
-  const MS = [...new Set([].concat(Object.keys(g.lil), Object.keys(g.hr20), Object.keys(g.hrEnd), g.months.map(x => x.m)))].sort().reverse().slice(0, 6);
+  const MS = [...new Set([].concat(Object.keys(g.lil), Object.keys(g.hr1 || {}), Object.keys(g.hr20), Object.keys(g.hrEnd), g.months.map(x => x.m)))].sort().reverse().slice(0, 6);
   const errs = Object.keys(g.err || {});
   box.innerHTML = `<div style="${row}"><b style="font-family:var(--serif);font-size:19px">📧 הלוח הסופי במייל · אוטומטי</b><span class="spacer"></span><span class="cap">🔒 רק לבעלים</span></div>
-   <details class="hintx"><summary>ℹ️ איך זה עובד</summary><p>שני מיילים יוצאים לבד מחשבון המערכת, כל אחד עם קובץ אקסל של הלוח הסופי של החודש: כל תאריך, כל עמדה ומי בה. המערכת בודקת פעם בשעה. כאן קובעים למי, מתי ומה כתוב בשורת הפתיחה, רואים מה כבר נשלח, ואפשר לראות את המייל והאקסל לפני ששולחים.</p></details>
+   <details class="hintx"><summary>ℹ️ איך זה עובד</summary><p>המיילים יוצאים לבד מחשבון המערכת, כל אחד עם קובץ אקסל של הלוח של החודש. ללילך ברגע שהכול פורסם. למשאבי אנוש שלושה בחודש: לוח פתיחה ב-1, לוח מעודכן ב-20 ולוח סופי ביום האחרון, עם השינויים מאז ה-20: כל תאריך, כל עמדה ומי בה. המערכת בודקת פעם בשעה. כאן קובעים למי, מתי ומה כתוב בשורת הפתיחה, רואים מה כבר נשלח, ואפשר לראות את המייל והאקסל לפני ששולחים.</p></details>
    <div style="${sec}"><label style="${row};font-weight:700"><input type="checkbox" id="fnLilOn" ${L.on ? 'checked' : ''}> ללילך · מזכירות צפון</label>
     <div class="cap" style="margin-top:4px">יוצא ברגע שכל ארבעת הלוחות של חודש פורסמו: תורנויות, כוננויות, סטאז׳רים ועוזרי רופא.</div>
     <div style="${two}"><div><label class="f">למי (אפשר כמה כתובות, עם פסיק)</label><input class="in ltr" id="fnLilTo" value="${esc(L.to)}" placeholder="${esc(g.lilAuto || 'name@clalit.org.il')}"><div class="cap">${g.lilAuto ? 'ריק = מהפרופיל של לילך: <bdi>' + esc(g.lilAuto) + '</bdi>' : '⚠️ אין מייל ללילך בפרופיל'}</div></div>
@@ -10343,19 +10209,20 @@ async function finCard(m) {
    <div style="${sec}"><b>משאבי אנוש</b>
     <div style="${two}"><div><label class="f">למי (אפשר כמה כתובות, עם פסיק)</label><input class="in ltr" id="fnHrTo" value="${esc(H.to)}"></div>
      <div><label class="f">שורת הפתיחה</label><input class="in" id="fnHrHi" value="${esc(H.hi)}" placeholder="שלום רב,"></div></div>
-    <div style="${row};margin-top:10px"><label style="${row};font-weight:700"><input type="checkbox" id="fnOn20" ${H.on20 ? 'checked' : ''}> הלוח המלא של החודש</label><span>ב-</span><select class="in" id="fnDay" style="width:auto">${[...Array(28)].map((_, i) => `<option value="${i + 1}"${H.day === i + 1 ? ' selected' : ''}>${i + 1}</option>`).join('')}</select><span>לחודש, משעה</span><select class="in" id="fnHour" style="width:auto">${hrs(H.hour, 5, 22)}</select></div>
-    <div style="${row};margin-top:8px"><label style="${row};font-weight:700"><input type="checkbox" id="fnOnEnd" ${H.onEnd ? 'checked' : ''}> עדכון בסוף החודש עם השינויים</label><span>ביום האחרון, משעה</span><select class="in" id="fnEndHour" style="width:auto">${hrs(H.endHour, 5, 22)}</select></div></div>
+    <div style="${row};margin-top:10px"><label style="${row};font-weight:700"><input type="checkbox" id="fnOn1" ${H.on1 !== false ? 'checked' : ''}> לוח פתיחה</label><span>ב-1 לחודש, מאותה שעה</span></div>
+    <div style="${row};margin-top:8px"><label style="${row};font-weight:700"><input type="checkbox" id="fnOn20" ${H.on20 ? 'checked' : ''}> לוח מעודכן</label><span>ב-</span><select class="in" id="fnDay" style="width:auto">${[...Array(28)].map((_, i) => `<option value="${i + 1}"${H.day === i + 1 ? ' selected' : ''}>${i + 1}</option>`).join('')}</select><span>לחודש, משעה</span><select class="in" id="fnHour" style="width:auto">${hrs(H.hour, 5, 22)}</select></div>
+    <div style="${row};margin-top:8px"><label style="${row};font-weight:700"><input type="checkbox" id="fnOnEnd" ${H.onEnd ? 'checked' : ''}> לוח סופי, עם השינויים</label><span>ביום האחרון, משעה</span><select class="in" id="fnEndHour" style="width:auto">${hrs(H.endHour, 5, 22)}</select></div></div>
    <div style="${row};margin-top:12px"><button class="btn primary" id="fnSave">💾 שמירה</button><span class="cap" id="fnSt"></span></div>
    <div style="${sec}"><b>תצוגה מקדימה ושליחה ידנית</b>
-    <div style="${row};margin-top:8px"><select class="in" id="fnKind" style="width:auto"><option value="lil">ללילך</option><option value="hr20">למשאבי אנוש · הלוח המלא</option><option value="hrEnd">למשאבי אנוש · סוף החודש עם השינויים</option></select>
+    <div style="${row};margin-top:8px"><select class="in" id="fnKind" style="width:auto"><option value="lil">ללילך</option><option value="hr1">למשאבי אנוש · לוח פתיחה</option><option value="hr20">למשאבי אנוש · לוח מעודכן</option><option value="hrEnd">למשאבי אנוש · לוח סופי</option></select>
      <select class="in" id="fnM" style="width:auto">${g.months.map(x => `<option value="${x.m}"${x.m === monthOf(today) ? ' selected' : ''}>${esc(monthName(x.m))}${x.pub ? ' · ✓ הכול פורסם' : ' · עוד לא הכול פורסם'}</option>`).join('')}</select></div>
     <div style="${row};margin-top:8px"><button class="btn" id="fnPv">👁 המייל</button><button class="btn" id="fnXl">⬇️ האקסל</button><button class="btn" id="fnNow">📧 לשלוח עכשיו</button></div></div>
-   <div style="${sec}"><b>מה נשלח</b><div style="overflow-x:auto"><table style="width:100%;border-collapse:collapse;margin-top:6px;font-size:14px"><tr style="text-align:right;color:#6B7B80"><th style="padding:4px 6px">חודש</th><th style="padding:4px 6px">ללילך</th><th style="padding:4px 6px">הלוח המלא</th><th style="padding:4px 6px">סוף החודש</th></tr>${MS.map(x => `<tr style="border-top:1px solid var(--line,#E3E7EA)"><td style="padding:5px 6px;white-space:nowrap"><b>${esc(monthName(x))}</b></td><td style="padding:5px 6px">${when(g.lil[x])}</td><td style="padding:5px 6px">${when(g.hr20[x])}</td><td style="padding:5px 6px">${when(g.hrEnd[x])}</td></tr>`).join('')}</table></div>
+   <div style="${sec}"><b>מה נשלח</b><div style="overflow-x:auto"><table style="width:100%;border-collapse:collapse;margin-top:6px;font-size:14px"><tr style="text-align:right;color:#6B7B80"><th style="padding:4px 6px">חודש</th><th style="padding:4px 6px">ללילך</th><th style="padding:4px 6px">פתיחה</th><th style="padding:4px 6px">מעודכן</th><th style="padding:4px 6px">סופי</th></tr>${MS.map(x => `<tr style="border-top:1px solid var(--line,#E3E7EA)"><td style="padding:5px 6px;white-space:nowrap"><b>${esc(monthName(x))}</b></td><td style="padding:5px 6px">${when(g.lil[x])}</td><td style="padding:5px 6px">${when((g.hr1 || {})[x])}</td><td style="padding:5px 6px">${when(g.hr20[x])}</td><td style="padding:5px 6px">${when(g.hrEnd[x])}</td></tr>`).join('')}</table></div>
     ${errs.length ? `<div style="margin-top:8px;color:#B3261E;font-size:13px">${errs.map(k => '⚠️ ניסיון שלא יצא (' + esc(k) + '): ' + esc(String(g.err[k]).split(' · ')[0])).join('<br>')}</div>` : ''}<div class="cap" style="margin-top:6px">נשארו היום <bdi>${g.quota}</bdi> מיילים במכסה.</div></div>`;
   m.appendChild(box);
   const q = s2 => box.querySelector(s2), kind = () => q('#fnKind').value, mo = () => q('#fnM').value, kn = () => q('#fnKind').selectedOptions[0].textContent;
   q('#fnSave').onclick = async () => { q('#fnSave').disabled = true; try {
-      await call('ops_finSave', S.code, { lil: { on: q('#fnLilOn').checked, to: q('#fnLilTo').value, hi: q('#fnLilHi').value }, hr: { on20: q('#fnOn20').checked, onEnd: q('#fnOnEnd').checked, to: q('#fnHrTo').value, hi: q('#fnHrHi').value, day: +q('#fnDay').value, hour: +q('#fnHour').value, endHour: +q('#fnEndHour').value } });
+      await call('ops_finSave', S.code, { lil: { on: q('#fnLilOn').checked, to: q('#fnLilTo').value, hi: q('#fnLilHi').value }, hr: { on1: q('#fnOn1').checked, on20: q('#fnOn20').checked, onEnd: q('#fnOnEnd').checked, to: q('#fnHrTo').value, hi: q('#fnHrHi').value, day: +q('#fnDay').value, hour: +q('#fnHour').value, endHour: +q('#fnEndHour').value } });
       toast('✓ נשמר'); finCard(m); } catch (e) { toast(e.message); q('#fnSave').disabled = false; } };
   q('#fnPv').onclick = async () => { q('#fnPv').disabled = true; try { const r = await call('ops_finPreview', S.code, kind(), mo()); const bg = document.createElement('div'); bg.className = 'mbg';
       bg.innerHTML = `<div class="modal" style="width:min(820px,100%)"><div class="mh"><div><b>${esc(r.subj)}</b><br><small>אל: <bdi>${esc(r.to.join(', ') || 'אין כתובת')}</bdi> · מצורף: ${esc(r.file)}</small></div><span class="spacer"></span><button class="btn sm" id="fnX">סגירה</button></div><div class="mb" style="background:#fff">${r.html}</div></div>`;
@@ -15981,6 +15848,154 @@ document.addEventListener('click', e => { const b = e.target.closest && e.target
   window.mwRange = days => days.length ? `⁦${days[0].n}–${days[6].n}⁩` : '';
   // the box's arrows: one handler per page, the page says what to do with a move of n days (0 = back to this week)
   window.mwBind = (root, go) => { if (!root || root.__mw) return; root.__mw = 1; root.addEventListener('click', e => { const b = e.target.closest('[data-mwd]'); if (b && b.closest('.mw')) { e.preventDefault(); e.stopPropagation(); go(+b.dataset.mwd); } }, true); };
+}
+</script>
+
+<!-- the weekly plan as one landscape A4 sheet (the director's table), shared by the portal (Index) and the doctors' app (Prefs).
+     7/12/2026 (Dr. Gozani): "תצוגה שבועית" for every profile shows exactly the director's black-header table. Page helpers come in H:
+     wing(d) → 'צפון'/'דרום', away(d) → [[id, tag]], stud(d) → [{h, who, t}], att → {n, s}. The rest (P, esc, dm, add, pd, DAYS, txLines,
+     dcOf, clinOf, FZ, dutyDay, callDay) each page has. -->
+<script>
+const pName = q => String(q || '').split('@')[0], pAp = q => String(q || '').split('@')[1] || '';
+function casesOf(room, id) {
+  const y = (room.ids || []).find(x => x.id === id); if (y && (y.cs || []).length) return y.cs;
+  const nm = P(id).name, out = [];
+  String(room.note || '').split(/[·\n]/).forEach(part => { if (part.indexOf(nm) < 0) return; const m = part.match(/ניתוח(?:ים)?\s*(\d)(?:\s*[–-]\s*(\d))?/); if (m) { for (let n = +m[1]; n <= +(m[2] || m[1]); n++) out.push(n); } });
+  return out;
+}
+function orSeq(r) {
+  const Q = r.proc || [], ids = (r.ids || []).filter(y => y && y.id), n = Q.length, cx = j => ((r.cx || [])[j] || {}).s || [];
+  const RO = { senior: 0, resident: 1, house: 2, extern: 3, staff: 4 }, ro = id => RO[(P(id) || {}).role] == null ? 9 : RO[(P(id) || {}).role], srt = a => a.sort((x, y) => ro(x) - ro(y));
+  const csOf = id => { const c = casesOf(r, id).filter(k => k >= 1 && k <= n); if (c.length) return c; const f = []; for (let j = 0; j < n; j++) if (cx(j).indexOf(id) >= 0) f.push(j + 1); return f; };
+  const all = [], C = Q.map((q, j) => ({ n: j + 1, q, ids: [] })), seen = {};
+  ids.forEach(y => { seen[y.id] = 1; const c = n === 1 ? [1] : n ? csOf(y.id) : []; if (!c.length || c.length === n && n > 1 && !(y.cs || []).length) all.push(y.id); else c.forEach(k => C[k - 1].ids.push(y.id)); });
+  C.forEach((c, j) => cx(j).forEach(id => { if (!seen[id] && P(id) && P(id).id && c.ids.indexOf(id) < 0) c.ids.push(id); }));
+  C.forEach(c => srt(c.ids)); return { all: srt(all), cases: C };
+}
+function weekA4Html(W, ws, H) {
+  H = H || {};
+  // 25/11/2026 (Dr. Gozani, option A of three): the print is its own plain sheet, not the board. Black on white, days as columns, names as bold text
+  // a size above the rest (the cases, discharges and times are smaller), the rooms with their team and the numbered cases, the night in two columns,
+  // Friday and Saturday in one strip at the bottom. One size (--a4f) for everything, as large as the week allows (weekFitA4)
+  const days = [0, 1, 2, 3, 4, 5, 6].map(i => add(ws, i)), wd = days.slice(0, 5), we = days.slice(5), D = d => ((W && W.days) || {})[d] || {};
+  const RC = { senior: 's', resident: 'r', house: 'r', extern: 'x', pa: 'p' }, nm = id => esc((P(id) || {}).name || '');
+  const n1 = (id, x) => `<span class="wpn ${RC[(P(id) || {}).role] || ''}">${nm(id)}${x || ''}</span>`, ns = a => (a || []).map(x => n1(x && x.id ? x.id : x)).join(' ');
+  const lines = t => txLines(t).map(x => `<div class="wpl">${x.t ? `<b class="wpt">${esc(x.t)}</b> ` : ''}${esc(x.s)}</div>`).join('');
+  const AP = { L: 'LAP', R: 'ROB', O: 'OPEN' };
+  const rooms = d => (D(d).or || []).filter(r => (r.ids || []).length || (r.proc || []).length).map(r => { const sq = orSeq(r), all = sq.cases.length ? sq.all : (r.ids || []).map(y => y.id);
+    return `<div class="wprm"><div class="wprh"><b>${esc(r.n)}</b>${ns(all)}</div>${sq.cases.map(c => `<div class="wpcs"><i>${c.n}</i><bdi>${esc(pName(c.q))}</bdi>${AP[pAp(c.q)] ? ` <em>${AP[pAp(c.q)]}</em>` : ''}${c.ids.length ? ' · ' + c.ids.map(nm).join(', ') : ''}</div>`).join('')}</div>`; }).join('');
+  const clin = d => clinOf(D(d)).map(c => `<div class="wpl"><b class="wpt">${esc(c.t || '')}</b> ${esc(c.n || 'מרפאה')}${(c.ids || []).length ? `<div>${c.ids.map(x => x.until ? `<span class="wpn bl">${nm(x.id)}</span>` : n1(x.id)).join(' ')}</div>` : ''}</div>`).join('') || (D(d).clinicTx ? lines(D(d).clinicTx) : '') + ns(D(d).clinic);
+  const early = days.some(d => clinOf(D(d)).some(c => (c.ids || []).some(x => x.until)));
+  const dc = (d, k) => { const L = dcOf(D(d), k); return L.length ? `<div class="wpdc">שחרורים: ${L.map(nm).join(', ')}</div>` : ''; };
+  const er = d => (D(d).erlead || []).map(y => n1(y.id, ' <small>אחראי</small>')).join(' ') + ' ' + ns(D(d).er);
+  const night = d => { const y = dutyDay(d), c = callDay(d); const L = FZ.filter(([k]) => (k in y ? y[k] : c[k])).map(([k, , sh]) => `<span class="wpz"><i>${sh}</i>${nm(y[k] || c[k])}</span>`); if (c.trauma) L.push(`<span class="wpz"><i>טראומה</i>${esc(c.trauma)}</span>`); return L.join(''); };
+  const away = d => { const seen = {}, o = [], put = (id, t) => { if (seen[id]) return; seen[id] = 1; o.push(n1(id, t ? ` <small>${t}</small>` : '')); };
+    (H.away ? H.away(d) : []).forEach(([id, t]) => put(id, t)); return o.join(' '); };
+  const wing = d => { const w = H.wing(d); return `<em class="wpw ${w === 'צפון' ? 'n' : 's'}">${w}</em>`; };
+  const DN = d => DAYS[pd(d).getDay()], at = H.att || {}, atN = id => id && P(id) && P(id).name && P(id).name !== '?' ? nm(id) : 'טרם נקבע';
+  const ROWS = [['ישיבת בוקר', d => lines(D(d).morning) + (pd(d).getDay() === 4 && (D(d).preop || []).length ? `<div class="wpl"><b class="wpt">07:30</b> ישיבת טרום ניתוח: ${ns(D(d).preop)}</div>` : '')],
+    ['ביקור צפון', d => ns(D(d).rn) + dc(d, 'rn')], ['ביקור דרום', d => ns(D(d).rs) + dc(d, 'rs')], ['ייעוצים', d => ns(D(d).consult)], ['מיון', er],
+    ['מרפאות', clin], ['ישיבות', d => lines(D(d).meet)], ['ישיבת לימודים', d => ns(D(d).study)],
+    ['לימוד סטודנטים', d => (H.stud ? H.stud(d) : []).map(x => `<div class="wpl"><b class="wpt">${x.h}</b> ${esc(x.who || 'מחכה למלמד/ת')}${x.t ? ' · ' + esc(x.t) : ''}</div>`).join('')],
+    ['טרום ניתוח', d => pd(d).getDay() === 4 ? '' : ns(D(d).preop)], ['אשפוז יום', d => ns(D(d).day)], ['חדרי ניתוח', rooms]].filter(([, f]) => wd.some(d => f(d)));
+  // 27/11/2026 (Dr. Gozani): Friday and Saturday show only who is on (the night), not who is away: more room, so the whole sheet comes out larger
+  // 2/12/2026 (Dr. Gozani): Friday and Saturday in two halves with a line between them; the names wrap inside their own half and the type shrinks
+  // with the rest of the sheet, nothing runs into the other day or out of the page
+  const weS = `<div class="wpwe">${we.map(d => `<div><span class="wpwh"><b class="wpwd">${DN(d)} ${dm(d)}</b> ${wing(d)}</span>${night(d)}</div>`).join('')}</div>`;
+  return `<div class="wsheet wsa4 wpA" dir="rtl"><div class="wph"><b>תוכנית שבועית · מערך כירורגיה כללית</b><span>⁦${dm(ws)}–${dm(add(ws, 6))}⁩</span><span class="spacer"></span><span class="wpat">אטנדינג השבוע: צפון <b>${atN(at.n)}</b> · דרום <b>${atN(at.s)}</b></span></div>
+    <table class="wpt0"><colgroup><col class="wpc0">${wd.map(() => '<col>').join('')}</colgroup><thead><tr><th></th>${wd.map(d => `<th>${DN(d)} ${dm(d)} ${wing(d)}</th>`).join('')}</tr></thead><tbody>
+    ${ROWS.map(([l, f]) => `<tr><th>${l}</th>${wd.map(d => `<td>${f(d)}</td>`).join('')}</tr>`).join('')}
+    <tr><th>תורנים · כוננים</th>${wd.map(d => `<td><div class="wpng">${night(d)}</div></td>`).join('')}</tr>
+    ${wd.some(away) ? `<tr><th>לא נמצאים</th>${wd.map(d => `<td>${away(d)}</td>`).join('')}</tr>` : ''}</tbody></table>${weS}
+    <div class="wpf"><span>${early ? '<span class="wpn bl">בכחול: עוזב/ת את המרפאה מוקדם</span>' : ''}</span><span>Kaplan Surgical Hub · הודפס ${new Date().toLocaleDateString('he-IL', { day: 'numeric', month: 'numeric', year: 'numeric' })}</span></div></div>`;
+}
+// the A4 sheet is 1077x748 css px (A4 landscape less 6mm margins); the type steps down until the week fits, and only below 7px is the page scaled
+const A4W = 1077, A4H = 730;
+function weekFitA4(sh, scr) {
+  if (!sh || !sh.classList.contains('wsa4')) return; sh.style.transform = ''; sh.style.height = ''; let f = sh.classList.contains('wpA') ? 19 : scr ? 15 : 13.5; const H = scr ? Math.round(A4H * 1.3) : A4H, lo = scr ? 11 : 7;
+  const over = () => sh.scrollHeight > H || [...sh.querySelectorAll('.wpwe>div')].some(x => x.scrollWidth > x.clientWidth + 1);
+  sh.style.setProperty('--a4f', f + 'px'); while (over() && f > lo) { f -= 0.5; sh.style.setProperty('--a4f', f + 'px'); }
+  const h = sh.scrollHeight; if (scr) { sh.style.height = Math.max(h, A4H) + 'px'; sh.dataset.f = f; return; } if (h > A4H) { sh.style.transformOrigin = 'top right'; sh.style.transform = `scale(${A4H / h})`; sh.style.height = h + 'px'; sh.dataset.k = (A4H / h).toFixed(2); } else sh.style.height = A4H + 'px';
+  sh.dataset.f = f;
+}
+function wklPinch(bg, r, base, b) {
+  let s = 1, tx = 0, ty = 0, st = null, tap = 0;
+  const paint = () => { const W = bg.clientWidth, H = bg.clientHeight; s = Math.min(4, Math.max(1, s)); if (s < 1.01) { s = 1; tx = 0; ty = 0; }
+    tx = Math.min(0, Math.max(W - W * s, tx)); ty = Math.min(0, Math.max(H - H * s, ty));
+    r.style.transform = (s > 1 ? `translate(${tx}px,${ty}px) scale(${s}) ` : '') + (base() || (s > 1 ? '' : 'none')); bg.classList.toggle('wkzm', s > 1); };
+  const pts = e => [...e.touches].map(t => [t.clientX, t.clientY]);
+  const at = (x, y, ns) => { tx = x - (x - tx) * ns / s; ty = y - (y - ty) * ns / s; s = ns; paint(); };
+  bg.addEventListener('touchstart', e => { if (e.target.closest('.wkl-x,.wkl-tabs')) { st = null; return; } const p = pts(e); st = { p, s, tx, ty };
+    if (p.length === 1) { const now = Date.now(); if (now - tap < 320) { at(p[0][0], p[0][1], s > 1.2 ? 1 : 2.5); tap = 0; st = null; if (e.cancelable) e.preventDefault(); return; } tap = now; } else tap = 0; }, { passive: false });
+  bg.addEventListener('touchmove', e => { if (!st) return; const p = pts(e);
+    // one finger on the whole sheet: a scrolling (tall) week scrolls as before; otherwise nothing moves
+    if (p.length === 1 && st.p.length === 1 && s <= 1) { if (!(b && b.scrollHeight > b.clientHeight + 2) && e.cancelable) e.preventDefault(); return; }
+    if (e.cancelable) e.preventDefault(); tap = 0;
+    if (p.length >= 2) { if (st.p.length < 2) { st = { p, s, tx, ty }; return; }
+      const d0 = Math.hypot(st.p[0][0] - st.p[1][0], st.p[0][1] - st.p[1][1]) || 1, d1 = Math.hypot(p[0][0] - p[1][0], p[0][1] - p[1][1]);
+      const m0 = [(st.p[0][0] + st.p[1][0]) / 2, (st.p[0][1] + st.p[1][1]) / 2], m1 = [(p[0][0] + p[1][0]) / 2, (p[0][1] + p[1][1]) / 2], ns = Math.min(4, Math.max(1, st.s * d1 / d0));
+      s = ns; tx = m1[0] - (m0[0] - st.tx) * ns / st.s; ty = m1[1] - (m0[1] - st.ty) * ns / st.s; paint(); }
+    else if (st.p.length === 1) { tx = st.tx + p[0][0] - st.p[0][0]; ty = st.ty + p[0][1] - st.p[0][1]; paint(); } }, { passive: false });
+  bg.addEventListener('touchend', e => { st = e.touches.length ? { p: pts(e), s, tx, ty } : null; });
+  ['gesturestart', 'gesturechange', 'gestureend'].forEach(ev => bg.addEventListener(ev, e => e.preventDefault()));
+  // a trackpad pinch (ctrl + wheel) zooms at the pointer; when enlarged, the wheel moves the picture
+  bg.addEventListener('wheel', e => { if (!e.ctrlKey && s <= 1) return; e.preventDefault(); if (e.ctrlKey) at(e.clientX, e.clientY, Math.min(4, Math.max(1, s * Math.exp(-e.deltaY / 120)))); else { tx -= e.deltaX; ty -= e.deltaY; paint(); } }, { passive: false });
+  bg.addEventListener('dblclick', e => { if (e.target.closest('.wkl-x,.wkl-tabs')) return; at(e.clientX, e.clientY, s > 1.2 ? 1 : 2.5); });
+  return { reset: () => { s = 1; tx = 0; ty = 0; paint(); } };
+}
+function wkLand(html, title, sub, a4) {
+  const bg = document.createElement('div'); bg.className = 'wkl';
+  bg.innerHTML = `<div class="wkl-r"><div class="wkl-b"><div class="wkl-s"><div class="wkl-z">${html}</div></div></div><button class="wkl-x" aria-label="סגירה" title="סגירה"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>`;
+  document.body.appendChild(bg); document.documentElement.classList.add('wklon');
+  // the ✕ lives on the screen itself, not on the turned sheet: on an upright phone the sheet's corner sat under the clock (1/11/2026)
+  { const X = bg.querySelector('.wkl-x'); if (X) { X.classList.add('wkl-xf'); bg.appendChild(X); } }
+  const r = bg.querySelector('.wkl-r'), b = bg.querySelector('.wkl-b'), s = bg.querySelector('.wkl-s'), z = bg.querySelector('.wkl-z'), sh = z.firstElementChild;
+  let RB = '', PZ = null;
+  let zoom = false, tall = false;
+  // 14/11/2026 (Dr. Gozani): "תצוגה שבועית" on a phone is the print page itself (weekA4), the whole sheet on the whole screen
+  if (a4) { sh.style.setProperty('--a4f', '12px'); sh.style.transform = ''; sh.style.height = 'auto'; sh.style.minHeight = '0'; }
+  // 15/11/2026 (Dr. Gozani): the sheet kept its own shape and half the screen stayed white. Now the ✕ has a narrow strip along the screen's long side
+  // (its left side turned or upright: the frame's left when upright, the frame's right when turned) and the sheet takes all the rest, rows growing
+  const XR = 50; b.style.boxSizing = 'border-box';
+  const ST = () => [...sh.querySelectorAll('table, .wp-grid')].filter(x => x.offsetHeight).sort((p, q) => q.offsetHeight - p.offsetHeight)[0];
+  const fit = () => {
+    const W = bg.clientWidth || innerWidth, H = bg.clientHeight || innerHeight, rot = H > W, w = rot ? H : W, h = rot ? W : H;
+    bg.classList.toggle('rot', rot); r.style.width = w + 'px'; r.style.height = h + 'px'; RB = rot ? `translate(${W}px,0) rotate(90deg)` : ''; if (PZ) PZ.reset(); else r.style.transform = RB || 'none';
+    b.style.padding = rot ? `0 ${XR}px 0 0` : `0 0 0 ${XR}px`;
+    sh.querySelectorAll('[data-wst]').forEach(x => { x.style.height = ''; x.removeAttribute('data-wst'); });
+    // the layout width whose shape is closest to the free area gives the biggest type; then the sheet is laid out at exactly the area's shape at that scale
+    const M = 3, bw = b.clientWidth - 2 * M - XR, bh = b.clientHeight - 2 * M;
+    let k = 1;
+    if (!zoom) { let best = null; for (let lw = 560; lw <= 2400; lw += 20) { sh.style.width = lw + 'px'; const q = Math.min(bw / lw, bh / sh.offsetHeight); if (!best || q > best.q) best = { lw: lw, q: q }; }
+      // a week too tall to read on one screen (a long plan on a phone held sideways) fills the width and scrolls down instead of shrinking (1/11/2026)
+      tall = !a4 && best.q < 0.7; k = tall ? 0.85 : best.q; sh.style.width = Math.max(560, Math.floor(bw / k)) + 'px'; }
+    else sh.style.width = Math.max(640, Math.round(bw / 1.4)) + 'px';
+    // a table wider than its sheet (long names in a day) spilled out on the left and Saturday was cut (13/11/2026): the sheet takes the table's own width
+    { const tb = sh.querySelector('table'), ww = Math.max(sh.scrollWidth, tb ? tb.scrollWidth : 0); if (ww > sh.offsetWidth + 1) sh.style.width = ww + 'px'; }
+    k = zoom || tall ? bw / sh.offsetWidth : Math.min(bw / sh.offsetWidth, bh / sh.offsetHeight);
+    if (!zoom && !tall) { if (bw / k > sh.offsetWidth + 1) sh.style.width = Math.floor(bw / k) + 'px';
+      // the rows grow until the sheet is exactly as tall as the screen
+      const st = ST(), ex = Math.floor(bh / k - sh.offsetHeight); if (st && ex > 0) { st.style.height = st.offsetHeight + ex + 'px'; st.setAttribute('data-wst', '1'); }
+      k = Math.min(bw / sh.offsetWidth, bh / sh.offsetHeight); }
+    const sw = sh.offsetWidth, shh = sh.offsetHeight;
+    z.style.transform = `scale(${k})`; s.style.width = sw * k + 'px'; s.style.height = shh * k + 'px'; s.style.marginTop = zoom || tall ? '0' : M + Math.max(0, (bh - shh * k) / 2) + 'px'; b.style.overflow = zoom || tall ? 'auto' : 'hidden'; curK = k; pin();
+  };
+  // the row of days stays at the top while the week scrolls (sticky does not work inside the scaled sheet)
+  let curK = 1; const hr = sh.querySelector('table tr:first-child'), hcells = hr ? [...hr.children] : [];
+  const pin = () => { if (!hr) return; const y = Math.max(0, b.scrollTop / curK - hr.offsetTop); hcells.forEach(c => { c.style.position = 'relative'; c.style.zIndex = '3'; c.style.transform = y ? `translateY(${y}px)` : ''; }); };
+  b.addEventListener('scroll', pin, { passive: true });
+  const close = () => { removeEventListener('resize', refit); removeEventListener('orientationchange', refit); try { if (window.visualViewport) visualViewport.removeEventListener('resize', refit); } catch (e) {} removeEventListener('keydown', esc_);
+    try { if (screen.orientation && screen.orientation.unlock) screen.orientation.unlock(); } catch (e) {}
+    try { if (document.fullscreenElement && document.exitFullscreen) document.exitFullscreen().catch(() => {}); } catch (e) {}
+    bg.style.transition = 'opacity .14s'; bg.style.opacity = '0'; setTimeout(() => { bg.remove(); document.documentElement.classList.remove('wklon'); }, 140); };
+  PZ = wklPinch(bg, r, () => RB, b);
+  const esc_ = e => { if (e.key === 'Escape') close(); };
+  bg.querySelector('.wkl-x').onclick = close; 
+  let lastSz = bg.clientWidth + 'x' + bg.clientHeight; const refit = () => { const go = () => { if (!bg.isConnected) return; const sz = bg.clientWidth + 'x' + bg.clientHeight; if (sz === lastSz) return; lastSz = sz; fit(); }; go(); [120, 450, 900].forEach(t => setTimeout(go, t)); }; addEventListener('resize', refit); addEventListener('orientationchange', refit); try { if (window.visualViewport) visualViewport.addEventListener('resize', refit); } catch (e) {} addEventListener('keydown', esc_);
+  fit(); requestAnimationFrame(fit); setTimeout(fit, 350);
+  // Android: real full screen and landscape where the browser allows it; iPhone keeps the turned sheet
+  if (matchMedia('(pointer:coarse)').matches && innerHeight > innerWidth && document.documentElement.requestFullscreen && screen.orientation && screen.orientation.lock) {
+    document.documentElement.requestFullscreen({ navigationUI: 'hide' }).then(() => screen.orientation.lock('landscape')).then(() => setTimeout(fit, 200)).catch(() => {}); }
 }
 </script>
 
