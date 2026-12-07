@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="he" dir="rtl">
-<head><meta name="ksh-ver" content="0bc606281c11"><script>(function () { function f() { var ua = navigator.userAgent, m = document.querySelector('meta[name="viewport"]'); if (m && (/iP(hone|ad|od)/.test(ua) || (/Macintosh/.test(ua) && navigator.maxTouchPoints > 1)) && !/maximum-scale/.test(m.content)) m.setAttribute('content', m.content.replace(/\s*$/, '') + ', maximum-scale=1'); } if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', f); else f(); })();
+<head><meta name="ksh-ver" content="a60f1b187f10"><script>(function () { function f() { var ua = navigator.userAgent, m = document.querySelector('meta[name="viewport"]'); if (m && (/iP(hone|ad|od)/.test(ua) || (/Macintosh/.test(ua) && navigator.maxTouchPoints > 1)) && !/maximum-scale/.test(m.content)) m.setAttribute('content', m.content.replace(/\s*$/, '') + ', maximum-scale=1'); } if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', f); else f(); })();
 (function () {
   var EXEC = 'https://script.google.com/macros/s/AKfycbwTfpoil9lWq372tN0cw8tndmPNp2o3q2SHFYN1ZDMYSRdO222LdOoSZGD5rB-Nu_w2GQ/exec', bad = 0, okOnce = 0;
   var Q = [], T = 0, BATCH = 1;
@@ -3931,7 +3931,7 @@ async function call(fn, ...a) { if (!CALL_GATE && CALL_LATER.test(fn)) { await n
 // ---------- load on demand (13/11/2026, speed, Dr. Gozani): the big features are not in the page any more. The OR (gear), the interns (int),
 // the academy and the residents (acad) and the PAs (pa) come from the server (ops_mods in Lazy.js) when a screen first needs them, or quietly
 // a few seconds after the home is up. A phone keeps them in IndexedDB by version (MOD_VER), so the next opening does not ask again
-const KL = { v: (() => { const v = '0bc606281c11'; return v && v.indexOf('<' + '?') !== 0 ? v : 'dev'; })(), have: {}, p: {}, q: {}, db: null, err: [] };
+const KL = { v: (() => { const v = 'a60f1b187f10'; return v && v.indexOf('<' + '?') !== 0 ? v : 'dev'; })(), have: {}, p: {}, q: {}, db: null, err: [] };
 const KL_VIEW = { gear: /^(gplan|gday|gweek|gprep|gcards|gequip|gor|gmsg|gpack|orplan)$/, int: /^(inhome|inppl|induty|bint|inweek|inlog|innote|inlearn|inmon|intalk)$/, acad: /^(achall|achome|acdeck|acscrub|acjc|acres|acrev|acroom|acint|acsem|acbook|rwboard|rwmen|rwhome|rwp|rwsyl|rwcrs|rwsim|rwrot|rwedu|rwext|sclib|rwbook|inlearn)$/, pa: /^(bpa|pa|pab2|pahome|pafb|pateam|pas|auto)$/, cal: /^(scplan|lpick)$/, nurse: /^(nurse|carestaff)$/ };
 const klOf = v => Object.keys(KL_VIEW).filter(g => KL_VIEW[g].test(String(v || '')));
 function klDb() { if (KL.db) return KL.db; KL.db = new Promise(res => { let done = 0; const fin = x => { if (!done) { done = 1; res(x); } }; setTimeout(() => fin(null), 1500);
@@ -5671,12 +5671,14 @@ async function vWeek(m) {
   const warns = [], wsets = {}, load7 = {};
   dates.forEach(d => {
     const D = W.days[d] || {}, pc = new Set(postCall(d)), ab = new Set((D.abs || []).map(x => x.id).concat(onLeave(d))), set = new Set(), placed = {};
+    // 7/12/2026 (Dr. Gozani): presenting at Thursday's pre-op meeting after a night duty is allowed, not a red warning
+    const thu = pd(d).getDay() === 4, PQ = 'ישיבת טרום ניתוח';
     const nok = {}, mark = (arr, where) => (arr || []).forEach(x => { (placed[x.id] = placed[x.id] || []).push(where); load7[x.id] = (load7[x.id] || 0) + 1; if (!x.ok) nok[x.id] = 1; });
-    mark(D.rn, 'ביקור צפון'); mark(D.rs, 'ביקור דרום'); mark(D.consult, 'ייעוצים'); mark(D.erlead, 'אחראי מיון'); mark(D.er, 'מיון'); mark(D.day, 'אשפוז יום'); mark(D.preop, 'טרום ניתוח'); mark(D.clinic, 'מרפאה'); mark(D.study, 'ישיבת לימודים');
+    mark(D.rn, 'ביקור צפון'); mark(D.rs, 'ביקור דרום'); mark(D.consult, 'ייעוצים'); mark(D.erlead, 'אחראי מיון'); mark(D.er, 'מיון'); mark(D.day, 'אשפוז יום'); mark(D.preop, thu ? PQ : 'טרום ניתוח'); mark(D.clinic, 'מרפאה'); mark(D.study, 'ישיבת לימודים');
     (D.or || []).forEach(r => mark(r.ids, r.n));
     Object.keys(placed).forEach(id => {
       const dn = DAYS[pd(d).getDay()];
-      if (pc.has(id)) { set.add(id); if (nok[id]) warns.push(`${P(id).name} אחרי תורנות ב${dn}, ומשובץ/ת ב${placed[id][0]}`); }
+      if (pc.has(id)) { const L = placed[id].filter(w => w !== PQ); if (L.length) { set.add(id); if (nok[id]) warns.push(`${P(id).name} אחרי תורנות ב${dn}, ומשובץ/ת ב${L[0]}`); } }
       else if (ab.has(id)) { set.add(id); if (nok[id]) warns.push(`${P(id).name} לא נמצא/ת ב${dn}, ומשובץ/ת ב${placed[id][0]}`); }
       if (placed[id].filter(x => /חדר|א\. יום/.test(x)).length > 1) { set.add(id); warns.push(`${P(id).name} בשני חדרי ניתוח ב${dn}`); }
     });
@@ -8219,10 +8221,11 @@ const RESG = ['resident', 'house'];
 function weekScan(ws) {
   const W = S.cache['week:' + ws] || { days: {} }, out = { days: {}, conflicts: [], gaps: [] };
   [0, 1, 2, 3, 4].map(i => add(ws, i)).forEach(d => {
-    const D = (W.days || {})[d] || {}, placed = {}, put = (arr, where) => (arr || []).forEach(x => { (placed[x.id] = placed[x.id] || []).push({ where, ok: x.ok }); });
-    ['rn', 'rs', 'consult', 'erlead', 'er', 'day', 'preop', 'clinic', 'study'].forEach(k => put(D[k], (LANES.find(r => r.k === k) || {}).l || k)); (D.or || []).forEach(r => put(r.ids, r.n));
+    const D = (W.days || {})[d] || {}, placed = {}, thu = pd(d).getDay() === 4, put = (arr, where, pq) => (arr || []).forEach(x => { (placed[x.id] = placed[x.id] || []).push({ where, ok: x.ok, pq }); });
+    // 7/12/2026 (Dr. Gozani): on Thursday preop is who presents at the 07:30 pre-op meeting; after a night duty that is allowed
+    ['rn', 'rs', 'consult', 'erlead', 'er', 'day', 'preop', 'clinic', 'study'].forEach(k => put(D[k], (LANES.find(r => r.k === k) || {}).l || k, thu && k === 'preop')); (D.or || []).forEach(r => put(r.ids, r.n));
     const pc = new Set(postCall(d)), ab = new Set((D.abs || []).map(x => x.id).concat(onLeave(d)));
-    Object.keys(placed).forEach(id => { if ((pc.has(id) || ab.has(id)) && placed[id].some(x => !x.ok)) out.conflicts.push({ d, id, why: pc.has(id) ? 'אחרי תורנות' : 'לא נמצא/ת', where: placed[id][0].where }); });
+    Object.keys(placed).forEach(id => { const L = ab.has(id) ? placed[id] : placed[id].filter(x => !x.pq); if ((pc.has(id) || ab.has(id)) && L.some(x => !x.ok)) out.conflicts.push({ d, id, why: pc.has(id) ? 'אחרי תורנות' : 'לא נמצא/ת', where: L[0].where }); });
     ['rn', 'rs', 'consult', 'erlead'].forEach(k => { if (!(D[k] || []).length) out.gaps.push({ d, k, l: (LANES.find(r => r.k === k) || {}).l }); });
     const free = people().filter(p => RESG.indexOf(p.role) >= 0 && !placed[p.id] && !pc.has(p.id) && !ab.has(p.id));
     out.days[d] = { free, off: [...new Set([...pc, ...ab])], rooms: (D.or || []).filter(r => (r.ids || []).length).length, procs: (D.or || []).reduce((s, r) => s + (r.proc || []).length, 0) };
