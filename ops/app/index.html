@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="he" dir="rtl">
-<head><meta name="ksh-ver" content="0a92eb3a8781"><script>(function () { function f() { var ua = navigator.userAgent, m = document.querySelector('meta[name="viewport"]'); if (m && (/iP(hone|ad|od)/.test(ua) || (/Macintosh/.test(ua) && navigator.maxTouchPoints > 1)) && !/maximum-scale/.test(m.content)) m.setAttribute('content', m.content.replace(/\s*$/, '') + ', maximum-scale=1'); } if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', f); else f(); })();
+<head><meta name="ksh-ver" content="4aabcabc938e"><script>(function () { function f() { var ua = navigator.userAgent, m = document.querySelector('meta[name="viewport"]'); if (m && (/iP(hone|ad|od)/.test(ua) || (/Macintosh/.test(ua) && navigator.maxTouchPoints > 1)) && !/maximum-scale/.test(m.content)) m.setAttribute('content', m.content.replace(/\s*$/, '') + ', maximum-scale=1'); } if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', f); else f(); })();
 (function () {
   var EXEC = 'https://script.google.com/macros/s/AKfycbwTfpoil9lWq372tN0cw8tndmPNp2o3q2SHFYN1ZDMYSRdO222LdOoSZGD5rB-Nu_w2GQ/exec', bad = 0, okOnce = 0;
   var Q = [], T = 0, BATCH = 1;
@@ -3933,7 +3933,7 @@ async function call(fn, ...a) { if (!CALL_GATE && CALL_LATER.test(fn)) { await n
 // ---------- load on demand (13/11/2026, speed, Dr. Gozani): the big features are not in the page any more. The OR (gear), the interns (int),
 // the academy and the residents (acad) and the PAs (pa) come from the server (ops_mods in Lazy.js) when a screen first needs them, or quietly
 // a few seconds after the home is up. A phone keeps them in IndexedDB by version (MOD_VER), so the next opening does not ask again
-const KL = { v: (() => { const v = '0a92eb3a8781'; return v && v.indexOf('<' + '?') !== 0 ? v : 'dev'; })(), have: {}, p: {}, q: {}, db: null, err: [] };
+const KL = { v: (() => { const v = '4aabcabc938e'; return v && v.indexOf('<' + '?') !== 0 ? v : 'dev'; })(), have: {}, p: {}, q: {}, db: null, err: [] };
 const KL_VIEW = { gear: /^(gplan|gday|gweek|gprep|gcards|gequip|gor|gmsg|gpack|orplan)$/, int: /^(inhome|inppl|induty|bint|inweek|inlog|innote|inlearn|inmon|intalk)$/, acad: /^(achall|achome|acdeck|acscrub|acjc|acres|acrev|acroom|acint|acsem|acbook|rwboard|rwmen|rwhome|rwp|rwsyl|rwcrs|rwsim|rwrot|rwedu|rwext|sclib|rwbook|inlearn)$/, pa: /^(bpa|pa|pab2|pahome|pafb|pateam|pas|auto)$/, cal: /^(scplan|lpick)$/, nurse: /^(nurse|carestaff)$/ };
 const klOf = v => Object.keys(KL_VIEW).filter(g => KL_VIEW[g].test(String(v || '')));
 function klDb() { if (KL.db) return KL.db; KL.db = new Promise(res => { let done = 0; const fin = x => { if (!done) { done = 1; res(x); } }; setTimeout(() => fin(null), 1500);
@@ -10789,15 +10789,16 @@ function scBlkBind(m, r) {
     put(B); };
 }
 // tutors (16/11/2026, Dr. Gozani): every student gets a senior tutor; the tutor sees his students with phone and mail in his Scrub In tab. Stored on the student (stud:rots … students[].tut = pid)
-// 7/12/2026 (Dr. Gozani): any lecturer can be a block's tutor: the department's lecturers and the guests (lectList), else the seniors
-const scTutOpts = () => { const L = typeof lectList === 'function' ? lectList().map(l => ({ id: l.id, name: l.name, sub: l.guest ? (l.unit || 'אורח/ת') : '' })) : []; return L.length ? L.sort((a, b) => String(a.name).localeCompare(String(b.name), 'he')) : scSeniors().map(p => ({ id: p.id, name: drName(p), sub: '' })); };
+// 7/12/2026 (Dr. Gozani): a block's tutor is one of ours only: the department's residents and seniors marked as lecturers (lectList, no guests
+// and no other departments), else the seniors
+const scTutOpts = () => { const L = typeof lectList === 'function' ? lectList().filter(l => !l.guest).map(l => ({ id: l.id, name: l.name, sub: l.p && l.p.role === 'resident' ? 'מתמחה' : '' })) : []; return L.length ? L.sort((a, b) => String(a.name).localeCompare(String(b.name), 'he')) : scSeniors().map(p => ({ id: p.id, name: drName(p), sub: '' })); };
 const scTutName = id => { const o = scTutOpts().find(x => x.id === id); return o ? o.name : (P(id).name !== '?' ? drName(P(id)) : '—'); };
 const scSeniors = () => people().filter(p => p.role === 'senior' && p.active !== false).sort((a, b) => String(a.name).localeCompare(String(b.name), 'he'));
 function scTutCard(r, stu, ed) { const SN0 = scTutOpts(), SN = SN0.concat(stu.filter(s => s.tut && !SN0.some(o => o.id === s.tut)).filter((s, i, A) => A.findIndex(z => z.tut === s.tut) === i).map(s => ({ id: s.tut, name: scTutName(s.tut), sub: '' }))), cnt = {}; stu.forEach(s => { if (s.tut) cnt[s.tut] = (cnt[s.tut] || 0) + 1; }); const none = stu.filter(s => !s.tut).length;
   // 7/12/2026 (Dr. Gozani): once the pairs are in, the tutors go by block: one choice for both students of a pair
   const U = scTutUnits(r, stu);
   return `<section class="card sxtut"><div class="sxhd"><b>🧑‍🏫 טיוטורים</b><small>${stu.length - none}/${stu.length} שובצו${Object.keys(cnt).length ? ' · ' + Object.keys(cnt).length + ' טיוטורים' : ''}</small><span class="spacer"></span>${ed && stu.length ? '<button class="btn sm" id="tutAuto">✨ חלוקה שווה</button>' : ''}</div>
-   <p class="cap">אחרי שקובעים בלוקים, כל בלוק (זוג) מקבל טיוטור/ית אחד/ת מרשימת המרצים. הטיוטור/ית רואה את הסטודנטים שלו, עם טלפון ומייל, בלשונית הסטודנטים שלו</p>
+   <p class="cap">אחרי שקובעים בלוקים, כל בלוק (זוג) מקבל טיוטור/ית אחד/ת מרופאי המערך שמסומנים כמרצים (בלי אורחים). הטיוטור/ית רואה את הסטודנטים שלו, עם טלפון ומייל, בלשונית הסטודנטים שלו</p>
    ${stu.length ? `<div class="sxattw"><table class="t"><tr><th>בלוק</th><th>סטודנטים</th><th>טיוטור/ית</th></tr>${U.map(u => `<tr><td><b>${esc(u.name || '—')}</b></td><td>${esc(u.who)}</td><td>${ed ? `<select class="in" data-tut="${u.k}"><option value="">—</option>${SN.map(p => `<option value="${p.id}" ${u.tut === p.id ? 'selected' : ''}>${esc(p.name)}${p.sub ? ' (' + esc(p.sub) + ')' : ''}${cnt[p.id] ? ' · ' + cnt[p.id] : ''}</option>`).join('')}</select>` : esc(u.tut ? scTutName(u.tut) : '—')}</td></tr>`).join('')}</table></div>` : '<p class="cap">קודם מוסיפים סטודנטים</p>'}</section>`; }
 // the tutors' units: each block (both students), then whoever has no block yet, alone
 function scTutUnits(r, stu) { const N = {}; stu.forEach(s => { N[s.id] = s; }); const inB = {};
