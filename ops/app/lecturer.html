@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="he" dir="rtl">
-<head><meta name="ksh-ver" content="d966e860fc95"><script>(function () { function f() { var ua = navigator.userAgent, m = document.querySelector('meta[name="viewport"]'); if (m && (/iP(hone|ad|od)/.test(ua) || (/Macintosh/.test(ua) && navigator.maxTouchPoints > 1)) && !/maximum-scale/.test(m.content)) m.setAttribute('content', m.content.replace(/\s*$/, '') + ', maximum-scale=1'); } if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', f); else f(); })();
+<head><meta name="ksh-ver" content="de977638230f"><script>(function () { function f() { var ua = navigator.userAgent, m = document.querySelector('meta[name="viewport"]'); if (m && (/iP(hone|ad|od)/.test(ua) || (/Macintosh/.test(ua) && navigator.maxTouchPoints > 1)) && !/maximum-scale/.test(m.content)) m.setAttribute('content', m.content.replace(/\s*$/, '') + ', maximum-scale=1'); } if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', f); else f(); })();
 (function () {
   var EXEC = 'https://script.google.com/macros/s/AKfycbwTfpoil9lWq372tN0cw8tndmPNp2o3q2SHFYN1ZDMYSRdO222LdOoSZGD5rB-Nu_w2GQ/exec', bad = 0, okOnce = 0;
   var Q = [], T = 0, BATCH = 1;
@@ -1649,8 +1649,9 @@ function lProf() {
     ${g ? f('t', 'תואר', `<select class="in" id="pfT"><option value=""></option>${T.map(t => `<option${me.hon === t ? ' selected' : ''}>${t}</option>`).join('')}</select>`) : ''}
     ${f('r', 'התפקיד שלך <small>למשל: מנהל מחלקת כירורגיית בית החזה</small>', `<input class="in" id="pfR" maxlength="80" value="${esc(me.role || '')}">`)}
     ${f('p', 'טלפון נייד', `<input class="in" id="pfP" type="tel" dir="ltr" maxlength="20" autocomplete="tel" value="${esc(me.phone || '')}">`)}
-    ${f('e', 'אימייל <small>שקוראים כל הזמן · עדיף פרטי</small>', `<input class="in" id="pfE" type="email" dir="ltr" maxlength="80" autocomplete="email" value="${esc(me.email || '')}">`)}
-    <p class="pfn pfm">📧 דרך האימייל הזה נעבוד איתך על המצגות ונעדכן אותך. עדיף אימייל פרטי. אם נוח לך יותר זה של כללית, אפשר גם אותו. העיקר אימייל שבודקים כל הזמן.</p>
+    ${f('e', 'אימייל <small>שבודקים באופן קבוע · של כללית או פרטי</small>', `<input class="in" id="pfE" type="email" dir="ltr" maxlength="80" autocomplete="email" value="${esc(me.email || '')}">`)}
+    ${f('e2', 'אימייל פרטי נוסף <small>לא חובה · העדכונים יגיעו גם אליו</small>', `<input class="in" id="pfE2" type="email" dir="ltr" maxlength="80" value="${esc(me.email2 || '')}">`)}
+    <p class="pfn pfm">📧 לאימייל הזה יגיעו כל העדכונים על המצגות וההרצאות, אז כדאי לבדוק אותו. רוצה לקבל אותם גם לאימייל פרטי? מוסיפים אותו בשדה השני.</p>
     ${me.mgr ? '<p class="pfn">🔑 לחדר ההרצאות נכנסים עם האימייל הזה והסיסמה של מערכת הניהול שלך</p>' : `<div class="two">${f('w', me.prof ? 'סיסמה חדשה' : 'סיסמה <small>6 תווים לפחות</small>', '<input class="in" id="pfW" type="password" dir="ltr" autocomplete="new-password">')}${f('w2', 'שוב, לאימות', '<input class="in" id="pfW2" type="password" dir="ltr" autocomplete="new-password">')}</div>
     <p class="pfn">🔑 האימייל והסיסמה האלה הם גם הפרטים שלך לכניסה לחדר ההרצאות</p>`}
     <div class="row" style="margin-top:14px"><button class="go g" id="pfSave">${me.prof ? 'שמירה' : 'שמירה וכניסה'}</button></div></div>`;
@@ -1660,7 +1661,7 @@ function lProfBind() {
   $('#pfSave').onclick = async () => { const v = id => ($('#' + id) || {}).value || '', w = v('pfW'), me = LD.me;
     if (!me.mgr && (w || !me.prof)) { if (w.length < 6) return ltoast('סיסמה של 6 תווים לפחות'); if (w !== v('pfW2')) return ltoast('שתי הסיסמאות לא זהות'); }
     if (me.prof && !me.mgr && !w) return ltoast('כדי לשמור צריך לבחור סיסמה (אפשר את אותה סיסמה)');
-    try { LD = await lcall('ops_lectProf', LTOKEN, { title: v('pfT'), role: v('pfR'), phone: v('pfP'), email: v('pfE'), pw: w }); lset('lc_snap', JSON.stringify({ tk: LTOKEN, d: LD })); ltoast('הפרופיל שלך מוכן ✓'); LTAB = 'home'; lDraw(); scrollTo(0, 0); lTourAuto(); }
+    try { LD = await lcall('ops_lectProf', LTOKEN, { title: v('pfT'), role: v('pfR'), phone: v('pfP'), email: v('pfE'), email2: v('pfE2'), pw: w }); lset('lc_snap', JSON.stringify({ tk: LTOKEN, d: LD })); ltoast('הפרופיל שלך מוכן ✓'); LTAB = 'home'; lDraw(); scrollTo(0, 0); lTourAuto(); }
     catch (e) { ltoast(e.message); } };
 }
 function lDraw() {
