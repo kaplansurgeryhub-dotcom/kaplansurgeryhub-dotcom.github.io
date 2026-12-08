@@ -303,7 +303,17 @@ html.below .stc{display:none!important}html.below iframe{top:0!important}
     return { sab: ($('sap') || {}).offsetHeight || 0, sat: st0 + (IOS && STANDALONE && st0 > 0 ? 20 : 0), below: BELOW ? 1 : 0 }; }
   var FIT_SETTLED = false, BELOW = false, ENV_LAST = '';
   fit(); addEventListener('resize', fit); addEventListener('orientationchange', function () { setTimeout(fit, 250); });
-  [80, 400, 1200, 4000, 7000].forEach(function (t) { setTimeout(fit, t); }); setTimeout(function () { FIT_SETTLED = true; fit(); }, 2500);
+  [80, 400, 1200, 4000, 7000].forEach(function (t) { setTimeout(fit, t); });
+  // 8/12/2026 (the empty band above the header, round 2): what an installed iPhone really reports, numbers only (heights in points, no names or codes),
+  // once a launch, to the server log ('lydiag'), until 15/12. To tell an icon under the clock (black-translucent) from one below it (black)
+  if (IOS && STANDALONE && Date.now() < Date.UTC(2026, 11, 15)) setTimeout(function () { try {
+    var pr = function (css) { var d = document.createElement('i'); d.style.cssText = 'position:fixed;left:0;top:0;width:1px;visibility:hidden;' + css; document.body.appendChild(d); var h = d.offsetHeight; d.remove(); return h; };
+    var vv = window.visualViewport || {}, fa = $('app'), fr = fa ? fa.getBoundingClientRect() : {};
+    var o = { sw: screen.width, sh: screen.height, ah: screen.availHeight, iw: innerWidth, ih: innerHeight, oh: outerHeight, ch: document.documentElement.clientHeight, vvh: Math.round(vv.height || 0), vvt: Math.round(vv.offsetTop || 0),
+      sy: window.screenY || 0, st: window.screenTop || 0, sat: ($('sat') || {}).offsetHeight || 0, sab: ($('sap') || {}).offsetHeight || 0, lvh: pr('height:100lvh'), svh: pr('height:100svh'), dvh: pr('height:100dvh'), vh: pr('height:100vh'),
+      ft: Math.round(fr.top || 0), fh: Math.round(fr.height || 0), bl: BELOW ? 1 : 0, seen: +(ls.get('sat_seen') || 0), port: matchMedia('(orientation: portrait)').matches ? 1 : 0, dpr: devicePixelRatio, ua: (navigator.userAgent.match(/OS (\d+_\d+)/) || [])[1] || '' };
+    fetch(EXEC, { method: 'POST', body: JSON.stringify({ f: 'ops_clientErr', a: ['lydiag', 'shell', JSON.stringify(o)] }), headers: { 'Content-Type': 'text/plain;charset=utf-8' }, credentials: 'omit' }).catch(function () {});
+  } catch (e) {} }, 3500); setTimeout(function () { FIT_SETTLED = true; fit(); }, 2500);
   // 3/12/2026 (Dr. Gozani: the keyboard hid the chat's text box): iOS does not shrink the frame for the on-screen keyboard, so this page measures how much of
   // the frame the keyboard covers (b, bottom) and how far iOS slid the page up (t, top) and tells the app, which lifts its panels above the keyboard
   if (window.visualViewport) { var kbLast = ''; var kbSend = function () { var f = $('app'), vv = window.visualViewport; if (!f) return; var r = f.getBoundingClientRect(), b = Math.max(0, Math.round(r.bottom - (vv.offsetTop + vv.height))), t = Math.max(0, Math.round(vv.offsetTop - r.top)); if (b < 120) { b = 0; t = 0; } var k = b + ',' + t; if (k === kbLast) return; kbLast = k; toFrame({ kop: 1, ev: 'kb', b: b, t: t }); };
