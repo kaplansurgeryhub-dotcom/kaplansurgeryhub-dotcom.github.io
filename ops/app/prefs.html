@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="he" dir="rtl">
-<head><meta name="ksh-ver" content="0bb0ed6cbb58"><script>(function () { function f() { var ua = navigator.userAgent, m = document.querySelector('meta[name="viewport"]'); if (m && (/iP(hone|ad|od)/.test(ua) || (/Macintosh/.test(ua) && navigator.maxTouchPoints > 1)) && !/maximum-scale/.test(m.content)) m.setAttribute('content', m.content.replace(/\s*$/, '') + ', maximum-scale=1'); } if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', f); else f(); })();
+<head><meta name="ksh-ver" content="d966e860fc95"><script>(function () { function f() { var ua = navigator.userAgent, m = document.querySelector('meta[name="viewport"]'); if (m && (/iP(hone|ad|od)/.test(ua) || (/Macintosh/.test(ua) && navigator.maxTouchPoints > 1)) && !/maximum-scale/.test(m.content)) m.setAttribute('content', m.content.replace(/\s*$/, '') + ', maximum-scale=1'); } if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', f); else f(); })();
 (function () {
   var EXEC = 'https://script.google.com/macros/s/AKfycbwTfpoil9lWq372tN0cw8tndmPNp2o3q2SHFYN1ZDMYSRdO222LdOoSZGD5rB-Nu_w2GQ/exec', bad = 0, okOnce = 0;
   var Q = [], T = 0, BATCH = 1;
@@ -2434,7 +2434,7 @@ function fitSafe() {
     const cs = getComputedStyle(pr), envT = parseFloat(cs.height) || 0, envB = parseFloat(cs.paddingBottom) || 0, W = (typeof WR !== 'undefined' && WR.env) || {};
     const long = Math.max(screen.width, screen.height), short = Math.min(screen.width, screen.height), land = innerWidth > innerHeight;
     const full = land ? innerHeight >= short - 4 : innerHeight >= long - 4;
-    root.style.setProperty('--st', (full ? Math.max(envT, +W.sat || 0) : 0) + 'px'); root.style.setProperty('--sb', (full ? Math.max(envB, +W.sab || 0) : 0) + 'px');
+    root.style.setProperty('--st', (full && !W.below ? Math.max(envT, +W.sat || 0) : 0) + 'px'); root.style.setProperty('--sb', (full || W.below ? Math.max(envB, +W.sab || 0) : 0) + 'px');
   } catch (e) {}
 }
 ['resize', 'orientationchange', 'pageshow'].forEach(ev => addEventListener(ev, () => setTimeout(fitSafe, 60)));
@@ -2854,6 +2854,7 @@ addEventListener('message', e => {
   if (e.origin !== SITE) return; const m = e.data; if (!m || m.kop !== 1) return;
   if (m.id && WR.cb[m.id]) return WR.cb[m.id](m);
   if (m.ev === 'ptok') pushReg(m.t);
+  if (m.ev === 'env' && m.v) { WR.env = Object.assign(WR.env || {}, m.v); fitSafe(); }
   if (m.ev === 'refresh' && A) softRefresh();
   if (m.ev === 'push') kshAlert(m);
 });
