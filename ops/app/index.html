@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="he" dir="rtl">
-<head><meta name="ksh-ver" content="c6c13506f029"><script>(function () { function f() { var ua = navigator.userAgent, m = document.querySelector('meta[name="viewport"]'); if (m && (/iP(hone|ad|od)/.test(ua) || (/Macintosh/.test(ua) && navigator.maxTouchPoints > 1)) && !/maximum-scale/.test(m.content)) m.setAttribute('content', m.content.replace(/\s*$/, '') + ', maximum-scale=1'); } if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', f); else f(); })();
+<head><meta name="ksh-ver" content="f92e54a6e5a8"><script>(function () { function f() { var ua = navigator.userAgent, m = document.querySelector('meta[name="viewport"]'); if (m && (/iP(hone|ad|od)/.test(ua) || (/Macintosh/.test(ua) && navigator.maxTouchPoints > 1)) && !/maximum-scale/.test(m.content)) m.setAttribute('content', m.content.replace(/\s*$/, '') + ', maximum-scale=1'); } if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', f); else f(); })();
 (function () {
   var EXEC = 'https://script.google.com/macros/s/AKfycbwTfpoil9lWq372tN0cw8tndmPNp2o3q2SHFYN1ZDMYSRdO222LdOoSZGD5rB-Nu_w2GQ/exec', bad = 0, okOnce = 0;
   var Q = [], T = 0, BATCH = 1;
@@ -4002,7 +4002,7 @@ async function call(fn, ...a) { if (!CALL_GATE && CALL_LATER.test(fn)) { await n
 // ---------- load on demand (13/11/2026, speed, Dr. Gozani): the big features are not in the page any more. The OR (gear), the interns (int),
 // the academy and the residents (acad) and the PAs (pa) come from the server (ops_mods in Lazy.js) when a screen first needs them, or quietly
 // a few seconds after the home is up. A phone keeps them in IndexedDB by version (MOD_VER), so the next opening does not ask again
-const KL = { v: (() => { const v = 'c6c13506f029'; return v && v.indexOf('<' + '?') !== 0 ? v : 'dev'; })(), have: {}, p: {}, q: {}, db: null, err: [] };
+const KL = { v: (() => { const v = 'f92e54a6e5a8'; return v && v.indexOf('<' + '?') !== 0 ? v : 'dev'; })(), have: {}, p: {}, q: {}, db: null, err: [] };
 const KL_VIEW = { gear: /^(gplan|gday|gweek|gprep|gcards|gequip|gor|gmsg|gpack|orplan)$/, int: /^(inhome|inppl|induty|bint|inweek|inlog|innote|inlearn|inmon|intalk)$/, acad: /^(achall|achome|acdeck|acscrub|acjc|acres|acrev|acroom|acint|acsem|acbook|rwboard|rwmen|rwhome|rwp|rwsyl|rwcrs|rwsim|rwrot|rwedu|rwext|sclib|rwbook|inlearn)$/, pa: /^(bpa|pa|pab2|pahome|pafb|pateam|pas|auto)$/, cal: /^(scplan|lpick)$/, nurse: /^(nurse|carestaff)$/ };
 const klOf = v => Object.keys(KL_VIEW).filter(g => KL_VIEW[g].test(String(v || '')));
 function klDb() { if (KL.db) return KL.db; KL.db = new Promise(res => { let done = 0; const fin = x => { if (!done) { done = 1; res(x); } }; setTimeout(() => fin(null), 1500);
@@ -11665,7 +11665,7 @@ async function vScMg(m, mode) { mode = mode === 'dk' ? 'dk' : 'mg'; const DK = m
 // The invitations to make a profile stay in WhatsApp ("מרצים"). Assigning: Dr. Gozani and Dr. Wachtel (scBoss)
 const MG_LF = { all: 'כולם', sen: 'בכירים', res: 'מתמחים', gst: 'אורחים', none: 'בלי מצגות' };
 function mgLecRows(decks) { const keys = decks.flatMap(x => scKeys(x.id));
-  return lectList().map(l => { const ks = keys.filter(k => lecOf(k).some(z => z.lid === l.id)), lg = ((l.rec || {}).log || []).filter(e => e.k === 'review' && e.ch === 'mail');
+  return lectList().map(l => { const ks = keys.filter(k => lecOf(k).some(z => z.lid === l.id)), lg = ((l.rec || {}).log || []).filter(e => (e.k === 'review' || e.k === 'gintro') && e.ch === 'mail');
     return { l: l, ks: ks, kd: l.guest ? 'gst' : l.p && l.p.role === 'resident' ? 'res' : 'sen', sent: lg.length ? lg[lg.length - 1].at : '' }; })
     .sort((a, b) => (b.ks.length ? 1 : 0) - (a.ks.length ? 1 : 0) || String(a.l.name).localeCompare(String(b.l.name), 'he')); }
 function mgLec(decks, live) { const G = SC.mg, f = MG_LF[G.lf] ? G.lf : 'all', A = mgLecRows(decks), F = { all: () => true, sen: x => x.kd === 'sen', res: x => x.kd === 'res', gst: x => x.kd === 'gst', none: x => !x.ks.length }, L = A.filter(F[f]);
@@ -11680,7 +11680,7 @@ function mgLec(decks, live) { const G = SC.mg, f = MG_LF[G.lf] ? G.lf : 'all', A
    <div class="mgtw"><table class="t mgt"><tr><th>מרצה</th><th>פרופיל</th><th>המצגות שלו</th><th>נשלח</th><th></th></tr>${L.map(row).join('') || '<tr><td colspan="5" class="cap">אין מרצים בסינון הזה</td></tr>'}</table></div></section>`; }
 function mgLecBind(decks, r, redraw) {
   $$('[data-mglf]').forEach(b => b.onclick = () => { SC.mg.lf = b.dataset.mglf; redraw().then(() => { const e = $('#mgLec'); if (e) e.scrollIntoView({ block: 'start' }); }); });
-  $$('[data-mgls]').forEach(b => b.onclick = () => { const x = mgLecRows(decks).find(y => y.l.id === b.dataset.mgls); if (x) lectMsg([x.l.id], 'review', r, x.ks); });
+  $$('[data-mgls]').forEach(b => b.onclick = () => { const x = mgLecRows(decks).find(y => y.l.id === b.dataset.mgls); if (x) lectMsg([x.l.id], x.l.guest ? 'gintro' : 'review', r, x.ks); });
   $$('[data-mglp]').forEach(b => b.onclick = () => { const l = lectList().find(y => y.id === b.dataset.mglp); if (!l) return;
     const has = k => lecOf(k).some(z => z.lid === l.id), K = decks.flatMap(x => scKeys(x.id).map(k => ({ k: k, x: x })));
     modal(`<div class="mh"><div><b>＋ מצגות ל${esc(l.name)}</b><br><small>מסמנים כמה שרוצים. השמירה לא שולחת כלום</small></div></div><div class="mb"><div class="lcrec lcpick">${K.map(o => `<label><input type="checkbox" data-mgk="${o.k}" ${has(o.k) ? 'checked' : ''}><b>${esc(o.x.t)}</b><small class="cap">${isSem(o.k) ? '🎤 כיתה' : '📘 בית'} · שבוע ${o.x.w}</small></label>`).join('')}</div></div>
@@ -11827,7 +11827,7 @@ function lectFill(tx, l, r, ids) {
   const addr = !l.guest && l.p && typeof drAddr === 'function' ? drAddr(l.p) : m0 ? m0[1].replace(/["']/g, '״').replace(/״$/, '׳').replace(/^ד׳ר$/, 'ד״ר').replace(/^ד״ר$/, 'ד״ר') + ' ' + rest[rest.length - 1] : rest[0];
   tx = tx.split('{פנייה}').join(addr).split('{המצגות-שלי}').join(pend.length ? 'ב"המצגות שלי" מחכות לך ' + (pend.length === 1 ? 'מצגת אחת' : pend.length + ' מצגות') : 'ב"המצגות שלי" יופיעו המצגות שלך');
   return tx.split('{שם}').join(String(l.name).replace(/^(ד["״']?ר|פרופ['׳]?)\s*/, '').split(/\s+/)[0]).split('{סבב}').join(r ? r.name : 'הסבב הקרוב').split('{קישור}').join(lectUrl(l)).split('{מספר}').join(String(pend.length))
-    .split('{שיבוצים}').join(mine.map(x => `• ${DS[pd(x.d).getDay()]} ${dm(x.d)}${x.from ? ' · ' + x.from : ''} · ${x.title}${x.place ? ' · ' + x.place : ''}`).join('\n') || 'עוד לא שובצת למפגש')
+    .split('{שיבוצים}').join(l.guest ? lectGuestLs(l, r, ids).map(x => `• ${x.t}${x.d ? ' · ' + x.d : ' · המועד יעודכן במערכת'}`).join('\n') || 'עוד לא שובצת למפגש' : mine.map(x => `• ${DS[pd(x.d).getDay()]} ${dm(x.d)}${x.from ? ' · ' + x.from : ''} · ${x.title}${x.place ? ' · ' + x.place : ''}`).join('\n') || 'עוד לא שובצת למפגש')
     .split('{מצגות}').join(pend.map((id, i) => `${i + 1}. ${scKeyT(id)}\n${scKeyUrl(id)}`).join('\n') || 'אין כרגע')
     .split('{לוז}').join(ws ? scText(wit, [0, 1, 2, 3, 4].map(i => add(ws, i)), scWeeks(r).indexOf(ws) + 1) : 'עוד אין לו״ז');
 }
@@ -11838,13 +11838,20 @@ async function lectLog(ids, kind, ch) { try { await freshLoad(['stud:lect']); co
 // dev/drafts/lect-mail): his decks in a gold frame, each with a button to his page. A guest with no decks of ours gets the guest version (lect-mail-guest).
 // The text in the box stays the WhatsApp and copy version; "👁 איך המייל ייראה" shows the mail of the first lecturer before anything is sent
 const LM_DESIGN = { review: 1, gintro: 1 };
+// 8/12/2026 (Dr. Gozani: "למרצים האורחים אתה רושם להם את הסמינרים שהם צריכים להעביר, בלי התייחסות למצגות"): a guest's lessons are his sessions on the
+// board and the seminars assigned to him (one line per topic, whatever decks it has), the date once it is set
+function lectGuestLs(l, r, ids) {
+  const its = r ? scItems(r) : [], mine = its.filter(x => { const o = lectOfItem(x); return o && o.id === l.id; }), R = revAll();
+  const ks = (ids || Object.keys(R)).filter(id => lecIn(R[id] || {}).some(x => x.lid === l.id)), seen = {}, out = mine.map(x => { seen[String(x.title || '').trim()] = 1; return { t: x.title, d: `${DS[pd(x.d).getDay()]} ${dm(x.d)}${x.from ? ' · ' + x.from : ''}` }; });
+  ks.forEach(k => { const t = scCatTitle(semBase(k)); if (t && !seen[t]) { seen[t] = 1; out.push({ t: t, d: '' }); } });
+  return out.slice(0, 12).map((x, i) => Object.assign(x, { n: i + 1 })); }
 function lectH(l, r, ids, kind) {
   const R = revAll(), pend = ids || Object.keys(R).filter(id => lecIn(R[id]).some(x => x.lid === l.id && !x.ok)), its = r ? scItems(r) : [];
   const mine = its.filter(x => { const o = lectOfItem(x); return o && o.id === l.id; }).slice(0, 12).map(x => ({ t: x.title, d: `${DS[pd(x.d).getDay()]} ${dm(x.d)}${x.from ? ' · ' + x.from : ''}` }));
   const nm = String(l.name || '').trim(), addr = !l.guest && l.p && typeof drAddr === 'function' ? drAddr(l.p) : nm;
   const B = {}; pend.forEach(k => { const b = semBase(k); (B[b] = B[b] || []).push(isSem(k) ? 'class' : scKeys(b).length > 1 ? 'home' : 'one'); });
   const decks = Object.keys(B).map(b => ({ t: scCatTitle(b), kd: B[b].length > 1 ? 'both' : B[b][0] }));
-  return { k: kind === 'gintro' || (l.guest && !decks.length) ? 'guest' : 'dept', addr: addr, decks: decks, lessons: mine, link: lectUrl(l) };
+  return { k: kind === 'gintro' || l.guest ? 'guest' : 'dept', addr: addr, decks: decks, lessons: l.guest || kind === 'gintro' ? lectGuestLs(l, r, ids) : mine, link: lectUrl(l) };
 }
 document.head.insertAdjacentHTML('beforeend', '<style>.lmpv{position:relative;width:min(680px,96vw);height:min(88vh,1100px);background:#E9E3D6;border-radius:18px;overflow:hidden;display:flex;flex-direction:column;margin:4vh auto}.lmpv .lmpvh{display:flex;align-items:center;justify-content:space-between;padding:10px 14px;background:#fff}.lmpv iframe{flex:1;border:0;width:100%;background:#E9E3D6}</style>');
 function lectPv(html, nm) { const bg = document.createElement('div'); bg.className = 'mbg'; bg.innerHTML = `<div class="lmpv"><div class="lmpvh"><b>👁 המייל ל${esc(nm || '')}</b><button class="btn sm" id="lmpvX">סגירה</button></div><iframe title="המייל"></iframe></div>`;
@@ -11854,12 +11861,12 @@ function lectMsg(lids, kind, r, ids) {
   modal(`<div class="mh"><div><b>${kind === 'remind' ? '⏰ תזכורת למרצים' : kind === 'review' ? '📤 הודעה על מצגות לאישור' : kind === 'gintro' ? '📨 למרצה אורח' : kind === 'week' ? '🗓️ הלו״ז השבועי' : kind === 'assign' ? '✉️ השיבוצים והמצגות' : kind === 'welcome' ? '📨 הזמנה ליצירת פרופיל' : kind === 'invite' ? '📨 הזמנה למרצה' : kind === 'askmail' ? '📧 בקשת אימייל פרטי' : kind === 'soon' ? '🗓️ תזכורת להרצאה' : kind === 'thanks' ? '🙏 תודה על ההרצאה' : kind === 'free' ? '✍️ הודעה למרצה' : '💬 הודעה עם הקישור'}</b><br><small>${LL.length === 1 ? esc(LL[0].name) : LL.length + ' מרצים'} · אפשר לערוך. {שם}, {קישור} ודומיהם מתמלאים לכל מרצה</small></div></div><div class="mb"><label class="f">נושא (למייל)</label><input class="in" id="lmS" value="${esc(T[0])}"><textarea class="in" id="lmT" style="min-height:230px">${esc(T[1])}</textarea>
    <label class="f">לכל מרצה</label><div class="lcrec">${LL.map(l => `<div><b>${esc(l.name)}</b><button class="btn sm primary" data-lw="${l.id}">💬 וואטסאפ</button><button class="btn sm" data-lc="${l.id}">📋</button>${l.email ? '<small class="cap">📧</small>' : ''}</div>`).join('')}</div></div>
    <div class="mf">${LM_DESIGN[kind] ? '<button class="btn" id="lmPv">👁 איך המייל ייראה</button>' : ''}<button class="btn primary" id="lmMail" ${LL.some(l => l.email) ? '' : 'disabled title="אין מייל לאף אחד מהנבחרים"'}>📧 מייל ל-${LL.filter(l => l.email).length}</button><button class="btn" id="lmNo">סגירה</button></div>`,
-    (bg, close) => { const tx = () => bg.querySelector('#lmT').value; bg.querySelector('#lmNo').onclick = close;
+    (bg, close) => { const tx = () => bg.querySelector('#lmT').value; const gx = l => l.guest && kind === 'review';  // 8/12/2026: a guest in a decks mail gets the guest mail (his seminars, no decks) bg.querySelector('#lmNo').onclick = close;
       const pv = bg.querySelector('#lmPv'); if (pv) pv.onclick = async () => { pv.disabled = true; try { lectPv(await call('ops_lectPv', S.code, lectH(LL[0], r, ids, kind)), LL[0].name); } catch (e) { toast(e.message); } pv.disabled = false; };
-      bg.querySelectorAll('[data-lw]').forEach(b => b.onclick = () => { const l = LL.find(x => x.id === b.dataset.lw); waOpen(l.phone, lectFill(tx(), l, r, ids)); b.textContent = '✓ נפתח'; lectLog([l.id], kind, 'wa'); });
-      bg.querySelectorAll('[data-lc]').forEach(b => b.onclick = () => { const l = LL.find(x => x.id === b.dataset.lc); copy(lectFill(tx(), l, r, ids)); toast('ההודעה ל' + l.name + ' הועתקה'); lectLog([l.id], kind, 'copy'); });
+      bg.querySelectorAll('[data-lw]').forEach(b => b.onclick = () => { const l = LL.find(x => x.id === b.dataset.lw); waOpen(l.phone, lectFill(gx(l) ? LMSG.gintro[1] : tx(), l, r, ids)); b.textContent = '✓ נפתח'; lectLog([l.id], kind, 'wa'); });
+      bg.querySelectorAll('[data-lc]').forEach(b => b.onclick = () => { const l = LL.find(x => x.id === b.dataset.lc); copy(lectFill(gx(l) ? LMSG.gintro[1] : tx(), l, r, ids)); toast('ההודעה ל' + l.name + ' הועתקה'); lectLog([l.id], kind, 'copy'); });
       bg.querySelector('#lmMail').onclick = async () => { const to = LL.filter(l => l.email); if (!confirmOnce('lmail', `ללחוץ שוב: יישלח מייל ל-${to.length} מרצים מהחשבון של המערכת`)) return;
-        try { const res = await call('ops_lectMail', S.code, to.map(l => Object.assign({ to: l.email, subj: bg.querySelector('#lmS').value, body: lectFill(tx(), l, r, ids) }, LM_DESIGN[kind] ? { h: lectH(l, r, ids, kind) } : {}))); toast(`נשלחו ${res.sent} מיילים`); lectLog(to.map(l => l.id), kind, 'mail'); close(); } catch (e) { toast(e.message); } }; });
+        try { const res = await call('ops_lectMail', S.code, to.map(l => Object.assign({ to: l.email, subj: gx(l) ? LMSG.gintro[0] : bg.querySelector('#lmS').value, body: lectFill(gx(l) ? LMSG.gintro[1] : tx(), l, r, ids) }, LM_DESIGN[kind] ? { h: lectH(l, r, ids, kind) } : {}))); toast(`נשלחו ${res.sent} מיילים`); lectLog(to.map(l => l.id), kind, 'mail'); close(); } catch (e) { toast(e.message); } }; });
 }
 // the profile of a doctor: the owner marks "מרצה לסטודנטים" (stored in stud:lect)
 { const f0 = profileOpen; profileOpen = async function (p, t, onEdit) { const r = await f0(p, t, onEdit); try { scLectFlag(p); } catch (e) {} return r; }; }
