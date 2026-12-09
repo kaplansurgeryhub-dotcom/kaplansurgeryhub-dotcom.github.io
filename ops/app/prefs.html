@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="he" dir="rtl">
-<head><meta name="ksh-ver" content="e1611a6a3b0d"><script>(function () { function f() { var ua = navigator.userAgent, m = document.querySelector('meta[name="viewport"]'); if (m && (/iP(hone|ad|od)/.test(ua) || (/Macintosh/.test(ua) && navigator.maxTouchPoints > 1)) && !/maximum-scale/.test(m.content)) m.setAttribute('content', m.content.replace(/\s*$/, '') + ', maximum-scale=1'); } if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', f); else f(); })();
+<head><meta name="ksh-ver" content="3a5b37885313"><script>(function () { function f() { var ua = navigator.userAgent, m = document.querySelector('meta[name="viewport"]'); if (m && (/iP(hone|ad|od)/.test(ua) || (/Macintosh/.test(ua) && navigator.maxTouchPoints > 1)) && !/maximum-scale/.test(m.content)) m.setAttribute('content', m.content.replace(/\s*$/, '') + ', maximum-scale=1'); } if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', f); else f(); })();
 (function () {
   var EXEC = 'https://script.google.com/macros/s/AKfycbwTfpoil9lWq372tN0cw8tndmPNp2o3q2SHFYN1ZDMYSRdO222LdOoSZGD5rB-Nu_w2GQ/exec', bad = 0, okOnce = 0;
   var Q = [], T = 0, BATCH = 1;
@@ -5427,6 +5427,8 @@ function thFit(sel) { let need = 1;
     while (over() && fs > 10 && n++ < 24) { fs -= 0.5; el.style.fontSize = fs + 'px'; }
     while (overW() && fs > 7.5 && n++ < 40) { fs -= 0.5; el.style.fontSize = fs + 'px'; }
     if (overW()) el.classList.add('brk');
+    // 9/12/2026: a short session whose lecturers (with their titles) still do not fit: its hours line goes (the cell's place and its tooltip give the hours)
+    const tm = el.querySelector('small.th-tm'); if (tm) tm.hidden = false; if (overH() && tm && el.querySelector('small.th-mt') && (THPXK[thPxKey()] || 1) >= 2.6) tm.hidden = true;
     if (overH()) need = Math.max(need, el.scrollHeight / Math.max(1, el.clientHeight)); });
   const k = thPxKey(), cur = THPXK[k] || 1;
   if (need > 1.02 && cur < 2.6) { THPXK[k] = Math.min(2.6, cur * need * 1.04); thDraw(); } }

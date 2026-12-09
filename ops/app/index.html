@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="he" dir="rtl">
-<head><meta name="ksh-ver" content="e1611a6a3b0d"><script>(function () { function f() { var ua = navigator.userAgent, m = document.querySelector('meta[name="viewport"]'); if (m && (/iP(hone|ad|od)/.test(ua) || (/Macintosh/.test(ua) && navigator.maxTouchPoints > 1)) && !/maximum-scale/.test(m.content)) m.setAttribute('content', m.content.replace(/\s*$/, '') + ', maximum-scale=1'); } if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', f); else f(); })();
+<head><meta name="ksh-ver" content="3a5b37885313"><script>(function () { function f() { var ua = navigator.userAgent, m = document.querySelector('meta[name="viewport"]'); if (m && (/iP(hone|ad|od)/.test(ua) || (/Macintosh/.test(ua) && navigator.maxTouchPoints > 1)) && !/maximum-scale/.test(m.content)) m.setAttribute('content', m.content.replace(/\s*$/, '') + ', maximum-scale=1'); } if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', f); else f(); })();
 (function () {
   var EXEC = 'https://script.google.com/macros/s/AKfycbwTfpoil9lWq372tN0cw8tndmPNp2o3q2SHFYN1ZDMYSRdO222LdOoSZGD5rB-Nu_w2GQ/exec', bad = 0, okOnce = 0;
   var Q = [], T = 0, BATCH = 1;
@@ -4002,7 +4002,7 @@ async function call(fn, ...a) { if (!CALL_GATE && CALL_LATER.test(fn)) { await n
 // ---------- load on demand (13/11/2026, speed, Dr. Gozani): the big features are not in the page any more. The OR (gear), the interns (int),
 // the academy and the residents (acad) and the PAs (pa) come from the server (ops_mods in Lazy.js) when a screen first needs them, or quietly
 // a few seconds after the home is up. A phone keeps them in IndexedDB by version (MOD_VER), so the next opening does not ask again
-const KL = { v: (() => { const v = 'e1611a6a3b0d'; return v && v.indexOf('<' + '?') !== 0 ? v : 'dev'; })(), have: {}, p: {}, q: {}, db: null, err: [] };
+const KL = { v: (() => { const v = '3a5b37885313'; return v && v.indexOf('<' + '?') !== 0 ? v : 'dev'; })(), have: {}, p: {}, q: {}, db: null, err: [] };
 const KL_VIEW = { gear: /^(gplan|gday|gweek|gprep|gcards|gequip|gor|gmsg|gpack|orplan)$/, int: /^(inhome|inppl|induty|bint|inweek|inlog|innote|inlearn|inmon|intalk)$/, acad: /^(achall|achome|acdeck|acscrub|acjc|acres|acrev|acroom|acint|acsem|acbook|rwboard|rwmen|rwhome|rwp|rwsyl|rwcrs|rwsim|rwrot|rwedu|rwext|sclib|rwbook|inlearn)$/, pa: /^(bpa|pa|pab2|pahome|pafb|pateam|pas|auto)$/, cal: /^(scplan|lpick)$/, nurse: /^(nurse|carestaff)$/ };
 const klOf = v => Object.keys(KL_VIEW).filter(g => KL_VIEW[g].test(String(v || '')));
 function klDb() { if (KL.db) return KL.db; KL.db = new Promise(res => { let done = 0; const fin = x => { if (!done) { done = 1; res(x); } }; setTimeout(() => fin(null), 1500);
@@ -10626,7 +10626,7 @@ function scBarBind(m, view) {
 // a session in the managers' plan: the illustration of its discipline, the kind, the hours, who teaches, and a warning when the lecturer asked not to teach that day (Scrub.html)
 const scCard = x => { const k = SK[x.kind] || SK.other, p = x.who ? P(x.who) : null, bgk = x.kind === 'ward' || x.kind === 'meet' || x.kind === 'admin', un = scUnavOf(x);
   return `<button class="sit sxit${bgk ? ' bg' : ''}" data-xi="${x.id}" data-xw="${sunday(x.d)}" style="--kc:${k[1]}"><span class="sxart">${scArt(scItemDisc(x), 'xs', bgk)}<span class="sit-t">${esc(x.from || '')}${x.to ? '–' + esc(x.to) : ''}<i>${k[0]}${x.grp ? ' · קבוצה ' + esc(x.grp) : ''}</i></span></span><b>${esc(x.title)}</b>${x.place ? `<small>📍 ${esc(x.place)}</small>` : ''}
-    ${x.need === 'none' && !x.by ? '' : `<span class="sit-w ${p || x.by ? 'ok' : x.need === 'resident' ? 'wait' : 'open'}">${p ? `${av(p)}${esc(drName(p))}` : x.by ? esc(x.by) : x.need === 'resident' ? '⏳ מתמחה · הצ׳יף ישבץ' : '＋ ' + (NEED[x.need] || 'מלמד/ת')}</span>`}${un ? `<span class="sxun" title="${esc(un)}">⚠ ביקש/ה לא להרצות</span>` : ''}</button>`; };
+    ${x.need === 'none' && !x.by ? '' : `<span class="sit-w ${p || x.by ? 'ok' : x.need === 'resident' ? 'wait' : 'open'}">${p ? `${av(p)}${esc(drName(p))}` : x.by || x.lid ? esc(scWhoNm(x)) : x.need === 'resident' ? '⏳ מתמחה · הצ׳יף ישבץ' : '＋ ' + (NEED[x.need] || 'מלמד/ת')}</span>`}${un ? `<span class="sxun" title="${esc(un)}">⚠ ביקש/ה לא להרצות</span>` : ''}</button>`; };
 function scItemBind(r, redraw) {
   $$('[data-xi]').forEach(b => b.onclick = () => { const w = b.dataset.xw, L = ((S.cache['stud:' + w] || {}).items || []), x = L.find(y => y.id === b.dataset.xi); if (!x) return;
     scItem(x, r, nx => { const L2 = ((S.cache['stud:' + w] || {}).items || []); scSaveWeek(w, nx ? (L2.some(y => y.id === nx.id) ? L2.map(y => y.id === nx.id ? nx : y) : L2.concat([nx])) : L2.filter(y => y.id !== x.id)); redraw(); }); });
@@ -10778,7 +10778,7 @@ async function vScPlan(m) {
 // the week as text, the way the plan goes out by mail: the day's letter, the date, then hour, title and who teaches
 function scText(its, days, n) {
   const L = ['לו״ז הסטודנטים · שבוע ' + n, ''];
-  days.forEach(d => { const D = its.filter(x => x.d === d); if (!D.length) return; L.push(DS[pd(d).getDay()].replace('׳', '') + ' · ' + dm(d)); D.forEach(x => { const w = x.who ? drName(P(x.who)) : x.by; L.push((x.from ? x.from + (x.to ? '-' + x.to : '') + '  ' : '') + x.title + (x.grp ? ' (קבוצה ' + x.grp + ')' : '') + (w ? ' · ' + w : '') + (x.place ? ' · ' + x.place : '')); }); L.push(''); });
+  days.forEach(d => { const D = its.filter(x => x.d === d); if (!D.length) return; L.push(DS[pd(d).getDay()].replace('׳', '') + ' · ' + dm(d)); D.forEach(x => { const w = scWhoNm(x); L.push((x.from ? x.from + (x.to ? '-' + x.to : '') + '  ' : '') + x.title + (x.grp ? ' (קבוצה ' + x.grp + ')' : '') + (w ? ' · ' + w : '') + (x.place ? ' · ' + x.place : '')); }); L.push(''); });
   return L.join('\n').trim();
 }
 // students and attendance: groups with name, phone and mail; a mark per student per day (present, absent, approved)
@@ -11045,7 +11045,8 @@ function revNotesText(ids) { const R = revAll(), Y = sylAll(); return ids.filter
 // ---------- Ops-2 · item 1: picker hints in the weekly plan (already did it this week, clash with another place the same day) ----------
 // 28/11/2026 (Dr. Gozani): the students' teaching in the weekly plan: from the rotation's board (stud:<sunday>), read only
 const studOn = d => ((((S.cache['stud:' + sunday(d)] || {}).items) || []).filter(x => x.d === d && (x.from || x.title))).slice().sort((a, b) => String(a.from || '').localeCompare(String(b.from || '')));
-const studWho = x => x.who ? P(x.who).name : x.by ? String(x.by) : x.lid ? ((((S.cache['stud:lect'] || {}).guests) || []).find(g => g.id === x.lid) || {}).name || 'מרצה אורח/ת' : '';
+// 9/12/2026 (Dr. Gozani): the students' lecturers by their titles, as in the students' plan (scWhoNm)
+const studWho = x => scWhoNm(x) || (x.lid ? 'מרצה אורח/ת' : '');
 function studAud(x) { const R = ((S.cache['stud:rots'] || {}).list) || [], r = R.find(y => y.id === x.rot) || R.find(y => y.start && y.start <= x.d && add(y.start, (y.weeks || 6) * 7) > x.d);
   if (!r) return x.grp ? 'קבוצה' : ''; const G = r.groups || [], all = G.reduce((a, g) => a + (g.students || []).length, 0), g = x.grp && G.find(y => y.id === x.grp);
   return g ? (g.name || 'קבוצה') + ' · ' + (g.students || []).length : 'כל הסבב' + (all ? ' · ' + all + ' סטודנטים' : ''); }
@@ -11489,10 +11490,24 @@ async function freshLoad(keys) { keys.forEach(k => { if (!S.dirty[k]) delete S.c
 // every lecturer in one list: doctors of the department marked "מרצה לסטודנטים" and the guests
 // a lecturer's mail: the private one first (5/12/2026, not Clalit's), else the one in his profile
 const lecPMail = p => { const A = [p.email].concat(p.emails || []).map(x => String(x || '').trim()).filter(x => /@/.test(x)); return A.find(x => !/clalit/i.test(x)) || A[0] || ''; };
+// 9/12/2026 (Dr. Gozani): a guest by his title too, as the server does (lecHon_ in Scrub.js): the title he picked (hon), else the one in his name,
+// else "ד״ר"; a guest who is not a doctor (a social worker, a nurse, a lawyer) by name
+const lecGName = g => { const n = String((g || {}).name || '').trim(); if (!n) return ''; const m = n.match(/^(ד["״']?ר|פרופ|גב['׳]|מר\s)/), b = n.replace(/^(ד["״']?ר\.?|פרופ(?:סור|['׳])?\.?|גב['׳]|מר)\s+/, '').trim();
+  const no = /סוציאל|אחות|אח חדר|סיעוד|עורכ|עו["״]ד|משפט/.test(String(g.title || '') + ' ' + (g.unit || '') + ' ' + (g.disc || ''));
+  const h = g.hon || (m ? (/^פרופ/.test(m[1]) ? 'פרופ׳' : /^גב/.test(m[1]) ? 'גב׳' : /^מר/.test(m[1]) ? 'מר' : 'ד״ר') : no ? '' : 'ד״ר'); return h ? h + ' ' + b : b; };
+// who teaches a students' session, with the title: a doctor of the department (who), a guest (lid), else the name as written (by)
+const scWhoNm = x => { if (x.who) { const p = P(x.who); if (p && p.name !== '?') return drName(p); } const g = x.lid && ((lectAll().guests) || []).find(z => z.id === x.lid); return g ? lecGName(g) : lecByNm(x.by); };
+// a name typed by hand ("פינס", "ד״ר פינס / בר זכאי"): each name that is exactly one doctor or guest gets his title; a unit stays as written (lecByNm_ in Scrub.js)
+const lecBare = n => String(n || '').trim().replace(/^(ד["״']?ר\.?|פרופ(?:סור|['׳])?\.?|גב['׳]|מר)\s+/, '').trim();
+function lecByNm(by) { const PP = typeof people === 'function' ? people() : [], G = lectAll().guests || [], last = n => lecBare(n).split(/\s+/).pop();
+  return String(by || '').split(/(\s*[\/,]\s*)/).map(s => { const b = lecBare(s); if (!b || /^\s*[\/,]\s*$/.test(s) || b !== s.trim()) return s;
+    const pm = PP.filter(q => q && q.active !== false && /^(senior|resident|chief|house)$/.test(q.role) && (lecBare(q.full) === b || q.name === b || (b.indexOf(' ') < 0 && last(q.full || q.name) === b)));
+    const gm = pm.length ? [] : G.filter(q => lecBare(q.name) === b || (b.indexOf(' ') < 0 && last(q.name) === b)), full = pm.length === 1 ? drName(pm[0]) : gm.length === 1 ? lecGName(gm[0]) : '';
+    return full ? full.slice(0, full.length - lecBare(full).length) + b : s; }).join(''); }
 function lectList() {
   const L = lectAll(), st = L.staff || {};
   const staff = Object.keys(st).filter(pid => st[pid].on).map(pid => { const p = P(pid); return { id: pid, name: drName(p), title: p.title || (p.role === 'resident' ? 'מתמחה' : 'רופא/ה בכיר/ה'), unit: (p.units || []).join(', '), disc: st[pid].disc || 'כירורגיה כללית', phone: p.phone || '', email: lecPMail(p), email2: st[pid].email2 || '', tk: st[pid].tk || '', guest: false, p: p, rec: st[pid] }; }).filter(x => x.p.name !== '?');
-  return staff.concat((L.guests || []).map(g => Object.assign({ guest: true, rec: g }, g)));
+  return staff.concat((L.guests || []).map(g => Object.assign({ guest: true, rec: g }, g, { name: lecGName(g) })));
 }
 const lectNameOf = id => { const x = lectList().find(l => l.id === id); return x ? x.name : ''; };
 function lectOfItem(x) { const L = lectList(); if (x.lid) return L.find(l => l.id === x.lid) || null; if (x.who) return L.find(l => l.id === x.who) || null; if (x.by) return L.find(l => l.guest && String(x.by).indexOf(String(l.name).split(/\s+/).pop()) >= 0) || null; return null; }
@@ -11797,7 +11812,7 @@ function mgWeekBind(r, decks, W) { const b = $('#mgWkCp'); if (b) b.onclick = ()
 async function mgUnitLoad(U) {
   const el = $('#mgUnit'); if (!el) return; try { U = U || await call('ops_scUnitGet', S.code); } catch (e) { el.innerHTML = `<div class="sxhd"><b>📨 יחידות חוץ</b><small>${esc(e.message || String(e))}</small></div>`; return; }
   const dm2 = d => +d.slice(8) + '/' + +d.slice(5, 7);
-  el.innerHTML = `<div class="sxhd"><b>📨 יחידות חוץ</b><small>${U.some(u => u.auto) ? 'מקבלות את השיבוץ שלהן במייל אוטומטי. בלי פרופיל ובלי קישור' : 'בלי פרופיל ובלי קישור. השיבוץ נשלח להן בוואטסאפ, והטקסט כאן מוכן להעתקה'}</small></div>` + U.map(u => `<div class="mgunr" data-unk="${esc(u.k)}">
+  el.innerHTML = `<div class="sxhd"><b>📨 יחידות חוץ</b><small>${U.some(u => u.auto) ? 'מקבלות את השיבוץ שלהן במייל אוטומטי. בלי פרופיל ובלי קישור' : 'בלי פרופיל ובלי קישור. השיבוץ נשלח להן בוואטסאפ והטקסט כאן מוכן להעתקה'}</small></div>` + U.map(u => `<div class="mgunr" data-unk="${esc(u.k)}">
     <div class="mgunh"><b>${esc(u.n)}</b><span class="cap">${u.items.length ? u.items.length + ' שיעורים בלוח' : 'אין שיעורים בלוח'}${u.last ? ' · נשלח ' + esc(u.last.slice(8, 10) + '/' + u.last.slice(5, 7) + ' ' + u.last.slice(11, 16)) : ''}${u.wait ? ' · יש שינוי, יישלח בעוד כחצי שעה' : ''}</span></div>
     ${u.items.length ? `<div class="mgunl">${u.items.map(x => `<span>${esc(x.t)} · <bdi dir="ltr">${dm2(x.d)}${x.from ? ' ' + esc(x.from) : ''}</bdi></span>`).join('')}</div>` : ''}
     ${u.auto ? '' : '<div class="mguna"><button class="btn sm" data-uncp="1">📋 להעתיק את הטקסט</button><button class="btn sm ghost" data-unpv="1">👁 הטקסט</button></div>'}${!u.auto ? '' : `<div class="mguna"><input class="in" type="email" dir="ltr" placeholder="המייל של היחידה או המזכירה" value="${esc(u.to)}" aria-label="המייל של ${esc(u.n)}"><label class="mgunsw"><input type="checkbox" ${u.on ? 'checked' : ''}${u.to ? '' : ' disabled'}> שליחה אוטומטית</label><button class="btn sm" data-unsv="1">שמירה</button><button class="btn sm ghost" data-unpv="1">👁 המייל</button>${u.to ? '<button class="btn sm ghost" data-unnow="1">📨 לשלוח עכשיו</button>' : ''}</div>`}</div>`).join('');
@@ -11985,7 +12000,7 @@ async function vScCatOld(m) {
   if (SC.catm === 'dk' && typeof kNeed === 'function') { m.innerHTML = `${scHero(r, 'סילבוס ומצגות')}${scCatSeg()}<div id="scDk"></div>`; scCatSegBind(m); await kNeed(['acad']); const dk = m.querySelector('#scDk'); if (dk && typeof vAcScrub === 'function') { await vAcScrub(dk); dk.querySelectorAll('.hero, [data-acgo="sccat"]').forEach(x => x.remove()); } return; }
   const q = (SC.q || '').trim(), D = SC.cd || '', its = r ? scItems(r) : [], A = SC_CAT.filter(x => isAg(x.id)), F = A.filter(x => (!q || (x.t + x.r.join(' ')).indexOf(q) >= 0) && (!D || scDisc(x.id) === D));
   const Y = sylAll(), dsc = [...new Set(A.map(x => scDisc(x.id)))];
-  const when = x => { const it = its.find(y => scCidOf(y.title) === x.id); return it ? `${DS[pd(it.d).getDay()]} ${dm(it.d)}${it.from ? ' · ' + it.from : ''}${it.who ? ' · ' + drName(P(it.who)) : it.by ? ' · ' + it.by : ''}` : ''; };
+  const when = x => { const it = its.find(y => scCidOf(y.title) === x.id); return it ? `${DS[pd(it.d).getDay()]} ${dm(it.d)}${it.from ? ' · ' + it.from : ''}${scWhoNm(it) ? ' · ' + scWhoNm(it) : ''}` : ''; };
   m.innerHTML = `${scHero(r, 'סילבוס ומצגות')}${scCatSeg()}<div class="card sxcatc"><div class="sxhd"><b>הסילבוס של הסבב</b><small>${A.length} מפגשים אושרו מתוך ${SC_CAT.length} · ${A.filter(x => isPub(x.id)).length} אצל הסטודנטים</small><span class="spacer"></span><a class="btn sm primary sxall" href="${SC_DECKS}" target="_blank" rel="noopener">📚 כל המצגות</a><input class="in" id="scQ" placeholder="חיפוש נושא או מרצה" value="${esc(q)}" style="max-width:220px"></div>
    <div class="sychips"><button data-cd="" class="${D ? '' : 'on'}">כל התחומים</button>${dsc.map(d => `<button data-cd="${esc(d)}" class="${D === d ? 'on' : ''}">${esc(d)}</button>`).join('')}</div>
    ${A.length ? [1, 2, 3, 4, 5, 6].map(w => { const L = F.filter(x => x.w === w); return L.length ? `<h4 class="sxcw">שבוע ${w}</h4><div class="sygrid">${L.map(x => { const k = SK[x.k] || SK.other, d = scDisc(x.id), wn = when(x); return `<button class="sycard" data-syv="${x.id}" style="--dc:${scdOf(d)[1]};--kc:${k[1]}">${scArt(d, 'lg', ['admin', 'meet', 'ward'].indexOf(x.k) >= 0)}<span class="syb"><span class="syk">${k[0]}</span><b>${esc(x.t)}</b><span class="sym">${scDiscChip(d)}${scTopic(x.id) ? `<span>${esc(scTopic(x.id))}</span>` : ''}${(Y[x.id] || {}).deck ? '<span>▶ מצגת</span>' : ''}</span>${wn ? `<span class="sym">🗓️ ${esc(wn)}</span>` : ''}<span class="sym">${apBadge(x.id)}${isPub(x.id) ? '<span class="rvc pub">📣 אצל הסטודנטים</span>' : ''}</span></span></button>`; }).join('')}</div>` : ''; }).join('') || '<p class="cap">אין מפגשים בסינון הזה</p>' : `<p class="cap">עוד לא אושרו מפגשים. ${S.me.role === 'owner' ? 'מאשרים בלשונית "ניהול הסבב": מסמנים ☐ ולוחצים "✓ אישור שלי".' : 'ד״ר גוזני מאשר את המפגשים והם יופיעו כאן.'}</p>`}</div>`;
