@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="he" dir="rtl">
-<head><meta name="ksh-ver" content="ea77547cde2b"><script>(function () { function f() { var ua = navigator.userAgent, m = document.querySelector('meta[name="viewport"]'); if (m && (/iP(hone|ad|od)/.test(ua) || (/Macintosh/.test(ua) && navigator.maxTouchPoints > 1)) && !/maximum-scale/.test(m.content)) m.setAttribute('content', m.content.replace(/\s*$/, '') + ', maximum-scale=1'); } if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', f); else f(); })();
+<head><meta name="ksh-ver" content="af98f42e8dde"><script>(function () { function f() { var ua = navigator.userAgent, m = document.querySelector('meta[name="viewport"]'); if (m && (/iP(hone|ad|od)/.test(ua) || (/Macintosh/.test(ua) && navigator.maxTouchPoints > 1)) && !/maximum-scale/.test(m.content)) m.setAttribute('content', m.content.replace(/\s*$/, '') + ', maximum-scale=1'); } if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', f); else f(); })();
 (function () {
   var EXEC = 'https://script.google.com/macros/s/AKfycbwTfpoil9lWq372tN0cw8tndmPNp2o3q2SHFYN1ZDMYSRdO222LdOoSZGD5rB-Nu_w2GQ/exec', bad = 0, okOnce = 0;
   var Q = [], T = 0, BATCH = 1;
@@ -4010,7 +4010,7 @@ function callRewarm() { clearTimeout(CALLRWT); CALLRWT = setTimeout(() => { cons
 // ---------- load on demand (13/11/2026, speed, Dr. Gozani): the big features are not in the page any more. The OR (gear), the interns (int),
 // the academy and the residents (acad) and the PAs (pa) come from the server (ops_mods in Lazy.js) when a screen first needs them, or quietly
 // a few seconds after the home is up. A phone keeps them in IndexedDB by version (MOD_VER), so the next opening does not ask again
-const KL = { v: (() => { const v = 'ea77547cde2b'; return v && v.indexOf('<' + '?') !== 0 ? v : 'dev'; })(), have: {}, p: {}, q: {}, db: null, err: [] };
+const KL = { v: (() => { const v = 'af98f42e8dde'; return v && v.indexOf('<' + '?') !== 0 ? v : 'dev'; })(), have: {}, p: {}, q: {}, db: null, err: [] };
 const KL_VIEW = { gear: /^(gplan|gday|gweek|gprep|gcards|gequip|gor|gmsg|gpack|orplan)$/, int: /^(inhome|inppl|induty|bint|inweek|inlog|innote|inlearn|inmon|intalk)$/, acad: /^(achall|achome|acdeck|acscrub|acjc|acres|acrev|acroom|acint|acsem|acbook|rwboard|rwmen|rwhome|rwp|rwsyl|rwcrs|rwsim|rwrot|rwedu|rwext|sclib|rwbook|inlearn)$/, pa: /^(bpa|pa|pab2|pahome|pafb|pateam|pas|auto)$/, cal: /^(scplan|lpick)$/, nurse: /^(nurse|carestaff)$/ };
 const klOf = v => Object.keys(KL_VIEW).filter(g => KL_VIEW[g].test(String(v || '')));
 function klDb() { if (KL.db) return KL.db; KL.db = new Promise(res => { let done = 0; const fin = x => { if (!done) { done = 1; res(x); } }; setTimeout(() => fin(null), 1500);
@@ -4351,7 +4351,22 @@ const SNAP_K = /^(week|duty|oncall|stud|meet|prefs|curr|acplan|orsb):|^(notes:ti
 // 14/11/2026 (speed, 3): the answers the final board and the leave requests wait for on their first visit (the publish state, the interns'
 // and PAs' nights, the requests) go into the device copy too, so those screens draw at once on the next opening and refresh behind it.
 // The code is never kept: it is replaced by a mark and put back after the sign-in (and an empty code while the copy is shown, which call() fills in)
-const SNAP_Q = /^ops_(?:pubState|intFinal|paFinal|leaveReqs|hrGet)\|/;
+// 9/12/2026 (speed, 2): and the cards under the final board, the interns' plan on the weekly board, the bank and the units of the students' rotation
+const SNAP_Q = /^ops_(?:pubState|intFinal|paFinal|leaveReqs|hrGet|finGet|intWkPlan|bankMgr|scUnitGet)\|/;
+// 9/12/2026 (speed, 2, Dr. Gozani: "תבדוק שזה לא עושה נזק"): the screens that keep their own copy (the rotation's lecture plan, the lecturers,
+// the residents' board and list) go into the device copy too, under the person's id. After the sign-in each comes back only to the same person
+// and only if he still sees that screen, as an old copy (drawn at once, refreshed behind it). If they would make the copy too big it is kept without them
+function snapM() { const m = { me: S.me && S.me.id }; try { if (typeof SC !== 'undefined' && SC.tp && scBoss()) m.tp = SC.tp; } catch (e) {}
+  try { if (typeof LP !== 'undefined' && LP && !Object.keys(LPDIRTY).length) m.lp = LP; } catch (e) {}
+  try { if (typeof RWB !== 'undefined' && RWB.d && RWB.d.list && RWB.d.list.length) m.rwb = RWB.d; } catch (e) {}
+  try { if (typeof RW !== 'undefined' && RW.at && RW.res) m.rw = { res: RW.res, ed: !!RW.ed }; } catch (e) {}
+  try { if (typeof RPS !== 'undefined' && RPS.set && RPS.at > 1) m.rps = { set: RPS.set, ai: !!RPS.ai, ex: RPS.ex || null, saved: RPS.saved || '' }; } catch (e) {} return m; }
+function snapMPut(m) { if (!m || !S.me || m.me !== S.me.id || S.preview) return; const see = v => { try { return seeView(v); } catch (e) { return false; } };
+  try { if (m.tp && typeof SC !== 'undefined' && !SC.tp && scBoss()) { SC.tp = m.tp; SC.tpAt = 1; } } catch (e) {}
+  if (m.lp && see('lpick')) klAfter('cal', () => { try { if (!LP) { LP = m.lp; LPGOT = 1; } } catch (e) {} });
+  if (m.rwb && see('rwboard')) klAfter('acad', () => { try { if (!RWB.d) { RWB.d = m.rwb; RWB.at = 1; } } catch (e) {} });
+  if (m.rps && see('rwboard')) klAfter('acad', () => { try { if (!RPS.set) Object.assign(RPS, m.rps, { at: 1 }); } catch (e) {} });
+  if (m.rw && see('rwhome')) klAfter('acad', () => { try { if (!RW.at) { RW.res = m.rw.res; RW.ed = !!m.rw.ed && !S.preview; RW.at = 1; } } catch (e) {} }); }
 function snapQ() { const o = {}; if (!S.code) return o; Object.keys(CALL1).forEach(k => { const e = CALL1[k]; if (!e || !e.ok || !SNAP_Q.test(k)) return; const i = k.indexOf('|'); let a; try { a = JSON.parse(k.slice(i + 1)); } catch (x) { return; }
     if (a[0] !== S.code) return; a[0] = '\u0001'; o[k.slice(0, i) + '|' + JSON.stringify(a)] = e.v; }); return o; }
 function snapQPut(q, code) { Object.keys(q || {}).forEach(k => { if (!SNAP_Q.test(k)) return; const i = k.indexOf('|'); let a; try { a = JSON.parse(k.slice(i + 1)); } catch (x) { return; } if (a[0] !== '\u0001') return; a[0] = code;
@@ -4363,7 +4378,7 @@ function offBar(at) { if (document.getElementById('offBar')) return; const d = n
 function snapSave() {
   if (!WR.env || S.fromSnap || S.preview || !S.data || !S.code) return; clearTimeout(S.snapT);
   S.snapT = setTimeout(() => { try { const d = Object.assign({}, S.data); delete d.users; delete d.inbox; delete d.fbc; d.people = (d.people || []).map(p => { const o = Object.assign({}, p); delete o.token; return o; }); const c = {}; Object.keys(S.cache || {}).filter(k => SNAP_K.test(k) || k === 'sides').forEach(k => { c[k] = S.cache[k]; });
-    const q = snapQ(); const j = JSON.stringify({ at: Date.now(), d, c, q }); if (j.length < 1500000) wrap('set', 'ops_snap', j); } catch (e) {} }, 2500);
+    const q = snapQ(), at = Date.now(); let j = JSON.stringify({ at, d, c, q, m: snapM() }); if (j.length >= 1500000) j = JSON.stringify({ at, d, c, q }); if (j.length < 1500000) wrap('set', 'ops_snap', j); } catch (e) {} }, 2500);
 }
 // a manager's personal link (?p=) signs in by itself: one link for the portal, the stethoscope leads to his doctor app
 const PTOK = (() => { const v = ''; return v && v.indexOf('<' + '?') !== 0 ? v : (new URLSearchParams(location.search).get('p') || ''); })();
@@ -4396,7 +4411,8 @@ async function start() {
     // a passing failure (network, a slow server) gets a second try; only a key the server does not know is dropped
     const devTry = async () => { try { const e0 = EARLY.devLogin && await EARLY.devLogin; EARLY.devLogin = null; if (e0 && e0.d === dev) { if (e0.e) throw e0.e; return e0.r; } return await call('ops_devLogin', dev); } catch (e) { if (/לא מזוהה|הוסר/.test(e.message || '')) throw e; await new Promise(r => setTimeout(r, 1500)); return call('ops_devLogin', dev); } };
     try { const r = await devTry(); PERF_.boot = performance.now(); S.code = r.code;
-      if (S.fromSnap) { snapQPut(snap.q, S.code); S.data = r.boot; S.me = S.data.me; S.fromSnap = false; S.wait = null; done(); document.body.classList.remove('snapping'); const keep = S.cache; S.cache = {}; Object.keys(S.dirty || {}).forEach(k => { S.cache[k] = keep[k]; }); preMerge(); snapKeep(keep); bellPaint(); if (!document.querySelector('.mbg, .pfv')) await render(); snapSave(); return perfSend('dash', 'device'); }
+      // 9/12/2026: the saved answers go back only to the person they were saved for (a device whose copy is someone else's gets none of them)
+      if (S.fromSnap) { const same = !!(r.boot && r.boot.me && snap.d.me && r.boot.me.id === snap.d.me.id); if (same) snapQPut(snap.q, S.code); else Object.keys(CALL1).forEach(k => delete CALL1[k]); S.data = r.boot; S.me = S.data.me; if (same) snapMPut(snap.m); S.fromSnap = false; S.wait = null; done(); document.body.classList.remove('snapping'); const keep = S.cache; S.cache = {}; Object.keys(S.dirty || {}).forEach(k => { S.cache[k] = keep[k]; }); preMerge(); snapKeep(keep); bellPaint(); if (!document.querySelector('.mbg, .pfv')) await render(); snapSave(); return perfSend('dash', 'device'); }
       S.data = r.boot; S.me = S.data.me; S.wait = null; done(); shell(); return perfSend('dash', 'device'); }
     catch (e) {
       // 17/11/2026 (backups): the server does not answer and the device copy is on the screen: it stays, read only, with a bar that says from when
