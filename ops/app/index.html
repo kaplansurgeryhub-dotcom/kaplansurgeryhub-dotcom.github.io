@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="he" dir="rtl">
-<head><meta name="ksh-ver" content="09c2f6c6c509"><script>(function () { function f() { var ua = navigator.userAgent, m = document.querySelector('meta[name="viewport"]'); if (m && (/iP(hone|ad|od)/.test(ua) || (/Macintosh/.test(ua) && navigator.maxTouchPoints > 1)) && !/maximum-scale/.test(m.content)) m.setAttribute('content', m.content.replace(/\s*$/, '') + ', maximum-scale=1'); } if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', f); else f(); })();
+<head><meta name="ksh-ver" content="ea77547cde2b"><script>(function () { function f() { var ua = navigator.userAgent, m = document.querySelector('meta[name="viewport"]'); if (m && (/iP(hone|ad|od)/.test(ua) || (/Macintosh/.test(ua) && navigator.maxTouchPoints > 1)) && !/maximum-scale/.test(m.content)) m.setAttribute('content', m.content.replace(/\s*$/, '') + ', maximum-scale=1'); } if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', f); else f(); })();
 (function () {
   var EXEC = 'https://script.google.com/macros/s/AKfycbwTfpoil9lWq372tN0cw8tndmPNp2o3q2SHFYN1ZDMYSRdO222LdOoSZGD5rB-Nu_w2GQ/exec', bad = 0, okOnce = 0;
   var Q = [], T = 0, BATCH = 1;
@@ -3998,11 +3998,19 @@ const CALL_LATER = /^ops_(?:food|log|tos|gearBoot|fbMine|newsFresh|newsList|acti
 function callGateOpen() { if (CALL_GATE) return; CALL_GATE = 1; CALL_GQ.splice(0).forEach(r => r()); }
 setTimeout(callGateOpen, 7000);
 // a call held at the gate while the saved copy was shown was made with an empty code (13/11/2026: ops_tos failed on every open): it gets the code the sign-in brought
-async function call(fn, ...a) { if (!CALL_GATE && CALL_LATER.test(fn)) { await new Promise(r => CALL_GQ.push(r)); if (a[0] === '' && S.code) a[0] = S.code; } if (!CALL_READ.test(fn) && !(fn === 'ops_cx' && /^(threads|dir|get)$/.test(a[1])) && typeof CALL1 !== 'undefined') Object.keys(CALL1).forEach(k => delete CALL1[k]); if (S.preview && PV_BLOCK.test(fn)) throw new Error('תצוגה בלבד · שינויים לא נשמרים'); if (S.wait && !S.code && fn !== 'ops_devLogin') { await S.wait; if (a[0] === '') a[0] = S.code; } const t0 = performance.now(), P = kBusy(new Promise((ok, no) => google.script.run.withSuccessHandler(ok).withFailureHandler(e => no(e && e.message ? e : new Error(String(e))))[fn](...a))); P.then(() => callT(fn, t0), () => callT(fn, t0)); return fn === 'ops_get' ? P.then(r => { try { wbNote(r); } catch (e) {} return r; }) : P; }
+async function call(fn, ...a) { if (!CALL_GATE && CALL_LATER.test(fn)) { await new Promise(r => CALL_GQ.push(r)); if (a[0] === '' && S.code) a[0] = S.code; } const wr = !CALL_READ.test(fn) && !(fn === 'ops_cx' && /^(threads|dir|get)$/.test(a[1])) && typeof CALL1 !== 'undefined'; if (wr) call1Drop(); if (S.preview && PV_BLOCK.test(fn)) throw new Error('תצוגה בלבד · שינויים לא נשמרים'); if (S.wait && !S.code && fn !== 'ops_devLogin') { await S.wait; if (a[0] === '') a[0] = S.code; } const t0 = performance.now(), P = kBusy(new Promise((ok, no) => google.script.run.withSuccessHandler(ok).withFailureHandler(e => no(e && e.message ? e : new Error(String(e))))[fn](...a))); P.then(() => callT(fn, t0), () => callT(fn, t0)); if (wr) P.then(callRewarm, callRewarm); return fn === 'ops_get' ? P.then(r => { try { wbNote(r); } catch (e) {} return r; }) : P; }
+// 9/12/2026 (speed, Dr. Gozani: "מדי פעם שאנחנו עושים שינויים... שהדברים יתחילו לטוס"): a save still empties the answers kept in CALL1 (nothing from
+// before a change is shown), but the boards that were open in the last 10 minutes are asked for again behind it, together in one request, once the save
+// is back. The final board after an edit of the weekly plan waited 9 s; now it is ready when the manager gets there
+const CALL_RW = /^ops_(?:pubState|intFinal|paFinal|leaveReqs|hrGet|finGet|bankMgr|scUnitGet|intWkPlan|orLive|nsBoot|gearBoot|interns|ownerBox|fbCount|resBoard|lpGet|ltGet)$/;
+let CALLRW = {}, CALLRWT = 0;
+function call1Drop() { const t = Date.now(); Object.keys(CALL1).forEach(k => { const e = CALL1[k], fn = k.slice(0, k.indexOf('|')); if (e && e.ok && CALL_RW.test(fn) && t - e.t < 600000) CALLRW[k] = 1; delete CALL1[k]; }); }
+function callRewarm() { clearTimeout(CALLRWT); CALLRWT = setTimeout(() => { const L = Object.keys(CALLRW).slice(0, 10); CALLRW = {}; if (document.hidden || !S.code || S.preview) return;
+  L.forEach(k => { if (CALL1[k]) return; const i = k.indexOf('|'); let a; try { a = JSON.parse(k.slice(i + 1)); } catch (e) { return; } if (a[0] !== S.code) return; call1(60000, k.slice(0, i), ...a).catch(() => {}); }); }, 1200); }
 // ---------- load on demand (13/11/2026, speed, Dr. Gozani): the big features are not in the page any more. The OR (gear), the interns (int),
 // the academy and the residents (acad) and the PAs (pa) come from the server (ops_mods in Lazy.js) when a screen first needs them, or quietly
 // a few seconds after the home is up. A phone keeps them in IndexedDB by version (MOD_VER), so the next opening does not ask again
-const KL = { v: (() => { const v = '09c2f6c6c509'; return v && v.indexOf('<' + '?') !== 0 ? v : 'dev'; })(), have: {}, p: {}, q: {}, db: null, err: [] };
+const KL = { v: (() => { const v = 'ea77547cde2b'; return v && v.indexOf('<' + '?') !== 0 ? v : 'dev'; })(), have: {}, p: {}, q: {}, db: null, err: [] };
 const KL_VIEW = { gear: /^(gplan|gday|gweek|gprep|gcards|gequip|gor|gmsg|gpack|orplan)$/, int: /^(inhome|inppl|induty|bint|inweek|inlog|innote|inlearn|inmon|intalk)$/, acad: /^(achall|achome|acdeck|acscrub|acjc|acres|acrev|acroom|acint|acsem|acbook|rwboard|rwmen|rwhome|rwp|rwsyl|rwcrs|rwsim|rwrot|rwedu|rwext|sclib|rwbook|inlearn)$/, pa: /^(bpa|pa|pab2|pahome|pafb|pateam|pas|auto)$/, cal: /^(scplan|lpick)$/, nurse: /^(nurse|carestaff)$/ };
 const klOf = v => Object.keys(KL_VIEW).filter(g => KL_VIEW[g].test(String(v || '')));
 function klDb() { if (KL.db) return KL.db; KL.db = new Promise(res => { let done = 0; const fin = x => { if (!done) { done = 1; res(x); } }; setTimeout(() => fin(null), 1500);
@@ -4058,6 +4066,9 @@ function callS(ms, fn, ...a) { const k = fn + '|' + JSON.stringify(a), x = CALL1
   x.re = 1; const rk = swrRk(), old = JSON.stringify(x.v), p = call(fn, ...a);
   p.then(v => { if (CALL1[k] !== x) return; CALL1[k] = { t: Date.now(), p, v, ok: 1 }; if (JSON.stringify(v) !== old) swrPaint(rk); }, () => { x.re = 0; });
   return Promise.resolve(x.v); }
+// 9/12/2026 (speed, Dr. Gozani: "שהדברים יתחילו לטוס"): a screen that keeps its own copy (the lecture plan, the residents' board) draws from it at once
+// and asks for the fresh one behind it, once at a time; ok(v) takes the answer and says whether it changed, and then the page is drawn again in place
+const BGR = {}; function bgRef(id, f, ok) { if (BGR[id]) return BGR[id]; const rk = swrRk(); return BGR[id] = Promise.resolve().then(f).then(v => { if (ok(v)) swrPaint(rk); }).catch(() => {}).finally(() => { delete BGR[id]; }); }
 // warm-up after the first paint: the week, the boards and the drawings of the main screens, so moving between them is instant
 let warmed = '';
 // Care's copy on this device (26/11/2026): the last boot of the wing, without the personal links; shown at once, refreshed behind
@@ -4073,7 +4084,9 @@ async function warm() {
   // not at 2.5 s and after klWarm's turn (the first screen's own reads are already back by then, so they do not wait behind these)
   setTimeout(() => { if (!S.code || S.preview) return; let orOn = false; try { orOn = seeView('gweek') || seeView('gplan'); } catch (e) {}
     if (!orOn) return; call1(90000, 'ops_gearBoot', S.code, planWeek()).catch(() => {}); if (!window.__klNoWarm) kNeed1('gear').catch(() => {}); }, 300);
-  try { const mo = monthOf(today), nx = monthOf(add(mo + '-28', 7)), ws = sunday(today); await load(['week:' + ws, 'week:' + add(ws, 7), 'week:' + add(ws, -7), 'duty:' + mo, 'duty:' + nx, 'oncall:' + mo, 'oncall:' + nx, 'curr:' + mo, 'curr:' + nx]); } catch (e) {}
+  try { const mo = monthOf(today), nx = monthOf(add(mo + '-28', 7)), ws = sunday(today); await load(['week:' + ws, 'week:' + add(ws, 7), 'week:' + add(ws, -7), 'duty:' + mo, 'duty:' + nx, 'oncall:' + mo, 'oncall:' + nx, 'curr:' + mo, 'curr:' + nx,
+    // 9/12/2026 (speed): the weekly plan waited ~3 s on every first visit for these four (the live measurement: "week" median 3.9 s)
+    'orsb:' + ws, 'stud:' + ws, 'simslots', 'sim']); } catch (e) {}
   // speed stage 2: a little later, the data of the other pages this user opens (the academy, Scrub In, the OR, the requests for the boards), so they open at once
   setTimeout(() => { if (!S.code || S.preview) return; const k = [], see = v => { try { return seeView(v); } catch (e) { return false; } };
     if (see('achome')) k.push('stud:lib', 'acad:cfg', 'stud:syl', 'stud:rev');
@@ -4083,6 +4096,8 @@ async function warm() {
     if (orOn) call1(90000, 'ops_gearBoot', S.code, planWeek()).catch(() => {});
     // and the final board (4-9 s): its four answers with this batch. Every manager reads the interns' nights since 10/11, not only the owner
     if (see('final')) { const mo = S.month; call1(180000, 'ops_intFinal', S.code, mo).catch(() => {}); call1(180000, 'ops_paFinal', S.code, mo).catch(() => {}); call1(60000, 'ops_pubState', S.code, mo).catch(() => {});
+      // 9/12/2026 (speed): the two cards under the board (the HR report, the finance) asked the server on every visit
+      if (BOSS() && !S.preview) callS(300000, 'ops_hrGet', S.code).catch(() => {}); if (['owner', 'director'].indexOf(S.me.role) >= 0 && !S.preview) callS(300000, 'ops_finGet', S.code).catch(() => {});
       if (!S.hub && !S.hubP && S.me.role !== 'chief' && accMe('intg') !== 'off') S.hubP = call1(8000, 'ops_interns', S.code).then(h => (S.hub = h)).catch(() => null).finally(() => { S.hubP = null; }); }
     if (can('duty') || can('oncall')) prefsFor(S.month || monthOf(today)).catch(() => {}); }, 2500);
   // and a moment later the four pages that still asked the server on their first visit: "אני", the final board, the statistics and the interns' hub
@@ -4095,6 +4110,9 @@ async function warm() {
     if (see('inhome')) kNeed(['int']).then(() => inLoad()).catch(() => {});
     if (see('leaves')) call1(120000, 'ops_leaveReqs', S.code).catch(() => {});
     if (see('rwhome')) kNeed(['acad']).then(() => rwLoad()).catch(() => {});
+    // 9/12/2026 (speed): the residents' board and the students' lecture plan waited 4-11 s on every visit; their data now comes ahead of the click
+    if (see('rwboard')) kNeed(['acad']).then(() => rwSnapLoad()).catch(() => {});
+    if ((see('scmg') || see('sccat')) && typeof scTpGet === 'function' && scBoss()) { scTpGet().catch(() => {}); preload(['stud:rev', 'stud:files', 'stud:lect', 'stud:syl']); }
     if (see('pa')) kNeed(['pa']).then(() => { if (!PAB.D) return paLoadB(paNext()); }).catch(() => {}); }, 4500);
   ['home', 'week', 'final', 'duty', 'oncall', 'team'].forEach((v, i) => setTimeout(() => { const k = (VIEWART[v] || [])[0]; if (k && ART[k]) { const im = new Image(); im.src = ART[k]; } }, 400 * i));
 }
@@ -10225,7 +10243,7 @@ async function actMon() {
 // ---------- the monthly report for HR: a tool the owner or the head of the department uses by hand (pick a month, an address, send); sending by itself is optional ----------
 async function hrCard(m) {
   if (!BOSS() || S.preview) return;
-  let c = { to: '', on: false, day: 1 }; try { c = await call('ops_hrGet', S.code); } catch (e) { return; }
+  let c = { to: '', on: false, day: 1 }; try { c = await callS(300000, 'ops_hrGet', S.code); } catch (e) { return; }
   const mo = monthOf(today), months = [...Array(12)].map((_, i) => { const d = pd(mo + '-15'); d.setMonth(d.getMonth() - i); return iso(d).slice(0, 7); }), prev = months[1];
   const box = document.createElement('div'); box.className = 'card hrc'; box.style.marginTop = '16px';
   box.innerHTML = `<b style="font-family:var(--serif);font-size:19px">📤 דוח תורנויות למשאבי אנוש</b><details class="hintx"><summary>ℹ️ מה במייל</summary><p>בוחרים חודש, כותבים למי לשלוח ושולחים. במייל: כל התורנויות והכוננויות של החודש כפי שבוצעו בפועל, כל שינוי מול הלוח כפי שהיה בתחילת החודש מסומן בצהוב ובסוגריים מי היה רשום במקור, סיכום לפי רופא וקובץ לאקסל.</p></details>
@@ -10244,7 +10262,7 @@ async function hrCard(m) {
 // ---------- the final board by mail (Final.js, 30/11/2026): the owner sets who gets it, when, the greeting; sees what went; a preview, the Excel file and a send now ----------
 async function finCard(m) {
   if (S.preview || ['owner', 'director'].indexOf(S.me.role) < 0) return;
-  let g; try { g = await call('ops_finGet', S.code); } catch (e) { return; }
+  let g; try { g = await callS(300000, 'ops_finGet', S.code); } catch (e) { return; }
   const old = document.getElementById('finCard'); if (old) old.remove();
   const c = g.cfg, L = c.lil, H = c.hr, box = document.createElement('div'); box.className = 'card'; box.id = 'finCard'; box.style.marginTop = '16px';
   const hrs = (v, a, b) => [...Array(b - a + 1)].map((_, i) => `<option value="${a + i}"${v === a + i ? ' selected' : ''}>${String(a + i).padStart(2, '0')}:00</option>`).join('');
@@ -11489,6 +11507,10 @@ const nowIso = () => new Date().toISOString();
 const meName = () => S.me.pid ? drName(P(S.me.pid)) : S.me.name;
 const lectAll = () => { const v = S.cache['stud:lect']; return v && v.guests ? v : { guests: LECT_SEED.map(g => Object.assign({ mine: [], unav: [] }, g)), staff: {} }; };
 async function freshLoad(keys) { keys.forEach(k => { if (!S.dirty[k]) delete S.cache[k]; }); return load(keys); }
+// 9/12/2026 (speed): the lecture plan of the rotation (ops_ltGet) for "ניהול הסבב", "סילבוס ומצגות" and "מרצים": the copy is shown at once and a copy
+// older than a minute is asked for behind it (a save made meanwhile wins: an answer that left before it is dropped). Only the first visit waits
+function scTpBg() { const t0 = Date.now(); return bgRef('lt', () => call('ops_ltGet', S.code), v => { if ((SC.tpAt || 0) > t0 || !v) return false; const ch = JSON.stringify(v) !== JSON.stringify(SC.tp); SC.tp = v; SC.tpAt = Date.now(); if (typeof LT !== 'undefined' && LT) LT = v; return ch; }); }
+async function scTpGet() { if (SC.tp && Date.now() - (SC.tpAt || 0) < 60000) return SC.tp; if (SC.tp) { scTpBg(); return SC.tp; } await scTpBg(); if (!SC.tp) SC.tp = await call('ops_ltGet', S.code), SC.tpAt = Date.now(); return SC.tp; }
 // every lecturer in one list: doctors of the department marked "מרצה לסטודנטים" and the guests
 // a lecturer's mail: the private one first (5/12/2026, not Clalit's), else the one in his profile
 const lecPMail = p => { const A = [p.email].concat(p.emails || []).map(x => String(x || '').trim()).filter(x => /@/.test(x)); return A.find(x => !/clalit/i.test(x)) || A[0] || ''; };
@@ -11605,9 +11627,9 @@ function mgPoolBind(m, redraw) { m.querySelectorAll('[data-mgpadd]').forEach(s =
 // of the rotation with their decks at the very top, the assignment to lecturers under it, the pool, and the notes and the coming weeks at the bottom.
 // mode 'mg' = "ניהול הסבב": the practical running of the rotation (the lecturer tab, the bank of lectures, attachments, the demo)
 async function vScMg(m, mode) { mode = mode === 'dk' ? 'dk' : 'mg'; const DK = mode === 'dk';
-  await scLoad(null); await freshLoad(['stud:rev', 'stud:lect', 'stud:files']); await load(['stud:syl']); const r = scCur(); if (r) await scLoad(r);
+  // 9/12/2026 (speed): was three trips to the server one after the other on every visit (about 11 s); now together, and a second visit draws from the copy
+  await Promise.all([scLoad(null), load(['stud:rev', 'stud:lect', 'stud:files', 'stud:syl']), scBoss() ? scTpGet().catch(() => {}) : 0]); const r = scCur(); if (r) await scLoad(r);
   const own = scBoss(), owner = S.me.role === 'owner' || S.me.role === 'director', ed = scEdit(), G = SC.mg = SC.mg || { f: 'all', d: '', q: '', sel: {}, lsel: {} };
-  if (own && (!SC.tp || Date.now() - (SC.tpAt || 0) > 60000)) { try { SC.tp = await call('ops_ltGet', S.code); SC.tpAt = Date.now(); } catch (e) {} }
   const Y = sylAll(), W = scWhenMap(r), rows = mgRows(Y), decks = rows.filter(x => !x.ext), rv = rvOf, sem18 = !!(SC.tp && SC.tp.sem18), dsc = x => x.disc || scDisc(x.id) || '';
   if (!MG2_F[G.f]) G.f = 'all';
   const K = x => scKeys(x.id), FL = { all: () => true, nolec: x => K(x).some(k => !lecOf(k).length), rv: x => K(x).some(k => mgSt(k) === 'rv'), ok: x => K(x).every(k => mgSt(k) === 'ok'), pub: x => isPub(x.id), notes: x => K(x).some(k => mgOpen(k).length), soon: x => { const n = scLeft(W[x.id]); return n != null && n >= 0 && n < 14 && !scReady(x.id); } };
@@ -11818,7 +11840,7 @@ function mgWeekBind(r, decks, W) { const b = $('#mgWkCp'); if (b) b.onclick = ()
 // 8/12/2026 (Dr. Gozani): the trauma unit is not a lecturer here (no profile, no link). Its sessions on the board go to one address (the
 // unit or its secretary) by mail by itself, 30 minutes after the last change; the manager sets the address and the switch, sees the mail
 async function mgUnitLoad(U) {
-  const el = $('#mgUnit'); if (!el) return; try { U = U || await call('ops_scUnitGet', S.code); } catch (e) { el.innerHTML = `<div class="sxhd"><b>📨 יחידות חוץ</b><small>${esc(e.message || String(e))}</small></div>`; return; }
+  const el = $('#mgUnit'); if (!el) return; try { U = U || await callS(60000, 'ops_scUnitGet', S.code); } catch (e) { el.innerHTML = `<div class="sxhd"><b>📨 יחידות חוץ</b><small>${esc(e.message || String(e))}</small></div>`; return; }
   const dm2 = d => +d.slice(8) + '/' + +d.slice(5, 7);
   el.innerHTML = `<div class="sxhd"><b>📨 יחידות חוץ</b><small>${U.some(u => u.auto) ? 'מקבלות את השיבוץ שלהן במייל אוטומטי. בלי פרופיל ובלי קישור' : 'בלי פרופיל ובלי קישור. השיבוץ נשלח להן בוואטסאפ והטקסט כאן מוכן להעתקה'}</small></div>` + U.map(u => `<div class="mgunr" data-unk="${esc(u.k)}">
     <div class="mgunh"><b>${esc(u.n)}</b><span class="cap">${u.items.length ? u.items.length + ' שיעורים בלוח' : 'אין שיעורים בלוח'}${u.last ? ' · נשלח ' + esc(u.last.slice(8, 10) + '/' + u.last.slice(5, 7) + ' ' + u.last.slice(11, 16)) : ''}${u.wait ? ' · יש שינוי, יישלח בעוד כחצי שעה' : ''}</span></div>
@@ -11834,7 +11856,7 @@ async function mgUnitLoad(U) {
     const nw = row.querySelector('[data-unnow]'); if (nw) nw.onclick = async () => { if (!confirmOnce('unnow' + k, 'ללחוץ שוב: המייל יוצא עכשיו ל-' + u.to)) return; try { mgUnitLoad(await call('ops_scUnitNow', S.code, k)); toast('📨 נשלח'); } catch (e) { toast(e.message || String(e)); } }; }); }
 async function mgBankLoad() {
   const el = $('#mgBank'); if (!el) return; let B;
-  try { B = await call('ops_bankMgr', S.code); } catch (e) { el.innerHTML = `<div class="sxhd"><b>🏦 בנק ההרצאות</b></div><p class="cap">${esc(e.message || String(e))}</p>`; return; }
+  try { B = await callS(60000, 'ops_bankMgr', S.code); } catch (e) { el.innerHTML = `<div class="sxhd"><b>🏦 בנק ההרצאות</b></div><p class="cap">${esc(e.message || String(e))}</p>`; return; }
   const L = B.list || [], free = L.filter(x => x.open), req = free.filter(x => (x.req || []).length), rel = B.rel || [], urg = rel.filter(x => x.soon);
   const wk = {}; L.forEach(x => { const k = x.rid + '|' + x.w; const o = wk[k] = wk[k] || { rid: x.rid, w: x.w, n: 0, f: 0, D: {} }; o.n++; if (x.open) { o.f++; o.D[x.disc] = (o.D[x.disc] || 0) + 1; } });
   const rn = id => ((B.rots || []).find(r => r.id === id) || {}).name || '', many = (B.rots || []).length > 1, kp = (v, l, c) => `<div${c ? ` class="${c}"` : ''}><b>${v}</b><span>${l}</span></div>`;
@@ -11983,7 +12005,7 @@ function scSyl(id, done) {
 // or by field, filtered by lecturer; the bar sits right under the menu bar
 const scCatSeg = () => `<div class="sychips sxcm"><button data-scm="tp" class="${SC.catm === 'tp' ? 'on' : ''}">🗂️ כל ההרצאות</button><button data-scm="" class="${SC.catm === '' ? 'on' : ''}">📚 המפגשים שאושרו</button><button data-scm="dk" class="${SC.catm === 'dk' ? 'on' : ''}">🖥️ כל המצגות לפי תחום</button></div>`;
 const SC_TPK = { lec: ['📘', 'הרצאה'], sem: ['🎤', 'סמינר'], case: ['💬', 'דיון מקרים'], img: ['🩻', 'דימות'], work: ['🛠️', 'סדנה'], round: ['🧭', 'ביקור מודרך'] };
-async function vScTp(m, r) { if (!SC.tp) { m.innerHTML = `${scHero(r, 'סילבוס ומצגות')}${scCatSeg()}<p class="cap">טוען…</p>`; scCatSegBind(m); try { SC.tp = await call('ops_ltGet', S.code); } catch (e) { m.innerHTML = `${scHero(r, 'סילבוס ומצגות')}${scCatSeg()}<p class="cap">${esc(e.message || 'לא נפתח')}</p>`; scCatSegBind(m); return; } }
+async function vScTp(m, r) { if (SC.tp) scTpGet().catch(() => {}); if (!SC.tp) { m.innerHTML = `${scHero(r, 'סילבוס ומצגות')}${scCatSeg()}<p class="cap">טוען…</p>`; scCatSegBind(m); try { await scTpGet(); } catch (e) { m.innerHTML = `${scHero(r, 'סילבוס ומצגות')}${scCatSeg()}<p class="cap">${esc(e.message || 'לא נפתח')}</p>`; scCatSegBind(m); return; } }
   const T = SC.tp.list, so = SC.tpo || 'w', lf = SC.tpl || '', q = (SC.tpq || '').trim(), nm = x => x.l || x.n;
   const lecs = [...new Set(T.reduce((a, t) => a.concat((t.lec || []).map(nm)), []))].sort((a, b) => a.localeCompare(b, 'he'));
   const F = T.filter(t => (!lf || (t.lec || []).some(x => nm(x) === lf)) && (!q || (t.t + ' ' + (t.lec || []).map(nm).join(' ')).indexOf(q) >= 0));
@@ -12002,7 +12024,7 @@ async function vScTp(m, r) { if (!SC.tp) { m.innerHTML = `${scHero(r, 'סילב�
   const qi = m.querySelector('#tpQ'); qi.oninput = () => { SC.tpq = qi.value; clearTimeout(SC.qt); SC.qt = setTimeout(() => { vScTp(m, r).then(() => { const e = m.querySelector('#tpQ'); if (e) { e.focus(); e.setSelectionRange(e.value.length, e.value.length); } }); }, 250); };
   m.querySelectorAll('[data-tpdk]').forEach(a => a.onclick = e => e.stopPropagation());
   m.querySelectorAll('[data-syv]').forEach(b => b.onclick = () => { if (SC_CAT.some(x => x.id === b.dataset.syv)) sylView(b.dataset.syv); }); }
-function scCatSegBind(m) { m.querySelectorAll('[data-scm]').forEach(b => b.onclick = () => { SC.catm = b.dataset.scm; if (SC.catm === 'tp') SC.tp = null; vScCat(m); }); }
+function scCatSegBind(m) { m.querySelectorAll('[data-scm]').forEach(b => b.onclick = () => { SC.catm = b.dataset.scm; if (SC.catm === 'tp') SC.tpAt = 0; vScCat(m); }); }
 async function vScCat(m) { return vScMg(m, 'dk'); }
 // 7/12/2026 (Dr. Gozani): the old page of "סילבוס ומצגות" (the topics list, the syllabus cards, the deck library) is no longer shown; kept for a way back
 async function vScCatOld(m) {
@@ -12060,7 +12082,7 @@ function trendSvg(pts, W) {
 }
 async function vScFb(m) {
   await scLoad(null); let r = scCur(); if (!r) return vScrub(m); await scLoad(r);
-  const stu = scStudents(r), keys = stu.map(s => 'stud:me:' + r.id + ':' + s.id); const V = await freshLoad(keys); const me = i => V[i] || {};
+  const stu = scStudents(r), keys = stu.map(s => 'stud:me:' + r.id + ':' + s.id); const V = await load(keys); const me = i => V[i] || {};
   const W = r.weeks || 6, its = scItems(r), ed = scEdit(), wk = Math.max(1, Math.min(W, scWeekOf(r, today)));
   const pre = stu.map((s, i) => me(i).pre).filter(Boolean), post = stu.map((s, i) => me(i).post).filter(Boolean), sv = w => stu.map((s, i) => (me(i).sv || {})[w]).filter(Boolean);
   const cons = stu.filter((s, i) => (me(i).pre || {}).consent || (me(i).post || {}).consent).length;
@@ -12110,7 +12132,7 @@ function scCsv(r, stu, V) {
 const LIB_K = { deck: ['מצגת', '#00967D'], sem: ['סמינר', '#7A3E8E'], jc: ['מועדון ספרות', '#2F5FA8'], meet: ['ישיבה וחומרים', '#0C2A35'], other: ['אחר', '#5E7A80'] };
 const LIB_A = { students: 'סטודנטים', residents: 'מתמחים', all: 'כולם' };
 async function vScLib(m) {
-  await freshLoad(['stud:lib']); await load(['stud:syl', 'stud:rev']); const Y = sylAll(), ed = ['owner', 'director', 'deputy', 'students'].indexOf(S.me.role) >= 0, F = SC.lib = SC.lib || { q: '', k: '', d: '', a: '', tp: '' };
+  await load(['stud:lib', 'stud:syl', 'stud:rev']); const Y = sylAll(), ed = ['owner', 'director', 'deputy', 'students'].indexOf(S.me.role) >= 0, F = SC.lib = SC.lib || { q: '', k: '', d: '', a: '', tp: '' };
   const own = ((S.cache['stud:lib'] || {}).list || []).map(x => Object.assign({ src: 'lib' }, x));
   const decks = SC_CAT.filter(x => (Y[x.id] || {}).deck).map(x => ({ id: x.id, src: 'deck', kind: 'deck', t: x.t, disc: scDisc(x.id), topic: scTopic(x.id), url: scDeckUrl(Y[x.id].deck), aud: 'students', d: '', by: 'שבוע ' + x.w + ' בסבב הסטודנטים' }));
   const ALL = decks.concat(own), L = ALL.filter(x => (!F.k || x.kind === F.k) && (!F.d || x.disc === F.d) && (!F.a || x.aud === F.a || x.aud === 'all') && (!F.tp || x.topic === F.tp) && (!F.q || (x.t + ' ' + (x.by || '') + ' ' + (x.disc || '') + ' ' + (x.topic || '')).indexOf(F.q) >= 0)), TP = [...new Set(ALL.map(x => x.topic).filter(Boolean))].sort();
@@ -12177,7 +12199,7 @@ SUBL.scshift = 'משמרות ערב'; SUBD.scshift = ['🌙', 'מיון בערב
 
 async function vScShift(m) {
   await scLoad(null); let r = scCur(); if (!r) return vScrub(m); await scLoad(r);
-  const stu = scStudents(r), keys = stu.map(s => 'stud:me:' + r.id + ':' + s.id), V = await freshLoad(keys.concat([scsKey(r)]));
+  const stu = scStudents(r), keys = stu.map(s => 'stud:me:' + r.id + ':' + s.id), V = await load(keys.concat([scsKey(r)]));
   const me = i => V[i] || {}, Sh = scsGet(r), c = Sh.cfg, ed = scEdit(), dates = scsDates(r, c), grps = (r.groups || []).map(g => g.name);
   if (SCS.grp && grps.indexOf(SCS.grp) < 0) SCS.grp = '';
   const inG = s => !SCS.grp || s.grp === SCS.grp, nOf = id => dates.filter(d => ((Sh.days[d] || {}).ids || []).indexOf(id) >= 0).length;
@@ -13051,7 +13073,7 @@ function sdState(r, s, d, att) { const R = (sdMe(r, s).rep || {})[d], a = (att[d
   return sdLate(d) ? { k: 'm', t: '⏳ לא דיווח/ה' } : { k: 'f', t: 'עוד לא דיווח/ה' }; }
 async function vScDay(m) {
   await scLoad(null); let r = scCur(); if (!r) return vScrub(m); await scLoad(r);
-  const stu = scStudents(r); await freshLoad(stu.map(s => 'stud:me:' + r.id + ':' + s.id).concat(['stud:att:' + r.id]));
+  const stu = scStudents(r); await load(stu.map(s => 'stud:me:' + r.id + ':' + s.id).concat(['stud:att:' + r.id]));
   const days = scDays(r), att = S.cache['stud:att:' + r.id] || {};
   if (!SDR.day || days.indexOf(SDR.day) < 0) SDR.day = days.filter(d => d <= today).slice(-1)[0] || days[0];
   const d = SDR.day, ws = sunday(d), wdays = days.filter(x => sunday(x) === ws), st = s => sdState(r, s, d, att), all = stu.map(st);
