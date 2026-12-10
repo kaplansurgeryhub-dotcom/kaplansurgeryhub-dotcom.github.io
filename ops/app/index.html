@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="he" dir="rtl">
-<head><meta name="ksh-ver" content="a02d9f9bfe57"><script>(function () { function f() { var ua = navigator.userAgent, m = document.querySelector('meta[name="viewport"]'); if (m && (/iP(hone|ad|od)/.test(ua) || (/Macintosh/.test(ua) && navigator.maxTouchPoints > 1)) && !/maximum-scale/.test(m.content)) m.setAttribute('content', m.content.replace(/\s*$/, '') + ', maximum-scale=1'); } if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', f); else f(); })();
+<head><meta name="ksh-ver" content="0ba75471c2ae"><script>(function () { function f() { var ua = navigator.userAgent, m = document.querySelector('meta[name="viewport"]'); if (m && (/iP(hone|ad|od)/.test(ua) || (/Macintosh/.test(ua) && navigator.maxTouchPoints > 1)) && !/maximum-scale/.test(m.content)) m.setAttribute('content', m.content.replace(/\s*$/, '') + ', maximum-scale=1'); } if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', f); else f(); })();
 (function () {
   var EXEC = 'https://script.google.com/macros/s/AKfycbwTfpoil9lWq372tN0cw8tndmPNp2o3q2SHFYN1ZDMYSRdO222LdOoSZGD5rB-Nu_w2GQ/exec', bad = 0, okOnce = 0;
   var Q = [], T = 0, BATCH = 1;
@@ -1071,6 +1071,15 @@ html.ui2 body .wmx.wmx .wdh .pahr{color:rgba(255,255,255,.82)!important;-webkit-
 html.ui2 .mh.sphd small{color:#E6D6AE}
 html.ui2 .mh.sphd #spX{color:#F9F7F2;background:rgba(255,255,255,.1);border:1.5px solid rgba(255,255,255,.55);min-width:40px;min-height:40px;font-size:17px}
 html.ui2 .mh.sphd #spX:hover{background:rgba(255,255,255,.2)}
+
+
+html.ui2 .secbx{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;padding:2px 2px 10px;margin-bottom:6px;-webkit-overflow-scrolling:touch}
+html.ui2 .secbx::-webkit-scrollbar{display:none}
+html.ui2 .secbx button{flex:0 0 auto;display:inline-flex;align-items:center;gap:7px;min-height:42px;padding:8px 15px;border-radius:999px;background:#fff;border:1px solid var(--rule);color:var(--navy);font:700 14.5px/1.2 inherit;white-space:nowrap;cursor:pointer;box-shadow:0 1px 3px rgba(29,48,71,.08)}
+html.ui2 .secbx button .sbi{width:18px;height:18px;flex:0 0 18px}
+html.ui2 .secbx button.on{background:#1D3047;border-color:#1D3047;color:#F8F1E5;box-shadow:0 4px 12px rgba(29,48,71,.22)}
+html.ui2 .secbx button:not(.on):hover{border-color:#1D3047}
+@media (min-width:900px){html.ui2 .secbx{flex-wrap:wrap;overflow:visible}}
 </style>
 <script>(function () {
   /* the new look is the only look (7/11/2026, Dr. Gozani): no switch, no per-device choice */
@@ -4010,7 +4019,7 @@ function callRewarm() { clearTimeout(CALLRWT); CALLRWT = setTimeout(() => { cons
 // ---------- load on demand (13/11/2026, speed, Dr. Gozani): the big features are not in the page any more. The OR (gear), the interns (int),
 // the academy and the residents (acad) and the PAs (pa) come from the server (ops_mods in Lazy.js) when a screen first needs them, or quietly
 // a few seconds after the home is up. A phone keeps them in IndexedDB by version (MOD_VER), so the next opening does not ask again
-const KL = { v: (() => { const v = 'a02d9f9bfe57'; return v && v.indexOf('<' + '?') !== 0 ? v : 'dev'; })(), have: {}, p: {}, q: {}, db: null, err: [] };
+const KL = { v: (() => { const v = '0ba75471c2ae'; return v && v.indexOf('<' + '?') !== 0 ? v : 'dev'; })(), have: {}, p: {}, q: {}, db: null, err: [] };
 const KL_VIEW = { gear: /^(gplan|gday|gweek|gprep|gcards|gequip|gor|gmsg|gpack|orplan)$/, int: /^(inhome|inppl|induty|bint|inweek|inlog|innote|inlearn|inmon|intalk)$/, acad: /^(achall|achome|acdeck|acscrub|acjc|acres|acrev|acroom|acint|acsem|acbook|rwboard|rwmen|rwhome|rwp|rwsyl|rwcrs|rwsim|rwrot|rwedu|rwext|sclib|rwbook|inlearn)$/, pa: /^(bpa|pa|pab2|pahome|pafb|pateam|pas|auto)$/, cal: /^(scplan|lpick)$/, nurse: /^(nurse|carestaff)$/ };
 const klOf = v => Object.keys(KL_VIEW).filter(g => KL_VIEW[g].test(String(v || '')));
 function klDb() { if (KL.db) return KL.db; KL.db = new Promise(res => { let done = 0; const fin = x => { if (!done) { done = 1; res(x); } }; setTimeout(() => fin(null), 1500);
@@ -5256,6 +5265,8 @@ const PREOP_DAY = { 2: ['טרום ניתוח צפון', 'n', ''], 3: ['טרום 
 const CHIEF_K = ['rn', 'rs', 'er', 'preop', 'study', 'abs', 'day'], CHIEF_OK = CHIEF_K.concat('or'), DIR_K = ['consult', 'erlead', 'day', 'clinic'];
 // the chief's own rows show only when they have someone, or for the chief himself
 const AWAY_R = ['senior', 'resident', 'house'], awayPost = d => postCall(d).filter(id => AWAY_R.indexOf(P(id).role) >= 0);
+// 10/12/2026 (Dr. Gozani): who is on leave in the weekly plan's "לא נמצאים": the doctors, and with them the secretaries (lvSecs), so the head sees them too
+const awLeave = d => onLeave(d).filter(id => AWAY_R.indexOf(P(id).role) >= 0).concat(typeof lvSecs === 'function' ? lvSecs().filter(p => leaveOf(p.id, d)).map(p => p.id) : []);
 // externs are never listed as away, anywhere (Guy, 24/10)
 const absShow = (a, d) => (a || []).filter(x => P(x.id).role !== 'extern' && !(d && awayPost(d).indexOf(x.id) >= 0));
 const lanesFor = (W, dates) => LANES.filter(r => r.k !== 'er' && (r.t === 'stud' ? dates.some(d => studOn(d).length) : !r.chief || isChief() || (r.k === 'preop' && can('week')) || dates.some(d => (((W.days || {})[d] || {})[r.k] || []).length)));
@@ -5790,7 +5801,7 @@ async function vWeek(m) {
       res += ['er1', 'er2', 'dept', 'minor', 'fm'].map(EC).join(''); const sen2 = sen + ['half', 'active', 'passive'].map(EC).join('');
       return `<div class="wcell night2${cls(d)}">${res ? `<div class="ngh">🌙 תורנים</div><div class="ng">${res}</div>` : ''}${sen2 ? `<div class="ngh">📞 כוננים</div><div class="ng">${sen2}</div>` : ''}<div class="nx" data-nx="${d}">${nxHtml(d, NX_T)}</div>${!res && !sen ? '<span class="hint">מהלוחות</span>' : ''}</div>`;
     }
-    if (r.t === 'abs') { const pc = awayPost(d), lv = onLeave(d).filter(id => AWAY_R.indexOf(P(id).role) >= 0), ab0 = (D.abs || []).filter(x => pc.indexOf(x.id) < 0 && lv.indexOf(x.id) < 0), abw = ab0.filter(x => x.w), ab = ab0.filter(x => !x.w), lq = lqOn(d, pc.concat(lv, ab0.map(x => x.id))); return `<div class="wcell drop abs${cls(d)}" data-d="${d}" data-k="abs">${pc.length || lv.length || abw.length || lq.length ? `<div class="aw">${pc.map(id => awTile(id, 'pd', '', ` data-pid="${id}" title="${esc(P(id).name)} · אחרי תורנות"`)).join('')}${lv.map(id => { const k = awKind(id, d); return awTile(id, k, lvCanEd(P(id)) ? 'lved' : '', ` data-pid="${id}" data-wlv="${id}|${d}" title="${esc(P(id).name)} · ${AWK[k][1]}${lvCanEd(P(id)) ? ' · לחיצה לעריכת החופשה' : ''}"`); }).join('')}${abw.map(x => absTile(x, '', ` data-pid="${x.id}"`)).join('')}${lq.map(q => awTile(q.pid, lqAw(q), 'pend', ` data-pid="${q.pid}" title="${esc(P(q.pid).name)} · ${esc(lvKind(q.w)[1])} · בקשה שעוד לא אושרה"`)).join('')}${D.absNote ? `<b class="absnt">${esc(D.absNote)}</b>` : ''}</div>` : ''}${ab.length ? `<div class="wcs">${chipsOf(ab, 'abs')}</div>${edit ? `<button type="button" class="absfx" data-absfx="${d}|${ab.map(x => x.id).join(',')}">⚠ חסרה סיבה · לבחור</button>` : ''}` : ''}${D.absNote && !(pc.length || lv.length || abw.length || lq.length) ? `<div class="aw"><b class="absnt">${esc(D.absNote)}</b></div>` : ''}${!pc.length && !lv.length && !ab.length && !lq.length && !D.absNote ? hint : ''}</div>`; }
+    if (r.t === 'abs') { const pc = awayPost(d), lv = awLeave(d), ab0 = (D.abs || []).filter(x => pc.indexOf(x.id) < 0 && lv.indexOf(x.id) < 0), abw = ab0.filter(x => x.w), ab = ab0.filter(x => !x.w), lq = lqOn(d, pc.concat(lv, ab0.map(x => x.id))); return `<div class="wcell drop abs${cls(d)}" data-d="${d}" data-k="abs">${pc.length || lv.length || abw.length || lq.length ? `<div class="aw">${pc.map(id => awTile(id, 'pd', '', ` data-pid="${id}" title="${esc(P(id).name)} · אחרי תורנות"`)).join('')}${lv.map(id => { const k = awKind(id, d); return awTile(id, k, lvCanEd(P(id)) ? 'lved' : '', ` data-pid="${id}" data-wlv="${id}|${d}" title="${esc(P(id).name)} · ${AWK[k][1]}${lvCanEd(P(id)) ? ' · לחיצה לעריכת החופשה' : ''}"`); }).join('')}${abw.map(x => absTile(x, '', ` data-pid="${x.id}"`)).join('')}${lq.map(q => awTile(q.pid, lqAw(q), 'pend', ` data-pid="${q.pid}" title="${esc(P(q.pid).name)} · ${esc(lvKind(q.w)[1])} · בקשה שעוד לא אושרה"`)).join('')}${D.absNote ? `<b class="absnt">${esc(D.absNote)}</b>` : ''}</div>` : ''}${ab.length ? `<div class="wcs">${chipsOf(ab, 'abs')}</div>${edit ? `<button type="button" class="absfx" data-absfx="${d}|${ab.map(x => x.id).join(',')}">⚠ חסרה סיבה · לבחור</button>` : ''}` : ''}${D.absNote && !(pc.length || lv.length || abw.length || lq.length) ? `<div class="aw"><b class="absnt">${esc(D.absNote)}</b></div>` : ''}${!pc.length && !lv.length && !ab.length && !lq.length && !D.absNote ? hint : ''}</div>`; }
   };
   lqFetch();
   const head = dates.map(d => {
@@ -6149,7 +6160,7 @@ function weekSheet(W, ws, portrait, full) {
     ['or', 'חדרי ניתוח', '#00967D', 'scalpel', rooms]
   ].filter(r => (full ? days : wd).some(d => r[4](d)));
   const night = d => { const y = dutyDay(d), c = callDay(d); const trz = c.trauma ? `<span class="fz fz-tr"><i>טראומה</i><b>${esc(c.trauma)}</b></span>` : ''; return FZ.filter(([k]) => (k in y ? y[k] : c[k])).map(([k, l, sh]) => `<span class="fz fz-${k}"><i>${sh}</i><b>${N(y[k] || c[k])}</b></span>` + (k === 'passive' ? trz : '')).join('') + (c.passive ? '' : trz); };
-  const away = d => [awayPost(d).map(id => awTile(id, 'pd', 'awp')).join(''), onLeave(d).filter(id => AWAY_R.indexOf(P(id).role) >= 0).map(id => awTile(id, awKind(id, d), 'awp')).join(''), absShow(D(d).abs, d).map(y => y.w ? absTile(y, 'awp') : `<span class="wz aw">${N(y.id)}</span>`).join('')].join('');
+  const away = d => [awayPost(d).map(id => awTile(id, 'pd', 'awp')).join(''), awLeave(d).map(id => awTile(id, awKind(id, d), 'awp')).join(''), absShow(D(d).abs, d).map(y => y.w ? absTile(y, 'awp') : `<span class="wz aw">${N(y.id)}</span>`).join('')].join('');
   const wing = d => { const w = wingName(wingOf(d, S.cache['duty:' + monthOf(d)])); return `<em class="ws-w ${w === 'צפון' ? 'n' : 's'}">${w}</em>`; };
   const ico = k => LI[k] ? ic(k) : '';
   const head = `<div class="wsx-h"><img class="anat" src="${ART.thorax}" crossorigin="anonymous" alt=""><img class="wsx-e" src="${EMBLEM}" alt=""><div><small>מערך כירורגיה כללית · המרכז הרפואי קפלן</small><b>תוכנית שבועית</b><span>${DAYS[0]} ${dm(ws)} – ${DAYS[6]} ${dm(add(ws, 6))}</span></div><span class="wsx-lg"><em class="ws-w s">דרום</em><em class="ws-w n">צפון</em> אגף קבלה</span></div>`;
@@ -6171,7 +6182,7 @@ function weekSheet(W, ws, portrait, full) {
 // Its own plain layout: names as text with a role dot, rooms as short lines, Friday and Saturday as two narrow columns; one type size (--a4f) for all of it
 function weekA4(W, ws) {
   return weekA4Html(W, ws, { att: weekAtt(W), wing: d => wingName(wingOf(d, S.cache['duty:' + monthOf(d)])),
-    away: d => awayPost(d).map(id => [id, 'אחרי תורנות']).concat(onLeave(d).filter(id => AWAY_R.indexOf(P(id).role) >= 0).map(id => [id, 'חופשה']), absShow(((W && W.days) || {})[d] && W.days[d].abs, d).map(y => [y.id, ''])),
+    away: d => awayPost(d).map(id => [id, 'אחרי תורנות']).concat(awLeave(d).map(id => [id, 'חופשה']), absShow(((W && W.days) || {})[d] && W.days[d].abs, d).map(y => [y.id, ''])),
     stud: d => studOn(d).map(x => ({ h: studHrs(x), who: studWho(x), t: x.title })) });
 }
 // the A4 sheet is 1077x748 css px (A4 landscape less 6mm margins); the type steps down until the week fits, and only below 7px is the page scaled
@@ -8310,9 +8321,12 @@ async function portal(m, who) {
   if (tab === 'ops') return vOrPlan(box);
   if (tab === 'gear') { const g = PT.gearPg || (isSec() ? 'gplan' : 'gor'); return g === 'gplan' ? gearPlanIn(box) : g === 'gday' ? dsuIn(box) : vGear(box, g, true); }
   // 11/11/2026 (Dr. Gozani): one "לוחות" for the secretaries, the final board first, then every group's board, all to look at (nothing to edit)
-  if (tab === 'boards') { const sb = PT.secBoard || 'final', SB = [['final', '🗓 לוח סופי'], ['oncall', '📞 כוננויות · בכירים'], ['duty', '🌙 תורנויות · מתמחים ותורני חוץ'], ['int', '🎓 תורנויות · סטאז׳רים'], ['pa', '🌆 משמרות · עוזרי רופא']];
-    box.innerHTML = `<div class="seg secb" style="margin-bottom:10px">${SB.map(([k, l]) => `<button data-sb="${k}" class="${sb === k ? 'on' : ''}">${l}</button>`).join('')}</div><div id="sbBox"></div>`; box.querySelectorAll('[data-sb]').forEach(b => b.onclick = () => { PT.secBoard = b.dataset.sb; portal(m, who); });
-    const x = box.querySelector('#sbBox'); return sb === 'final' ? vFinal(x) : sb === 'int' || sb === 'pa' ? vFinal(x, sb) : monthRoster(x, sb); }
+  // 10/12/2026 (Dr. Gozani): the row of boards was crowded on the phone (five tiles squeezed, names broken over three lines): one row of pills that
+  // scrolls sideways, an icon and a short name each, and the leaves board of the whole department to look at
+  if (tab === 'boards') { const sb = PT.secBoard || 'final', SB = [['final', 'final', 'לוח סופי'], ['oncall', 'oncall', 'כוננויות · בכירים'], ['duty', 'duty', 'תורנויות · מתמחים וחוץ'], ['int', 'interns', 'סטאז׳רים'], ['pa', 'bpa', 'עוזרי רופא'], ['leaves', 'leaves', 'לוח חופשות']];
+    box.innerHTML = `<div class="secbx noprint" role="tablist">${SB.map(([k, ic, l]) => `<button data-sb="${k}" role="tab" aria-selected="${sb === k}" class="${sb === k ? 'on' : ''}">${sbIc(ic)}<span>${l}</span></button>`).join('')}</div><div id="sbBox"></div>`; box.querySelectorAll('[data-sb]').forEach(b => b.onclick = () => { PT.secBoard = b.dataset.sb; portal(m, who); });
+    { const on = box.querySelector('.secbx .on'), row = box.querySelector('.secbx'); if (on && row) row.scrollLeft = on.offsetLeft - (row.clientWidth - on.offsetWidth) / 2; }
+    const x = box.querySelector('#sbBox'); return sb === 'leaves' ? vLeaves(x, 'sec') : sb === 'final' ? vFinal(x) : sb === 'int' || sb === 'pa' ? vFinal(x, sb) : monthRoster(x, sb); }
   // 11/11/2026 (Dr. Gozani): the secretaries' plan as everyone has it, the work arrangement (the day) and then the weekly plan
   if (tab === 'week' && who === 'sec') { const wv = PT.secWeek || 'week'; box.innerHTML = `<div class="seg secb" style="margin-bottom:10px"><button data-sw="week" class="${wv === 'week' ? 'on' : ''}">תוכנית שבועית</button><button data-sw="week2" class="${wv === 'week2' ? 'on' : ''}">תוכנית יומית</button></div><div id="swBox"></div>`;
     box.querySelectorAll('[data-sw]').forEach(b => b.onclick = () => { PT.secWeek = b.dataset.sw; portal(m, who); }); const x = box.querySelector('#swBox'); return wv === 'week2' ? vWeek2(x) : vWeek(x); }
@@ -8817,7 +8831,7 @@ function absFix(ws, d, ids) { const k = 'week:' + ws, W = JSON.parse(JSON.string
 const awKind = (id, d) => { const l = leaveOf(id, d), k = lvKind(l && l.w)[2]; return k === 'mil' ? 'vac' : k; };
 const awTile = (id, k, cls, at) => `<span class="awt ${k}${cls ? ' ' + cls : ''}"${at || ''}><i>${AWK[k][0]}</i><b>${esc(P(id).name)}</b></span>`;
 const awLegend = ks => { ks = Object.keys(AWK).filter(k => ks.indexOf(k) >= 0); return ks.length ? `<div class="awleg">${ks.map(k => `<span class="awt ${k}"><i>${AWK[k][0]}</i>${AWK[k][1]}</span>`).join('')}</div>` : ''; };
-const awKinds = (dates, W) => { const o = []; dates.forEach(d => { if (awayPost(d).length) o.push('pd'); onLeave(d).filter(id => AWAY_R.indexOf(P(id).role) >= 0).forEach(id => o.push(awKind(id, d))); (((W && W.days) || {})[d] || {}).abs && W.days[d].abs.forEach(x => { if (awAbsK(x)) o.push(awAbsK(x)); }); }); return o; };
+const awKinds = (dates, W) => { const o = []; dates.forEach(d => { if (awayPost(d).length) o.push('pd'); awLeave(d).forEach(id => o.push(awKind(id, d))); (((W && W.days) || {})[d] || {}).abs && W.days[d].abs.forEach(x => { if (awAbsK(x)) o.push(awAbsK(x)); }); }); return o; };
 // 17/11/2026: a leave request is open while it waits or while it is 'under review' (rev)
 const lqOpen = q => !!q && (q.st === 'wait' || q.st === 'rev');
 // 26/11/2026 (Dr. Gozani): a leave request that still waits shows in the weekly plan faded and dashed, and publishing the plan or a board
@@ -8858,14 +8872,19 @@ function lvEdit(pid, i, done) {
 }
 // 1/12/2026 (Dr. Gozani): a new leave from the leaves board and from the department calendar (יומן המערך ← חופשות). The department head puts it on the board;
 // the other managers and the secretaries send a request that waits for him
-const lvAddCan = () => !S.preview && ['director', 'secretary', 'owner', 'deputy', 'chief'].indexOf(S.me.role) >= 0;
+// 10/12/2026 (Dr. Gozani): the secretaries (Lilach, Dina and the rest of the staff who are not OR or Care) go on the leaves board too, like the doctors
+const lvSecs = () => { const orU = {}; (S.data.users || []).forEach(u => { if ((u.role === 'ornurse' || u.role === 'orteam') && u.pid) orU[u.pid] = 1; }); return (S.data.people || []).filter(p => p.role === 'staff' && p.active !== false && !p.care && !orU[p.id] && !/חדר ניתוח/.test(p.title || '')); };
+const lvPpl = () => people().concat(lvSecs());
+const lvRoleN = p => p.role === 'staff' ? 'מזכירות' : ROLE_NAME[p.role].replace(/ים$/, '');
+// 10/12/2026 (Dr. Gozani): the secretaries see the leaves board of the whole department (and the calendar's) without adding or editing; their own request stays in "אני"
+const lvAddCan = () => !S.preview && ['director', 'owner', 'deputy', 'chief'].indexOf(S.me.role) >= 0;
 function lvNew(d0, pid0, done) {
   if (!lvAddCan()) return; const r = S.me.role, isCh = r !== 'director', boss = r === 'owner' || r === 'director';
   const mine = p => boss || !isCh || r === 'deputy' || r === 'secretary' || (r === 'chief' && RESG.indexOf(p.role) >= 0);
-  const opts = people().filter(p => ['senior', 'resident', 'house'].indexOf(p.role) >= 0 && mine(p)).sort((a, b) => a.name.localeCompare(b.name, 'he'));
+  const opts = lvPpl().filter(p => ['senior', 'resident', 'house', 'staff'].indexOf(p.role) >= 0 && mine(p)).sort((a, b) => a.name.localeCompare(b.name, 'he'));
   const bg = document.createElement('div'); bg.className = 'mbg';
   bg.innerHTML = `<div class="modal" role="dialog"><div class="mh"><div><b>🏖 ${isCh ? 'בקשת חופשה' : 'חופשה חדשה'}</b><br><small>${isCh ? 'נשלחת למנהל המערך לאישור' : 'נכנסת מיד ללוח, לתוכנית השבועית ולחסימות'}</small></div></div><div class="mb">
-   <label class="f">רופא/ה</label><select class="in" id="lvP">${opts.map(p => `<option value="${p.id}"${p.id === pid0 ? ' selected' : ''}>${esc(drName(p))} · ${ROLE_NAME[p.role].replace(/ים$/, '')}</option>`).join('')}</select>
+   <label class="f">שם</label><select class="in" id="lvP">${opts.map(p => `<option value="${p.id}"${p.id === pid0 ? ' selected' : ''}>${esc(drName(p))} · ${lvRoleN(p)}</option>`).join('')}</select>
    <div class="g2f"><div><label class="f">מתאריך</label><input class="in" type="date" id="lvF" value="${d0}"></div><div><label class="f">עד תאריך</label><input class="in" type="date" id="lvT" value="${d0}"></div></div>
    <label class="f">סיבה</label><input class="in" id="lvW" placeholder="חופשה, יום החזר, כנס, מילואים, קורס…"><div class="lvq">${['חופשה', 'יום החזר', 'כנס', 'מילואים', 'קורס'].map(w => `<button type="button" data-lvq="${w}">${w}</button>`).join('')}</div><div id="lvRet"></div></div>
    <div class="mf"><button class="btn primary" id="lvOk">${isCh ? 'שליחת בקשה למנהל המערך' : 'הוספה ללוח'}</button><button class="btn" id="lvNo">ביטול</button></div></div>`;
@@ -8873,7 +8892,7 @@ function lvNew(d0, pid0, done) {
   bg.querySelector('#lvNo').onclick = () => bg.remove();
   bg.querySelectorAll('[data-lvq]').forEach(b => b.onclick = () => { bg.querySelector('#lvW').value = b.dataset.lvq; });
   retWire(bg, { box: '#lvRet', pid: '#lvP', f: '#lvF', w: '#lvW' });
-  bg.querySelector('#lvOk').onclick = async () => { const pid = bg.querySelector('#lvP').value, f = bg.querySelector('#lvF').value, t0 = bg.querySelector('#lvT').value || f, w = bg.querySelector('#lvW').value.trim(); if (!pid || !f) return toast('חסר רופא/ה או תאריך'); const t = t0 < f ? f : t0;
+  bg.querySelector('#lvOk').onclick = async () => { const pid = bg.querySelector('#lvP').value, f = bg.querySelector('#lvF').value, t0 = bg.querySelector('#lvT').value || f, w = bg.querySelector('#lvW').value.trim(); if (!pid || !f) return toast('חסר שם או תאריך'); const t = t0 < f ? f : t0;
     try { if (isCh) { await call('ops_leaveReq', S.code, { pid, f, t, w }); toast('הבקשה נשלחה למנהל המערך'); }
       else { const res = await call('ops_leaves', S.code, pid, (P(pid).leaves || []).concat([{ f, t, w: w || 'חופשה' }])); S.data.people = res.people; toast('נוסף ללוח · חוסם תורנויות ומסומן בתוכנית'); }
       bg.remove(); if (done) done(); } catch (e) { toast(e.message); } };
@@ -8884,23 +8903,23 @@ async function vLeaves(m, who) {
   // for him, and sees every request dashed, who and which days, from the moment it is sent. The secretaries too send a request
   const r = S.me.role, mo = LV.mo || monthOf(today), isDir = r === 'director', direct = isDir, isCh = !direct, boss = ['owner', 'director'].indexOf(r) >= 0, seer = true;
   LV.grp = LV.grp || (r === 'chief' || who === 'chief' ? 'res' : 'all');
-  let Q = []; try { Q = await callS(120000, 'ops_leaveReqs', S.code); } catch (e) {}
+  let Q = []; if (r !== 'secretary') try { Q = await callS(120000, 'ops_leaveReqs', S.code); } catch (e) {}
   // 2/12/2026 (Dr. Gozani): an open return-day request shows at once whether it is earned: the duty boards around its date are loaded first
   try { await Promise.all(Q.filter(q => q && !q.hid && q.f && (q.st === 'wait' || q.st === 'rev') && isRetW(q.w)).map(q => retLoad(q.f))); } catch (e) {}
-  const inG = p => LV.grp === 'all' ? ['senior', 'resident', 'house'].indexOf(p.role) >= 0 : LV.grp === 'sen' ? p.role === 'senior' : RESG.indexOf(p.role) >= 0;
-  const L = people().filter(inG), mine = p => boss || direct || r === 'deputy' || r === 'secretary' || (r === 'chief' && RESG.indexOf(p.role) >= 0);
+  const inG = p => LV.grp === 'all' ? ['senior', 'resident', 'house', 'staff'].indexOf(p.role) >= 0 : LV.grp === 'sen' ? p.role === 'senior' : LV.grp === 'stf' ? p.role === 'staff' : RESG.indexOf(p.role) >= 0;
+  const L = lvPpl().filter(inG), mine = p => boss || direct || r === 'deputy' || r === 'secretary' || (r === 'chief' && RESG.indexOf(p.role) >= 0);
   const dates = monthDates(mo), first = pd(dates[0]).getDay();
   const onD = d => L.filter(p => leaveOf(p.id, d)), qD = d => Q.filter(q => lqOpen(q) && q.f && d >= q.f && d <= q.t && inG(P(q.pid)));
   const lvList = []; L.forEach(p => (P(p.id).leaves || []).forEach((l, i) => { if ((l.t || l.f) >= dates[0] && l.f <= dates[dates.length - 1]) lvList.push({ p, l, i }); })); lvList.sort((a, b) => a.l.f.localeCompare(b.l.f));
   const wait = Q.filter(lqOpen), done = Q.filter(q => !lqOpen(q)).slice(0, 8);
   // a colour of his own for everyone who has a leave, the same in every month; the kind stays as the icon
   const LVPAL = ['#2F6FA8', '#C2185B', '#2E8B57', '#E07B1F', '#6A4FB0', '#00897B', '#B8860B', '#D84343', '#5C6BC0', '#8D6E63', '#0097A7', '#7CB342', '#AD1457', '#455A64', '#F4511E', '#3949AB'];
-  const lvIds = people().filter(p => (p.leaves || []).length || Q.some(q => q.pid === p.id)).map(p => p.id).sort(), pcol = id => LVPAL[Math.max(0, lvIds.indexOf(id)) % LVPAL.length];
+  const lvIds = lvPpl().filter(p => (p.leaves || []).length || Q.some(q => q.pid === p.id)).map(p => p.id).sort(), pcol = id => LVPAL[Math.max(0, lvIds.indexOf(id)) % LVPAL.length];
   // the leaves to come, in order: whoever is on leave now first, then the next; a leave that ended drops off
   const upList = []; L.forEach(p => (P(p.id).leaves || []).forEach((l, i) => { if ((l.t || l.f) >= today) upList.push({ p, l, i }); })); upList.sort((a, b) => a.l.f.localeCompare(b.l.f));
   // leave days this calendar year (Sunday to Thursday, the working days), every approved leave of the year
   const yr = today.slice(0, 4), yDays = id => { const S0 = {}; (P(id).leaves || []).forEach(l => { for (let d = l.f; d <= (l.t || l.f); d = add(d, 1)) if (d.slice(0, 4) === yr && pd(d).getDay() < 5) S0[d] = 1; }); return Object.keys(S0).length; };
-  const also = q => { const o = {}; for (let d = q.f; d <= (q.t || q.f); d = add(d, 1)) { people().forEach(p => { if (p.id !== q.pid && leaveOf(p.id, d)) o[p.id] = (o[p.id] || 0) + 1; }); Q.forEach(y => { if (lqOpen(y) && y.id !== q.id && y.pid !== q.pid && d >= y.f && d <= y.t) o[y.pid] = o[y.pid] || 'w'; }); } return Object.keys(o).map(id => P(id).name + (o[id] === 'w' ? ' (ממתין)' : '')); };
+  const also = q => { const o = {}; for (let d = q.f; d <= (q.t || q.f); d = add(d, 1)) { lvPpl().forEach(p => { if (p.id !== q.pid && leaveOf(p.id, d)) o[p.id] = (o[p.id] || 0) + 1; }); Q.forEach(y => { if (lqOpen(y) && y.id !== q.id && y.pid !== q.pid && d >= y.f && d <= y.t) o[y.pid] = o[y.pid] || 'w'; }); } return Object.keys(o).map(id => P(id).name + (o[id] === 'w' ? ' (ממתין)' : '')); };
   const qRow = q => { const k = lvKind(q.w), a = lqOpen(q) ? also(q) : []; return `<div class="lvq ${q.st}"><div class="lvqh">${av(P(q.pid))}<b>${esc(P(q.pid).name)}</b><em class="lvy" style="--pc:${pcol(q.pid)}" title="ימי חופש שאושרו השנה (א׳–ה׳)">${yDays(q.pid)} ימי חופש ב-${yr}</em>${q.f ? `<span>⁦${dm(q.f)}${q.t !== q.f ? '–' + dm(q.t) : ''}⁩</span>` : ''}</div><p>${q.hid ? '<i class="lvk">🔒 הסוג והפרטים אצל ד״ר בר זכאי</i>' : `<i class="lvk lvk-${k[2]}">${k[0]} ${esc(k[1])}</i>${q.w && q.w !== k[1] ? ' ' + esc(q.w) : ''}`}</p>${lqOpen(q) ? `<small class="lvalso${a.length ? ' some' : ''}">${a.length ? 'באותם ימים לא נמצאים גם: ' + a.map(esc).join(', ') : 'באותם ימים אף אחד אחר לא בחופשה'}</small>` : ''}<small>ביקש/ה ${esc(q.by)} · ${ago(q.at)}</small>
      ${lqOpen(q) && !q.hid && isRetW(q.w) ? retBannerOf(q.pid, q.f, q.w) : ''}
      ${lqOpen(q) ? `<div class="ofx-go">${ofxLeave(q).views.map(v => `<button class="btn sm ghost" data-ofx="${q.id}|${v[0]}">${v[1]}</button>`).join('')}</div>` : ''}
@@ -8908,14 +8927,14 @@ async function vLeaves(m, who) {
   const desk = seer && wait.length ? `<section class="lvdesk"><div class="lvdh"><b>🗂 ${isDir ? 'בקשות היעדרות לאישור' : 'בקשות היעדרות · מאשר ד״ר בר זכאי'}</b><span>${wait.length}</span><small>חופשה, יום החזר, מחלה, מילואים, קורס או כנס. לכל בקשה רואים מי עוד לא נמצא באותם ימים, ו"בלוח החופשות" מסמן אותה בלוח</small></div><div class="lvdg">${wait.map(qRow).join('')}</div></section>` : '';
   m.innerHTML = `${desk}<div class="lvp"><div class="lvm">
    <div class="lvh"><div class="mnav sm"><button class="mna" data-lm="-1" data-tip="חודש קודם" aria-label="חודש קודם"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg></button><div><b>${monthName(mo)}</b><small>לוח חופשות</small></div><button class="mna" data-lm="1" data-tip="חודש הבא" aria-label="חודש הבא"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 6l-6 6 6 6"/></svg></button></div>
-    <div class="seg sm">${[['res', 'מתמחים'], ['sen', 'בכירים'], ['all', 'כולם']].map(([k, l]) => `<button data-lg="${k}" class="${LV.grp === k ? 'on' : ''}">${l}</button>`).join('')}</div><span class="spacer"></span>
-    ${['director', 'secretary', 'owner', 'deputy', 'chief'].indexOf(r) >= 0 ? `<button class="btn primary" id="lvNew">＋ ${isCh ? 'בקשת חופשה' : 'חופשה'}</button>` : ''}</div>
+    <div class="seg sm">${[['res', 'מתמחים'], ['sen', 'בכירים'], ['stf', 'מזכירות'], ['all', 'כולם']].map(([k, l]) => `<button data-lg="${k}" class="${LV.grp === k ? 'on' : ''}">${l}</button>`).join('')}</div><span class="spacer"></span>
+    ${lvAddCan() ? `<button class="btn primary" id="lvNew">＋ ${isCh ? 'בקשת חופשה' : 'חופשה'}</button>` : ''}</div>
    <div class="lvcal">${DS.map(x => `<div class="lvdh">${x}</div>`).join('')}${'<div class="lvd e"></div>'.repeat(first)}${dates.map(d => { const a = onD(d), q = qD(d), dw = pd(d).getDay();
      return `<div class="lvd${dw >= 5 ? ' we' : ''}${holCls(d)}${d === today ? ' now' : ''}${d < today ? ' past' : ''}" data-ld="${d}" data-day="${d}"><b>${+d.slice(8)}</b>${orDayTag(d, 1)}${a.map(p => { const k = lvKind(leaveOf(p.id, d).w); return `<span class="lvc pc" style="--pc:${pcol(p.id)}" data-lp="${p.id}|${d}" data-pid="${p.id}" title="${esc(leaveOf(p.id, d).w || 'חופשה')}">${k[0]} ${esc(p.name)}</span>`; }).join('')}${q.map(x => `<span class="lvc q" style="--rc:${ROLE_COL[P(x.pid).role] || '#8A6416'}" title="בקשה בטיפול · ממתינה לאישור מנהל המערך">⏳ ${esc(P(x.pid).name)}</span>`).join('')}</div>`; }).join('')}</div>
    <details class="hintx"><summary>ℹ️ איך זה עובד</summary><p>בקשה שנשלחה מסומנת לכל המנהלים בקו מקווקו, עם השם והימים. את הסוג והפרטים רואה ומאשר רק מנהל המערך. חופשה מאושרת מסומנת בצבע מלא. חופשה מאושרת נכנסת לבד לתוכנית השבועית ("לא נמצא/ת") ולוחות התורנויות והכוננויות לא משבצים אותו/ה בימים האלה.</p></details>
   </div><aside class="lvs">
    <div class="lvart"><img src="${ART.bowel}" alt="" onerror="this.remove()"><span>${esc(monthName(mo))}<b>${lvList.length}</b><small>חופשות בחודש</small></span></div>
-   ${desk ? '' : `<section class="tday"><div class="tdh"><b>${boss ? 'בקשות לאישור' : 'הבקשות'}</b><span>${wait.length}</span></div>${wait.length ? wait.map(qRow).join('') : '<p class="cap">אין בקשות ממתינות</p>'}</section>`}
+   ${desk || r === 'secretary' ? '' : `<section class="tday"><div class="tdh"><b>${boss ? 'בקשות לאישור' : 'הבקשות'}</b><span>${wait.length}</span></div>${wait.length ? wait.map(qRow).join('') : '<p class="cap">אין בקשות ממתינות</p>'}</section>`}
    <section class="tday"><div class="tdh"><b>החופשות הקרובות</b><span>${upList.length}</span></div>${upList.length ? upList.slice(0, 40).map(x => { const on = x.l.f <= today && (x.l.t || x.l.f) >= today, n = (() => { let c = 0; for (let d = x.l.f; d <= (x.l.t || x.l.f); d = add(d, 1)) if (pd(d).getDay() < 5) c++; return c; })();
      return `<div class="lvl pc${on ? ' now' : ''}" style="--pc:${pcol(x.p.id)}"><span>${av(P(x.p.id))}<b>${esc(x.p.name)}</b><em class="lvy" title="ימי חופש השנה (א׳–ה׳)">${yDays(x.p.id)} ימים ב-${yr}</em></span><span>${on ? '<i class="lvnow">בחופשה עכשיו</i>' : ''}${DS[pd(x.l.f).getDay()]} ${dm(x.l.f)}${x.l.t && x.l.t !== x.l.f ? ' – ' + DS[pd(x.l.t).getDay()] + ' ' + dm(x.l.t) : ''}</span><small>${esc(x.l.w || 'חופשה')} · ${n} ${n === 1 ? 'יום' : 'ימים'}</small><small class="lvby">${x.l.by ? `${x.l.rq ? 'אושר ע״י' : 'הוזן ע״י'} ${esc(x.l.by)}${x.l.at ? ' · ' + esc(dm(String(x.l.at).slice(0, 10))) : ''}` : 'הוזן ע״י: לא נרשם (לפני המעקב)'}</small>${lvCanEd(x.p) ? `<button class="x2" data-led="${x.p.id}|${x.i}" title="עריכת התאריכים או הסיבה">✏️</button><button class="x2" data-ldel="${x.p.id}|${x.i}" title="ביטול החופשה">✕</button>` : ''}</div>`; }).join('') : '<p class="cap">אין חופשות קרובות</p>'}</section>
    ${done.length ? `<section class="tday"><div class="tdh"><b>החלטות אחרונות</b></div>${done.map(qRow).join('')}</section>` : ''}
