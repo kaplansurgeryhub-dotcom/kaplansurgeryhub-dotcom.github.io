@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="he" dir="rtl">
-<head><meta name="ksh-ver" content="2e5df30ea1b0"><script>(function () { function f() { var ua = navigator.userAgent, m = document.querySelector('meta[name="viewport"]'); if (m && (/iP(hone|ad|od)/.test(ua) || (/Macintosh/.test(ua) && navigator.maxTouchPoints > 1)) && !/maximum-scale/.test(m.content)) m.setAttribute('content', m.content.replace(/\s*$/, '') + ', maximum-scale=1'); } if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', f); else f(); })();
+<head><meta name="ksh-ver" content="8cf49fd8a037"><script>(function () { function f() { var ua = navigator.userAgent, m = document.querySelector('meta[name="viewport"]'); if (m && (/iP(hone|ad|od)/.test(ua) || (/Macintosh/.test(ua) && navigator.maxTouchPoints > 1)) && !/maximum-scale/.test(m.content)) m.setAttribute('content', m.content.replace(/\s*$/, '') + ', maximum-scale=1'); } if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', f); else f(); })();
 (function () {
   var EXEC = 'https://script.google.com/macros/s/AKfycbwTfpoil9lWq372tN0cw8tndmPNp2o3q2SHFYN1ZDMYSRdO222LdOoSZGD5rB-Nu_w2GQ/exec', bad = 0, okOnce = 0;
   var Q = [], T = 0, BATCH = 1;
@@ -6085,6 +6085,7 @@ google.script.run.withSuccessHandler(u => { window.HALL_LINK = u || ''; }).withF
 .smxtb td{padding:7px 6px;border-bottom:1px solid var(--x-ln);vertical-align:top}.smxtb tr:last-child td{border:0}.smxtb .ltr{direction:ltr;unicode-bidi:isolate;white-space:nowrap}
 .smxsc{display:flex;flex-wrap:wrap;gap:4px}.smxsc span{font-size:11.5px;padding:2px 7px;border-radius:7px;background:var(--x-in)}.smxsc span b{color:var(--x-hd)}
 .smxfb{border-radius:12px;background:var(--x-in);padding:10px;margin:0 0 8px}.smxfb p{margin:6px 0 0;line-height:1.55}.smxfb small{color:var(--x-mu)}
+.smxfl{display:block;font-weight:700;font-size:13.5px}.smxfl input{display:block;margin-top:6px;box-sizing:border-box}
 .smxform{display:flex;flex-direction:column;gap:10px}.smxrow{display:flex;align-items:center;gap:10px;flex-wrap:wrap}.smxrow>label{flex:1;min-width:120px;font-weight:700;font-size:13.5px}
 .smxseg{display:inline-flex;gap:4px;flex-wrap:wrap}.smxseg button{all:unset;cursor:pointer;min-width:34px;text-align:center;padding:6px 9px;border-radius:9px;font-weight:700;font-size:13px;background:var(--x-in);border:1px solid var(--x-ln)}
 .smxseg button.on{background:var(--x-ac);color:#04122A;border-color:var(--x-ac)}.smx.lt .smxseg button.on{color:#fff}
@@ -6230,7 +6231,7 @@ function simaIss(D) {
     ${ed && x.st !== 'done' ? `<input type="text" maxlength="300" data-smxig="${x.id}" value="${esc(x.gap || '')}" placeholder="מה צריך להשלים, ממי מזמינים" style="margin-top:6px">
       <div class="smxseg" style="margin-top:6px" data-smxis="${x.id}">${['open', 'ord', 'done'].map(s => `<button data-v="${s}" class="${x.st === s ? 'on' : ''}">${stN[s][1]}</button>`).join('')}</div>` : x.gap ? `<p>${esc(x.gap)}</p>` : ''}</div>`; };
   const add = ed ? `<section class="smxsec"><h3>חוסר או תקלה חדשה</h3><div class="smxform"><input type="text" id="smxIW" maxlength="120" placeholder="מה חסר או מה התקלה">
-    <div class="smxrow"><label>ממתי</label><input type="date" id="smxID" value="${day}" max="${day}" style="max-width:180px"></div>
+    <label class="smxfl">ממתי<input type="date" id="smxID" value="${day}" max="${day}"></label>
     <input type="text" id="smxIG" maxlength="300" placeholder="מה צריך להשלים (לא חובה)"><div class="smxbtns"><button class="smxbtn pr" id="smxIA">הוספה ליומן</button></div></div></section>` : '';
   return `<section class="smxsec"><h3>חוסרים ותקלות פתוחים <small>${open.length}</small></h3><div class="smxiss">${open.map(card).join('') || '<p class="cap">אין חוסרים פתוחים ✓</p>'}</div></section>${add}
     ${done.length ? `<section class="smxsec"><h3>נסגרו לאחרונה</h3><div class="smxiss">${done.slice(0, 12).map(card).join('')}</div></section>` : ''}`;
@@ -6257,6 +6258,9 @@ function simaDraw(el) {
   el.innerHTML = `<div class="smxhd" style="margin-bottom:8px"><div class="av">🎮</div><div><b>הסימולטור הלפרוסקופי</b><small>${esc(who)}${D.live ? '' : ' · העמדה בהרצה'}</small></div></div>
     <div class="smxtabs">${T.map(k => `<button data-smxt="${k}" class="${k === SIMAT ? 'on' : ''}">${SIMA_LBL[k]}${badge(k)}</button>`).join('')}</div>${body}`;
   simaBind(el);
+  // 12/12/2026 (Dr. Gozani): on the phone the tabs scroll sideways; after a click the chosen tab stays in view (it jumped back hidden)
+  const tb = el.querySelector('.smxtabs'), on = tb && tb.querySelector('.on');
+  if (on && tb.scrollWidth > tb.clientWidth) { const a = on.getBoundingClientRect(), b = tb.getBoundingClientRect(); tb.scrollLeft += (a.left + a.width / 2) - (b.left + b.width / 2); }
   if (SIMAT === 'set' && SIMAH && SIMAH.mgmt) SIMAH.mgmt(el.querySelector('#smxSet'));
 }
 async function simaAct(el, act, x, msg) {
