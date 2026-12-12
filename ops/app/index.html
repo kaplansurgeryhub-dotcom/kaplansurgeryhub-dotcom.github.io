@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="he" dir="rtl">
-<head><meta name="ksh-ver" content="d9f89a6adb4c"><script>(function () { function f() { var ua = navigator.userAgent, m = document.querySelector('meta[name="viewport"]'); if (m && (/iP(hone|ad|od)/.test(ua) || (/Macintosh/.test(ua) && navigator.maxTouchPoints > 1)) && !/maximum-scale/.test(m.content)) m.setAttribute('content', m.content.replace(/\s*$/, '') + ', maximum-scale=1'); } if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', f); else f(); })();
+<head><meta name="ksh-ver" content="64a0b97d234b"><script>(function () { function f() { var ua = navigator.userAgent, m = document.querySelector('meta[name="viewport"]'); if (m && (/iP(hone|ad|od)/.test(ua) || (/Macintosh/.test(ua) && navigator.maxTouchPoints > 1)) && !/maximum-scale/.test(m.content)) m.setAttribute('content', m.content.replace(/\s*$/, '') + ', maximum-scale=1'); } if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', f); else f(); })();
 (function () {
   var EXEC = 'https://script.google.com/macros/s/AKfycbwTfpoil9lWq372tN0cw8tndmPNp2o3q2SHFYN1ZDMYSRdO222LdOoSZGD5rB-Nu_w2GQ/exec', bad = 0, okOnce = 0;
   var Q = [], T = 0, BATCH = 1;
@@ -4024,7 +4024,7 @@ function callRewarm() { clearTimeout(CALLRWT); CALLRWT = setTimeout(() => { cons
 // ---------- load on demand (13/11/2026, speed, Dr. Gozani): the big features are not in the page any more. The OR (gear), the interns (int),
 // the academy and the residents (acad) and the PAs (pa) come from the server (ops_mods in Lazy.js) when a screen first needs them, or quietly
 // a few seconds after the home is up. A phone keeps them in IndexedDB by version (MOD_VER), so the next opening does not ask again
-const KL = { v: (() => { const v = 'd9f89a6adb4c'; return v && v.indexOf('<' + '?') !== 0 ? v : 'dev'; })(), have: {}, p: {}, q: {}, db: null, err: [] };
+const KL = { v: (() => { const v = '64a0b97d234b'; return v && v.indexOf('<' + '?') !== 0 ? v : 'dev'; })(), have: {}, p: {}, q: {}, db: null, err: [] };
 const KL_VIEW = { gear: /^(gplan|gday|gweek|gprep|gcards|gequip|gor|gmsg|gpack|orplan)$/, int: /^(inhome|inppl|induty|bint|inweek|inlog|innote|inlearn|inmon|intalk)$/, acad: /^(achall|achome|acdeck|acscrub|acjc|acres|acrev|acroom|acint|acsem|acbook|rwboard|rwmen|rwhome|rwp|rwsyl|rwcrs|rwsim|simapp|rwrot|rwedu|rwext|sclib|rwbook|inlearn)$/, pa: /^(bpa|pa|pab2|pahome|pafb|pateam|pas|auto)$/, cal: /^(scplan|lpick)$/, nurse: /^(nurse|carestaff)$/ };
 const klOf = v => Object.keys(KL_VIEW).filter(g => KL_VIEW[g].test(String(v || '')));
 function klDb() { if (KL.db) return KL.db; KL.db = new Promise(res => { let done = 0; const fin = x => { if (!done) { done = 1; res(x); } }; setTimeout(() => fin(null), 1500);
@@ -18066,6 +18066,8 @@ function evForm(m, x) {
 .ksd .kw-mv,.ksd .kw-md{display:none;gap:4px;margin:0 0 8px}.ksd .kw-mv button,.ksd .kw-md button{all:unset;cursor:pointer;flex:1;text-align:center;border:1px solid var(--rule);border-radius:8px;padding:5px 0;font-weight:800;font-size:13px;background:#fff}.ksd .kw-mv button[aria-pressed=true],.ksd .kw-md button[aria-pressed=true]{background:var(--navy);border-color:var(--navy);color:#fff}.ksd .kw-md button small{display:block;font-weight:600;font-size:10.5px;opacity:.75}
 .ksd .kw-multi{display:flex;flex-wrap:wrap;gap:5px;align-items:center;background:#F4F8F6;border-radius:8px;padding:8px;margin-bottom:8px;font-size:13px}.ksd .kw-multi .btn{font-size:12.5px;padding:4px 9px}
 .ksd .kw-heat{width:100%;border-collapse:collapse;font-size:13px}.ksd .kw-heat th,.ksd .kw-heat td{padding:5px;border-bottom:1px solid var(--rule2);text-align:center}.ksd .kw-heat td:first-child,.ksd .kw-heat th:first-child{text-align:start;font-weight:800;white-space:nowrap}
+/* 12/12/2026 (Dr. Gozani, iPhone): on the phone the month balance fits the width (it was cut at the left, "טראו…"): fixed columns, names and station names wrap */
+@media (max-width:560px){.ksd .kw-heat{table-layout:fixed;font-size:11.5px}.ksd .kw-heat th,.ksd .kw-heat td{padding:5px 2px;line-height:1.25}.ksd .kw-heat th:first-child,.ksd .kw-heat td:first-child{width:27%;white-space:normal;padding-inline-start:4px}.ksd .kw-heat th{font-size:11px}}
 .ksd details.kw-hd>summary{cursor:pointer;list-style:none;display:flex;align-items:baseline;gap:8px;flex-wrap:wrap}.ksd details.kw-hd>summary::-webkit-details-marker{display:none}.ksd details.kw-hd>summary h3{margin:0}
 .ksd .kw-cfg td{padding:4px}.ksd .kw-cfg input[type=text],.ksd .kw-cfg input[type=number],.ksd .kw-cfg select{border:1px solid var(--rule);border-radius:6px;padding:3px 5px;width:100%;box-sizing:border-box;font-size:13px}.ksd .kw-cfg .dchk{display:inline-flex;gap:3px}.ksd .kw-cfg .dchk label{font-size:12px;display:inline-flex;align-items:center;gap:1px}.ksd .kw-cfg .dwg{display:flex;gap:2px;margin-top:3px}.ksd .kw-cfg .dwg select{font-size:11px;padding:1px}
 .ksd .kw-ph{display:none}
