@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="he" dir="rtl">
-<head><meta name="ksh-ver" content="34e6a06d43f0"><script>(function () { function f() { var ua = navigator.userAgent, m = document.querySelector('meta[name="viewport"]'); if (m && (/iP(hone|ad|od)/.test(ua) || (/Macintosh/.test(ua) && navigator.maxTouchPoints > 1)) && !/maximum-scale/.test(m.content)) m.setAttribute('content', m.content.replace(/\s*$/, '') + ', maximum-scale=1'); } if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', f); else f(); })();
+<head><meta name="ksh-ver" content="c4bebf1f116e"><script>(function () { function f() { var ua = navigator.userAgent, m = document.querySelector('meta[name="viewport"]'); if (m && (/iP(hone|ad|od)/.test(ua) || (/Macintosh/.test(ua) && navigator.maxTouchPoints > 1)) && !/maximum-scale/.test(m.content)) m.setAttribute('content', m.content.replace(/\s*$/, '') + ', maximum-scale=1'); } if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', f); else f(); })();
 (function () {
   var EXEC = 'https://script.google.com/macros/s/AKfycbwTfpoil9lWq372tN0cw8tndmPNp2o3q2SHFYN1ZDMYSRdO222LdOoSZGD5rB-Nu_w2GQ/exec', bad = 0, okOnce = 0;
   var Q = [], T = 0, BATCH = 1;
@@ -1892,7 +1892,13 @@ let D = null, TAB = 'today', WK = -1, DAY = '', FBD = '';
 const ls = { get: k => { try { return localStorage.getItem('sc_' + k); } catch (e) { return null; } }, set: (k, v) => { try { localStorage.setItem('sc_' + k, v); } catch (e) {} } };
 function toast(t) { const e = document.createElement('div'); e.className = 'toast'; e.textContent = t; document.body.appendChild(e); setTimeout(() => e.remove(), 2600); }
 // 12/12/2026 (Dr. Gozani): the managers' "תצוגה כסטודנט/ית" (pv=1): reads only, nothing is saved and the first entry is not recorded
-const PV = new URLSearchParams(location.search).get('pv') === '1', PV_READ = /^ops_(stud|studContact|stWeek|stBoards|stDept|scFlip)$/;
+const PV = new URLSearchParams(location.search).get('pv') === '1', PV_READ = /^ops_(stud|studContact|studShift|studFlip|studLive|stWeek|stBoards|stDept|scFlip|fbMine|fbCount|fbList|fbFile|hallAud)$/;
+// the widgets that call the server themselves (feedback, the hall, the flipped class) are stopped at the root: any write in the preview
+// answers null and saves nothing
+if (PV) { try { const R0 = google.script.run, wrap = (r, h) => new Proxy(r, { get(t, k) {
+  if (k === 'withSuccessHandler' || k === 'withFailureHandler' || k === 'withUserObject') return f => wrap(t[k](f), Object.assign({}, h, { [k]: f }));
+  if (typeof k === 'string' && /^ops_/.test(k) && !PV_READ.test(k)) return () => { toast('👁 תצוגה מקדימה: כאן לא נשמר כלום'); if (h.withSuccessHandler) setTimeout(() => h.withSuccessHandler(null), 0); };
+  const v = t[k]; return typeof v === 'function' ? v.bind(t) : v; } }); google.script.run = wrap(R0, {}); } catch (e) {} }
 function call(fn, ...a) { if (PV && !PV_READ.test(fn)) { toast('👁 תצוגה מקדימה: כאן לא נשמר כלום'); return Promise.resolve(null); } return kBusy(new Promise((ok, no) => google.script.run.withSuccessHandler(ok).withFailureHandler(e => no(e && e.message ? e : new Error(String(e))))[fn](...a))); }
 const TODAY = () => (new URLSearchParams(location.search).get('today')) || (D && D.today) || iso(new Date());
 const weeks = () => [...Array(D.rot.weeks)].map((_, i) => add(D.rot.start, i * 7));
