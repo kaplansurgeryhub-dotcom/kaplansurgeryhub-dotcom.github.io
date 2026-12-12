@@ -215,8 +215,9 @@ body[data-flip=class] .cover>.card.cvx{display:grid;max-width:none}
 .vt .why{border-inline-start:6px solid var(--g);background:var(--soft);border-radius:14px;padding:.6em .9em;font-size:.9em;line-height:1.5;color:var(--ink)}
 .vt-big{position:fixed;inset:0;display:grid;place-items:center;pointer-events:none;z-index:50}.vt-big b{font-family:'Frank Ruhl Libre',serif;font-weight:900;font-size:min(22vw,260px);color:var(--navy);opacity:0}
 .vt-big b.go{animation:vtcnt .9s ease-out forwards}@keyframes vtcnt{0%{opacity:0;transform:scale(1.6)}30%{opacity:.9;transform:scale(1)}100%{opacity:0;transform:scale(.7)}}
-.vt-cf{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:49}.vt-cf i{position:absolute;top:-20px;width:10px;height:16px;border-radius:3px;opacity:0;animation:vtfall 2.4s ease-in forwards}
-@keyframes vtfall{0%{opacity:1;transform:translateY(0) rotate(0)}100%{opacity:0;transform:translateY(105vh) rotate(540deg)}}
+.vt-cf{position:fixed;pointer-events:none;z-index:49}.vt-cf i{position:absolute;width:7px;height:7px;border-radius:2px;opacity:0;animation:vtpop .95s cubic-bezier(.2,.7,.3,1) forwards}
+@keyframes vtpop{0%{opacity:1;transform:translate(-50%,-50%) scale(.5)}70%{opacity:1}100%{opacity:0;transform:translate(calc(-50% + var(--dx)),calc(-50% + var(--dy))) rotate(200deg) scale(1)}}
+.vt.s4 .op.ok{animation:vtok .8s ease-out}@keyframes vtok{0%{box-shadow:0 0 0 0 rgba(0,150,125,.5)}100%{box-shadow:0 0 0 16px rgba(0,150,125,0),0 10px 30px rgba(0,150,125,.28)}}
 .cs .ans .vt{margin:.2em 0 .6em}
 @media (max-width:760px){body[data-flip=class] .s>.card{height:auto;min-height:0;font-size:16px}.fx,.fx.w,.fx.n,.cvx,.cs3{grid-template-columns:1fr}.ph{height:42vh}.phs{grid-template-rows:auto}.lanes2>div{grid-template-columns:80px 1fr}.lanes2 i,.lanes2 span{grid-column:2}.fx .po{grid-template-columns:1fr}.cvx .ph{height:34vh}}
 @media (max-width:760px){.flp-how,.flp-end .num,.tiles3,.bignum,.po,.tps,.stn,.crd,.ext,.imgq,.flc-map{grid-template-columns:1fr}.lanes div{grid-template-columns:1fr}.lanes i{display:none}.bignum{grid-template-columns:1fr 1fr}}
@@ -602,12 +603,13 @@ document.querySelectorAll('.hotw').forEach(function(w){w.querySelectorAll('.hz')
   var VL = [['הצגת האפשרויות', 'המרצה מקריא את השאלה. האפשרויות עוד מוסתרות'], ['🗳️ פתיחת ההצבעה', 'הסטודנטים עונים באפליקציה, בלי שמות'], ['⏹ סגירת ההצבעה', 'רואים כמה הצביעו לכל תשובה'], ['🥁 חשיפת התשובה', 'ההצבעה סגורה. עכשיו התשובה הנכונה'], ['↺ שוב', '']], HALL = 0;
   function hp(m) { if (window.parent === window) return; try { m.ksh = 'hallpoll'; parent.postMessage(m, '*'); } catch (e) {} }
   function vk(v, k) { v.dataset.k = k; v.classList.remove('s0', 's1', 's2', 's3', 's4'); v.classList.add('s' + k); v.querySelector('.vt-go').textContent = VL[k][0]; v.querySelector('.vt-h').textContent = VL[k][1] + (k === 2 && !HALL ? '. הספירה מופיעה כשהמצגת רצה בחדר ההרצאות' : ''); setTimeout(fitx, 30); }
-  function big(done) { var w = document.querySelector('.vt-big') || document.body.appendChild(Object.assign(document.createElement('div'), { className: 'vt-big', innerHTML: '<b></b>' })), b = w.firstChild, x = 3;
-    (function t() { b.className = ''; void b.offsetWidth; b.textContent = x; b.className = 'go'; if (--x) setTimeout(t, 800); else setTimeout(done, 850); })(); }
-  function confetti() { var c = document.createElement('div'), col = ['#00967D', '#3DC08C', '#B5D96B', '#C9893F', '#2F6FA8']; c.className = 'vt-cf';
-    c.innerHTML = Array.apply(null, Array(46)).map(function (_, i) { return '<i style="right:' + (Math.random() * 100).toFixed(1) + '%;background:' + col[i % 5] + ';animation-delay:' + (Math.random() * .7).toFixed(2) + 's"></i>'; }).join('');
-    document.body.appendChild(c); setTimeout(function () { c.remove(); }, 3400); }
-  function reveal(v) { if (v._rv) return; v._rv = 1; big(function () { vk(v, 4); confetti(); v._rv = 0; }); }
+  // 12/12/2026 (Dr. Gozani: "קצת מצועצע... משהו יותר קטן סביב המסיח הנכון"): no full-screen 3-2-1 and no rain of confetti; a short beat, the right
+  // answer lights up with a ring and a small burst of confetti around it
+  function confetti(v) { var o = v && v.querySelector('.op.ok'); if (!o) return; var r = o.getBoundingClientRect(), c = document.createElement('div'), col = ['#00967D', '#3DC08C', '#B5D96B', '#C9893F', '#2F6FA8'], n = 24; c.className = 'vt-cf';
+    c.style.cssText = 'left:' + r.left + 'px;top:' + r.top + 'px;width:' + r.width + 'px;height:' + r.height + 'px';
+    c.innerHTML = Array.apply(null, Array(n)).map(function (_, i) { var a = i / n * 6.2832 + Math.random() * .25, d = 26 + Math.random() * 34; return '<i style="left:' + (50 + Math.cos(a) * 50).toFixed(1) + '%;top:' + (50 + Math.sin(a) * 50).toFixed(1) + '%;background:' + col[i % 5] + ';--dx:' + (Math.cos(a) * d).toFixed(0) + 'px;--dy:' + (Math.sin(a) * d).toFixed(0) + 'px;animation-delay:' + (Math.random() * .1).toFixed(2) + 's"></i>'; }).join('');
+    document.body.appendChild(c); setTimeout(function () { c.remove(); }, 1300); }
+  function reveal(v) { if (v._rv) return; v._rv = 1; setTimeout(function () { vk(v, 4); setTimeout(function () { confetti(v); }, 120); v._rv = 0; }, 300); }
   function vstep(v) { var k = +v.dataset.k || 0, pi = +v.dataset.pi;
     if (k === 0) return vk(v, 1);
     if (k === 1) { hp({ op: 'open', i: pi }); return vk(v, 2); }
