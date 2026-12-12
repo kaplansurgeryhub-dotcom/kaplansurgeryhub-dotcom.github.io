@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="he" dir="rtl">
-<head><meta name="ksh-ver" content="09ae80b7687d"><script>(function () { function f() { var ua = navigator.userAgent, m = document.querySelector('meta[name="viewport"]'); if (m && (/iP(hone|ad|od)/.test(ua) || (/Macintosh/.test(ua) && navigator.maxTouchPoints > 1)) && !/maximum-scale/.test(m.content)) m.setAttribute('content', m.content.replace(/\s*$/, '') + ', maximum-scale=1'); } if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', f); else f(); })();
+<head><meta name="ksh-ver" content="b80829562845"><script>(function () { function f() { var ua = navigator.userAgent, m = document.querySelector('meta[name="viewport"]'); if (m && (/iP(hone|ad|od)/.test(ua) || (/Macintosh/.test(ua) && navigator.maxTouchPoints > 1)) && !/maximum-scale/.test(m.content)) m.setAttribute('content', m.content.replace(/\s*$/, '') + ', maximum-scale=1'); } if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', f); else f(); })();
 (function () {
   var EXEC = 'https://script.google.com/macros/s/AKfycbwTfpoil9lWq372tN0cw8tndmPNp2o3q2SHFYN1ZDMYSRdO222LdOoSZGD5rB-Nu_w2GQ/exec', bad = 0, okOnce = 0;
   var Q = [], T = 0, BATCH = 1;
@@ -325,7 +325,7 @@ html.ui2 .dcard .dn{color:#FFFDF8}html.ui2 .dcard .dn small{font-size:14px!impor
 html.ui2 .dcard.we{background:#30455D!important}
 html.ui2 .dcard.today{background:#1D3047!important;box-shadow:inset 0 0 0 2px #B5D69A,inset 0 -3px 0 var(--w)}
 html.ui2 .dcard .ds span{background:rgba(255,253,248,.14);color:#F1E6D4}
-html.ui2 .dcard .wp,html.ui2 .wp{background:var(--w)!important;color:#fff!important}
+html.ui2 .dcard .wp{background:var(--w)!important;color:#fff!important}
 html.ui2 .nt.ctr{background:#EEF1F5!important;border-color:#4F6F8F!important;color:#2E4A66!important}
 
 html.ui2 .rosterpg .hero{background:#1D3047!important;color:#F8F1E5!important;border:none!important;box-shadow:0 10px 30px -18px rgba(20,30,45,.6)!important;padding:16px 20px!important;border-radius:16px!important}
@@ -2168,6 +2168,9 @@ function rulesList() {
   const R = [];
   R.push({ k: 1, ic: '🎓', t: 'הסטאז׳ הוא תקופת הכשרה', s: 'לקראת רישיון לעבוד כרופאים. יש לו הגדרות ברורות. עמידה בהן היא תנאי למעבר הסבב.' });
   if (!isDO()) R.push({ k: 1, top: 1, ic: '☀️', t: 'ישיבת הבוקר · כולם, בזמן', s: 'כל בוקר, בשעה המדויקת. את בדיקות הדם משלימים אחרי הישיבה.' });
+  // 12/12/2026 (Dr. Gozani: the two points of the weekly message, "שיהיה מודגש וחשוב"): the OR is prepared the day before, ER only after the round
+  if (!isDO()) R.push({ k: 1, top: 1, ic: '🩺', t: 'חדר ניתוח · מתכוננים יום לפני', s: 'מי שמשובץ לחדר ניתוח מכיר מראש את הניתוחים ואת המטופלים, יוצר קשר עם המתמחה המשובץ לניתוחים ויודע איפה, מי ומה. השיבוץ הוא בשבילכם, כדי שתראו, תיחשפו ותיהנו. מי שלא מעוניין, יגיד לנו, זה לא בכוח. אם נראה שזה לא נלקח ברצינות, נפסיק את השיבוץ לחדר ניתוח.' });
+  if (!isDO()) R.push({ k: 1, top: 1, ic: '🚑', t: 'מיון · רק אחרי הביקור', s: 'מי שמשובץ למיון יורד אחרי הביקור, רק אחרי שהשתתף בו, וידא שהבדיקות והדברים הדחופים סודרו והמחלקה במצב סביר.' });
   R.push({ top: 1, ic: '🗓', t: 'השיבוץ נקבע ע״י הצוות', s: 'אף אחד לא מחליט לבד על התוכנית או על מה לעשות. בעיה, שאלה או פער: פונים לד״ר עאסלה או לד״ר גוזני.' });
   R.push({ top: 1, ic: '🙋', t: 'היעדרות, חופש והחלפה', s: 'רק במקרים חריגים ורק בבקשה מתוך האפליקציה ואחרי אישור. לא מסכמים בעל פה.' });
   if (!isDO() && !isTr()) R.push({ top: 1, ic: '📝', t: 'דיווח יומי', s: 'בכל יום עבודה עד 16:00, 30 שניות באפליקציה. מי שלא דיווח מקבל תזכורת.' });
@@ -2179,9 +2182,9 @@ function rulesList() {
   return R;
 }
 function rulesBox() {
-  const top = rulesList().filter(r => r.top).slice(0, 5), ok = rulesRead();
+  const top = rulesList().filter(r => r.top).slice(0, 7), ok = rulesRead();
   return `<section class="card rbx" id="tips"><div class="rbx-h"><span class="rbx-ic">📋</span><div><h2>נהלי העבודה בסבב</h2><small>${ok ? '✓ קראת והתחייבת · ' + esc(dm(String(A.me.rulesOk || lsg('int_rules_ok')).slice(0, 10))) : 'קוראים פעם אחת לפני הסבב. אלה תנאים לסבב, לא המלצות.'}</small></div></div>
-    <div class="rbx-g">${top.map((r, i) => `<div class="${i === 0 && !isDO() ? 'k' : ''}"><b>${r.ic} ${esc(r.t)}</b><span>${esc(r.s.split('. ')[0])}</span></div>`).join('')}</div>
+    <div class="rbx-g">${top.map((r, i) => `<div class="${r.k && !isDO() ? 'k' : ''}"><b>${r.ic} ${esc(r.t)}</b><span>${esc(r.s.split('. ')[0])}</span></div>`).join('')}</div>
     <button type="button" class="rbx-go" data-act="rules">לכל הנהלים ›</button></section>`;
 }
 function rulesSheet() {
