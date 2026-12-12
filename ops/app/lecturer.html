@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="he" dir="rtl">
-<head><meta name="ksh-ver" content="91d76da283a3"><script>(function () { function f() { var ua = navigator.userAgent, m = document.querySelector('meta[name="viewport"]'); if (m && (/iP(hone|ad|od)/.test(ua) || (/Macintosh/.test(ua) && navigator.maxTouchPoints > 1)) && !/maximum-scale/.test(m.content)) m.setAttribute('content', m.content.replace(/\s*$/, '') + ', maximum-scale=1'); } if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', f); else f(); })();
+<head><meta name="ksh-ver" content="09ae80b7687d"><script>(function () { function f() { var ua = navigator.userAgent, m = document.querySelector('meta[name="viewport"]'); if (m && (/iP(hone|ad|od)/.test(ua) || (/Macintosh/.test(ua) && navigator.maxTouchPoints > 1)) && !/maximum-scale/.test(m.content)) m.setAttribute('content', m.content.replace(/\s*$/, '') + ', maximum-scale=1'); } if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', f); else f(); })();
 (function () {
   var EXEC = 'https://script.google.com/macros/s/AKfycbwTfpoil9lWq372tN0cw8tndmPNp2o3q2SHFYN1ZDMYSRdO222LdOoSZGD5rB-Nu_w2GQ/exec', bad = 0, okOnce = 0;
   var Q = [], T = 0, BATCH = 1;
@@ -1601,7 +1601,7 @@ const LKIND = { lec: ['הרצאה', '#2F6FA8'], sem: ['סמינר', '#7A3E8E'], 
 const LBG = { ward: 1, meet: 1, admin: 1 };
 const LICO = { dk: '<rect x="3" y="4" width="18" height="13" rx="2"/><path d="M8 21h8M12 17v4"/><path d="M9 10l2 2 4-4"/>', plan: '<rect x="3" y="4" width="18" height="17" rx="2"/><path d="M3 9h18M8 2v4M16 2v4"/><circle cx="12" cy="15" r="2"/>', av: '<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>', back: '<path d="M9 6l6 6-6 6"/>' };
 const lsvg = d => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">${d}</svg>`;
-const LVIEW = { dk: ['המצגות שלי', 'עוברים ומאשרים או מעירים, או בוחרים מצגת משלך ומעלים אותה כאן'], plan: ['המפגשים שלי בסבב', 'מתי ואיפה ומה הסטודנטים אמרו (בלי שמות)'], av: ['מתי לא מתאים לי', 'תאריכים או ימים קבועים. הבקשה מגיעה לד״ר גוזני ונלקחת בחשבון בבניית הלו״ז'], mat: ['החומרים שלי', 'קישורים וקבצים קטנים שמלווים את ההרצאה שלך'], rot: ['הסבבים', 'סבב אחד בכל פעם: הנוכחי והקודמים'], prof: ['הפרטים שלי', 'פעם אחת וכל השאר מוכן'], sh: ['משמרות ערב במיון', 'הערבים שבהם את/ה המתמחה האחראי/ת על הסטודנטים'] };
+const LVIEW = { dk: ['המצגות שלי', 'עוברים ומאשרים או מעירים, או בוחרים מצגת משלך ומעלים אותה כאן'], plan: ['המפגשים שלי בסבב', 'מתי ואיפה ומה הסטודנטים אמרו (בלי שמות)'], av: ['מתי לא מתאים לי', 'תאריכים או ימים קבועים. הבקשה מגיעה לד״ר וואכטל ונלקחת בחשבון בבניית הלו״ז'], mat: ['החומרים שלי', 'קישורים וקבצים קטנים שמלווים את ההרצאה שלך'], rot: ['הסבבים', 'סבב אחד בכל פעם: הנוכחי והקודמים'], prof: ['הפרטים שלי', 'פעם אחת וכל השאר מוכן'], sh: ['משמרות ערב במיון', 'הערבים שבהם את/ה המתמחה האחראי/ת על הסטודנטים'] };
 let LFITO = '', LFITA = [], LFITW = '', LPF0 = 0, LD = null, LTAB = new URLSearchParams(location.search).get('lt') === 'av' ? 'av' : 'home', LWK = -1, LALL = 0, LROT = null, LRID = '', LFULL = false, LARM = 0;
 function ltoast(t) { const e = document.createElement('div'); e.className = 'toast'; e.textContent = t; document.body.appendChild(e); setTimeout(() => e.remove(), 2600); }
 function lcall(fn, ...a) { return kBusy(new Promise((ok, no) => google.script.run.withSuccessHandler(ok).withFailureHandler(e => no(e && e.message ? e : new Error(String(e))))[fn](...a))); }
@@ -1611,7 +1611,7 @@ const lstaff = () => LD.me.mode === 'staff';
 const lget = k => { try { return localStorage.getItem(k); } catch (e) { return null; } };
 const lset = (k, v) => { try { localStorage.setItem(k, v); } catch (e) {} };
 async function lBoot() {
-  if (!LTOKEN) { $('#app').innerHTML = '<div class="err"><b>חסר קישור אישי</b><p>פותחים את הקישור שקיבלתם מד״ר גוזני</p></div>'; return; }
+  if (!LTOKEN) { $('#app').innerHTML = '<div class="err"><b>חסר קישור אישי</b><p>פותחים את הקישור שקיבלתם מד״ר וואכטל</p></div>'; return; }
   try { const c = lget('lc_snap'); if (c) { const j = JSON.parse(c); if (j.tk === LTOKEN) { LD = j.d; lDraw(); } } } catch (e) {}
   try { LD = await lcall('ops_lect', LTOKEN); lset('lc_snap', JSON.stringify({ tk: LTOKEN, d: LD })); lDraw(); lTourAuto(); }
   catch (e) { if (!LD) $('#app').innerHTML = `<div class="err"><b>הקישור לא נפתח</b><p>${esc(e.message)}</p></div>`; }
@@ -1652,7 +1652,7 @@ function lHome() {
   const card = (k, cls, ic, t, sub, num) => `<button class="act ${cls}" data-tab="${k}"><span class="ic">${lsvg(ic)}</span><span class="tx"><b>${t}</b><span>${sub}</span></span><span class="n">${num}</span></button>`;
   const dSub = todo.length ? (todo.length === 1 ? 'מצגת אחת מחכה לעיון שלך' : `${todo.length} מצגות מחכות לעיון שלך. אפשר לאשר את כולן יחד`) : n.length ? 'הכול אושר. תודה רבה!' : 'כשתישלח אליך מצגת לעיון היא תופיע כאן';
   const sSub = nx ? `הבא: יום ${LDS[lpd(nx.d).getDay()]} ${ldm(nx.d)}${nx.from ? ' · ' + esc(nx.from) : ''}` : ses.length ? 'כל המפגשים והתגובות של הסטודנטים' : 'הלו״ז המלא של הסבב נמצא כאן';
-  const aSub = U.length ? `${U.length === 1 ? 'בקשה אחת' : U.length + ' בקשות'} כבר אצל ד״ר גוזני` : 'כנס, חופשה או ימי ניתוח? מסמנים כאן בלחיצה';
+  const aSub = U.length ? `${U.length === 1 ? 'בקשה אחת' : U.length + ' בקשות'} כבר אצל ד״ר וואכטל` : 'כנס, חופשה או ימי ניתוח? מסמנים כאן בלחיצה';
   return `<header class="hero">${lArt()}<div class="hin"><div style="display:flex;align-items:center">${lBrand()}${lHelpBtn()}</div>
     <div class="hello">${hi}${me.title ? ' · ' + esc(me.title) : ''}</div><h1>שלום, ${esc(me.name)}</h1>
     <p class="lead">זה <b>הסבב בכירורגיה לסטודנטים</b> לרפואה במרכז הרפואי קפלן. כאן כל מה שקשור להוראה שלך, בכמה לחיצות.</p>
@@ -1725,7 +1725,7 @@ function lAvail() {
   return `${lFit()}<div class="card"><h2>ימים שלא מתאימים לך</h2><p class="cap">כנס, חופשה, ימי ניתוח או יום קבוע שבו אין אפשרות להרצות. מספיק תאריך אחד, טווח או יום קבוע בשבוע</p>
     <div class="two"><label>מתאריך<input class="in" type="date" id="uF"></label><label>עד (לא חובה)<input class="in" type="date" id="uT"></label></div>
     <label class="f">או ימים קבועים בשבוע</label><div class="seg" id="uD">${[0, 1, 2, 3, 4].map(i => `<button data-d="${i}">${LDAYS[i]}</button>`).join('')}</div>
-    <label class="f">סיבה (לא חובה)</label><input class="in" id="uW" placeholder="למשל: כנס בחו״ל, ימי ניתוח"><button class="go full g" id="uGo">שליחה לד״ר גוזני</button></div>
+    <label class="f">סיבה (לא חובה)</label><input class="in" id="uW" placeholder="למשל: כנס בחו״ל, ימי ניתוח"><button class="go full g" id="uGo">שליחה לד״ר וואכטל</button></div>
    <div class="card"><h2>הבקשות שלי</h2>${U.map(u => `<div class="lr"><span style="font-size:22px">🗓</span><div class="lb"><b>${u.from ? '<bdi dir="ltr">' + ldm(u.from) + (u.to && u.to !== u.from ? '–' + ldm(u.to) : '') + '</bdi>' : ''}${(u.days || []).length ? (u.from ? ' · ' : '') + 'ימי ' + u.days.map(i => LDS[i]).join(', ') : ''}</b><small>${esc(u.why || 'בלי סיבה')}</small></div><button class="x" data-ud="${u.id}" title="ביטול הבקשה" aria-label="ביטול הבקשה">✕</button></div>`).join('') || '<p class="empty">עוד אין בקשות. הכול פתוח 🙂</p>'}</div>`;
 }
 function lMat() {
@@ -1784,7 +1784,7 @@ function lDraw() {
   $$('[data-wk]').forEach(b => b.onclick = () => { LWK = +b.dataset.wk; LFULL = true; lDraw(); });
   if ($('#lFull')) $('#lFull').ontoggle = e => { LFULL = e.target.open; };
   $$('#uD button').forEach(b => b.onclick = () => { b.classList.toggle('on'); });
-  if ($('#uGo')) $('#uGo').onclick = () => { const d = $$('#uD button.on').map(b => +b.dataset.d), f = $('#uF').value, t = $('#uT').value; if (!f && !d.length) return ltoast('בוחרים תאריך או יום בשבוע'); lPut('unav', { from: f, to: t || f, days: d, why: $('#uW').value }, 'נשלח לד״ר גוזני. תודה!'); };
+  if ($('#uGo')) $('#uGo').onclick = () => { const d = $$('#uD button.on').map(b => +b.dataset.d), f = $('#uF').value, t = $('#uT').value; if (!f && !d.length) return ltoast('בוחרים תאריך או יום בשבוע'); lPut('unav', { from: f, to: t || f, days: d, why: $('#uW').value }, 'נשלח לד״ר וואכטל. תודה!'); };
   $$('[data-ud]').forEach(b => b.onclick = () => lPut('unavdel', { id: b.dataset.ud }, 'הבקשה בוטלה'));
   const fitX = id => mySes().find(x => x.id === id);
   $$('[data-fy]').forEach(b => b.onclick = () => { const x = fitX(b.dataset.fy); if (x) { LFITO = ''; lPut('fit', { id: x.id, d: x.d, ok: 1 }, 'תודה! המועד מתאים לך ✓'); } });
@@ -1831,7 +1831,7 @@ const LTOUR = [
   ['👋', 'ברוכים הבאים', 'זה הסבב בכירורגיה לסטודנטים לרפואה במרכז הרפואי קפלן. הדף הזה שלך בלבד. הכול לוקח כמה דקות.'],
   ['🗂', 'מצגות לאישור', 'כשנשלחת אליך מצגת לעיון: פותחים, עוברים ומאשרים. יש הערה? כותבים אותה ישר על המצגת. אפשר גם לאשר כמה יחד.'],
   ['🗓', 'המפגשים שלך', 'מתי ואיפה את/ה מלמד/ת בסבב. לצד כל מפגש: מה הסטודנטים כתבו בשאלון השבועי, תמיד בלי שמות.'],
-  ['🌴', 'מתי לא מתאים', 'כנס, חופשה או ימי ניתוח? מסמנים תאריך או יום קבוע. הבקשה מגיעה ישר לד״ר גוזני. אפשר גם לצרף חומרים להרצאה.']];
+  ['🌴', 'מתי לא מתאים', 'כנס, חופשה או ימי ניתוח? מסמנים תאריך או יום קבוע. הבקשה מגיעה ישר לד״ר וואכטל. אפשר גם לצרף חומרים להרצאה.']];
 function lTourAuto() { if (LTAB !== 'prof' && !lget('lc_tour1') && !new URLSearchParams(location.search).get('notour') && !$('.tour')) lTour(0); else if (LTAB === 'home' && lget('lc_tour1') && !lget('lc_ask1') && !$('.tour')) lAskDecks(); }
 function lTour(i) {
   const S = LTOUR, s = S[i], old = $('.tour'); if (old) old.remove();
