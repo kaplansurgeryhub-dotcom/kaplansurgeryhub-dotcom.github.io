@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="he" dir="rtl">
-<head><meta name="ksh-ver" content="b4f0e298b5af"><script>(function () { function f() { var ua = navigator.userAgent, m = document.querySelector('meta[name="viewport"]'); if (m && (/iP(hone|ad|od)/.test(ua) || (/Macintosh/.test(ua) && navigator.maxTouchPoints > 1)) && !/maximum-scale/.test(m.content)) m.setAttribute('content', m.content.replace(/\s*$/, '') + ', maximum-scale=1'); } if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', f); else f(); })();
+<head><meta name="ksh-ver" content="d9f89a6adb4c"><script>(function () { function f() { var ua = navigator.userAgent, m = document.querySelector('meta[name="viewport"]'); if (m && (/iP(hone|ad|od)/.test(ua) || (/Macintosh/.test(ua) && navigator.maxTouchPoints > 1)) && !/maximum-scale/.test(m.content)) m.setAttribute('content', m.content.replace(/\s*$/, '') + ', maximum-scale=1'); } if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', f); else f(); })();
 (function () {
   var EXEC = 'https://script.google.com/macros/s/AKfycbwTfpoil9lWq372tN0cw8tndmPNp2o3q2SHFYN1ZDMYSRdO222LdOoSZGD5rB-Nu_w2GQ/exec', bad = 0, okOnce = 0;
   var Q = [], T = 0, BATCH = 1;
@@ -4024,7 +4024,7 @@ function callRewarm() { clearTimeout(CALLRWT); CALLRWT = setTimeout(() => { cons
 // ---------- load on demand (13/11/2026, speed, Dr. Gozani): the big features are not in the page any more. The OR (gear), the interns (int),
 // the academy and the residents (acad) and the PAs (pa) come from the server (ops_mods in Lazy.js) when a screen first needs them, or quietly
 // a few seconds after the home is up. A phone keeps them in IndexedDB by version (MOD_VER), so the next opening does not ask again
-const KL = { v: (() => { const v = 'b4f0e298b5af'; return v && v.indexOf('<' + '?') !== 0 ? v : 'dev'; })(), have: {}, p: {}, q: {}, db: null, err: [] };
+const KL = { v: (() => { const v = 'd9f89a6adb4c'; return v && v.indexOf('<' + '?') !== 0 ? v : 'dev'; })(), have: {}, p: {}, q: {}, db: null, err: [] };
 const KL_VIEW = { gear: /^(gplan|gday|gweek|gprep|gcards|gequip|gor|gmsg|gpack|orplan)$/, int: /^(inhome|inppl|induty|bint|inweek|inlog|innote|inlearn|inmon|intalk)$/, acad: /^(achall|achome|acdeck|acscrub|acjc|acres|acrev|acroom|acint|acsem|acbook|rwboard|rwmen|rwhome|rwp|rwsyl|rwcrs|rwsim|simapp|rwrot|rwedu|rwext|sclib|rwbook|inlearn)$/, pa: /^(bpa|pa|pab2|pahome|pafb|pateam|pas|auto)$/, cal: /^(scplan|lpick)$/, nurse: /^(nurse|carestaff)$/ };
 const klOf = v => Object.keys(KL_VIEW).filter(g => KL_VIEW[g].test(String(v || '')));
 function klDb() { if (KL.db) return KL.db; KL.db = new Promise(res => { let done = 0; const fin = x => { if (!done) { done = 1; res(x); } }; setTimeout(() => fin(null), 1500);
@@ -11612,9 +11612,9 @@ const scBoss = () => !!S.me && ['owner', 'director', 'students'].indexOf(S.me.ro
 const lecIn = v => !v ? [] : Array.isArray(v.lec) ? v.lec : v.pro && v.pro.lid ? [Object.assign({}, v.pro)] : [];
 const lecOf = id => lecIn(rvOf(id));
 const lecSet = (v, L) => { v.lec = L; if (L[0]) v.pro = Object.assign({}, L[0]); else delete v.pro; };
-const lecSt = (v, l) => l.ok ? 'ok' : (v.notes || []).some(n => n.lid === l.lid && !n.done) ? 'c' : 'w';
-const LST = { ok: ['✓', 'g', 'אישר/ה'], c: ['💬', 'c', 'השאיר/ה הערה'], w: ['⏳', 'wt', 'ממתין/ה'] };
-const proOk = id => { const L = lecOf(id); return L.length > 0 && L.every(l => l.ok); };
+const lecSt = (v, l) => l.own ? 'own' : l.ok ? 'ok' : (v.notes || []).some(n => n.lid === l.lid && !n.done) ? 'c' : 'w';
+const LST = { own: ['📤', 'g', 'מצגת משלו/ה'], ok: ['✓', 'g', 'אישר/ה'], c: ['💬', 'c', 'השאיר/ה הערה'], w: ['⏳', 'wt', 'ממתין/ה'] };
+const proOk = id => { const L = lecOf(id); return L.length > 0 && L.every(l => l.ok || l.own); };
 // the first date a deck is taught in the rotation, and whether it is ready (approved by a manager and by all its lecturers)
 const scWhenMap = r => { const o = {}; (r ? scItems(r) : []).forEach(x => { const c = scCidOf(x.title); if (c && (!o[c] || x.d < o[c])) o[c] = x.d; }); return o; };
 const scReady = id => isAg(id) && (!lecOf(id).length || proOk(id));
@@ -11644,7 +11644,7 @@ const MG2_F = { all: 'הכול', nolec: 'בלי מרצה', rv: 'בבדיקה', o
 // the deck's status (16/11/2026, Dr. Gozani): set by hand in the table (stud:rev[c].st), otherwise read from its lecturers; blank until a lecturer is assigned
 const MG_ST = { no: ['טרם אושר', 'no'], rv: ['בבדיקה', 'rv'], ok: ['אושר', 'ok'], fx: ['לתיקון', 'fx'] }, MG_SK = ['no', 'rv', 'ok'];
 // 6/12/2026 (Dr. Gozani): a deck is approved by the lecturers it was sent to. A comment still open: "לתיקון" until it is fixed, and then the lecturer approves
-const mgSt = id => { const v = rvOf(id), L = lecIn(v); if (MG_SK.indexOf(v.st) >= 0) return v.st; if (!L.length) return ''; if (mgOpen(id).length) return 'fx'; return L.every(l => l.ok) ? 'ok' : 'rv'; };
+const mgSt = id => { const v = rvOf(id), L = lecIn(v); if (MG_SK.indexOf(v.st) >= 0) return v.st; if (!L.length) return ''; if (mgOpen(id).length) return 'fx'; return L.every(l => l.ok || l.own) ? 'ok' : 'rv'; };
 const mgOpen = id => (rvOf(id).notes || []).filter(o => !o.done);
 // a manager who also lectures (4/12/2026, Dr. Gozani): from the management to his own lecturer's tab in his personal app
 async function scMeTeach() { let tk = ''; try { tk = await needTok(P(S.me.pid), 'teach'); } catch (e) {} if (!tk) return toast('הקישור האישי שלך לא זמין כאן. הלשונית נמצאת באפליקציה האישית, תחת "סטודנטים"'); window.open(WRAP_URL + '?p=' + tk + '&tab=teach', '_blank', 'noopener'); }
@@ -11872,7 +11872,7 @@ function mgInboxBind(m, redraw) {
 }
 function mgWeekTx(r, decks, W) {
   const its = r ? scItems(r) : [], wk = its.filter(x => x.d >= today && x.d <= add(today, 6)), soon = decks.filter(x => { const n = scLeft(W[x.id]); return n != null && n >= 0 && n < 14 && !scReady(x.id); });
-  const open = decks.reduce((a, x) => a + (rvOf(x.id).notes || []).filter(o => !o.done && !o.re).length, 0), wait = {}; decks.forEach(x => { const v = rvOf(x.id); lecIn(v).forEach(l => { if (!l.ok) wait[l.name] = (wait[l.name] || 0) + 1; }); });
+  const open = decks.reduce((a, x) => a + (rvOf(x.id).notes || []).filter(o => !o.done && !o.re).length, 0), wait = {}; decks.forEach(x => { const v = rvOf(x.id); lecIn(v).forEach(l => { if (!l.ok && !l.own) wait[l.name] = (wait[l.name] || 0) + 1; }); });
   return { wk, soon, open, wait, text: `סטודנטים · סיכום שבועי · ${dm(today)}\n${r ? r.name + '\n' : ''}\nהשבוע: ${wk.length} מפגשים בלוח\nבשבועיים הקרובים ועוד לא מוכנים (${soon.length}):\n${soon.map(x => `• ${x.t} · ${dm(W[x.id])}${isAg(x.id) ? '' : ' · עוד לא אושר'}${lecOf(x.id).length ? '' : ' · בלי מרצה'}`).join('\n') || '• אין'}\n\nהערות פתוחות: ${open}\nמרצים שמחכים להם:\n${Object.keys(wait).map(k => `• ${k}: ${wait[k]} מצגות`).join('\n') || '• אין'}` };
 }
 function mgWeekBind(r, decks, W) { const b = $('#mgWkCp'); if (b) b.onclick = () => { copy(mgWeekTx(r, decks, W).text); toast('הסיכום השבועי הועתק'); }; }
@@ -11912,7 +11912,7 @@ async function mgBankLoad() {
   $$('[data-bkn]').forEach(b => b.onclick = () => act('slotno', b.dataset.bkn, 'הבקשה נדחתה')(b));
 }
 function mgBoardBind(LL, r, redraw) {
-  const R = revAll(), pend = id => Object.keys(R).filter(c => lecIn(R[c]).some(x => x.lid === id && !x.ok));
+  const R = revAll(), pend = id => Object.keys(R).filter(c => lecIn(R[c]).some(x => x.lid === id && !x.ok && !x.own));
   $$('[data-lrem]').forEach(b => b.onclick = () => lectMsg([b.dataset.lrem], 'remind', r, pend(b.dataset.lrem)));
   const a = $('#lbRem'); if (a) a.onclick = () => lectMsg(LL.filter(l => pend(l.id).length).map(l => l.id), 'remind', r);
 }
@@ -11920,7 +11920,8 @@ function mgBoardBind(LL, r, redraw) {
 // 5/12/2026 (Dr. Gozani): the invitation of "מרצים" and the request for a private email, in his words
 // 5/12/2026 (Dr. Gozani): the invitation to create a profile, for the guests and the doctors outside the portal (approved in the sketch)
 const LMSG = { welcome: ['סטודנטים · ברוכים הבאים לעמוד המרצים', 'שלום {פנייה},\nברוכים הבאים! שמחים לצרף אותך למהפכה הטכנולוגית במערך הכירורגי בקפלן.\n\nבנינו מערך שלם של הרצאות חדשות לסטודנטים לרפואה של האוניברסיטה העברית, לפי דרישות האוניברסיטה ולפי Sabiston מהדורה 22.\n\n*המצגות החדשות חולקו בין המרצים. כל מרצה עובר על התוכן של המצגות שלו ומאשר אותן או נותן הערות. זה חשוב מאוד לנו.*\n\nהקישור האישי שלך:\n{קישור}\n1. נכנסים ומשלימים פרופיל: תואר, טלפון, אימייל וסיסמה (אלה גם הפרטים לחדר ההרצאות)\n2. {המצגות-שלי}\n3. פותחים מצגת ועוברים עליה\n4. מאשרים ✓, או כותבים הערה או טיפ 💬\n\n*חשוב: בפרופיל ממלאים אימייל שבודקים באופן קבוע (של כללית או פרטי). אליו יגיעו כל העדכונים על המצגות וההרצאות, אז כדאי לשים לב אליו. מי שרוצה לקבל את העדכונים גם לאימייל פרטי, יכול להוסיף אותו בטופס בשדה נפרד.*\n\nבקרוב נקיים מפגש פרונטלי ונסביר על השינוי בתוכנית. עד אז נשמח שתיכנסו ותשלימו את הפרופיל.\n\nנהיה בקשר,\nד״ר אלון וואכטל · אחראי הסטודנטים\nד״ר גיא גוזני · המערך לכירורגיה כללית'],
-  invite: ['סטודנטים · רוויזיה בתוכנית הלימודים', 'היי {פנייה},\nכיוון שאתה מרצה לסטודנטים לרפואה בסבב הכירורגי רציתי לעדכן שאנחנו עושים רוויזיה בתוכנית הלימודים. פרטים נוספים יגיעו בקרוב.\n\nהמצגות שלך לעבור עליהן:\n{מצגות}\n\nבדף האישי שלך אפשר לעבור על המצגות, לאשר ולהעיר:\n{קישור}\n\nתודה.'],
+  // 12/12/2026 (Dr. Gozani): Dr. Wachtel's own words, after going over the decks with the department (some keep their own deck)
+  invite: ['סטודנטים · התוכנית החדשה לסבב והמצגות שלך', 'היי {פנייה},\n\nלקראת סבב הסטודנטים הראשון השנה ערכנו שינויים בתוכנית, בעקבות הסילבוס שנשלח על ידי הפקולטה ובעזרת האתר החדש של המערך הכירורגי.\nמבחינת ההרצאות, מדובר בהפחתה בעומס ובזמן רב יותר לפעילות קלינית.\n\nהתוכנית והלו״זים יופיעו באתר של המערך, כמו גם התכנים והמצגות. כל אחד, לפי שיקול דעתו, יכול להשתמש במצגות לאחר מעבר עליהן ושינויים לפי הצורך, או להעלות ולהעביר מצגות משלו.\n\nבאתר מופיעים לכל מרצה הנושאים שהוא אחראי עליהם במהלך הסבב ותוכנית טנטטיבית. אני מבקש לעשות שני דברים:\n1. לבדוק מה הנושאים ומתי אתם מעבירים הרצאות, לוודא שאתם יכולים ולרשום כבר ביומנים.\n2. לעבור על המצגות. במידה ומעוניינים להשתמש בהן, יש להעביר שינויים ותיקונים בהקדם האפשרי. במידה ולא, ניתן להעלות לאתר מצגות משלכם.\n\nההרצאות שלך בסבב (טנטטיבי):\n{שיבוצים}\n\nהמצגות שלך:\n{כל-המצגות}\n\nהקישור לתוכנית:\n{קישור}\n\nתודה ובהצלחה לכולם,\nד״ר אלון וואכטל'],
   askmail: ['סטודנטים · האימייל שלך', 'היי {פנייה},\nכיוון שאתה מרצה לסטודנטים לרפואה בסבב הכירורגי רציתי לעדכן שאנחנו עושים רוויזיה בתוכנית הלימודים. פרטים נוספים יגיעו בקרוב.\nכדי שנוכל לשלוח את המידע הרלוונטי נשמח לקבל אימייל שבודקים באופן קבוע (של כללית או פרטי). אליו יגיעו כל העדכונים.\nתודה.'],
   assign: ['סטודנטים · המפגשים והמצגות שלך', 'שלום {שם},\nתודה שאת/ה מלמד/ת את הסטודנטים לרפואה בסבב הכירורגיה בקפלן.\n\nהמפגשים שלך ב{סבב}:\n{שיבוצים}\n\nמצגות שמחכות לאישור שלך:\n{מצגות}\n\nבדף האישי שלך יש את המצגות והלו״ז. שם אפשר לאשר ולהעיר, לצרף חומר ולסמן מתי לא מתאים לך להרצות:\n{קישור}\n\nתודה,\nד״ר אלון וואכטל · אחראי הסטודנטים\nד״ר גיא גוזני · המערך לכירורגיה כללית'],
   personal: ['סטודנטים · הקישור האישי שלך', 'שלום {שם},\nזה הקישור האישי שלך לפורטל של הסבב לסטודנטים לרפואה בכירורגיה בקפלן:\n{קישור}\n\nשם יש את המצגות בתחום שלך, את הלו״ז ואת המפגשים שלך. אפשר לאשר מצגות, לכתוב הערות, לצרף חומר ולסמן ימים שלא מתאים לך להרצות.\n\nתודה,\nד״ר אלון וואכטל · אחראי הסטודנטים\nד״ר גיא גוזני · המערך לכירורגיה כללית'],
@@ -11933,13 +11934,14 @@ const LMSG = { welcome: ['סטודנטים · ברוכים הבאים לעמוד
   review: ['סטודנטים · מצגות לאישור מקצועי', 'שלום {שם},\nשלחתי לך {מספר} מצגות לאישור מקצועי:\n{מצגות}\n\nבדף האישי שלך אפשר לאשר כל מצגת או את כולן יחד, לכתוב הערות ולצרף חומר:\n{קישור}\n\nהמרצה הראשי בכל נושא אחראי לוודא שיש מצגת להרצאה: אפשר לעבור על המצגת שבאתר או להשתמש במצגת ישנה. יש מצגת אחרת או ישנה שמתאימה יותר? שולחים אותה ישירות לד״ר גיא גוזני או יוצרים איתו קשר.\n\n🗓️ השיבוץ שלך טנטטיבי. יש שיבוצים שצריך לעבור עליהם ולוודא שהתאריכים והשעות פנויים אצלך. מועד לא מתאים? צרו קשר עם ד״ר אלון וואכטל ונמצא מקום להזיז.\n\nתודה רבה,\nד״ר אלון וואכטל · אחראי הסטודנטים\nד״ר גיא גוזני · המערך לכירורגיה כללית'] };
 function lectFill(tx, l, r, ids) {
   const its = r ? scItems(r) : [], mine = its.filter(x => { const o = lectOfItem(x); return o && o.id === l.id; }), R = revAll(), Y = sylAll();
-  const pend = ids || Object.keys(R).filter(id => lecIn(R[id]).some(x => x.lid === l.id && !x.ok));
+  const pend = ids || Object.keys(R).filter(id => lecIn(R[id]).some(x => x.lid === l.id && !x.ok && !x.own));
   const ws = r ? scWeeks(r).find(w => w >= sunday(today)) || scWeeks(r)[0] : '', wit = ws ? its.filter(x => sunday(x.d) === ws) : [];
   const ttl = /^(ד["״']?ר|פרופ['׳]?|גב['׳]?)\s*/, nm = String(l.name || '').trim(), m0 = nm.match(ttl), rest = nm.replace(ttl, '').trim().split(/\s+/);
   const addr = !l.guest && l.p && typeof drAddr === 'function' ? drAddr(l.p) : m0 ? m0[1].replace(/["']/g, '״').replace(/״$/, '׳').replace(/^ד׳ר$/, 'ד״ר').replace(/^ד״ר$/, 'ד״ר') + ' ' + rest[rest.length - 1] : rest[0];
   tx = tx.split('{פנייה}').join(addr).split('{המצגות-שלי}').join(pend.length ? 'ב"המצגות שלי" מחכות לך ' + (pend.length === 1 ? 'מצגת אחת' : pend.length + ' מצגות') : 'ב"המצגות שלי" יופיעו המצגות שלך');
   return tx.split('{שם}').join(String(l.name).replace(/^(ד["״']?ר|פרופ['׳]?)\s*/, '').split(/\s+/)[0]).split('{סבב}').join(r ? r.name : 'הסבב הקרוב').split('{קישור}').join(lectUrl(l)).split('{מספר}').join(String(pend.length))
     .split('{שיבוצים}').join(l.guest ? lectGuestLs(l, r, ids).map(x => `• ${x.t}${x.d ? ' · ' + x.d : ' · המועד יעודכן במערכת'}`).join('\n') || 'עוד לא שובצת למפגש' : mine.map(x => `• ${DS[pd(x.d).getDay()]} ${dm(x.d)}${x.from ? ' · ' + x.from : ''} · ${x.title}${x.place ? ' · ' + x.place : ''}`).join('\n') || 'עוד לא שובצת למפגש')
+    .split('{כל-המצגות}').join(Object.keys(R).filter(id => lecIn(R[id]).some(x => x.lid === l.id) && scKeyUrl(id)).map((id, i) => { const e = lecIn(R[id]).find(x => x.lid === l.id); return `${i + 1}. ${scKeyT(id)}${e.own ? ' · מצגת משלך' : e.ok ? ' · אישרת ✓' : ''}\n${scKeyUrl(id)}`; }).join('\n') || 'אין כרגע')
     .split('{מצגות}').join(pend.map((id, i) => `${i + 1}. ${scKeyT(id)}\n${scKeyUrl(id)}`).join('\n') || 'אין כרגע')
     .split('{לוז}').join(ws ? scText(wit, [0, 1, 2, 3, 4].map(i => add(ws, i)), scWeeks(r).indexOf(ws) + 1) : 'עוד אין לו״ז');
 }
@@ -11962,7 +11964,7 @@ function lectH(l, r, ids, kind) {
   // 8/12/2026 (the lecturers' walk before TEACH_LIVE): only topics that have a deck to open are "decks to approve"; a topic with no deck yet
   // (c3, c4…) is not on his page, so the mail does not send him to look for it
   const hasDk = k => isSem(k) ? !!SC_SEM[semBase(k)] : !!((sylAll()[k] || {}).deck || SC_HOME[k]);
-  const R = revAll(), pend = (ids || Object.keys(R).filter(id => lecIn(R[id]).some(x => x.lid === l.id && !x.ok))).filter(hasDk), its = r ? scItems(r) : [];
+  const R = revAll(), pend = (ids || Object.keys(R).filter(id => lecIn(R[id]).some(x => x.lid === l.id && !x.ok && !x.own))).filter(hasDk), its = r ? scItems(r) : [];
   const mine = its.filter(x => { const o = lectOfItem(x); return o && o.id === l.id; }).slice(0, 12).map(x => ({ t: x.title, d: `${DS[pd(x.d).getDay()]} ${dm(x.d)}${x.from ? ' · ' + x.from : ''}` }));
   const nm = String(l.name || '').trim(), addr = !l.guest && l.p && typeof drAddr === 'function' ? drAddr(l.p) : nm;
   const B = {}; pend.forEach(k => { const b = semBase(k); (B[b] = B[b] || []).push(isSem(k) ? 'class' : scKeys(b).length > 1 ? 'home' : 'one'); });
@@ -11977,7 +11979,7 @@ function lectPv(html, nm) { const bg = document.createElement('div'); bg.classNa
   document.body.appendChild(bg); bg.querySelector('iframe').srcdoc = '<meta charset="utf-8">' + html; bg.querySelector('#lmpvX').onclick = () => bg.remove(); bg.onclick = e => { if (e.target === bg) bg.remove(); }; }
 function lectMsg(lids, kind, r, ids) {
   const LL = lectList().filter(l => lids.indexOf(l.id) >= 0); if (!LL.length) return; const T = LMSG[kind];
-  modal(`<div class="mh"><div><b>${kind === 'remind' ? '⏰ תזכורת למרצים' : kind === 'review' ? '📤 הודעה על מצגות לאישור' : kind === 'gintro' ? '📨 למרצה אורח' : kind === 'week' ? '🗓️ הלו״ז השבועי' : kind === 'assign' ? '✉️ השיבוצים והמצגות' : kind === 'welcome' ? '📨 הזמנה ליצירת פרופיל' : kind === 'invite' ? '📨 הזמנה למרצה' : kind === 'askmail' ? '📧 בקשת אימייל' : kind === 'soon' ? '🗓️ תזכורת להרצאה' : kind === 'thanks' ? '🙏 תודה על ההרצאה' : kind === 'free' ? '✍️ הודעה למרצה' : '💬 הודעה עם הקישור'}</b><br><small>${LL.length === 1 ? esc(LL[0].name) : LL.length + ' מרצים'} · אפשר לערוך. {שם}, {קישור} ודומיהם מתמלאים לכל מרצה</small></div></div><div class="mb"><label class="f">נושא (למייל)</label><input class="in" id="lmS" value="${esc(T[0])}"><textarea class="in" id="lmT" style="min-height:230px">${esc(T[1])}</textarea>
+  modal(`<div class="mh"><div><b>${kind === 'remind' ? '⏰ תזכורת למרצים' : kind === 'review' ? '📤 הודעה על מצגות לאישור' : kind === 'gintro' ? '📨 למרצה אורח' : kind === 'week' ? '🗓️ הלו״ז השבועי' : kind === 'assign' ? '✉️ השיבוצים והמצגות' : kind === 'welcome' ? '📨 הזמנה ליצירת פרופיל' : kind === 'invite' ? '📨 התוכנית החדשה והמצגות' : kind === 'askmail' ? '📧 בקשת אימייל' : kind === 'soon' ? '🗓️ תזכורת להרצאה' : kind === 'thanks' ? '🙏 תודה על ההרצאה' : kind === 'free' ? '✍️ הודעה למרצה' : '💬 הודעה עם הקישור'}</b><br><small>${LL.length === 1 ? esc(LL[0].name) : LL.length + ' מרצים'} · אפשר לערוך. {שם}, {קישור} ודומיהם מתמלאים לכל מרצה</small></div></div><div class="mb"><label class="f">נושא (למייל)</label><input class="in" id="lmS" value="${esc(T[0])}"><textarea class="in" id="lmT" style="min-height:230px">${esc(T[1])}</textarea>
    <label class="f">לכל מרצה</label><div class="lcrec">${LL.map(l => `<div><b>${esc(l.name)}</b><button class="btn sm primary" data-lw="${l.id}">💬 וואטסאפ</button><button class="btn sm" data-lc="${l.id}">📋</button>${l.email ? '<small class="cap">📧</small>' : ''}</div>`).join('')}</div></div>
    <div class="mf">${LM_DESIGN[kind] ? '<button class="btn" id="lmPv">👁 איך המייל ייראה</button>' : ''}<button class="btn primary" id="lmMail" ${LL.some(l => l.email) ? '' : 'disabled title="אין מייל לאף אחד מהנבחרים"'}>📧 מייל ל-${LL.filter(l => l.email).length}</button><button class="btn" id="lmNo">סגירה</button></div>`,
     (bg, close) => {
