@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="he" dir="rtl">
-<head><meta name="ksh-ver" content="000b0d3b08f0"><script>(function () { function f() { var ua = navigator.userAgent, m = document.querySelector('meta[name="viewport"]'); if (m && (/iP(hone|ad|od)/.test(ua) || (/Macintosh/.test(ua) && navigator.maxTouchPoints > 1)) && !/maximum-scale/.test(m.content)) m.setAttribute('content', m.content.replace(/\s*$/, '') + ', maximum-scale=1'); } if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', f); else f(); })();
+<head><meta name="ksh-ver" content="8c4b741cc274"><script>(function () { function f() { var ua = navigator.userAgent, m = document.querySelector('meta[name="viewport"]'); if (m && (/iP(hone|ad|od)/.test(ua) || (/Macintosh/.test(ua) && navigator.maxTouchPoints > 1)) && !/maximum-scale/.test(m.content)) m.setAttribute('content', m.content.replace(/\s*$/, '') + ', maximum-scale=1'); } if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', f); else f(); })();
 (function () {
   var EXEC = 'https://script.google.com/macros/s/AKfycbwTfpoil9lWq372tN0cw8tndmPNp2o3q2SHFYN1ZDMYSRdO222LdOoSZGD5rB-Nu_w2GQ/exec', bad = 0, okOnce = 0;
   var Q = [], T = 0, BATCH = 1;
@@ -178,6 +178,31 @@ const apxTag = (a, cls) => AP_EN[a] ? '<span class="aptg ' + a + (cls ? ' ' + cl
   const go = () => { q = null; scan(document.body); };
   new MutationObserver(ms => { if (q) return; q = requestAnimationFrame(go); }).observe(document.documentElement, { childList: true, subtree: true });
   if (document.readyState !== 'loading') go(); else document.addEventListener('DOMContentLoaded', go);
+})();
+</script>
+<script>
+// The personal greeting is always first (12/12/2026, Dr. Gozani: "תמיד לכולם בדיפולט, למנהלים, לכולם, לא משנה מה, איזה התראות או מה
+// מוסיפים, תמיד הבאנר עם הערב טוב ... תמיד למעלה"). Every page marks its greeting banner with data-greet (the portal home, the doctors'
+// and PAs' app, the interns', the students', the lecturers'). Whatever lands above it inside the page body (a reminder, a strip, a banner,
+// a card) is moved to just under it, in the order it came. The page's own top bar, sticky or floating things and hidden ones stay where they are.
+// New cards still go "after the greeting" at the source; this is the net that keeps the rule for whatever is added later
+(function () {
+  const ROOT = 'main, #main, #view, #app, body';
+  const keep = s => { if (s.hasAttribute('data-greet') || s.hasAttribute('data-greet-keep') || /^(HEADER|NAV|ASIDE|SCRIPT|STYLE|TEMPLATE|LINK)$/.test(s.tagName)) return true;
+    if (!s.getClientRects().length) return true; const p = getComputedStyle(s).position; return p !== 'static' && p !== 'relative'; };
+  function fix() {
+    document.querySelectorAll('[data-greet]').forEach(g => {
+      if (!g.isConnected || !g.getClientRects().length) return; let mv = [];
+      for (let el = g; el && el.parentElement && !el.matches(ROOT); el = el.parentElement) {
+        const lv = []; for (let s = el.parentElement.firstElementChild; s && s !== el; s = s.nextElementSibling) if (!keep(s)) lv.push(s);
+        mv = lv.concat(mv);
+      }
+      let at = g; mv.forEach(s => { at.after(s); at = s; });
+    });
+  }
+  window.kGreetFirst = fix;
+  let q = null;
+  new MutationObserver(() => { if (q) return; q = requestAnimationFrame(() => { q = null; fix(); }); }).observe(document.documentElement, { childList: true, subtree: true });
 })();
 </script>
 
@@ -1878,7 +1903,7 @@ function hero() {
   const t = TODAY(), w = weekOf(t), n = D.rot.weeks, live = w >= 1 && w <= n, end = add(D.rot.start, n * 7 - 3);
   const left = Math.round((pd(D.rot.start) - pd(t)) / 864e5), dow = pd(t).getDay(), p = Math.min(100, Math.round(100 * Math.min(dow, 5) / 5));
   const sub = live ? `שבוע ${w} מתוך ${n} · ${DAYS[dow]} ${dm(t)}` : w < 1 ? `מתחילים ביום ראשון ${dm(D.rot.start)} · עוד ${left} ימים` : 'הסבב הסתיים · תודה שהייתם איתנו';
-  return `<header class="hero"><img class="art" src="${ARTB}organs.webp" alt="" onerror="this.remove()"><div class="top"><img src="${EMBLEM}" alt=""><div><b>סטודנטים</b><small>הסבב בכירורגיה · המרכז הרפואי קפלן</small></div>${meAv('meav' + (pfMiss().length ? ' miss' : ''), 'id="meAv" aria-label="הפרופיל שלי"')}</div>
+  return `<header class="hero" data-greet><img class="art" src="${ARTB}organs.webp" alt="" onerror="this.remove()"><div class="top"><img src="${EMBLEM}" alt=""><div><b>סטודנטים</b><small>הסבב בכירורגיה · המרכז הרפואי קפלן</small></div>${meAv('meav' + (pfMiss().length ? ' miss' : ''), 'id="meAv" aria-label="הפרופיל שלי"')}</div>
    <div class="kick">${esc(D.rot.name)}${D.pair && D.pair.name ? ' · ' + esc(D.pair.name) : ''}</div><h1>שלום, ${esc(first(D.me.name))}</h1><p>${sub}</p>
    <div class="prog">${weeks().map((x, i) => `<i class="${i + 1 < w || t > end ? 'done' : i + 1 === w ? 'now' : ''}" style="--p:${p}%"></i>`).join('')}</div></header>`;
 }
