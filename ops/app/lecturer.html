@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="he" dir="rtl">
-<head><meta name="ksh-ver" content="c4bebf1f116e"><script>(function () { function f() { var ua = navigator.userAgent, m = document.querySelector('meta[name="viewport"]'); if (m && (/iP(hone|ad|od)/.test(ua) || (/Macintosh/.test(ua) && navigator.maxTouchPoints > 1)) && !/maximum-scale/.test(m.content)) m.setAttribute('content', m.content.replace(/\s*$/, '') + ', maximum-scale=1'); } if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', f); else f(); })();
+<head><meta name="ksh-ver" content="7e69dde56447"><script>(function () { function f() { var ua = navigator.userAgent, m = document.querySelector('meta[name="viewport"]'); if (m && (/iP(hone|ad|od)/.test(ua) || (/Macintosh/.test(ua) && navigator.maxTouchPoints > 1)) && !/maximum-scale/.test(m.content)) m.setAttribute('content', m.content.replace(/\s*$/, '') + ', maximum-scale=1'); } if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', f); else f(); })();
 (function () {
   var EXEC = 'https://script.google.com/macros/s/AKfycbwTfpoil9lWq372tN0cw8tndmPNp2o3q2SHFYN1ZDMYSRdO222LdOoSZGD5rB-Nu_w2GQ/exec', bad = 0, okOnce = 0;
   var Q = [], T = 0, BATCH = 1;
@@ -1294,6 +1294,7 @@ window.FB_WHERE = () => 'דף מרצה · ' + (typeof LTAB !== 'undefined' ? LTA
 </script>
 <style>
 .fbf{position:fixed;left:calc(12px + env(safe-area-inset-left,0px));bottom:calc(var(--fbb,16px) + env(safe-area-inset-bottom,0px));z-index:35;cursor:pointer;width:52px;height:52px;border-radius:50%;border:0;background:#0C2A35;color:#fff;box-shadow:0 6px 18px rgba(12,42,53,.32);display:grid;place-items:center;align-content:center;gap:0;font:700 10px Heebo,Assistant,Arial,sans-serif;line-height:1.1;padding:0}
+.fbf{transition:transform .25s ease,opacity .25s ease}.fbf.away{transform:translateX(-90px);opacity:0;pointer-events:none}
 .fbf b{font-size:19px;line-height:1}.fbf span{opacity:.9;margin-top:1px}.fbf:focus-visible{outline:3px solid #3DC08C;outline-offset:2px}
 .fbpill{all:unset;cursor:pointer;display:inline-flex;align-items:center;gap:5px;height:34px;padding:0 12px;border-radius:99px;background:rgba(255,255,255,.1);color:#fff;font-weight:700;font-size:13.5px;white-space:nowrap}
 .fbpill:hover{background:rgba(255,255,255,.18)}.fbpill:focus-visible{outline:2px solid #3DC08C}
@@ -1458,8 +1459,16 @@ window.FB_WHERE = () => 'דף מרצה · ' + (typeof LTAB !== 'undefined' ? LTA
   // the round button, on the pages that ask for it (window.FB_FLOAT); the managers' dashboard puts its own button in the top bar
   window.fbFloat = function () {
     if (document.querySelector('.fbf') || !auth()) return;
+    // 13/12/2026 (Dr. Gozani: "כפתור המשוב מפריע"): in a manager's "view as student" there is nothing to send; everywhere else it steps aside
+    // while the page scrolls down (it covered the text) and comes back on the way up, after a pause or at the bottom of the page
+    if (new URLSearchParams(location.search).get('pv') === '1') return;
     const b = document.createElement('button'); b.className = 'fbf'; b.type = 'button'; b.title = 'משוב ופנייה'; b.setAttribute('aria-label', 'משוב ופנייה: תקלה, הצעה או פנייה');
     b.innerHTML = '<b>💬</b><span>משוב</span>'; b.onclick = () => window.fbOpen(); document.body.appendChild(b);
+    // the page or any inner scroller (the student app scrolls a container, not the window)
+    const Y = new WeakMap(); let tm = 0; document.addEventListener('scroll', e => { const el = e.target === document || e.target === document.documentElement || e.target === document.body ? document.scrollingElement : e.target;
+      if (!el || el.scrollHeight <= el.clientHeight + 40) return; const y = el.scrollTop, y0 = Y.has(el) ? Y.get(el) : 0, end = y + el.clientHeight >= el.scrollHeight - 40;
+      if (y > y0 + 4 && y > 80 && !end) b.classList.add('away'); else if (y < y0 - 4 || end) b.classList.remove('away');
+      Y.set(el, y); clearTimeout(tm); tm = setTimeout(() => b.classList.remove('away'), 1600); }, { passive: true, capture: true });
   };
   const boot = () => { if (window.FB_FLOAT) { window.fbFloat(); setTimeout(window.fbFloat, 2500); }
     let tries = 0; const ask = () => { if (auth()) { window.fbBadge(); setInterval(() => { if (!document.hidden) window.fbBadge(); }, 180000); } else if (++tries < 40) setTimeout(ask, 1500); }; setTimeout(ask, 4000); };
@@ -1697,7 +1706,7 @@ function lHome() {
     ${card('plan', 'c2', LICO.plan, 'המפגשים שלי בסבב', sSub, ses.length)}
     ${card('av', 'c3', LICO.av, 'מתי לא מתאים לי', aSub, U.length)}</div>
     ${typeof flipIntro === 'function' ? flipIntro() : ''}
-    <div class="more">${'prof' in me ? `<button class="pill${me.prof ? '' : ' hot'}" data-tab="prof">👤 הפרטים שלי${me.prof ? '' : ' · להשלים'}</button>` : ''}<button class="pill" data-tab="mat">📎 החומרים שלי</button>${lstaff() ? `<button class="pill" data-tab="dk" data-allgo="1">🗂 כל המצגות</button><button class="pill" data-tab="rot">👥 הסבבים</button>` : ''}${levPill()}</div>
+    <div class="more">${'prof' in me ? `<button class="pill${me.prof ? '' : ' hot'}" data-tab="prof">👤 הפרטים שלי${me.prof ? '' : ' · להשלים'}</button>` : ''}<button class="pill" data-tab="mat">📎 החומרים שלי</button>${lstaff() ? `<button class="pill" data-tab="rot">👥 הסבבים</button>` : ''}${levPill()}</div>
     <p class="thanks">תודה שאת/ה חלק מהסבב של הסטודנטים 🙏<br>יש שאלה? עונים להודעה שבה הגיע הקישור, או כותבים ל-<a href="mailto:kaplan.surgery.hub@gmail.com" dir="ltr" style="color:var(--g3);font-weight:700">kaplan.surgery.hub@gmail.com</a></p></main>`;
 }
 function lBar() {
@@ -1713,8 +1722,9 @@ function lDeck(d) {
     <div class="row"><a class="go" href="${esc(d.deck)}" target="_blank" rel="noopener">▶ פתיחה</a>${mine && !own ? `<button class="go ${d.pro.ok ? 'lt' : 'g'}" data-ok="${d.id}">${d.pro.ok ? '↺ ביטול האישור' : '✓ אשתמש במצגת'}</button><button class="go lt" data-own="${d.id}">📤 מצגת משלי</button>` : ''}${ow ? `<button class="go g" data-own="${d.id}">${ow.url || ow.fid ? '↻ החלפת המצגת' : '⬆ העלאת המצגת'}</button><button class="lnk" data-ownx="${d.id}">↺ אשתמש במצגת של הסבב</button>` : ''}<button class="lnk" data-nt="${d.id}">💬 הערה</button><button class="lnk" data-at="${d.id}">📎 צירוף</button></div></div></div>`;
 }
 function lDecks() {
-  const n = myDecks(), todo = myTodo(), done = n.filter(d => d.pro.ok || d.pro.own), all = lstaff() && LALL;
-  let h = lstaff() ? `<div class="seg" style="margin:0 0 10px"><button data-all="0" class="${all ? '' : 'on'}">נשלחו אליי (${n.length})</button><button data-all="1" class="${all ? 'on' : ''}">כל המצגות (${LD.decks.length})</button></div>` : '';
+  const n = myDecks(), todo = myTodo(), done = n.filter(d => d.pro.ok || d.pro.own), all = false;
+  // 13/12/2026 (Dr. Gozani: "שכל אחד יראה רק את המצגות שלו"): no "all the decks" for the lecturers, only what was assigned to them
+  let h = '';
   if (all) return h + `<div class="card"><h2>כל המצגות</h2><p class="cap">כל המצגות של הסבב, לצפייה. הערה או צירוף נשמרים על המצגת</p>${LD.decks.map(lDeck).join('') || '<p class="empty">אין מצגות</p>'}</div>`;
   if (todo.length > 1) h += `<div class="allbox"><div class="tx"><b>${todo.length} מצגות מחכות</b><span>עברת על כולן? אפשר לאשר את כולן בלחיצה אחת</span></div><button class="go g${LARM ? ' arm' : ''}" id="okAll">${LARM ? 'ללחוץ שוב לאישור' : '✓ אישור כל ה-' + todo.length}</button><button class="lnk" id="ntAll">💬 הערה אחת לכולן</button></div>`;
   h += `<div class="card"><h2>${todo.length ? 'מחכות לעיון שלך' : 'המצגות שלך'}</h2>${todo.length ? `<p class="cap">לכל מצגת שתי דרכים: <b>להשתמש במצגת של הסבב</b> (פותחים, עוברים, מאשרים או כותבים הערה, למשל "שקף 7 · להחליף תמונה"), או <b>מצגת משלי</b> ולהעלות אותה כאן</p>${todo.map(lDeck).join('')}` : `<div class="ok-empty"><div class="big">${n.length ? '🎉' : '🗂'}</div><b>${n.length ? 'הכול אושר. תודה רבה!' : 'עוד לא נשלחו אליך מצגות'}</b><span>${n.length ? 'אם תישלח מצגת חדשה היא תופיע כאן' : 'כשד״ר גוזני ישלח מצגת לעיון שלך היא תחכה כאן'}</span></div>`}</div>`;

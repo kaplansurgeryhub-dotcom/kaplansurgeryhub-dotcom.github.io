@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="he" dir="rtl">
-<head><meta name="ksh-ver" content="c4bebf1f116e"><script>(function () { function f() { var ua = navigator.userAgent, m = document.querySelector('meta[name="viewport"]'); if (m && (/iP(hone|ad|od)/.test(ua) || (/Macintosh/.test(ua) && navigator.maxTouchPoints > 1)) && !/maximum-scale/.test(m.content)) m.setAttribute('content', m.content.replace(/\s*$/, '') + ', maximum-scale=1'); } if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', f); else f(); })();
+<head><meta name="ksh-ver" content="7e69dde56447"><script>(function () { function f() { var ua = navigator.userAgent, m = document.querySelector('meta[name="viewport"]'); if (m && (/iP(hone|ad|od)/.test(ua) || (/Macintosh/.test(ua) && navigator.maxTouchPoints > 1)) && !/maximum-scale/.test(m.content)) m.setAttribute('content', m.content.replace(/\s*$/, '') + ', maximum-scale=1'); } if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', f); else f(); })();
 (function () {
   var EXEC = 'https://script.google.com/macros/s/AKfycbwTfpoil9lWq372tN0cw8tndmPNp2o3q2SHFYN1ZDMYSRdO222LdOoSZGD5rB-Nu_w2GQ/exec', bad = 0, okOnce = 0;
   var Q = [], T = 0, BATCH = 1;
@@ -232,7 +232,9 @@ const MB_FIX = 4;
 const MB_DEF = {
   app: { senior: ['home', 'week', 'rost', 'or'], resident: ['home', 'week', 'rost', 'resi'], house: ['home', 'week', 'rost', 'resi'], extern: ['home', 'rost', 'req', 'team'], pa: ['home', 'pash', 'rost', 'req'] },
   portal: { owner: ['home', 'week', 'boards', 'adm', 'desk'], director: ['home', 'week', 'boards', 'gear'], deputy: ['home', 'boards', 'week', 'me'], chief: ['home', 'boards', 'res', 'week'], secretary: ['home', 'gear', 'week', 'boards'] },
-  intern: ['home', 'plan', 'duty', 'prog']
+  intern: ['home', 'plan', 'duty', 'prog'],
+  // 13/12/2026 (Dr. Gozani): the students' app, in the same frame: today, the schedule, the evening shifts, contact; the rest under "עוד"
+  student: ['today', 'plan', 'ev', 'talk']
 };
 const MB_DOTS = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="5" cy="12" r="1.7"/><circle cx="12" cy="12" r="1.7"/><circle cx="19" cy="12" r="1.7"/></svg>';
 // the order: home first, then the user's own order if he set one (else the role's), then the rest as they come
@@ -5498,7 +5500,7 @@ const thBlkOf = x => (x.blk || []).map(thBlk).filter(Boolean);
 // saved at once (the chip says so); publishing opens a week, or the whole rotation, to the students (wkPub_ in Scrub.js); the print and the
 // summary for WhatsApp are of the week on the screen
 function thTools(ws) { const P = TH.pub, on = !!(P && P.on), pw = on && (P.w || {})[ws], n = on ? Object.keys(P.w || {}).length : 0, nw = (TH.rot && TH.rot.weeks) || 6;
-  const st = !on ? '<span class="th-tst">👁 בלי פרסום · הסטודנטים רואים כל שינוי</span>' : pw ? `<span class="th-tst ok">✓ פורסם ${dm(String(pw.at).slice(0, 10))} · ${n}/${nw} שבועות</span>` : `<span class="th-tst dr">✎ טיוטה · הסטודנטים עוד לא רואים · ${n}/${nw}</span>`;
+  const st = !on ? `<span class="th-tst dr">✎ טיוטה · טרם פורסמה · הסטודנטים עוד לא רואים · 0/${nw}</span>` : pw ? `<span class="th-tst ok">✓ פורסם ${dm(String(pw.at).slice(0, 10))} · ${n}/${nw} שבועות</span>` : `<span class="th-tst dr">✎ טיוטה · הסטודנטים עוד לא רואים · ${n}/${nw}</span>`;
   return `<span class="th-tools">${st}<span class="th-tsv" title="כל שינוי נשמר מיד">💾 נשמר</span>${pw ? '<button data-thpub="0" title="השבוע יוסתר מהסטודנטים">↺ ביטול פרסום</button>' : '<button class="pr" data-thpub="1">📢 פרסום השבוע</button>'}${n < nw ? '<button data-thpuba="1">📢 כל הסבב</button>' : ''}<button data-thsend="1" title="סיכום השבוע להדבקה בוואטסאפ">📋 שליחה</button><button data-thprn="1">🖨 הדפסה</button></span><i class="th-csp"></i>`; }
 function thPrint(ws) { const days = [0, 1, 2, 3, 4].map(i => thAdd(ws, i)), w = window.open('', '_blank'); if (!w) return thToast('הדפדפן חסם חלון חדש');
   const it = d => TH.items.filter(x => x.d === d).sort((a, b) => (a.from || '').localeCompare(b.from || '')).map(x => { const bk = thBlkOf(x); return `<tr><td dir="ltr">${esc(x.from || '')}${x.to ? '–' + esc(x.to) : ''}</td><td><b>${esc(x.title)}</b></td><td>${esc(TH_KIND[x.kind] || '')}</td><td>${esc(x.lec || '')}</td><td>${esc([x.place, x.grp ? 'קבוצה ' + x.grp : '', bk.map(b => b.name + (thBlkNm(b) ? ' (' + thBlkNm(b) + ')' : '')).join(', ')].filter(Boolean).join(' · '))}</td></tr>`; }).join('');
@@ -5877,7 +5879,7 @@ function thCalClick(t) {
   if (t.dataset.thm) { THM = t.dataset.thm; thDraw(); return true; }
   if (t.dataset.thev) { if (Date.now() - THDRAG < 500) return true; const x = TH.items.find(y => y.id === t.dataset.thev); if (x) (THED && TH.boss ? thItForm : thEvSheet)(x); return true; }
   if (t.dataset.thpub !== undefined || t.dataset.thpuba) { const ws = THWS, all = !!t.dataset.thpuba, un = t.dataset.thpub === '0';
-    if (!confirm(un ? 'להסתיר את השבוע הזה מהסטודנטים?' : all ? 'לפרסם את כל שבועות הסבב לסטודנטים?' : 'לפרסם את השבוע הזה לסטודנטים? מהפרסום הראשון הם רואים רק שבועות שפורסמו')) return true;
+    if (!confirm(un ? 'להסתיר את השבוע הזה מהסטודנטים?' : all ? 'לפרסם את כל שבועות הסבב לסטודנטים?' : 'לפרסם את השבוע הזה לסטודנטים? הם רואים רק שבועות שפורסמו')) return true;
     thPut(un ? 'wkunpub' : 'wkpub', { ws, all }, un ? 'השבוע הוסתר מהסטודנטים' : all ? 'כל הסבב פורסם לסטודנטים' : 'השבוע פורסם לסטודנטים'); return true; }
   if (t.dataset.thprn) { thPrint(THWS); return true; }
   if (t.dataset.thsend) { thSend(THWS); return true; }
@@ -5963,6 +5965,8 @@ const thUnav = u => (u.from ? dm(u.from) + (u.to && u.to !== u.from ? '–' + dm
 let THT = 'ov', THO = {}, THNX = {};
 // the menu: a tile for each part of the rotation. Tutoring only for a tutor, the managers' corner only for the owner, the director and the students' lead
 const TH_IC = { bank: '<rect x="3" y="5" width="18" height="15" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/><path d="M12 13v5M9.5 15.5h5"/>', ov: '<path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10"/><path d="M10 20v-6h4v6"/>', syl: '<rect x="3" y="4" width="18" height="17" rx="2"/><path d="M3 9h18M8 2v4M16 2v4"/><path d="M7 13h4M7 17h7"/>', team: '<circle cx="9" cy="8" r="3.2"/><path d="M3 20c.6-3.4 3-5.5 6-5.5s5.4 2.1 6 5.5"/><circle cx="17.5" cy="9" r="2.4"/><path d="M16.5 14.6c2.4.2 4 1.9 4.5 4.6"/>', tch: '<rect x="3" y="4" width="18" height="12" rx="2"/><path d="M12 16v4M8 20h8"/><path d="M10 8l4 2-4 2z"/>', tut: '<path d="M12 3l9 4.5-9 4.5-9-4.5z"/><path d="M6.5 9.8V15c0 1.4 2.5 3 5.5 3s5.5-1.6 5.5-3V9.8"/><path d="M12 12v9"/>', live: '<path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/>', mg: '<circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.6 1.6 0 00.3 1.8l.1.1a2 2 0 11-2.8 2.8l-.1-.1a1.6 1.6 0 00-2.7 1.1V21a2 2 0 11-4 0v-.1a1.6 1.6 0 00-2.7-1.1l-.1.1a2 2 0 11-2.8-2.8l.1-.1a1.6 1.6 0 00-1.1-2.7H3a2 2 0 110-4h.1a1.6 1.6 0 001.1-2.7l-.1-.1a2 2 0 112.8-2.8l.1.1a1.6 1.6 0 002.7-1.1V3a2 2 0 114 0v.1a1.6 1.6 0 002.7 1.1l.1-.1a2 2 0 112.8 2.8l-.1.1a1.6 1.6 0 001.1 2.7H21a2 2 0 110 4h-.1a1.6 1.6 0 00-1.5 1z"/>' };
+// 13/12/2026: "הסטודנטים" took the place of "הצוות" and keeps its icon
+TH_IC.stu = TH_IC.team;
 const thSvg = k => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">${TH_IC[k]}</svg>`;
 // 12/12/2026 (Dr. Gozani): the lecture bank is inside "המצגות שלי", "הסטודנטים" instead of the team, and "ניהול הסבב" only in the portal (TH.boss is set there only)
 const thTabs = () => [['ov', 'מרכז הסבב'], ['syl', 'תוכנית הסבב'], ['tch', 'המצגות שלי'], ['stu', 'הסטודנטים'], ['tut', 'טיוטוריאל'], ['live', 'בכיתה'], ['mg', 'ניהול הסבב']].filter(t => (t[0] !== 'tut' || (TH.tut || []).length || TH.boss) && (t[0] !== 'mg' || TH.boss));
@@ -10033,6 +10037,7 @@ document.documentElement.style.setProperty('--fbb', innerWidth >= 900 ? '18px' :
 </script>
 <style>
 .fbf{position:fixed;left:calc(12px + env(safe-area-inset-left,0px));bottom:calc(var(--fbb,16px) + env(safe-area-inset-bottom,0px));z-index:35;cursor:pointer;width:52px;height:52px;border-radius:50%;border:0;background:#0C2A35;color:#fff;box-shadow:0 6px 18px rgba(12,42,53,.32);display:grid;place-items:center;align-content:center;gap:0;font:700 10px Heebo,Assistant,Arial,sans-serif;line-height:1.1;padding:0}
+.fbf{transition:transform .25s ease,opacity .25s ease}.fbf.away{transform:translateX(-90px);opacity:0;pointer-events:none}
 .fbf b{font-size:19px;line-height:1}.fbf span{opacity:.9;margin-top:1px}.fbf:focus-visible{outline:3px solid #3DC08C;outline-offset:2px}
 .fbpill{all:unset;cursor:pointer;display:inline-flex;align-items:center;gap:5px;height:34px;padding:0 12px;border-radius:99px;background:rgba(255,255,255,.1);color:#fff;font-weight:700;font-size:13.5px;white-space:nowrap}
 .fbpill:hover{background:rgba(255,255,255,.18)}.fbpill:focus-visible{outline:2px solid #3DC08C}
@@ -10197,8 +10202,16 @@ document.documentElement.style.setProperty('--fbb', innerWidth >= 900 ? '18px' :
   // the round button, on the pages that ask for it (window.FB_FLOAT); the managers' dashboard puts its own button in the top bar
   window.fbFloat = function () {
     if (document.querySelector('.fbf') || !auth()) return;
+    // 13/12/2026 (Dr. Gozani: "כפתור המשוב מפריע"): in a manager's "view as student" there is nothing to send; everywhere else it steps aside
+    // while the page scrolls down (it covered the text) and comes back on the way up, after a pause or at the bottom of the page
+    if (new URLSearchParams(location.search).get('pv') === '1') return;
     const b = document.createElement('button'); b.className = 'fbf'; b.type = 'button'; b.title = 'משוב ופנייה'; b.setAttribute('aria-label', 'משוב ופנייה: תקלה, הצעה או פנייה');
     b.innerHTML = '<b>💬</b><span>משוב</span>'; b.onclick = () => window.fbOpen(); document.body.appendChild(b);
+    // the page or any inner scroller (the student app scrolls a container, not the window)
+    const Y = new WeakMap(); let tm = 0; document.addEventListener('scroll', e => { const el = e.target === document || e.target === document.documentElement || e.target === document.body ? document.scrollingElement : e.target;
+      if (!el || el.scrollHeight <= el.clientHeight + 40) return; const y = el.scrollTop, y0 = Y.has(el) ? Y.get(el) : 0, end = y + el.clientHeight >= el.scrollHeight - 40;
+      if (y > y0 + 4 && y > 80 && !end) b.classList.add('away'); else if (y < y0 - 4 || end) b.classList.remove('away');
+      Y.set(el, y); clearTimeout(tm); tm = setTimeout(() => b.classList.remove('away'), 1600); }, { passive: true, capture: true });
   };
   const boot = () => { if (window.FB_FLOAT) { window.fbFloat(); setTimeout(window.fbFloat, 2500); }
     let tries = 0; const ask = () => { if (auth()) { window.fbBadge(); setInterval(() => { if (!document.hidden) window.fbBadge(); }, 180000); } else if (++tries < 40) setTimeout(ask, 1500); }; setTimeout(ask, 4000); };

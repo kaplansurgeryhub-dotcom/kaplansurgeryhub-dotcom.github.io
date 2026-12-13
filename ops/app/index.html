@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="he" dir="rtl">
-<head><meta name="ksh-ver" content="c4bebf1f116e"><script>(function () { function f() { var ua = navigator.userAgent, m = document.querySelector('meta[name="viewport"]'); if (m && (/iP(hone|ad|od)/.test(ua) || (/Macintosh/.test(ua) && navigator.maxTouchPoints > 1)) && !/maximum-scale/.test(m.content)) m.setAttribute('content', m.content.replace(/\s*$/, '') + ', maximum-scale=1'); } if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', f); else f(); })();
+<head><meta name="ksh-ver" content="7e69dde56447"><script>(function () { function f() { var ua = navigator.userAgent, m = document.querySelector('meta[name="viewport"]'); if (m && (/iP(hone|ad|od)/.test(ua) || (/Macintosh/.test(ua) && navigator.maxTouchPoints > 1)) && !/maximum-scale/.test(m.content)) m.setAttribute('content', m.content.replace(/\s*$/, '') + ', maximum-scale=1'); } if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', f); else f(); })();
 (function () {
   var EXEC = 'https://script.google.com/macros/s/AKfycbwTfpoil9lWq372tN0cw8tndmPNp2o3q2SHFYN1ZDMYSRdO222LdOoSZGD5rB-Nu_w2GQ/exec', bad = 0, okOnce = 0;
   var Q = [], T = 0, BATCH = 1;
@@ -234,7 +234,9 @@ const MB_FIX = 4;
 const MB_DEF = {
   app: { senior: ['home', 'week', 'rost', 'or'], resident: ['home', 'week', 'rost', 'resi'], house: ['home', 'week', 'rost', 'resi'], extern: ['home', 'rost', 'req', 'team'], pa: ['home', 'pash', 'rost', 'req'] },
   portal: { owner: ['home', 'week', 'boards', 'adm', 'desk'], director: ['home', 'week', 'boards', 'gear'], deputy: ['home', 'boards', 'week', 'me'], chief: ['home', 'boards', 'res', 'week'], secretary: ['home', 'gear', 'week', 'boards'] },
-  intern: ['home', 'plan', 'duty', 'prog']
+  intern: ['home', 'plan', 'duty', 'prog'],
+  // 13/12/2026 (Dr. Gozani): the students' app, in the same frame: today, the schedule, the evening shifts, contact; the rest under "עוד"
+  student: ['today', 'plan', 'ev', 'talk']
 };
 const MB_DOTS = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="5" cy="12" r="1.7"/><circle cx="12" cy="12" r="1.7"/><circle cx="19" cy="12" r="1.7"/></svg>';
 // the order: home first, then the user's own order if he set one (else the role's), then the rest as they come
@@ -4050,7 +4052,7 @@ function callRewarm() { clearTimeout(CALLRWT); CALLRWT = setTimeout(() => { cons
 // ---------- load on demand (13/11/2026, speed, Dr. Gozani): the big features are not in the page any more. The OR (gear), the interns (int),
 // the academy and the residents (acad) and the PAs (pa) come from the server (ops_mods in Lazy.js) when a screen first needs them, or quietly
 // a few seconds after the home is up. A phone keeps them in IndexedDB by version (MOD_VER), so the next opening does not ask again
-const KL = { v: (() => { const v = 'c4bebf1f116e'; return v && v.indexOf('<' + '?') !== 0 ? v : 'dev'; })(), have: {}, p: {}, q: {}, db: null, err: [] };
+const KL = { v: (() => { const v = '7e69dde56447'; return v && v.indexOf('<' + '?') !== 0 ? v : 'dev'; })(), have: {}, p: {}, q: {}, db: null, err: [] };
 const KL_VIEW = { gear: /^(gplan|gday|gweek|gprep|gcards|gequip|gor|gmsg|gpack|orplan)$/, int: /^(inhome|inppl|induty|bint|inweek|inlog|innote|inlearn|inmon|intalk)$/, acad: /^(achall|achome|acdeck|acscrub|acjc|acres|acrev|acroom|acint|acsem|acbook|rwboard|rwmen|rwhome|rwp|rwsyl|rwcrs|rwsim|simapp|rwrot|rwedu|rwext|sclib|rwbook|inlearn)$/, pa: /^(bpa|pa|pab2|pahome|pafb|pateam|pas|auto)$/, cal: /^(scplan|lpick)$/, nurse: /^(nurse|carestaff)$/ };
 const klOf = v => Object.keys(KL_VIEW).filter(g => KL_VIEW[g].test(String(v || '')));
 function klDb() { if (KL.db) return KL.db; KL.db = new Promise(res => { let done = 0; const fin = x => { if (!done) { done = 1; res(x); } }; setTimeout(() => fin(null), 1500);
@@ -10987,7 +10989,8 @@ function scTk(r, sid) { const st = scStudents(r).find(x => x.id === sid); if (!s
   if (!st.tk) { const a = new Uint8Array(18); crypto.getRandomValues(a); const tk = btoa(String.fromCharCode(...a)).replace(/[^A-Za-z0-9]/g, '').slice(0, 24); scStuPut(r, sid, x => Object.assign(x, { tk })); return tk; }
   return st.tk; }
 // 12/12/2026 (Dr. Gozani): the text can be edited (stud:rots … invTx, per rotation); {שם} is the first name and {קישור} the personal link
-const SC_INV_TX = 'שלום {שם}, ברוכים הבאים לסבב בכירורגיה בקפלן 🩺\nזה הקישור האישי שלך לאפליקציית הסבב של הסטודנטים: הלו״ז, הצוות, משוב יומי, פנקס ניתוחים והודעות.\nבכניסה הראשונה: להעלות תמונה ולהשלים את הפרופיל, כדי שהצוות יכיר אותך.\n{קישור}\nכדאי להוסיף למסך הבית. הקישור אישי, לא להעביר הלאה.';
+// 13/12/2026 (Dr. Gozani approved the sketch in dev/drafts/student-invite-13-12.md)
+const SC_INV_TX = 'שלום {שם},\nאנו שמחים לצרף אותך למהפך הטכנולוגי של המערך הכירורגי בקפלן 🩺\nמעכשיו כל הסבב מתנהל באפליקציה אחת:\n• הלו״ז השבועי: הרצאות, חדרי ניתוח, מרפאות ומיון\n• משמרות הערב במיון, שבוחרים לבד יחד עם הבלוק\n• הלילה במערך: מי התורנים והכוננים, עם טלפון בלחיצה\n• הטיוטור/ית, פנקס הניתוחים, הקבצים והקשר עם הצוות\nזה הקישור האישי שלך:\n{קישור}\nבכניסה הראשונה: מעלים תמונה ומשלימים פרופיל (דקה), ומוסיפים את האפליקציה למסך הבית.\nהקישור אישי. לא להעביר הלאה.\nנתראה בסבב,\nהמערך לכירורגיה כללית · המרכז הרפואי קפלן';
 const scInvMsg = (st, url, tx) => String(tx || SC_INV_TX).replace(/\{שם\}/g, String(st.name).split(/\s+/)[0]).replace(/\{קישור\}/g, url);
 // the invitation goes out by the manager's own click: WhatsApp opens with the text ready (no phone: the text is copied)
 function scInvite(r, sid, after) { const st = scStudents(r).find(x => x.id === sid); if (!st) return; const tk = scTk(r, sid); if (!tk) return;
@@ -18951,6 +18954,7 @@ window.FB_WHERE = () => 'מערכת הניהול · ' + ((typeof S !== 'undefine
 </script>
 <style>
 .fbf{position:fixed;left:calc(12px + env(safe-area-inset-left,0px));bottom:calc(var(--fbb,16px) + env(safe-area-inset-bottom,0px));z-index:35;cursor:pointer;width:52px;height:52px;border-radius:50%;border:0;background:#0C2A35;color:#fff;box-shadow:0 6px 18px rgba(12,42,53,.32);display:grid;place-items:center;align-content:center;gap:0;font:700 10px Heebo,Assistant,Arial,sans-serif;line-height:1.1;padding:0}
+.fbf{transition:transform .25s ease,opacity .25s ease}.fbf.away{transform:translateX(-90px);opacity:0;pointer-events:none}
 .fbf b{font-size:19px;line-height:1}.fbf span{opacity:.9;margin-top:1px}.fbf:focus-visible{outline:3px solid #3DC08C;outline-offset:2px}
 .fbpill{all:unset;cursor:pointer;display:inline-flex;align-items:center;gap:5px;height:34px;padding:0 12px;border-radius:99px;background:rgba(255,255,255,.1);color:#fff;font-weight:700;font-size:13.5px;white-space:nowrap}
 .fbpill:hover{background:rgba(255,255,255,.18)}.fbpill:focus-visible{outline:2px solid #3DC08C}
@@ -19115,8 +19119,16 @@ window.FB_WHERE = () => 'מערכת הניהול · ' + ((typeof S !== 'undefine
   // the round button, on the pages that ask for it (window.FB_FLOAT); the managers' dashboard puts its own button in the top bar
   window.fbFloat = function () {
     if (document.querySelector('.fbf') || !auth()) return;
+    // 13/12/2026 (Dr. Gozani: "כפתור המשוב מפריע"): in a manager's "view as student" there is nothing to send; everywhere else it steps aside
+    // while the page scrolls down (it covered the text) and comes back on the way up, after a pause or at the bottom of the page
+    if (new URLSearchParams(location.search).get('pv') === '1') return;
     const b = document.createElement('button'); b.className = 'fbf'; b.type = 'button'; b.title = 'משוב ופנייה'; b.setAttribute('aria-label', 'משוב ופנייה: תקלה, הצעה או פנייה');
     b.innerHTML = '<b>💬</b><span>משוב</span>'; b.onclick = () => window.fbOpen(); document.body.appendChild(b);
+    // the page or any inner scroller (the student app scrolls a container, not the window)
+    const Y = new WeakMap(); let tm = 0; document.addEventListener('scroll', e => { const el = e.target === document || e.target === document.documentElement || e.target === document.body ? document.scrollingElement : e.target;
+      if (!el || el.scrollHeight <= el.clientHeight + 40) return; const y = el.scrollTop, y0 = Y.has(el) ? Y.get(el) : 0, end = y + el.clientHeight >= el.scrollHeight - 40;
+      if (y > y0 + 4 && y > 80 && !end) b.classList.add('away'); else if (y < y0 - 4 || end) b.classList.remove('away');
+      Y.set(el, y); clearTimeout(tm); tm = setTimeout(() => b.classList.remove('away'), 1600); }, { passive: true, capture: true });
   };
   const boot = () => { if (window.FB_FLOAT) { window.fbFloat(); setTimeout(window.fbFloat, 2500); }
     let tries = 0; const ask = () => { if (auth()) { window.fbBadge(); setInterval(() => { if (!document.hidden) window.fbBadge(); }, 180000); } else if (++tries < 40) setTimeout(ask, 1500); }; setTimeout(ask, 4000); };
