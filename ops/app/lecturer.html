@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="he" dir="rtl">
-<head><meta name="ksh-ver" content="7e69dde56447"><script>(function () { function f() { var ua = navigator.userAgent, m = document.querySelector('meta[name="viewport"]'); if (m && (/iP(hone|ad|od)/.test(ua) || (/Macintosh/.test(ua) && navigator.maxTouchPoints > 1)) && !/maximum-scale/.test(m.content)) m.setAttribute('content', m.content.replace(/\s*$/, '') + ', maximum-scale=1'); } if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', f); else f(); })();
+<head><meta name="ksh-ver" content="8ecfe20b9b78"><script>(function () { function f() { var ua = navigator.userAgent, m = document.querySelector('meta[name="viewport"]'); if (m && (/iP(hone|ad|od)/.test(ua) || (/Macintosh/.test(ua) && navigator.maxTouchPoints > 1)) && !/maximum-scale/.test(m.content)) m.setAttribute('content', m.content.replace(/\s*$/, '') + ', maximum-scale=1'); } if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', f); else f(); })();
 (function () {
   var EXEC = 'https://script.google.com/macros/s/AKfycbwTfpoil9lWq372tN0cw8tndmPNp2o3q2SHFYN1ZDMYSRdO222LdOoSZGD5rB-Nu_w2GQ/exec', bad = 0, okOnce = 0;
   var Q = [], T = 0, BATCH = 1;
@@ -1849,7 +1849,10 @@ function lNote(ids) {
   if (!ids.length) return; lSheet(`<h3>💬 הערה</h3><p class="cap">${ids.length === 1 ? esc((LD.decks.find(d => d.id === ids[0]) || {}).t || '') : ids.length + ' מצגות · אותה הערה לכולן'}</p><div class="nty" role="radiogroup" aria-label="סוג ההערה"><button type="button" data-nty="t">🛠 טכנית<small>שקף, תמונה, טעות</small></button><button type="button" data-nty="a">📚 אקדמית<small>תוכן, עדכון, מה להוסיף</small></button></div>${ids.length === 1 ? '<label class="nsl">שקף <input class="in" id="nS" type="number" min="1" max="999" inputmode="numeric"> <small>אפשר לא למלא</small></label>' : ''}<textarea class="in" id="nT" placeholder="מה לתקן, להוסיף או להוריד"></textarea><button class="go full g" id="nGo">שליחה</button>`,
     (bg, close) => { let ty = ''; bg.querySelectorAll('[data-nty]').forEach(b => b.onclick = () => { ty = b.dataset.nty; bg.querySelectorAll('[data-nty]').forEach(z => z.classList.toggle('on', z === b)); });
       // 8/12/2026 (Dr. Gozani, the sketch dev/drafts/lect-mail): the kind of the note (technical or academic) and the slide, so we know who fixes what
-      bg.querySelector('#nGo').onclick = async () => { const tx = bg.querySelector('#nT').value.trim(); if (!tx) return ltoast('ההערה ריקה'); if (!ty) return ltoast('טכנית או אקדמית?'); const sl = bg.querySelector('#nS') ? bg.querySelector('#nS').value : ''; close(); await lPut('note', { ids, tx, ty, sl }, 'ההערה נשלחה. תודה!'); }; });
+      // 13/12/2026 (Dr. Gozani): the note is kept on the device while it is written (leaving the page does not lose it), until it is sent
+      const nK = 'ksh_lnote:' + ids.join(','), nT = bg.querySelector('#nT'); try { const v = localStorage.getItem(nK); if (v && !nT.value) nT.value = v; } catch (e) {}
+      nT.addEventListener('input', () => { try { if (nT.value) localStorage.setItem(nK, nT.value); else localStorage.removeItem(nK); } catch (e) {} });
+      bg.querySelector('#nGo').onclick = async () => { const tx = bg.querySelector('#nT').value.trim(); if (!tx) return ltoast('ההערה ריקה'); if (!ty) return ltoast('טכנית או אקדמית?'); const sl = bg.querySelector('#nS') ? bg.querySelector('#nS').value : ''; close(); if (await lPut('note', { ids, tx, ty, sl }, 'ההערה נשלחה. תודה!') !== false) { try { localStorage.removeItem(nK); } catch (e) {} } }; });
 }
 // 12/12/2026 (Dr. Gozani, Dr. Wachtel's mail): "מצגת משלי" instead of the rotation's deck: a link to his deck (Drive, OneDrive, Google Slides)
 // or a small PDF, or only the choice now and the deck later. The managers see it on the deck
