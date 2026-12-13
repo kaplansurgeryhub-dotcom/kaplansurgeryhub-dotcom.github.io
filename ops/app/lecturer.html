@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="he" dir="rtl">
-<head><meta name="ksh-ver" content="e99649d98d13"><script>(function () { function f() { var ua = navigator.userAgent, m = document.querySelector('meta[name="viewport"]'); if (m && (/iP(hone|ad|od)/.test(ua) || (/Macintosh/.test(ua) && navigator.maxTouchPoints > 1)) && !/maximum-scale/.test(m.content)) m.setAttribute('content', m.content.replace(/\s*$/, '') + ', maximum-scale=1'); } if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', f); else f(); })();
+<head><meta name="ksh-ver" content="7e80aeee12b7"><script>(function () { function f() { var ua = navigator.userAgent, m = document.querySelector('meta[name="viewport"]'); if (m && (/iP(hone|ad|od)/.test(ua) || (/Macintosh/.test(ua) && navigator.maxTouchPoints > 1)) && !/maximum-scale/.test(m.content)) m.setAttribute('content', m.content.replace(/\s*$/, '') + ', maximum-scale=1'); } if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', f); else f(); })();
 (function () {
   var EXEC = 'https://script.google.com/macros/s/AKfycbwTfpoil9lWq372tN0cw8tndmPNp2o3q2SHFYN1ZDMYSRdO222LdOoSZGD5rB-Nu_w2GQ/exec', bad = 0, okOnce = 0;
   var Q = [], T = 0, BATCH = 1;
@@ -1636,7 +1636,7 @@ const LKIND = { lec: ['הרצאה', '#2F6FA8'], sem: ['סמינר', '#7A3E8E'], 
 const LBG = { ward: 1, meet: 1, admin: 1 };
 const LICO = { dk: '<rect x="3" y="4" width="18" height="13" rx="2"/><path d="M8 21h8M12 17v4"/><path d="M9 10l2 2 4-4"/>', plan: '<rect x="3" y="4" width="18" height="17" rx="2"/><path d="M3 9h18M8 2v4M16 2v4"/><circle cx="12" cy="15" r="2"/>', av: '<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>', back: '<path d="M9 6l6 6-6 6"/>' };
 const lsvg = d => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">${d}</svg>`;
-const LVIEW = { dk: ['המצגות שלי', 'עוברים ומאשרים או מעירים, או בוחרים מצגת משלך ומעלים אותה כאן'], plan: ['המפגשים שלי בסבב', 'מתי ואיפה ומה הסטודנטים אמרו (בלי שמות)'], av: ['מתי לא מתאים לי', 'תאריכים או ימים קבועים. הבקשה מגיעה לד״ר וואכטל ונלקחת בחשבון בבניית הלו״ז'], mat: ['החומרים שלי', 'קישורים וקבצים קטנים שמלווים את ההרצאה שלך'], rot: ['הסבבים', 'סבב אחד בכל פעם: הנוכחי והקודמים'], prof: ['הפרטים שלי', 'פעם אחת וכל השאר מוכן'], sh: ['משמרות ערב במיון', 'הערבים שבהם את/ה המתמחה האחראי/ת על הסטודנטים'] };
+const LVIEW = { dk: ['המצגות שלי', 'עוברים ומאשרים או מעירים, או בוחרים מצגת משלך ומעלים אותה כאן'], plan: ['המפגשים שלי בסבב', 'מתי ואיפה ומה הסטודנטים אמרו (בלי שמות)'], av: ['מתי אני לא פנוי/ה', 'המועדים הטנטטיביים שלך ותאריכים או ימים שלא מתאימים. הכול מגיע לד״ר וואכטל ונלקח בחשבון בבניית הלו״ז'], mat: ['החומרים שלי', 'קישורים וקבצים קטנים שמלווים את ההרצאה שלך'], rot: ['הסבבים', 'סבב אחד בכל פעם: הנוכחי והקודמים'], prof: ['הפרטים שלי', 'פעם אחת וכל השאר מוכן'], sh: ['משמרות ערב במיון', 'הערבים שבהם את/ה המתמחה האחראי/ת על הסטודנטים'] };
 let LFITO = '', LFITA = [], LFITW = '', LPF0 = 0, LD = null, LTAB = new URLSearchParams(location.search).get('lt') === 'av' ? 'av' : 'home', LWK = -1, LALL = 0, LROT = null, LRID = '', LFULL = false, LARM = 0;
 function ltoast(t) { const e = document.createElement('div'); e.className = 'toast'; e.textContent = t; document.body.appendChild(e); setTimeout(() => e.remove(), 2600); }
 function lcall(fn, ...a) { return kBusy(new Promise((ok, no) => google.script.run.withSuccessHandler(ok).withFailureHandler(e => no(e && e.message ? e : new Error(String(e))))[fn](...a))); }
@@ -1704,14 +1704,14 @@ function lHome() {
     ${nx ? `<div class="next"><div class="dt"><b>${+nx.d.slice(8)}</b><span>${LDS[lpd(nx.d).getDay()]} · ${+nx.d.slice(5, 7)}</span></div><div class="nx"><small>המפגש הבא שלך</small><b>${esc(nx.title)}</b><span>${[nx.from, nx.place ? '📍 ' + nx.place : ''].filter(Boolean).map(esc).join(' · ')}</span></div></div>` : ''}</div></header>
    <main class="wrap">${lstaff() ? lAppNote() : ''}${lUrg()}${lFit('home')}<div class="acts">
     ${card('dk', 'c1 ' + (todo.length ? 'hot' : n.length ? 'done' : ''), LICO.dk, 'המצגות שלי לאישור', dSub, todo.length ? todo.length : n.length ? '✓' : '0')}
-    ${card('plan', 'c2', LICO.plan, 'המפגשים שלי בסבב', sSub, ses.length)}
-    ${card('av', 'c3', LICO.av, 'מתי לא מתאים לי', aSub, U.length)}</div>
+    ${card('av', 'c3', LICO.av, 'מתי אני לא פנוי/ה', aSub, U.length)}
+    ${card('plan', 'c2', LICO.plan, 'המפגשים שלי בסבב', sSub, ses.length)}</div>
     ${typeof flipIntro === 'function' ? flipIntro() : ''}
     <div class="more">${'prof' in me ? `<button class="pill${me.prof ? '' : ' hot'}" data-tab="prof">👤 הפרטים שלי${me.prof ? '' : ' · להשלים'}</button>` : ''}<button class="pill" data-tab="mat">📎 החומרים שלי</button>${lstaff() ? `<button class="pill" data-tab="rot">👥 הסבבים</button>` : ''}${levPill()}</div>
     <p class="thanks">תודה שאת/ה חלק מהסבב של הסטודנטים 🙏<br>יש שאלה? עונים להודעה שבה הגיע הקישור, או כותבים ל-<a href="mailto:kaplan.surgery.hub@gmail.com" dir="ltr" style="color:var(--g3);font-weight:700">kaplan.surgery.hub@gmail.com</a></p></main>`;
 }
 function lBar() {
-  const v = LVIEW[LTAB], T = [['dk', 'מצגות'], ['plan', 'מפגשים'], ['av', 'זמינות'], ['mat', 'חומרים']].concat(lstaff() ? [['rot', 'הסבבים']] : []).concat(levOn() ? [['sh', 'ערב']] : []);
+  const v = LVIEW[LTAB], T = [['dk', 'מצגות'], ['av', 'לא פנוי/ה'], ['plan', 'מפגשים'], ['mat', 'חומרים']].concat(lstaff() ? [['rot', 'הסבבים']] : []).concat(levOn() ? [['sh', 'ערב']] : []);
   return `<header class="bar">${lArt()}<div class="hin"><button class="back" data-tab="home">${lsvg(LICO.back).replace('<svg', '<svg width="18" height="18"')} בית</button>${lHelpBtn()}</div><h1>${v[0]}</h1><p>${v[1]}</p></header>
    <main class="wrap"><nav class="nav" aria-label="מעבר מהיר">${T.map(([k, l]) => `<button class="pill${LTAB === k ? ' on' : ''}" data-tab="${k}">${l}</button>`).join('')}</nav>`;
 }
