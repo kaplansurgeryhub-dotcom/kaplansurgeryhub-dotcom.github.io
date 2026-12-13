@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="he" dir="rtl">
-<head><meta name="ksh-ver" content="947632dfba83"><script>(function () { function f() { var ua = navigator.userAgent, m = document.querySelector('meta[name="viewport"]'); if (m && (/iP(hone|ad|od)/.test(ua) || (/Macintosh/.test(ua) && navigator.maxTouchPoints > 1)) && !/maximum-scale/.test(m.content)) m.setAttribute('content', m.content.replace(/\s*$/, '') + ', maximum-scale=1'); } if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', f); else f(); })();
+<head><meta name="ksh-ver" content="842609f560fb"><script>(function () { function f() { var ua = navigator.userAgent, m = document.querySelector('meta[name="viewport"]'); if (m && (/iP(hone|ad|od)/.test(ua) || (/Macintosh/.test(ua) && navigator.maxTouchPoints > 1)) && !/maximum-scale/.test(m.content)) m.setAttribute('content', m.content.replace(/\s*$/, '') + ', maximum-scale=1'); } if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', f); else f(); })();
 (function () {
   var EXEC = 'https://script.google.com/macros/s/AKfycbwTfpoil9lWq372tN0cw8tndmPNp2o3q2SHFYN1ZDMYSRdO222LdOoSZGD5rB-Nu_w2GQ/exec', bad = 0, okOnce = 0;
   var Q = [], T = 0, BATCH = 1;
@@ -11,9 +11,15 @@
   }
   function one(o) { if (o && o.e) throw new Error(o.e); return o && o.r !== undefined ? o.r : null; }
   function single(f, a) { return send({ f: f, a: a }).then(one); }
+  function lanes(L) {
+    var fn = window.KSH_LANE; if (typeof fn !== 'function') return null; var a = [], b = [];
+    for (var i = 0; i < L.length; i++) { var n = -1; try { n = fn(L[i].f); } catch (x) { n = -1; } if (n === 0) a.push(L[i]); else if (n === 1) b.push(L[i]); else return null; }
+    return a.length && b.length ? [a, b] : null;
+  }
   function flush() {
     T = 0; var L = Q; Q = [];
     if (L.length === 1 || !BATCH) return L.forEach(function (x) { single(x.f, x.a).then(x.ok, x.no); });
+    var two = lanes(L); if (two) return two.forEach(function (G) { Q = G; flush(); });
     send({ b: L.map(function (x) { return { f: x.f, a: x.a }; }) }).then(function (o) {
       if (!o || !Array.isArray(o.b)) { BATCH = 0; return L.forEach(function (x) { single(x.f, x.a).then(x.ok, x.no); }); }
       L.forEach(function (x, i) { var r; try { r = one(o.b[i] || {}); } catch (e) { return x.no(e); } x.ok(r); });

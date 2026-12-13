@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="he" dir="rtl">
-<head><meta name="ksh-ver" content="947632dfba83"><script>(function () { function f() { var ua = navigator.userAgent, m = document.querySelector('meta[name="viewport"]'); if (m && (/iP(hone|ad|od)/.test(ua) || (/Macintosh/.test(ua) && navigator.maxTouchPoints > 1)) && !/maximum-scale/.test(m.content)) m.setAttribute('content', m.content.replace(/\s*$/, '') + ', maximum-scale=1'); } if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', f); else f(); })();
+<head><meta name="ksh-ver" content="842609f560fb"><script>(function () { function f() { var ua = navigator.userAgent, m = document.querySelector('meta[name="viewport"]'); if (m && (/iP(hone|ad|od)/.test(ua) || (/Macintosh/.test(ua) && navigator.maxTouchPoints > 1)) && !/maximum-scale/.test(m.content)) m.setAttribute('content', m.content.replace(/\s*$/, '') + ', maximum-scale=1'); } if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', f); else f(); })();
 (function () {
   var EXEC = 'https://script.google.com/macros/s/AKfycbwTfpoil9lWq372tN0cw8tndmPNp2o3q2SHFYN1ZDMYSRdO222LdOoSZGD5rB-Nu_w2GQ/exec', bad = 0, okOnce = 0;
   var Q = [], T = 0, BATCH = 1;
@@ -11,9 +11,15 @@
   }
   function one(o) { if (o && o.e) throw new Error(o.e); return o && o.r !== undefined ? o.r : null; }
   function single(f, a) { return send({ f: f, a: a }).then(one); }
+  function lanes(L) {
+    var fn = window.KSH_LANE; if (typeof fn !== 'function') return null; var a = [], b = [];
+    for (var i = 0; i < L.length; i++) { var n = -1; try { n = fn(L[i].f); } catch (x) { n = -1; } if (n === 0) a.push(L[i]); else if (n === 1) b.push(L[i]); else return null; }
+    return a.length && b.length ? [a, b] : null;
+  }
   function flush() {
     T = 0; var L = Q; Q = [];
     if (L.length === 1 || !BATCH) return L.forEach(function (x) { single(x.f, x.a).then(x.ok, x.no); });
+    var two = lanes(L); if (two) return two.forEach(function (G) { Q = G; flush(); });
     send({ b: L.map(function (x) { return { f: x.f, a: x.a }; }) }).then(function (o) {
       if (!o || !Array.isArray(o.b)) { BATCH = 0; return L.forEach(function (x) { single(x.f, x.a).then(x.ok, x.no); }); }
       L.forEach(function (x, i) { var r; try { r = one(o.b[i] || {}); } catch (e) { return x.no(e); } x.ok(r); });
@@ -4053,6 +4059,8 @@ async function call(fn, ...a) { if (!CALL_GATE && CALL_LATER.test(fn)) { await n
 // before a change is shown), but the boards that were open in the last 10 minutes are asked for again behind it, together in one request, once the save
 // is back. The final board after an edit of the weekly plan waited 9 s; now it is ready when the manager gets there
 const CALL_RW = /^ops_(?:pubState|intFinal|paFinal|leaveReqs|hrGet|finGet|bankMgr|scUnitGet|intWkPlan|orLive|nsBoot|gearBoot|interns|ownerBox|fbCount|resBoard|lpGet|ltGet)$/;
+// 13/12/2026 (speed): for the site's request batching (dev/shell-run.js): ops_get leaves on its own beside the other reads of the same moment
+window.KSH_LANE = fn => fn === 'ops_get' ? 0 : CALL_READ.test(fn) || CALL_RW.test(fn) ? 1 : -1;
 let CALLRW = {}, CALLRWT = 0;
 function call1Drop() { const t = Date.now(); Object.keys(CALL1).forEach(k => { const e = CALL1[k], fn = k.slice(0, k.indexOf('|')); if (e && e.ok && CALL_RW.test(fn) && t - e.t < 600000) CALLRW[k] = 1; delete CALL1[k]; }); }
 function callRewarm() { clearTimeout(CALLRWT); CALLRWT = setTimeout(() => { const L = Object.keys(CALLRW).slice(0, 10); CALLRW = {}; if (document.hidden || !S.code || S.preview) return;
@@ -4060,7 +4068,7 @@ function callRewarm() { clearTimeout(CALLRWT); CALLRWT = setTimeout(() => { cons
 // ---------- load on demand (13/11/2026, speed, Dr. Gozani): the big features are not in the page any more. The OR (gear), the interns (int),
 // the academy and the residents (acad) and the PAs (pa) come from the server (ops_mods in Lazy.js) when a screen first needs them, or quietly
 // a few seconds after the home is up. A phone keeps them in IndexedDB by version (MOD_VER), so the next opening does not ask again
-const KL = { v: (() => { const v = '947632dfba83'; return v && v.indexOf('<' + '?') !== 0 ? v : 'dev'; })(), have: {}, p: {}, q: {}, db: null, err: [] };
+const KL = { v: (() => { const v = '842609f560fb'; return v && v.indexOf('<' + '?') !== 0 ? v : 'dev'; })(), have: {}, p: {}, q: {}, db: null, err: [] };
 const KL_VIEW = { gear: /^(gplan|gday|gweek|gprep|gcards|gequip|gor|gmsg|gpack|orplan)$/, int: /^(inhome|inppl|induty|bint|inweek|inlog|innote|inlearn|inmon|intalk)$/, acad: /^(achall|achome|acdeck|acscrub|acjc|acres|acrev|acroom|acint|acsem|acbook|rwboard|rwmen|rwhome|rwp|rwsyl|rwcrs|rwsim|simapp|rwrot|rwedu|rwext|sclib|rwbook|inlearn)$/, pa: /^(bpa|pa|pab2|pahome|pafb|pateam|pas|auto)$/, cal: /^(scplan|lpick)$/, nurse: /^(nurse|carestaff)$/ };
 const klOf = v => Object.keys(KL_VIEW).filter(g => KL_VIEW[g].test(String(v || '')));
 function klDb() { if (KL.db) return KL.db; KL.db = new Promise(res => { let done = 0; const fin = x => { if (!done) { done = 1; res(x); } }; setTimeout(() => fin(null), 1500);
@@ -4141,6 +4149,10 @@ async function warm() {
   setTimeout(() => { if (!S.code || S.preview) return; const k = [], see = v => { try { return seeView(v); } catch (e) { return false; } };
     if (see('achome')) k.push('stud:lib', 'acad:cfg', 'stud:syl', 'stud:rev');
     if (see('scrub')) k.push('stud:rots', 'stud:lect');
+    // 13/12/2026 (speed, the live tab: "week" 3-9 s): the chief and the deputy waited on every first visit for the students' rotations and lecturers
+    // (the clash lines read them) and, on Friday and Saturday, for next week's OR board and students' week
+    if (see('week')) { if (S.me.role !== 'secretary' && !(S.me.scope || []).length) k.push('stud:rots', 'stud:lect'); const pw = planWeek(); if (pw !== sunday(today)) k.push('orsb:' + pw, 'stud:' + pw); }
+    if (see('interns')) call1(60000, 'ops_intTeam', S.code, monthOf(today)).catch(() => {});
     const orOn = see('gweek') || see('gplan'); if (orOn) k.push('or:cards', 'or:phx', 'week:' + planWeek(), 'week:' + add(planWeek(), -7));
     preload(k);
     if (orOn) call1(90000, 'ops_gearBoot', S.code, planWeek()).catch(() => {});
@@ -7752,7 +7764,7 @@ function zrMore(o) {
 }
 async function vInterns(m) {
   m.innerHTML = '<p class="muted" style="padding:30px">טוען את נתוני הסטאז׳רים…</p>';
-  let T = { rots: [] }; try { T = await call1(60000, 'ops_intTeam', S.code, ''); } catch (e) {}
+  let T = { rots: [] }; try { T = await callS(60000, 'ops_intTeam', S.code, IVR.mo || monthOf(today)); } catch (e) {}
   let H = S.hub; if (!H) { try { H = S.hub = await Promise.race([call('ops_interns', S.code), new Promise((_, no) => setTimeout(() => no(new Error('')), 20000))]); } catch (e) { H = null; } }
   if (!m.isConnected) return;
   const hasH = H && !H.none, hubMo = hasH ? [ivIso(H.month)].concat((H.interns || []).some(i => i.month === H.next) ? [ivIso(H.next)] : []) : [];
@@ -7762,7 +7774,7 @@ async function vInterns(m) {
   const bar = `<div class="ivrot" role="tablist">${months.map(x => `<button class="${x === IVR.mo ? 'on' : ''}" data-zrm="${esc(x)}">${esc(ivMoL(x))}${x === cur ? '<i>עכשיו</i>' : x > cur ? '<i>הבא</i>' : ''}</button>`).join('')}</div>`;
   const bind = () => m.querySelectorAll('[data-zrm]').forEach(b => b.onclick = () => { IVR.mo = b.dataset.zrm; vInterns(m); });
   if (portal.indexOf(IVR.mo) >= 0) {
-    let R = null; try { R = await call1(60000, 'ops_intTeam', S.code, IVR.mo); } catch (e) { m.innerHTML = bar + `<div class="card">${esc(e.message)}</div>`; return bind(); }
+    let R = null; try { R = await callS(60000, 'ops_intTeam', S.code, IVR.mo); } catch (e) { m.innerHTML = bar + `<div class="card">${esc(e.message)}</div>`; return bind(); }
     if (!m.isConnected) return; const L = R.interns || [], PH = S.ivPh = S.ivPh || {};
     const av3 = i => PH[i.id] ? `<span class="iph has" style="background-image:url(${PH[i.id]})"></span>` : `<span class="iph">${esc((i.name || '?').charAt(0))}</span>`;
     m.innerHTML = peopleHero('אנשים · סטאז׳רים', 'סבב הסטאז׳רים', `${ivMoL(IVR.mo)} · ${L.length} סטאז׳רים`, [[L.length, 'בסבב'], [L.filter(i => i.d.length).length, 'עם תורנויות'], [L.filter(i => i.ph).length, 'עם תמונה']]) + bar
@@ -10885,6 +10897,11 @@ async function vScCal(m) {
   await scLoad(null); const r = scCur(); if (!r) return vScrub(m);
   THH = { own: true, portal: true, live: () => S.view === 'scplan' && SC.cv !== 'list', dept: ws => call('ops_scCalDept', S.code, ws), rec: x => call('ops_scCalRec', S.code, x, SC.rid || ''), draw: () => scCalDraw(m), side: () => '', staff: () => typeof sgPool === 'function' ? sgPool().map(o => ({ k: (o.type === 'guest' ? 'g:' : 'p:') + o.id, n: o.name, ty: o.type, disc: o.disc, off: !o.use })).sort((a, b) => (a.off ? 1 : 0) - (b.off ? 1 : 0) || a.n.localeCompare(b.n, 'he')) : (TH.lecs || []).map(l => ({ k: l.k, n: l.n, ty: /^g:/.test(l.k) ? 'guest' : '', disc: '' })),
     save: async (k, x) => { const v = await call('ops_scCal' + 'Save', S.code, k, x, SC.rid || ''); Object.keys(S.cache).filter(y => /^stud:\d/.test(y)).forEach(y => { delete S.cache[y]; }); v._at = Date.now(); return v; } };
+  // 13/12/2026 (speed, the live tab: "scplan" 3-9 s): a visit after a minute waited for the server with the board already in hand. Now it is drawn
+  // at once and asked for again behind; the fresh one is drawn when nobody is busy on the page, and is dropped if a save came back in between
+  if (TH && TH._p && TH._rid === (SC.rid || '') && Date.now() - (TH._at || 0) > 60000 && typeof swrIdle === 'function') { const T0 = TH, at0 = TH._at, rid = SC.rid || ''; TH._at = Date.now(); scCalDraw(m);
+    call('ops_scCal', S.code, rid).then(v => { if (!v || TH !== T0 || TH._rid !== rid || (SC.rid || '') !== rid) return; const strip = o => JSON.stringify(Object.assign({}, o, { _at: 0, _p: 0, _rid: 0 })), ch = strip(v) !== strip(TH);
+      v._p = 1; v._at = Date.now(); v._rid = rid; TH = v; if (ch && S.view === 'scplan' && m.isConnected) swrPaint(swrRk()); }).catch(() => { T0._at = at0; }); return; }
   if (!TH || !TH._p || TH._rid !== (SC.rid || '') || Date.now() - (TH._at || 0) > 60000) { if (!TH || !TH._p) m.innerHTML = `${scHero(r)}${scBar(r)}<div class="card"><p class="cap">טוען את היומן…</p></div>`; try { TH = await call('ops_scCal', S.code, SC.rid || ''); TH._p = 1; TH._at = Date.now(); TH._rid = SC.rid || ''; } catch (e) { m.innerHTML = `<div class="card"><p class="cap">${esc(e.message)}</p></div>`; return; } }
   scCalDraw(m); }
 // 4/12/2026 (Dr. Gozani): the board fills the first screen: the week at 3/4 of the width, opening in edit mode (drag, delete, add), and on its
@@ -17906,9 +17923,11 @@ const EV_L = [['ev', '🎉', 'אירועים', '#0C2A35'], ['bd', '🎂', 'ימ�
 const EV_MN = ['ינואר', 'פברואר', 'מרץ', 'אפריל', 'מאי', 'יוני', 'יולי', 'אוגוסט', 'ספטמבר', 'אוקטובר', 'נובמבר', 'דצמבר'];
 const evT0 = () => (S.data.ev && S.data.ev.day) || today;
 function evF() { if (!EVB.f) { let f = null; try { f = JSON.parse(evLs('ev_cal_f') || 'null'); } catch (e) {} EVB.f = Array.isArray(f) ? f.filter(k => EV_L.some(l => l[0] === k)) : []; if (!EVB.f.length) EVB.f = EV_L.map(l => l[0]); } return EVB.f; }
-async function evLoad() { EVB.d = await call('ops_events', S.code, EVB.mo); }
+async function evLoad() { const mo = EVB.mo, d = await call('ops_events', S.code, mo); EVB.d = d; EVB.dmo = mo; }
 async function vEvents(m) {
   if (!EVB.mo) EVB.mo = evT0().slice(0, 7);
+  // 13/12/2026 (speed): a second visit draws the month it already has at once and asks for it again behind, drawn again only if it changed
+  if (EVB.d && EVB.dmo === EVB.mo) { const old = JSON.stringify(EVB.d), v = S.view; evDraw(m); evLoad().then(() => { if (JSON.stringify(EVB.d) !== old && m.isConnected && S.view === v && EVB.dmo === EVB.mo && (typeof swrIdle !== 'function' || swrIdle())) evDraw(m); }).catch(() => {}); return; }
   if (!EVB.d) m.innerHTML = '<p class="cap" style="padding:20px">טוען…</p>';
   try { await evLoad(); } catch (e) { m.innerHTML = '<p class="cap" style="padding:20px">' + evEsc(e.message) + '</p>'; return; }
   evDraw(m); }
