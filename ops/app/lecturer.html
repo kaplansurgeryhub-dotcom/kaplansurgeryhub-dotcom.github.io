@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="he" dir="rtl">
-<head><meta name="ksh-ver" content="fd73b42e43e2"><script>(function () { function f() { var ua = navigator.userAgent, m = document.querySelector('meta[name="viewport"]'); if (m && (/iP(hone|ad|od)/.test(ua) || (/Macintosh/.test(ua) && navigator.maxTouchPoints > 1)) && !/maximum-scale/.test(m.content)) m.setAttribute('content', m.content.replace(/\s*$/, '') + ', maximum-scale=1'); } if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', f); else f(); })();
+<head><meta name="ksh-ver" content="00dbd2f41b3f"><script>(function () { function f() { var ua = navigator.userAgent, m = document.querySelector('meta[name="viewport"]'); if (m && (/iP(hone|ad|od)/.test(ua) || (/Macintosh/.test(ua) && navigator.maxTouchPoints > 1)) && !/maximum-scale/.test(m.content)) m.setAttribute('content', m.content.replace(/\s*$/, '') + ', maximum-scale=1'); } if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', f); else f(); })();
 (function () {
   var EXEC = 'https://script.google.com/macros/s/AKfycbwTfpoil9lWq372tN0cw8tndmPNp2o3q2SHFYN1ZDMYSRdO222LdOoSZGD5rB-Nu_w2GQ/exec', bad = 0, okOnce = 0;
   var Q = [], T = 0, BATCH = 1;
@@ -1645,7 +1645,9 @@ const lsvg = d => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" st
 const LVIEW = { dk: ['המצגות שלי', 'עוברים ומאשרים או מעירים, או בוחרים מצגת משלך ומעלים אותה כאן'], plan: ['המפגשים שלי בסבב', 'מתי ואיפה ומה הסטודנטים אמרו (בלי שמות)'], av: ['מתי אני לא פנוי/ה', 'המועדים הטנטטיביים שלך ותאריכים או ימים שלא מתאימים. הכול מגיע לד״ר וואכטל ונלקח בחשבון בבניית הלו״ז'], mat: ['החומרים שלי', 'קישורים וקבצים קטנים שמלווים את ההרצאה שלך'], rot: ['הסבבים', 'סבב אחד בכל פעם: הנוכחי והקודמים'], prof: ['הפרטים שלי', 'פעם אחת וכל השאר מוכן'], sh: ['משמרות ערב במיון', 'הערבים שבהם את/ה המתמחה האחראי/ת על הסטודנטים'] };
 let LFITO = '', LFITA = [], LFITW = '', LPF0 = 0, LD = null, LTAB = new URLSearchParams(location.search).get('lt') === 'av' ? 'av' : 'home', LWK = -1, LALL = 0, LROT = null, LRID = '', LFULL = false, LARM = 0;
 function ltoast(t) { const e = document.createElement('div'); e.className = 'toast'; e.textContent = t; document.body.appendChild(e); setTimeout(() => e.remove(), 2600); }
-function lcall(fn, ...a) { return kBusy(new Promise((ok, no) => google.script.run.withSuccessHandler(ok).withFailureHandler(e => no(e && e.message ? e : new Error(String(e))))[fn](...a))); }
+// 14/12/2026: ?pv=1, a manager looking at the page as the lecturer sees it (lpPreview in the portal): nothing is saved, the visit is not marked as his
+const LPV = /[?&]pv=1/.test(location.search);
+function lcall(fn, ...a) { if (LPV && fn !== 'ops_lect' && fn !== 'ops_lectRot' && fn !== 'ops_lectFile') return Promise.reject(new Error('תצוגה בלבד · שום דבר לא נשמר')); return kBusy(new Promise((ok, no) => google.script.run.withSuccessHandler(ok).withFailureHandler(e => no(e && e.message ? e : new Error(String(e))))[fn](...a))); }
 const LTODAY = () => (new URLSearchParams(location.search).get('today')) || (LD && LD.today) || liso(new Date());
 const lweeks = () => LD.rot ? [...Array(LD.rot.weeks)].map((_, i) => ladd(LD.rot.start, i * 7)) : [];
 const lstaff = () => LD.me.mode === 'staff';
@@ -1663,7 +1665,7 @@ const lset = (k, v) => { try { localStorage.setItem(k, v); } catch (e) {} };
 async function lBoot() {
   if (!LTOKEN) { $('#app').innerHTML = '<div class="err"><b>חסר קישור אישי</b><p>פותחים את הקישור שקיבלתם מד״ר וואכטל</p></div>'; return; }
   try { const c = lget('lc_snap'); if (c) { const j = JSON.parse(c); if (j.tk === LTOKEN) { LD = j.d; lDraw(); } } } catch (e) {}
-  try { LD = await lcall('ops_lect', LTOKEN); lset('lc_snap', JSON.stringify({ tk: LTOKEN, d: LD })); lDraw(); lTourAuto(); }
+  try { LD = await lcall('ops_lect', LTOKEN, LPV ? 1 : 0); if (!LPV) lset('lc_snap', JSON.stringify({ tk: LTOKEN, d: LD })); lDraw(); if (!LPV) lTourAuto(); }
   catch (e) { if (!LD) $('#app').innerHTML = `<div class="err"><b>הקישור לא נפתח</b><p>${esc(e.message)}</p></div>`; }
 }
 async function lPut(kind, x, msg) {

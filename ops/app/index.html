@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="he" dir="rtl">
-<head><meta name="ksh-ver" content="fd73b42e43e2"><script>(function () { function f() { var ua = navigator.userAgent, m = document.querySelector('meta[name="viewport"]'); if (m && (/iP(hone|ad|od)/.test(ua) || (/Macintosh/.test(ua) && navigator.maxTouchPoints > 1)) && !/maximum-scale/.test(m.content)) m.setAttribute('content', m.content.replace(/\s*$/, '') + ', maximum-scale=1'); } if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', f); else f(); })();
+<head><meta name="ksh-ver" content="00dbd2f41b3f"><script>(function () { function f() { var ua = navigator.userAgent, m = document.querySelector('meta[name="viewport"]'); if (m && (/iP(hone|ad|od)/.test(ua) || (/Macintosh/.test(ua) && navigator.maxTouchPoints > 1)) && !/maximum-scale/.test(m.content)) m.setAttribute('content', m.content.replace(/\s*$/, '') + ', maximum-scale=1'); } if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', f); else f(); })();
 (function () {
   var EXEC = 'https://script.google.com/macros/s/AKfycbwTfpoil9lWq372tN0cw8tndmPNp2o3q2SHFYN1ZDMYSRdO222LdOoSZGD5rB-Nu_w2GQ/exec', bad = 0, okOnce = 0;
   var Q = [], T = 0, BATCH = 1;
@@ -4070,7 +4070,7 @@ function callRewarm() { clearTimeout(CALLRWT); CALLRWT = setTimeout(() => { cons
 // ---------- load on demand (13/11/2026, speed, Dr. Gozani): the big features are not in the page any more. The OR (gear), the interns (int),
 // the academy and the residents (acad) and the PAs (pa) come from the server (ops_mods in Lazy.js) when a screen first needs them, or quietly
 // a few seconds after the home is up. A phone keeps them in IndexedDB by version (MOD_VER), so the next opening does not ask again
-const KL = { v: (() => { const v = 'fd73b42e43e2'; return v && v.indexOf('<' + '?') !== 0 ? v : 'dev'; })(), have: {}, p: {}, q: {}, db: null, err: [] };
+const KL = { v: (() => { const v = '00dbd2f41b3f'; return v && v.indexOf('<' + '?') !== 0 ? v : 'dev'; })(), have: {}, p: {}, q: {}, db: null, err: [] };
 const KL_VIEW = { gear: /^(gplan|gday|gweek|gprep|gcards|gequip|gor|gmsg|gpack|orplan)$/, int: /^(inhome|inppl|induty|bint|inweek|inlog|innote|inlearn|inmon|intalk)$/, acad: /^(achall|achome|acdeck|acscrub|acjc|acres|acrev|acroom|acint|acsem|acbook|rwboard|rwmen|rwhome|rwp|rwsyl|rwcrs|rwsim|simapp|rwrot|rwedu|rwext|sclib|rwbook|inlearn)$/, pa: /^(bpa|pa|pab2|pahome|pafb|pateam|pas|auto)$/, cal: /^(scplan|lpick)$/, nurse: /^(nurse|carestaff)$/ };
 const klOf = v => Object.keys(KL_VIEW).filter(g => KL_VIEW[g].test(String(v || '')));
 function klDb() { if (KL.db) return KL.db; KL.db = new Promise(res => { let done = 0; const fin = x => { if (!done) { done = 1; res(x); } }; setTimeout(() => fin(null), 1500);
@@ -7563,12 +7563,13 @@ function pfSendHtml(p) {
   const row = (k, ic, l, v) => `<div class="pss${v ? ' done' : ''}"><span class="psi">${ic}</span><span class="pst"><b>${l}</b><small>${v ? `✓ נשלח ${whenTx(v.at)}${v.n > 1 ? ` · ${v.n} פעמים` : ''}` : 'עוד לא נשלח'}</small></span><button class="btn sm${v ? '' : ' wa'}" data-ps="${k}">${v ? '↻ שוב' : 'שליחה'}</button></div>`;
   return `<b class="psh2">💬 שליחה בוואטסאפ${tel ? '' : ' <small>· אין טלפון: ההודעה תועתק</small>'}</b>${row('inv', '📨', 'הזמנה לאפליקציה', iv)}${row('rem', sen ? '📞' : '🌙', `בקשות ל${sen ? 'כוננויות' : 'תורנויות'} · ${monthName(rmo).split(' ')[0]}`, rm)}`;
 }
-function appPreview(p, portal) {
+function appPreview(p, portal, url0) {
   // 26/11/2026: an intern's preview opens the interns' app (in the fast app the page is chosen here, not by the server's route)
-  const url = (p.app === 'intern' && window.KSH_FAST ? 'intern.html' : docAppUrl()) + '?p=' + encodeURIComponent(p.token) + '&pv=1';
+  // 14/12/2026: url0, another page in view-only mode (a guest lecturer's page, lpPreview in LectPick)
+  const url = url0 || (p.app === 'intern' && window.KSH_FAST ? 'intern.html' : docAppUrl()) + '?p=' + encodeURIComponent(p.token) + '&pv=1';
   const bg = document.createElement('div'); bg.className = 'apv'; let mode = matchMedia('(max-width:760px), (max-height:500px) and (max-width:1000px)').matches ? 'full' : 'phone';
   const draw = () => { bg.innerHTML = `<div class="apvb"><div class="apvh"><span>📱 ${esc(drName(p))} · ${esc(p.title || ROLE_NAME[p.role].replace(/ים$/, ''))}</span><span class="spacer"></span><div class="seg sm"><button data-am="phone" class="${mode === 'phone' ? 'on' : ''}">📱 אייפון</button><button data-am="full" class="${mode === 'full' ? 'on' : ''}">💻 מחשב</button>${portal ? '<button data-am="portal">🗂 הפורטל</button>' : ''}</div><button class="x" title="סגירה">✕</button></div>
-    <div class="apvf ${mode}"><iframe src="${esc(url)}" title="תצוגה מקדימה"></iframe></div><p class="apvn">תצוגה בלבד: אי אפשר לשמור או לשלוח בשם הרופא/ה וההודעות הפרטיות לא מוצגות</p></div>`;
+    <div class="apvf ${mode}"><iframe src="${esc(url)}" title="תצוגה מקדימה"></iframe></div><p class="apvn">${url0 ? 'תצוגה בלבד: כך המרצה רואה את הדף שלו. שום דבר לא נשמר והכניסה לא נרשמת אצלו' : 'תצוגה בלבד: אי אפשר לשמור או לשלוח בשם הרופא/ה וההודעות הפרטיות לא מוצגות'}</p></div>`;
     bg.querySelector('.x').onclick = () => bg.remove(); bg.querySelectorAll('[data-am]').forEach(b => b.onclick = () => { if (b.dataset.am === 'portal') { bg.remove(); return portal(); } mode = b.dataset.am; draw(); }); };
   document.body.appendChild(bg); bg.onclick = e => { if (e.target === bg) bg.remove(); }; draw();
 }
@@ -11998,10 +11999,10 @@ function mgTodo(decks, W, r, LL, boss, nAll) {
      ${lr.length > 7 ? `<p class="cap">ועוד ${lr.length - 7}</p>` : ''}${boss ? `<button class="btn sm" id="mgLp">כל המרצים: פרטים, הזמנות והודעות ←</button>` : ''}</div></section>`;
 }
 // the personal link of a lecturer, made once (random, 24 characters) and kept in stud:lect
-function lectUrl(l) {
+function lectUrl(l, onOk) {  // onOk: once a link made now is stored (14/12/2026, the view-only preview opens it at once)
   if (!l.tk && !scTkOk()) { toast('🔒 הקישורים האישיים של המרצים: רק לבעלים ולאחראי/ת הסטודנטים'); return LECT_BASE; }
   if (!l.tk) { const a = new Uint8Array(18); crypto.getRandomValues(a); const tk = btoa(String.fromCharCode(...a)).replace(/[^A-Za-z0-9]/g, '').slice(0, 24); const A = JSON.parse(JSON.stringify(lectAll()));
-    if (l.guest) A.guests.forEach(g => { if (g.id === l.id) g.tk = tk; }); else { A.staff[l.id] = Object.assign({ on: true }, A.staff[l.id] || {}, { tk }); } save('stud:lect', A); l.tk = tk; }
+    if (l.guest) A.guests.forEach(g => { if (g.id === l.id) g.tk = tk; }); else { A.staff[l.id] = Object.assign({ on: true }, A.staff[l.id] || {}, { tk }); } save('stud:lect', A, onOk); l.tk = tk; }
   return LECT_BASE + '?l=' + l.tk;
 }
 function lectEdit(l, done) {
