@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="he" dir="rtl">
-<head><meta name="ksh-ver" content="49d29c4d11b5"><script>(function () { function f() { var ua = navigator.userAgent, m = document.querySelector('meta[name="viewport"]'); if (m && (/iP(hone|ad|od)/.test(ua) || (/Macintosh/.test(ua) && navigator.maxTouchPoints > 1)) && !/maximum-scale/.test(m.content)) m.setAttribute('content', m.content.replace(/\s*$/, '') + ', maximum-scale=1'); } if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', f); else f(); })();
+<head><meta name="ksh-ver" content="fd73b42e43e2"><script>(function () { function f() { var ua = navigator.userAgent, m = document.querySelector('meta[name="viewport"]'); if (m && (/iP(hone|ad|od)/.test(ua) || (/Macintosh/.test(ua) && navigator.maxTouchPoints > 1)) && !/maximum-scale/.test(m.content)) m.setAttribute('content', m.content.replace(/\s*$/, '') + ', maximum-scale=1'); } if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', f); else f(); })();
 (function () {
   var EXEC = 'https://script.google.com/macros/s/AKfycbwTfpoil9lWq372tN0cw8tndmPNp2o3q2SHFYN1ZDMYSRdO222LdOoSZGD5rB-Nu_w2GQ/exec', bad = 0, okOnce = 0;
   var Q = [], T = 0, BATCH = 1;
@@ -12,9 +12,9 @@
   function one(o) { if (o && o.e) throw new Error(o.e); return o && o.r !== undefined ? o.r : null; }
   function single(f, a) { return send({ f: f, a: a }).then(one); }
   function lanes(L) {
-    var fn = window.KSH_LANE; if (typeof fn !== 'function') return null; var a = [], b = [];
-    for (var i = 0; i < L.length; i++) { var n = -1; try { n = fn(L[i].f); } catch (x) { n = -1; } if (n === 0) a.push(L[i]); else if (n === 1) b.push(L[i]); else return null; }
-    return a.length && b.length ? [a, b] : null;
+    var fn = window.KSH_LANE; if (typeof fn !== 'function') return null; var G = {}, k = [];
+    for (var i = 0; i < L.length; i++) { var n = -1; try { n = fn(L[i].f); } catch (x) { n = -1; } if (!(n >= 0)) return null; if (!G[n]) { G[n] = []; k.push(n); } G[n].push(L[i]); }
+    return k.length > 1 ? k.map(function (n) { return G[n]; }) : null;
   }
   function flush() {
     T = 0; var L = Q; Q = [];
@@ -1882,11 +1882,15 @@ function ncCard(title, n1, n2, emb, n3) {
   return `<div class="td4-night"><div class="td4-nh">${emb ? `<img class="td4-em" src="${emb}" alt="">` : ''}${ncEsc(title)}</div>${n1 || n2 || n3 ? `${n1 ? `<div class="td4-nr"><span class="td4-nl td4-nlm"><i class="td4-mo">${NC_MOON}</i>תורנים</span>${n1}</div>` : ''}${n3 ? `<div class="td4-nr n3"><span class="td4-nl">סטאז׳רים</span>${n3}</div>` : ''}${n2 ? `<div class="td4-nr n2"><span class="td4-nl">כוננים</span>${n2}</div>` : ''}` : '<span class="td4-0">הלוחות עוד לא מולאו</span>'}</div>`;
 }
 // a long name never gets cut: its text shrinks until the whole name fits in the pill (Dr. Gozani, 31/10/2026)
-function ncFit(m) { const L = Array.from((m || document).querySelectorAll('.td4-n b')); if (!L.length) return; L.forEach(b => { b.style.fontSize = ''; });
+function ncFit(m) { const L = Array.from((m || document).querySelectorAll('.td4-n b')); if (!L.length) return; L.forEach(b => { b.style.fontSize = ''; b.style.whiteSpace = ''; b.style.lineHeight = ''; });
   const R = L.map(b => [b.scrollWidth, b.clientWidth, parseFloat(getComputedStyle(b).fontSize) || 13]);
   L.forEach((b, i) => { const [sw, cw, f] = R[i]; if (cw > 0 && sw > cw + 1) b.style.fontSize = Math.max(9, Math.floor(f * cw / sw * 2) / 2) + 'px'; });
-  const R2 = L.map(b => !!b.style.fontSize && b.scrollWidth > b.clientWidth + 1);
-  L.forEach((b, i) => { if (R2[i]) { const f = parseFloat(b.style.fontSize); if (f > 9) b.style.fontSize = Math.max(9, f - 1) + 'px'; } }); }
+  // 14/12/2026 (QA: "שירה בן דו" on the phone): the letters do not shrink exactly in proportion, so keep stepping down half a point until the name fits
+  for (let k = 0; k < 8; k++) { const R2 = L.map(b => !!b.style.fontSize && b.scrollWidth > b.clientWidth + 1); if (!R2.some(Boolean)) break;
+    L.forEach((b, i) => { if (R2[i]) { const f = parseFloat(b.style.fontSize); if (f > 9) b.style.fontSize = Math.max(9, f - 0.5) + 'px'; } }); }
+  // a box too narrow even at 9px (two chips side by side on a phone): the name goes on two lines, never cut
+  L.forEach(b => { b.style.whiteSpace = ''; b.style.lineHeight = ''; }); const R3 = L.map(b => b.scrollWidth > b.clientWidth + 1);
+  L.forEach((b, i) => { if (R3[i]) { b.style.whiteSpace = 'normal'; b.style.fontSize = '11px'; b.style.lineHeight = '1.15'; b.style.overflowWrap = 'anywhere'; } }); }
 // the card from the server's night (nightDates_/nightDocs_/nightInts_ in Interns.js: { d: { date: { y: {slot: doc}, c: {slot: doc} } }, i: { date: [interns] } }),
 // for the apps that have no boards of their own: the interns' app and Care (2/12/2026, Dr. Gozani: "exactly the same card, with the phones, everything").
 // t today (YYYY-MM-DD), hm the time now (HH:MM): until 06:00 the night that is running

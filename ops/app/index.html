@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="he" dir="rtl">
-<head><meta name="ksh-ver" content="49d29c4d11b5"><script>(function () { function f() { var ua = navigator.userAgent, m = document.querySelector('meta[name="viewport"]'); if (m && (/iP(hone|ad|od)/.test(ua) || (/Macintosh/.test(ua) && navigator.maxTouchPoints > 1)) && !/maximum-scale/.test(m.content)) m.setAttribute('content', m.content.replace(/\s*$/, '') + ', maximum-scale=1'); } if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', f); else f(); })();
+<head><meta name="ksh-ver" content="fd73b42e43e2"><script>(function () { function f() { var ua = navigator.userAgent, m = document.querySelector('meta[name="viewport"]'); if (m && (/iP(hone|ad|od)/.test(ua) || (/Macintosh/.test(ua) && navigator.maxTouchPoints > 1)) && !/maximum-scale/.test(m.content)) m.setAttribute('content', m.content.replace(/\s*$/, '') + ', maximum-scale=1'); } if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', f); else f(); })();
 (function () {
   var EXEC = 'https://script.google.com/macros/s/AKfycbwTfpoil9lWq372tN0cw8tndmPNp2o3q2SHFYN1ZDMYSRdO222LdOoSZGD5rB-Nu_w2GQ/exec', bad = 0, okOnce = 0;
   var Q = [], T = 0, BATCH = 1;
@@ -12,9 +12,9 @@
   function one(o) { if (o && o.e) throw new Error(o.e); return o && o.r !== undefined ? o.r : null; }
   function single(f, a) { return send({ f: f, a: a }).then(one); }
   function lanes(L) {
-    var fn = window.KSH_LANE; if (typeof fn !== 'function') return null; var a = [], b = [];
-    for (var i = 0; i < L.length; i++) { var n = -1; try { n = fn(L[i].f); } catch (x) { n = -1; } if (n === 0) a.push(L[i]); else if (n === 1) b.push(L[i]); else return null; }
-    return a.length && b.length ? [a, b] : null;
+    var fn = window.KSH_LANE; if (typeof fn !== 'function') return null; var G = {}, k = [];
+    for (var i = 0; i < L.length; i++) { var n = -1; try { n = fn(L[i].f); } catch (x) { n = -1; } if (!(n >= 0)) return null; if (!G[n]) { G[n] = []; k.push(n); } G[n].push(L[i]); }
+    return k.length > 1 ? k.map(function (n) { return G[n]; }) : null;
   }
   function flush() {
     T = 0; var L = Q; Q = [];
@@ -2636,7 +2636,7 @@ body.tbauto .app2>.topbar:after{width:96px;height:5px;bottom:-9px;border-radius:
 .nws:after{content:"";position:absolute;top:0;right:0;left:0;height:3px;background:linear-gradient(90deg,#0A6B5A,#00967D,#3DC08C,#A8D84A)}
 .nws img.anat{position:absolute;z-index:-1;left:-30px;top:-40px;width:340px;opacity:.22;mix-blend-mode:screen;filter:none;pointer-events:none;max-width:none;height:auto}
 .nwh{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:10px}.nwt{display:flex;flex-direction:column;min-width:0;flex:1 1 220px}
-.nwt small{font-size:11px;font-weight:800;letter-spacing:.14em;background:linear-gradient(120deg,#3DC08C,#A8D84A);-webkit-background-clip:text;background-clip:text;color:transparent}.nwt b{font-size:13px;color:#A9C7C2;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.nwt small{font-size:11px;font-weight:800;letter-spacing:.14em;background:linear-gradient(120deg,#3DC08C,#A8D84A);-webkit-background-clip:text;background-clip:text;color:transparent}.nwt b{font-size:13px;color:#A9C7C2;font-weight:600;line-height:1.45}
 .nwtabs{display:inline-flex;gap:2px;background:rgba(255,255,255,.08);border-radius:999px;padding:3px}.nwtabs button{all:unset;cursor:pointer;padding:6px 12px;border-radius:999px;font-weight:700;font-size:13px;color:#C9D6DA;display:inline-flex;align-items:center;gap:6px}.nwtabs button u{text-decoration:none;font-size:10.5px;background:rgba(255,255,255,.14);border-radius:99px;padding:0 6px}
 .nwtabs button.on{background:#fff;color:#0C2A35}.nwtabs button.on u{background:#E3F6EC;color:#0A6B5A}
 .nwu{font-size:11.5px;color:#7FA9A2}
@@ -3825,7 +3825,7 @@ body.nhd #navEd{display:none!important}
 /* 26/11/2026: a head nurse sees the weekly plan as it is built, read only, with the view, print and picture tools */
 .wtools.ro #wClear,.wtools.ro #wDraft,.wtools.ro #wUndo,.wtools.ro #wAuto,.wtools.ro #wCopy,.wtools.ro #wMail{display:none!important}
 body.nhd .nav [data-v="nurse"]{order:-1}
-.mpfb{display:flex;align-items:center;gap:10px;margin:0 0 12px;padding:9px 14px;border-radius:14px;border:1.5px solid #D9A441;background:#FFF4DC;color:#5A3D08;box-shadow:0 6px 16px rgba(90,61,8,.1)}.mpfb .mpfi{font-size:20px;line-height:1;flex:none}.mpfb .mpft{flex:1;min-width:0;display:flex;flex-direction:column}.mpfb .mpft b{font-size:14.5px}.mpfb .mpft small{font-size:12.5px;line-height:1.35;color:#7A5714;overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}.mpfb .btn{flex:none;background:#B7791F;color:#fff;border-color:#B7791F}
+.mpfb{display:flex;align-items:center;gap:10px;margin:0 0 12px;padding:9px 14px;border-radius:14px;border:1.5px solid #D9A441;background:#FFF4DC;color:#5A3D08;box-shadow:0 6px 16px rgba(90,61,8,.1)}.mpfb .mpfi{font-size:20px;line-height:1;flex:none}.mpfb .mpft{flex:1;min-width:0;display:flex;flex-direction:column}.mpfb .mpft b{font-size:14.5px}.mpfb .mpft small{font-size:12.5px;line-height:1.35;color:#7A5714;display:block}.mpfb .btn{flex:none;background:#B7791F;color:#fff;border-color:#B7791F}
 </style><style data-noui2>
 /* 5/12/2026 (Dr. Gozani, design C): the sub-navigation bar as tiles. Small square tiles with the icon above the name; the open screen is a wide dark
    tile with a green ring, its icon in a bubble and the line under it. Scoped to .sbc with !important so the older bar and the ui2 skin do not leak in */
@@ -4070,7 +4070,7 @@ function callRewarm() { clearTimeout(CALLRWT); CALLRWT = setTimeout(() => { cons
 // ---------- load on demand (13/11/2026, speed, Dr. Gozani): the big features are not in the page any more. The OR (gear), the interns (int),
 // the academy and the residents (acad) and the PAs (pa) come from the server (ops_mods in Lazy.js) when a screen first needs them, or quietly
 // a few seconds after the home is up. A phone keeps them in IndexedDB by version (MOD_VER), so the next opening does not ask again
-const KL = { v: (() => { const v = '49d29c4d11b5'; return v && v.indexOf('<' + '?') !== 0 ? v : 'dev'; })(), have: {}, p: {}, q: {}, db: null, err: [] };
+const KL = { v: (() => { const v = 'fd73b42e43e2'; return v && v.indexOf('<' + '?') !== 0 ? v : 'dev'; })(), have: {}, p: {}, q: {}, db: null, err: [] };
 const KL_VIEW = { gear: /^(gplan|gday|gweek|gprep|gcards|gequip|gor|gmsg|gpack|orplan)$/, int: /^(inhome|inppl|induty|bint|inweek|inlog|innote|inlearn|inmon|intalk)$/, acad: /^(achall|achome|acdeck|acscrub|acjc|acres|acrev|acroom|acint|acsem|acbook|rwboard|rwmen|rwhome|rwp|rwsyl|rwcrs|rwsim|simapp|rwrot|rwedu|rwext|sclib|rwbook|inlearn)$/, pa: /^(bpa|pa|pab2|pahome|pafb|pateam|pas|auto)$/, cal: /^(scplan|lpick)$/, nurse: /^(nurse|carestaff)$/ };
 const klOf = v => Object.keys(KL_VIEW).filter(g => KL_VIEW[g].test(String(v || '')));
 function klDb() { if (KL.db) return KL.db; KL.db = new Promise(res => { let done = 0; const fin = x => { if (!done) { done = 1; res(x); } }; setTimeout(() => fin(null), 1500);
@@ -13708,7 +13708,7 @@ function acRevRole() { const r = S.me && S.me.role, pid = S.me && S.me.pid; if (
 .apl-d.now .apl-n b{background:#3B7F57;color:#fff;border-radius:999px;padding:0 7px}
 .apl-add{margin-inline-start:auto;opacity:0;font-size:16px;line-height:1;color:#3B7F57;font-weight:800}
 .apl-d:hover .apl-add{opacity:1}
-.apl-e{display:block;font-size:11.5px;line-height:1.3;color:#2A2119;background:color-mix(in srgb,var(--c) 11%,#fff);border-inline-start:3px solid var(--c);border-radius:5px;padding:2px 5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.apl-e{display:block;font-size:11.5px;line-height:1.3;color:#2A2119;background:color-mix(in srgb,var(--c) 11%,#fff);border-inline-start:3px solid var(--c);border-radius:5px;padding:2px 5px;white-space:normal;overflow-wrap:anywhere}
 .apl-e em{font-style:normal;font-weight:800;color:var(--c);margin-left:6px;unicode-bidi:isolate;direction:ltr;display:inline-block}
 .apl-more{font-size:11px;color:#7A6A55;font-weight:700}
 .apl-e.dim{opacity:.42}
@@ -17018,11 +17018,15 @@ function ncCard(title, n1, n2, emb, n3) {
   return `<div class="td4-night"><div class="td4-nh">${emb ? `<img class="td4-em" src="${emb}" alt="">` : ''}${ncEsc(title)}</div>${n1 || n2 || n3 ? `${n1 ? `<div class="td4-nr"><span class="td4-nl td4-nlm"><i class="td4-mo">${NC_MOON}</i>תורנים</span>${n1}</div>` : ''}${n3 ? `<div class="td4-nr n3"><span class="td4-nl">סטאז׳רים</span>${n3}</div>` : ''}${n2 ? `<div class="td4-nr n2"><span class="td4-nl">כוננים</span>${n2}</div>` : ''}` : '<span class="td4-0">הלוחות עוד לא מולאו</span>'}</div>`;
 }
 // a long name never gets cut: its text shrinks until the whole name fits in the pill (Dr. Gozani, 31/10/2026)
-function ncFit(m) { const L = Array.from((m || document).querySelectorAll('.td4-n b')); if (!L.length) return; L.forEach(b => { b.style.fontSize = ''; });
+function ncFit(m) { const L = Array.from((m || document).querySelectorAll('.td4-n b')); if (!L.length) return; L.forEach(b => { b.style.fontSize = ''; b.style.whiteSpace = ''; b.style.lineHeight = ''; });
   const R = L.map(b => [b.scrollWidth, b.clientWidth, parseFloat(getComputedStyle(b).fontSize) || 13]);
   L.forEach((b, i) => { const [sw, cw, f] = R[i]; if (cw > 0 && sw > cw + 1) b.style.fontSize = Math.max(9, Math.floor(f * cw / sw * 2) / 2) + 'px'; });
-  const R2 = L.map(b => !!b.style.fontSize && b.scrollWidth > b.clientWidth + 1);
-  L.forEach((b, i) => { if (R2[i]) { const f = parseFloat(b.style.fontSize); if (f > 9) b.style.fontSize = Math.max(9, f - 1) + 'px'; } }); }
+  // 14/12/2026 (QA: "שירה בן דו" on the phone): the letters do not shrink exactly in proportion, so keep stepping down half a point until the name fits
+  for (let k = 0; k < 8; k++) { const R2 = L.map(b => !!b.style.fontSize && b.scrollWidth > b.clientWidth + 1); if (!R2.some(Boolean)) break;
+    L.forEach((b, i) => { if (R2[i]) { const f = parseFloat(b.style.fontSize); if (f > 9) b.style.fontSize = Math.max(9, f - 0.5) + 'px'; } }); }
+  // a box too narrow even at 9px (two chips side by side on a phone): the name goes on two lines, never cut
+  L.forEach(b => { b.style.whiteSpace = ''; b.style.lineHeight = ''; }); const R3 = L.map(b => b.scrollWidth > b.clientWidth + 1);
+  L.forEach((b, i) => { if (R3[i]) { b.style.whiteSpace = 'normal'; b.style.fontSize = '11px'; b.style.lineHeight = '1.15'; b.style.overflowWrap = 'anywhere'; } }); }
 // the card from the server's night (nightDates_/nightDocs_/nightInts_ in Interns.js: { d: { date: { y: {slot: doc}, c: {slot: doc} } }, i: { date: [interns] } }),
 // for the apps that have no boards of their own: the interns' app and Care (2/12/2026, Dr. Gozani: "exactly the same card, with the phones, everything").
 // t today (YYYY-MM-DD), hm the time now (HH:MM): until 06:00 the night that is running
@@ -17861,7 +17865,7 @@ async function vToday(m, who, keep) {
 .evg .dc .n{font-weight:800;font-size:13px;color:var(--ink,#0C2A35);display:flex;align-items:center;gap:4px}
 .evg .dc.td .n span{background:#187A5C;color:#fff;border-radius:99px;min-width:22px;height:22px;display:inline-flex;align-items:center;justify-content:center;padding:0 5px}
 .evg .dc.sel{box-shadow:inset 0 0 0 2px #0C2A35}
-.evg .ch{max-width:100%;box-sizing:border-box;font-size:11.5px;line-height:1.25;border-radius:6px;padding:2px 5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:#fff;font-weight:700}
+.evg .ch{max-width:100%;box-sizing:border-box;font-size:11.5px;line-height:1.25;border-radius:6px;padding:2px 5px;white-space:normal;overflow-wrap:anywhere;color:#fff;font-weight:700}
 .evg .ch.dr{opacity:.6;border:1px dashed currentColor}
 .evg .more{font-size:11px;color:var(--mute,#5B6B70);font-weight:700}
 .evg .dots{display:none;gap:3px;flex-wrap:wrap}.evg .dots i{width:7px;height:7px;border-radius:50%}
