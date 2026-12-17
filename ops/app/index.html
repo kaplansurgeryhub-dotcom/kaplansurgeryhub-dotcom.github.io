@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="he" dir="rtl">
-<head><meta name="ksh-ver" content="7b6cb3717bbe"><script>(function () { function f() { var ua = navigator.userAgent, m = document.querySelector('meta[name="viewport"]'); if (m && (/iP(hone|ad|od)/.test(ua) || (/Macintosh/.test(ua) && navigator.maxTouchPoints > 1)) && !/maximum-scale/.test(m.content)) m.setAttribute('content', m.content.replace(/\s*$/, '') + ', maximum-scale=1'); } if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', f); else f(); })();
+<head><meta name="ksh-ver" content="f0e8655fcc35"><script>(function () { function f() { var ua = navigator.userAgent, m = document.querySelector('meta[name="viewport"]'); if (m && (/iP(hone|ad|od)/.test(ua) || (/Macintosh/.test(ua) && navigator.maxTouchPoints > 1)) && !/maximum-scale/.test(m.content)) m.setAttribute('content', m.content.replace(/\s*$/, '') + ', maximum-scale=1'); } if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', f); else f(); })();
 (function () {
   var EXEC = 'https://script.google.com/macros/s/AKfycbwTfpoil9lWq372tN0cw8tndmPNp2o3q2SHFYN1ZDMYSRdO222LdOoSZGD5rB-Nu_w2GQ/exec', bad = 0, okOnce = 0;
   var Q = [], T = 0, BATCH = 1;
@@ -4094,7 +4094,7 @@ function callRewarm() { clearTimeout(CALLRWT); CALLRWT = setTimeout(() => { cons
 // ---------- load on demand (13/11/2026, speed, Dr. Gozani): the big features are not in the page any more. The OR (gear), the interns (int),
 // the academy and the residents (acad) and the PAs (pa) come from the server (ops_mods in Lazy.js) when a screen first needs them, or quietly
 // a few seconds after the home is up. A phone keeps them in IndexedDB by version (MOD_VER), so the next opening does not ask again
-const KL = { v: (() => { const v = '7b6cb3717bbe'; return v && v.indexOf('<' + '?') !== 0 ? v : 'dev'; })(), have: {}, p: {}, q: {}, db: null, err: [] };
+const KL = { v: (() => { const v = 'f0e8655fcc35'; return v && v.indexOf('<' + '?') !== 0 ? v : 'dev'; })(), have: {}, p: {}, q: {}, db: null, err: [] };
 const KL_VIEW = { gear: /^(gplan|gday|gweek|gprep|gcards|gequip|gor|gmsg|gpack|orplan)$/, int: /^(inhome|inppl|induty|bint|inweek|inlog|innote|inlearn|inmon|intalk)$/, acad: /^(achall|achome|acdeck|acscrub|acjc|acres|acrev|acroom|acint|acsem|acbook|rwboard|rwmen|rwhome|rwp|rwsyl|rwcrs|rwsim|simapp|rwrot|rwedu|rwext|sclib|rwbook|inlearn)$/, pa: /^(bpa|pa|pab2|pahome|pafb|pateam|pas|auto)$/, cal: /^(scplan|lpick)$/, nurse: /^(nurse|carestaff)$/ };
 const klOf = v => Object.keys(KL_VIEW).filter(g => KL_VIEW[g].test(String(v || '')));
 function klDb() { if (KL.db) return KL.db; KL.db = new Promise(res => { let done = 0; const fin = x => { if (!done) { done = 1; res(x); } }; setTimeout(() => fin(null), 1500);
@@ -11250,7 +11250,8 @@ function scInvAll(m, r, PS) { const stu = scStudents(r), L = stu.map(s => ({ s, 
     bg.querySelectorAll('[data-spgo]').forEach(b => b.onclick = () => scInvite(r, b.dataset.spgo, () => { b.textContent = '✓ נפתח'; b.disabled = true; })); }); }
 // 17/12/2026 (Dr. Gozani: the university mails are not read): one message for the rotation's WhatsApp group, with the rotation's registration link.
 // Each student registers there with a private mail and gets his personal link to it (ScJoin.js). The text is ready to copy or to open in WhatsApp
-const SC_GRP_TX = 'שלום לכולם 👋\nברוכים הבאים לסבב בכירורגיה כללית בקפלן ({תאריכים}).\nכל הסבב מתנהל באפליקציה של המערך: הלו״ז השבועי, משמרות הערב במיון, הטיוטור, פנקס הניתוחים והקשר עם הצוות.\n\n*איך נרשמים (2 דקות):*\n1. נכנסים לקישור ההרשמה:\n{קישור}\n2. ממלאים שם מלא, נייד ו*מייל פרטי* (לא של האוניברסיטה)\n3. הקישור האישי שלך נשלח מיד למייל הפרטי. לא הגיע תוך כמה דקות? לבדוק בספאם\n\n*שומרים את האפליקציה בטלפון:*\n• אייפון: פותחים את הקישור האישי בספארי ← כפתור השיתוף ⬆️ ← "הוספה למסך הבית"\n• אנדרואיד: פותחים בכרום ← תפריט ⋮ ← "הוספה למסך הבית"\n\nהקישור האישי הוא שלך בלבד, לא להעביר הלאה.\nנתראה בסבב,\nהמערך לכירורגיה כללית · המרכז הרפואי קפלן';
+// 17/12/2026: the exact text Dr. Gozani edited and sent; the template for every rotation from now on
+const SC_GRP_TX = 'שלום לכולם 👋\nברוכים הבאים לסבב בכירורגיה כללית בקפלן ({תאריכים}).\nכל הסבב מתנהל באפליקציה של המערך: הלו״ז השבועי, משמרות הערב במיון, הטיוטור, פנקס הניתוחים והקשר עם הצוות.\n\n*איך נרשמים (2 דקות):*\n1. נכנסים לקישור ההרשמה:\n{קישור}\n2. ממלאים שם מלא, נייד ומייל\n3. הקישור האישי שלך נשלח מיד למייל. לא הגיע תוך כמה דקות? לבדוק בספאם\n\n*שומרים את האפליקציה בטלפון:*\n• אייפון: פותחים את הקישור האישי בספארי ← כפתור השיתוף ⬆️ ← "הוספה למסך הבית"\n• אנדרואיד: פותחים בכרום ← תפריט ⋮ ← "הוספה למסך הבית"\n\nהקישור האישי הוא שלך בלבד, לא להעביר הלאה.\n\nנתראה בסבב, המערך לכירורגיה כללית · המרכז הרפואי קפלן';
 async function scGrpMsg(m, r, PS) { if (!scTkOk()) return toast('🔒 רק לבעלים ולאחראי/ת הסטודנטים');
   let J; try { J = await call('ops_scJoinLink', S.code, r.id); } catch (e) { return toast(e.message); }
   const dd = d => { const [, mo, x] = String(d).split('-'); return +x + '.' + +mo; }, tx = SC_GRP_TX.replace('{תאריכים}', 'מ-' + dd(r.start) + ' עד ' + dd(J.end)).replace('{קישור}', J.url);
