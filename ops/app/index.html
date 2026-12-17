@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="he" dir="rtl">
-<head><meta name="ksh-ver" content="db58c53cd4e9"><script>(function () { function f() { var ua = navigator.userAgent, m = document.querySelector('meta[name="viewport"]'); if (m && (/iP(hone|ad|od)/.test(ua) || (/Macintosh/.test(ua) && navigator.maxTouchPoints > 1)) && !/maximum-scale/.test(m.content)) m.setAttribute('content', m.content.replace(/\s*$/, '') + ', maximum-scale=1'); } if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', f); else f(); })();
+<head><meta name="ksh-ver" content="30fa1a817440"><script>(function () { function f() { var ua = navigator.userAgent, m = document.querySelector('meta[name="viewport"]'); if (m && (/iP(hone|ad|od)/.test(ua) || (/Macintosh/.test(ua) && navigator.maxTouchPoints > 1)) && !/maximum-scale/.test(m.content)) m.setAttribute('content', m.content.replace(/\s*$/, '') + ', maximum-scale=1'); } if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', f); else f(); })();
 (function () {
   var EXEC = 'https://script.google.com/macros/s/AKfycbwTfpoil9lWq372tN0cw8tndmPNp2o3q2SHFYN1ZDMYSRdO222LdOoSZGD5rB-Nu_w2GQ/exec', bad = 0, okOnce = 0;
   var Q = [], T = 0, BATCH = 1;
@@ -4094,7 +4094,7 @@ function callRewarm() { clearTimeout(CALLRWT); CALLRWT = setTimeout(() => { cons
 // ---------- load on demand (13/11/2026, speed, Dr. Gozani): the big features are not in the page any more. The OR (gear), the interns (int),
 // the academy and the residents (acad) and the PAs (pa) come from the server (ops_mods in Lazy.js) when a screen first needs them, or quietly
 // a few seconds after the home is up. A phone keeps them in IndexedDB by version (MOD_VER), so the next opening does not ask again
-const KL = { v: (() => { const v = 'db58c53cd4e9'; return v && v.indexOf('<' + '?') !== 0 ? v : 'dev'; })(), have: {}, p: {}, q: {}, db: null, err: [] };
+const KL = { v: (() => { const v = '30fa1a817440'; return v && v.indexOf('<' + '?') !== 0 ? v : 'dev'; })(), have: {}, p: {}, q: {}, db: null, err: [] };
 const KL_VIEW = { gear: /^(gplan|gday|gweek|gprep|gcards|gequip|gor|gmsg|gpack|orplan)$/, int: /^(inhome|inppl|induty|bint|inweek|inlog|innote|inlearn|inmon|intalk)$/, acad: /^(achall|achome|acdeck|acscrub|acjc|acres|acrev|acroom|acint|acsem|acbook|rwboard|rwmen|rwhome|rwp|rwsyl|rwcrs|rwsim|simapp|rwrot|rwedu|rwext|sclib|rwbook|inlearn)$/, pa: /^(bpa|pa|pab2|pahome|pafb|pateam|pas|auto)$/, cal: /^(scplan|lpick)$/, nurse: /^(nurse|carestaff)$/ };
 const klOf = v => Object.keys(KL_VIEW).filter(g => KL_VIEW[g].test(String(v || '')));
 function klDb() { if (KL.db) return KL.db; KL.db = new Promise(res => { let done = 0; const fin = x => { if (!done) { done = 1; res(x); } }; setTimeout(() => fin(null), 1500);
@@ -11199,7 +11199,7 @@ function scInvite(r, sid, after) { const st = scStudents(r).find(x => x.id === s
   if (after) after(); }
 function scLink(r, sid) { const st = scStudents(r).find(x => x.id === sid), tk = st && scTk(r, sid); if (!tk) return; copy(scInvMsg(st, WRAP_URL + '?s=' + tk, r.invTx)); toast('ההודעה עם הקישור של ' + st.name + ' הועתקה'); }
 // the full profile of a student
-function scPfOpen(m, r, s, p, att) { const ed = scEdit(), b = scBlkOf(r, s.id), st = scPfSt(s, p), miss = scPfMiss(s, p), ph = s.phone || (p && p.phone) || '', em = s.email || (p && p.email) || '', tut = s.tut ? scTutName(s.tut) : '';
+function scPfOpen(m, r, s, p, att) { const ed = scEdit(), b = scBlkOf(r, s.id), st = scPfSt(s, p), miss = scPfMiss(s, p), ph = s.phone || (p && p.phone) || '', em = s.pmail || s.email || (p && p.email) || '', tut = s.tut ? scTutName(s.tut) : '';
   const row = (ic, k, v) => `<div class="sprow"><i>${ic}</i><span>${k}</span><b>${v}</b></div>`;
   modal(`<div class="mh sphd">${scPfAv(s, p, 'pfph spbig')}<div><b>${esc(s.name)}</b><small>${b ? esc(b.name) : 'עוד בלי בלוק'}${tut && tut !== '—' ? ' · 🧑‍🏫 ' + esc(tut) : ''}</small>${r.lia === s.id ? '<em class="spl">⭐ סטודנט/ית הקשר של הסבב</em>' : ''}</div><button class="btn sm ghost" id="spX" aria-label="סגירה">✕</button></div>
    <div class="mb spbody">
@@ -11242,11 +11242,26 @@ function scPfPaste(m, r) {
 function scInvAll(m, r, PS) { const stu = scStudents(r), L = stu.map(s => ({ s, st: scPfSt(s, PS[s.id]) }));
   modal(`<div class="mh"><div><b>📨 הזמנות לאפליקציה</b><br><small>${L.filter(x => x.st[0] === 'none').length} עוד לא הוזמנו · ${L.filter(x => x.st[0] === 'sent').length} הוזמנו ועוד לא נכנסו · ${L.filter(x => x.st[0] === 'open' || x.st[0] === 'act').length} נכנסו</small></div></div>
    <div class="mb spinvl">${L.map(({ s, st }) => `<div class="spinvr">${scPfAv(s, PS[s.id], 'spav')}<b>${esc(s.name)}</b><span class="pfinv ${st[0]}"><i><u></u>${st[1]}</i></span>${st[0] === 'none' || st[0] === 'sent' ? `<button class="btn sm ${st[0] === 'none' ? 'primary' : ''}" data-spgo="${s.id}">${st[0] === 'none' ? '📨 שליחה' : '↻ שוב'}</button>` : '<span class="spok">✓</span>'}</div>`).join('')}</div>
-   <div class="mf"><button class="btn primary" id="spAll">📨 שליחה מרוכזת במייל</button><button class="btn" id="spTx">👁 תצוגה מקדימה ועריכה</button><span class="spacer"></span><button class="btn" id="spNo">סגירה</button></div>`,
+   <div class="mf"><button class="btn primary" id="spGrp">💬 הודעה לקבוצת הוואטסאפ</button><button class="btn" id="spAll">📨 שליחה מרוכזת במייל</button><button class="btn" id="spTx">👁 תצוגה מקדימה ועריכה</button><span class="spacer"></span><button class="btn" id="spNo">סגירה</button></div>`,
   (bg, close) => { bg.querySelector('#spNo').onclick = () => { close(); vScPpl(m); };
     bg.querySelector('#spTx').onclick = () => { close(); scInvTx(m, r, PS); };
     bg.querySelector('#spAll').onclick = () => { close(); scInvMass(m, r, PS); };
+    bg.querySelector('#spGrp').onclick = () => { close(); scGrpMsg(m, r, PS); };
     bg.querySelectorAll('[data-spgo]').forEach(b => b.onclick = () => scInvite(r, b.dataset.spgo, () => { b.textContent = '✓ נפתח'; b.disabled = true; })); }); }
+// 17/12/2026 (Dr. Gozani: the university mails are not read): one message for the rotation's WhatsApp group, with the rotation's registration link.
+// Each student registers there with a private mail and gets his personal link to it (ScJoin.js). The text is ready to copy or to open in WhatsApp
+const SC_GRP_TX = 'שלום לכולם 👋\nברוכים הבאים לסבב הכירורגיה הכללית בקפלן ({תאריכים}).\nכל הסבב מתנהל באפליקציה של המערך: הלו״ז השבועי, משמרות הערב במיון, הטיוטור, פנקס הניתוחים והקשר עם הצוות.\n\n*איך נרשמים (2 דקות):*\n1. נכנסים לקישור ההרשמה:\n{קישור}\n2. ממלאים שם מלא, נייד ו*מייל פרטי* (לא של האוניברסיטה)\n3. הקישור האישי שלך נשלח מיד למייל הפרטי. לא הגיע תוך כמה דקות? לבדוק בספאם\n\n*שומרים את האפליקציה בטלפון:*\n• אייפון: פותחים את הקישור האישי בספארי ← כפתור השיתוף ⬆️ ← "הוספה למסך הבית"\n• אנדרואיד: פותחים בכרום ← תפריט ⋮ ← "הוספה למסך הבית"\nמעכשיו נכנסים רק מהאייקון.\n\nהקישור האישי הוא שלך בלבד, לא להעביר הלאה.\nנתראה בסבב,\nהמערך לכירורגיה כללית · המרכז הרפואי קפלן';
+async function scGrpMsg(m, r, PS) { if (!scTkOk()) return toast('🔒 רק לבעלים ולאחראי/ת הסטודנטים');
+  let J; try { J = await call('ops_scJoinLink', S.code, r.id); } catch (e) { return toast(e.message); }
+  const dd = d => { const [, mo, x] = String(d).split('-'); return +x + '.' + +mo; }, tx = SC_GRP_TX.replace('{תאריכים}', 'מ-' + dd(r.start) + ' עד ' + dd(J.end)).replace('{קישור}', J.url);
+  const stu = scStudents(r), jn = stu.filter(s => s.jat).length;
+  modal(`<div class="mh"><div><b>💬 הודעה לקבוצת הוואטסאפ</b><br><small>קישור הרשמה אחד לכל הסבב. כל סטודנט/ית נרשם/ת עם מייל פרטי ומקבל/ת לשם את הקישור האישי. ההרשמה נבדקת מול רשימת הסבב (נייד או שם מלא)</small></div></div>
+   <div class="mb"><div class="spivp"><b>נרשמו דרך הקישור: ${jn} מתוך ${stu.length}</b></div><textarea class="in" id="sgT" rows="14" style="margin-top:8px">${esc(tx)}</textarea></div>
+   <div class="mf"><button class="btn primary" id="sgWa">💬 פתיחה בוואטסאפ</button><button class="btn" id="sgCp">📋 העתקה</button><span class="spacer"></span><button class="btn" id="sgNo">חזרה</button></div>`,
+  (bg, close) => { const t = bg.querySelector('#sgT');
+    bg.querySelector('#sgCp').onclick = () => { copy(t.value); toast('ההודעה הועתקה. מדביקים בקבוצה'); };
+    bg.querySelector('#sgWa').onclick = () => { window.open('https:' + '/' + '/wa.me/?text=' + encodeURIComponent(t.value), '_blank'); };
+    bg.querySelector('#sgNo').onclick = () => { close(); scInvAll(m, r, PS); }; }); }
 // 12/12/2026 (Dr. Gozani: "כפתור של תצוגה של ההזמנה... עם אפשרות לעריכה"): the invitation as a student gets it, the text editable for the rotation
 function scInvTx(m, r, PS) { const st = scStudents(r)[0] || { name: 'ישראל ישראלי' }, url = WRAP_URL + '?s=' + '•••', show = tx => scInvMsg(st, url, tx);
   modal(`<div class="mh"><div><b>👁 ההזמנה</b><br><small>כך היא נראית אצל הסטודנט/ית. {שם} מתחלף בשם הפרטי ו-{קישור} בקישור האישי</small></div></div>
@@ -11259,7 +11274,7 @@ function scInvTx(m, r, PS) { const st = scStudents(r)[0] || { name: 'ישראל 
       scSaveRots(scRots().map(y => { if (y.id !== r.id) return y; const o = Object.assign({}, y); if (v === SC_INV_TX) delete o.invTx; else o.invTx = v; return o; })); r.invTx = v === SC_INV_TX ? undefined : v; toast('הנוסח נשמר'); close(); scInvAll(m, r, PS); }; }); }
 // 12/12/2026 (Dr. Gozani: "שליחת הזמנות מרוכזת לכולם"): one click mails every student who was not invited yet (or all of them), each with his own link
 function scInvMass(m, r, PS) { if (!scTkOk()) return toast('🔒 רק לבעלים ולאחראי/ת הסטודנטים');
-  const stu = scStudents(r), mail = s => s.email || (PS[s.id] || {}).email || '', st = s => scPfSt(s, PS[s.id])[0];
+  const stu = scStudents(r), mail = s => s.pmail || s.email || (PS[s.id] || {}).email || '', st = s => scPfSt(s, PS[s.id])[0];
   const draw = all => { const L = stu.filter(s => all || st(s) === 'none'), ok = L.filter(mail), no = L.filter(s => !mail(s)); return { L, ok, no }; };
   modal(`<div class="mh"><div><b>📨 שליחה מרוכזת במייל</b><br><small>כל סטודנט/ית מקבל/ת מייל עם הקישור האישי שלו/ה, בנוסח שבתצוגה המקדימה</small></div></div>
    <div class="mb"><label class="mgall"><input type="checkbox" id="spEv"> גם למי שכבר הוזמן/ה (הזמנה נוספת)</label><div id="spMs" style="margin-top:10px"></div></div>
