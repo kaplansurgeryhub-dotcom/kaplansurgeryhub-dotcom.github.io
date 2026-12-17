@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="he" dir="rtl">
-<head><meta name="ksh-ver" content="161de8dee7fc"><script>(function () { function f() { var ua = navigator.userAgent, m = document.querySelector('meta[name="viewport"]'); if (m && (/iP(hone|ad|od)/.test(ua) || (/Macintosh/.test(ua) && navigator.maxTouchPoints > 1)) && !/maximum-scale/.test(m.content)) m.setAttribute('content', m.content.replace(/\s*$/, '') + ', maximum-scale=1'); } if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', f); else f(); })();
+<head><meta name="ksh-ver" content="0090f1f22771"><script>(function () { function f() { var ua = navigator.userAgent, m = document.querySelector('meta[name="viewport"]'); if (m && (/iP(hone|ad|od)/.test(ua) || (/Macintosh/.test(ua) && navigator.maxTouchPoints > 1)) && !/maximum-scale/.test(m.content)) m.setAttribute('content', m.content.replace(/\s*$/, '') + ', maximum-scale=1'); } if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', f); else f(); })();
 (function () {
   var EXEC = 'https://script.google.com/macros/s/AKfycbwTfpoil9lWq372tN0cw8tndmPNp2o3q2SHFYN1ZDMYSRdO222LdOoSZGD5rB-Nu_w2GQ/exec', bad = 0, okOnce = 0;
   var Q = [], T = 0, BATCH = 1;
@@ -1395,7 +1395,7 @@ main{min-width:0;padding:22px 26px 60px;position:relative}
 .dcard.we{background:linear-gradient(160deg,#30474F,#25393F);opacity:.92}
 .lane{position:sticky;right:0;z-index:2;background:var(--surface);border:1px solid var(--rule);border-radius:12px;padding:8px 9px;display:flex;align-items:center;gap:8px;min-height:50px}
 .lane .li{width:30px;height:30px;border-radius:9px;background:#E8F1EC;color:#0A6B5A;display:grid;place-items:center;flex:none}.lane .li svg{width:18px;height:18px}
-.lane b{display:block;font-size:13.5px;line-height:1.2}.lane small{font-size:11px;color:var(--muted);font-weight:600}
+.lane b{display:block;font-size:13.5px;line-height:1.2}.lane>div{min-width:0;flex:1 1 auto}.lane small{font-size:11px;color:var(--muted);font-weight:600}
 .lane.n .li{background:#E1ECF7;color:var(--north)}.lane.s .li{background:#E3F2EA;color:var(--south)}
 .lane.nightl{background:var(--navy);border-color:var(--navy);color:#F2F7F5}.lane.nightl .li{background:rgba(255,255,255,.12);color:#6FD3A8}.lane.nightl small{color:#C9D6DA}
 .wcell{background:var(--surface);border:1px solid #DDE5E1;border-radius:12px;padding:6px;min-height:50px;position:relative;cursor:pointer;transition:box-shadow .12s,border-color .12s,background .12s}
@@ -4094,7 +4094,7 @@ function callRewarm() { clearTimeout(CALLRWT); CALLRWT = setTimeout(() => { cons
 // ---------- load on demand (13/11/2026, speed, Dr. Gozani): the big features are not in the page any more. The OR (gear), the interns (int),
 // the academy and the residents (acad) and the PAs (pa) come from the server (ops_mods in Lazy.js) when a screen first needs them, or quietly
 // a few seconds after the home is up. A phone keeps them in IndexedDB by version (MOD_VER), so the next opening does not ask again
-const KL = { v: (() => { const v = '161de8dee7fc'; return v && v.indexOf('<' + '?') !== 0 ? v : 'dev'; })(), have: {}, p: {}, q: {}, db: null, err: [] };
+const KL = { v: (() => { const v = '0090f1f22771'; return v && v.indexOf('<' + '?') !== 0 ? v : 'dev'; })(), have: {}, p: {}, q: {}, db: null, err: [] };
 const KL_VIEW = { gear: /^(gplan|gday|gweek|gprep|gcards|gequip|gor|gmsg|gpack|orplan)$/, int: /^(inhome|inppl|induty|bint|inweek|inlog|innote|inlearn|inmon|intalk)$/, acad: /^(achall|achome|acdeck|acscrub|acjc|acres|acrev|acroom|acint|acsem|acbook|rwboard|rwmen|rwhome|rwp|rwsyl|rwcrs|rwsim|simapp|rwrot|rwedu|rwext|sclib|rwbook|inlearn)$/, pa: /^(bpa|pa|pab2|pahome|pafb|pateam|pas|auto)$/, cal: /^(scplan|lpick)$/, nurse: /^(nurse|carestaff)$/ };
 const klOf = v => Object.keys(KL_VIEW).filter(g => KL_VIEW[g].test(String(v || '')));
 function klDb() { if (KL.db) return KL.db; KL.db = new Promise(res => { let done = 0; const fin = x => { if (!done) { done = 1; res(x); } }; setTimeout(() => fin(null), 1500);
@@ -5649,6 +5649,9 @@ function wmxFitNames(root) {
   L.forEach(el => { const td = el.closest('td,th'); if (!td) return; const cs = getComputedStyle(td), room = td.clientWidth - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight);
     const big = () => el.scrollWidth > el.clientWidth + 1 || el.offsetWidth > room + 1;
     if (!big()) return; let f = parseFloat(getComputedStyle(el).fontSize) || 16; while (f > 8 && big()) { f -= .5; el.style.setProperty('font-size', f + 'px', 'important'); } });
+  // 18/12/2026 (Dr. Gozani, "סטודנטים" stuck out of its label on the phone): a row's label that is one long word gets a smaller font until it fits its box
+  [...root.querySelectorAll('.lane>div>b')].forEach(el => { el.style.removeProperty('font-size'); const big = () => el.scrollWidth > el.clientWidth + 1;
+    if (!el.clientWidth || !big()) return; let f = parseFloat(getComputedStyle(el).fontSize) || 14; while (f > 9 && big()) { f -= .5; el.style.setProperty('font-size', f + 'px', 'important'); } });
   // 28/11/2026 (Dr. Gozani): on a board marked weq every name gets the same size, the smallest that fits
   const EQ = root.matches && root.matches('.wmx.weq') ? [root] : [...root.querySelectorAll('.wmx.weq')];
   EQ.forEach(w => { const N = [...w.querySelectorAll('td.wcl .pk b')].filter(b => b.textContent.trim().length > 1); if (!N.length) return; const mn = Math.min(...N.map(b => parseFloat(getComputedStyle(b).fontSize) || 16)); N.forEach(b => b.style.setProperty('font-size', mn + 'px', 'important')); });
