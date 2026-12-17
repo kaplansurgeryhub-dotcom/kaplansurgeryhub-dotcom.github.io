@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="he" dir="rtl">
-<head><meta name="ksh-ver" content="30fa1a817440"><script>(function () { function f() { var ua = navigator.userAgent, m = document.querySelector('meta[name="viewport"]'); if (m && (/iP(hone|ad|od)/.test(ua) || (/Macintosh/.test(ua) && navigator.maxTouchPoints > 1)) && !/maximum-scale/.test(m.content)) m.setAttribute('content', m.content.replace(/\s*$/, '') + ', maximum-scale=1'); } if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', f); else f(); })();
+<head><meta name="ksh-ver" content="5dcd15b0ae5d"><script>(function () { function f() { var ua = navigator.userAgent, m = document.querySelector('meta[name="viewport"]'); if (m && (/iP(hone|ad|od)/.test(ua) || (/Macintosh/.test(ua) && navigator.maxTouchPoints > 1)) && !/maximum-scale/.test(m.content)) m.setAttribute('content', m.content.replace(/\s*$/, '') + ', maximum-scale=1'); } if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', f); else f(); })();
 (function () {
   var EXEC = 'https://script.google.com/macros/s/AKfycbwTfpoil9lWq372tN0cw8tndmPNp2o3q2SHFYN1ZDMYSRdO222LdOoSZGD5rB-Nu_w2GQ/exec', bad = 0, okOnce = 0;
   var Q = [], T = 0, BATCH = 1;
@@ -2275,7 +2275,7 @@ function weekA4Html(W, ws, H) {
   const ROWS = [['ישיבת בוקר', d => lines(D(d).morning) + (pd(d).getDay() === 4 && (D(d).preop || []).length ? `<div class="wpl"><b class="wpt">07:30</b> ישיבת טרום ניתוח: ${ns(D(d).preop)}</div>` : '')],
     ['ביקור צפון', d => ns(D(d).rn) + dc(d, 'rn')], ['ביקור דרום', d => ns(D(d).rs) + dc(d, 'rs')], ['ייעוצים', d => ns(D(d).consult)], ['מיון', er],
     ['מרפאות', clin], ['ישיבות', d => lines(D(d).meet)], ['ישיבת לימודים', d => ns(D(d).study)],
-    ['לימוד סטודנטים', d => (H.stud ? H.stud(d) : []).map(x => `<div class="wpl"><b class="wpt">${x.h}</b> ${esc(x.who || 'מחכה למלמד/ת')}${x.t ? ' · ' + esc(x.t) : ''}</div>`).join('')],
+    ['סטודנטים', d => (H.stud ? H.stud(d) : []).map(x => `<div class="wpl"><b class="wpt">${x.h}</b> ${esc(x.who || '')}</div>`).join('')],
     ['טרום ניתוח', d => pd(d).getDay() === 4 ? '' : ns(D(d).preop)], ['אשפוז יום', d => ns(D(d).day)], ['חדרי ניתוח', rooms]].filter(([, f]) => wd.some(d => f(d)));
   // 27/11/2026 (Dr. Gozani): Friday and Saturday show only who is on (the night), not who is away: more room, so the whole sheet comes out larger
   // 2/12/2026 (Dr. Gozani): Friday and Saturday in two halves with a line between them; the names wrap inside their own half and the type shrinks
@@ -3573,7 +3573,7 @@ function snEdit(key) { const [ws, d, ri, j] = key.split('|'), x = myCases().find
   bg.querySelector('#snOk').onclick = async () => { const t = bg.querySelector('#snT').value.trim(); if (/\d{6,}|ת[\.״"']?ז|בן\s{0,2}\d|בת\s{0,2}\d|גיל\s{0,2}\d/.test(t)) return toast2('בלי פרטי מטופלים');
     try { const r = await call('ops_caseNoteMe', TOKEN, ws, d, +ri, +j, t, k); const R = weekOf(d).days[d].or[+ri]; R.cx = R.cx || []; while (R.cx.length <= +j) R.cx.push({}); R.cx[+j] = R.cx[+j] || {}; if (r.sn) R.cx[+j].sn = r.sn; else delete R.cx[+j].sn; bg.remove(); toast2('נשמר · צוות חדר הניתוח יראה'); show(); } catch (e) { toast2(e.message); } }; }
 // ===== the weekly plan: the whole department, my name highlighted =====
-const PROWS = [['morning', 'ישיבת בוקר', 'tx'], ['rn', 'ביקור צפון'], ['rs', 'ביקור דרום'], ['consult', 'ייעוצים'], ['erlead', 'אחראי מיון'], ['er', 'מיון'], ['clinic', 'מרפאות'], ['meet', 'ישיבות', 'tx'], ['study', 'ישיבת לימודים'], ['studt', 'לימוד סטודנטים', 'studt'], ['preop', 'טרום ניתוח'], ['day', 'אשפוז יום'], ['or', 'חדרי ניתוח', 'or'], ['night', 'תורנים בלילה', 'night'], ['call', 'כוננים', 'call'], ['nint', 'סטאז׳רים · תורנויות', 'nint'], ['npa', 'עוזרי רופא · ערב', 'npa'], ['abs', 'לא נמצאים', 'abs']];
+const PROWS = [['morning', 'ישיבת בוקר', 'tx'], ['rn', 'ביקור צפון'], ['rs', 'ביקור דרום'], ['consult', 'ייעוצים'], ['erlead', 'אחראי מיון'], ['er', 'מיון'], ['clinic', 'מרפאות'], ['meet', 'ישיבות', 'tx'], ['study', 'ישיבת לימודים'], ['studt', 'סטודנטים', 'studt'], ['preop', 'טרום ניתוח'], ['day', 'אשפוז יום'], ['or', 'חדרי ניתוח', 'or'], ['night', 'תורנים בלילה', 'night'], ['call', 'כוננים', 'call'], ['nint', 'סטאז׳רים · תורנויות', 'nint'], ['npa', 'עוזרי רופא · ערב', 'npa'], ['abs', 'לא נמצאים', 'abs']];
 function planCell(d, k) {
   const D = dayOf(d) || {}, n = id => `<span class="pn${id === A.me.id ? ' me' : ''}" data-p="${id}">${esc(P(id).name)}</span>`;
   // 2/12/2026 (Dr. Gozani): the same plan as the portal's. The morning meeting with the day's changes, Thursday's pre-op meeting and who presents it,
@@ -3702,9 +3702,11 @@ function wvDay(d) {
   { const L = wvTx(D, 'meet').map(x => ({ t: x.t, h: esc(x.s), c: x.c })); if (!we && Object.keys(D).length) L.push({ t: '15:00', h: 'סיבוב ערב' }); lane('meet', 'ישיבות', '', wvTxH(L)); }
   lane('book', 'ישיבת לימודים', 'מתמחים', wvNs(D.study), has(D.study));
   // the students' teaching: two sessions in sight (mine first), the rest open on a tap
-  { const S = (((A.stud || {})[sunday(d)] || {}).items || []).filter(x => x.d === d && (x.from || x.title)).sort((a, b) => (b.who === me) - (a.who === me) || String(a.from || '').localeCompare(String(b.from || '')));
-    const one = x => `<div class="wv-stu${x.who === me ? ' wvme' : ''}"><b>${esc(x.from || '')}${x.to ? '–' + esc(x.to) : ''}</b><span>${x.who ? `<strong>${esc(P(x.who).name)}</strong> · ` : x.by ? `<strong>${esc(x.by)}</strong> · ` : '<em>מחכה למרצה</em> · '}${esc(x.title || '')}</span></div>`;
-    lane('grad', 'לימוד סטודנטים', '', S.length ? S.slice(0, 2).map(one).join('') + (S.length > 2 ? `<details class="wv-more"><summary>עוד ${S.length - 2} מפגשים</summary>${S.slice(2).map(one).join('')}</details>` : '') : '', S.some(x => x.who === me)); }
+  // 17/12/2026 (Dr. Gozani): only the department's people at their hours, without the lectures' names (guests, nurses and rotating residents are not shown)
+  { const stf = x => { const p = typeof x.who === 'string' && x.who ? P(x.who) : null; return !!p && p.name !== '?' && ['senior', 'resident', 'house'].indexOf(p.role) >= 0 && !(p.rot || {}).on; };
+    const S = (((A.stud || {})[sunday(d)] || {}).items || []).filter(x => x.d === d && (x.from || x.title) && stf(x)).sort((a, b) => (b.who === me) - (a.who === me) || String(a.from || '').localeCompare(String(b.from || '')));
+    const one = x => `<div class="wv-stu${x.who === me ? ' wvme' : ''}"><b>${esc(x.from || '')}${x.to ? '–' + esc(x.to) : ''}</b><span><strong>${esc(P(x.who).name)}</strong></span></div>`;
+    lane('grad', 'סטודנטים', '', S.length ? S.slice(0, 2).map(one).join('') + (S.length > 2 ? `<details class="wv-more"><summary>עוד ${S.length - 2} מפגשים</summary>${S.slice(2).map(one).join('')}</details>` : '') : '', S.some(x => x.who === me)); }
   if (pd(d).getDay() !== 4) lane('preop', 'טרום ניתוח', 'מרפאה', (D.preop || []).length ? wvNs(D.preop) + iwkLine(d, 'preop') : '', has(D.preop));
   lane('dayward', 'אשפוז יום', '', wvNs(D.day), has(D.day));
   { const R = (D.or || []).filter(r => (r.ids || []).length || (r.proc || []).length), h = wvRoomsH(d); lane('scalpel', 'חדרי ניתוח', R.length ? R.length + (R.length === 1 ? ' חדר' : ' חדרים') : '', h ? h + iwkLine(d, 'or') : '', R.some(r => has(r.ids))); }

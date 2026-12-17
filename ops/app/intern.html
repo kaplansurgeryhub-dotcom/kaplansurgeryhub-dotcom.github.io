@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="he" dir="rtl">
-<head><meta name="ksh-ver" content="30fa1a817440"><script>(function () { function f() { var ua = navigator.userAgent, m = document.querySelector('meta[name="viewport"]'); if (m && (/iP(hone|ad|od)/.test(ua) || (/Macintosh/.test(ua) && navigator.maxTouchPoints > 1)) && !/maximum-scale/.test(m.content)) m.setAttribute('content', m.content.replace(/\s*$/, '') + ', maximum-scale=1'); } if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', f); else f(); })();
+<head><meta name="ksh-ver" content="5dcd15b0ae5d"><script>(function () { function f() { var ua = navigator.userAgent, m = document.querySelector('meta[name="viewport"]'); if (m && (/iP(hone|ad|od)/.test(ua) || (/Macintosh/.test(ua) && navigator.maxTouchPoints > 1)) && !/maximum-scale/.test(m.content)) m.setAttribute('content', m.content.replace(/\s*$/, '') + ', maximum-scale=1'); } if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', f); else f(); })();
 (function () {
   var EXEC = 'https://script.google.com/macros/s/AKfycbwTfpoil9lWq372tN0cw8tndmPNp2o3q2SHFYN1ZDMYSRdO222LdOoSZGD5rB-Nu_w2GQ/exec', bad = 0, okOnce = 0;
   var Q = [], T = 0, BATCH = 1;
@@ -1704,7 +1704,7 @@ function weekA4Html(W, ws, H) {
   const ROWS = [['ישיבת בוקר', d => lines(D(d).morning) + (pd(d).getDay() === 4 && (D(d).preop || []).length ? `<div class="wpl"><b class="wpt">07:30</b> ישיבת טרום ניתוח: ${ns(D(d).preop)}</div>` : '')],
     ['ביקור צפון', d => ns(D(d).rn) + dc(d, 'rn')], ['ביקור דרום', d => ns(D(d).rs) + dc(d, 'rs')], ['ייעוצים', d => ns(D(d).consult)], ['מיון', er],
     ['מרפאות', clin], ['ישיבות', d => lines(D(d).meet)], ['ישיבת לימודים', d => ns(D(d).study)],
-    ['לימוד סטודנטים', d => (H.stud ? H.stud(d) : []).map(x => `<div class="wpl"><b class="wpt">${x.h}</b> ${esc(x.who || 'מחכה למלמד/ת')}${x.t ? ' · ' + esc(x.t) : ''}</div>`).join('')],
+    ['סטודנטים', d => (H.stud ? H.stud(d) : []).map(x => `<div class="wpl"><b class="wpt">${x.h}</b> ${esc(x.who || '')}</div>`).join('')],
     ['טרום ניתוח', d => pd(d).getDay() === 4 ? '' : ns(D(d).preop)], ['אשפוז יום', d => ns(D(d).day)], ['חדרי ניתוח', rooms]].filter(([, f]) => wd.some(d => f(d)));
   // 27/11/2026 (Dr. Gozani): Friday and Saturday show only who is on (the night), not who is away: more room, so the whole sheet comes out larger
   // 2/12/2026 (Dr. Gozani): Friday and Saturday in two halves with a line between them; the names wrap inside their own half and the type shrinks

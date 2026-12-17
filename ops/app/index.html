@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="he" dir="rtl">
-<head><meta name="ksh-ver" content="30fa1a817440"><script>(function () { function f() { var ua = navigator.userAgent, m = document.querySelector('meta[name="viewport"]'); if (m && (/iP(hone|ad|od)/.test(ua) || (/Macintosh/.test(ua) && navigator.maxTouchPoints > 1)) && !/maximum-scale/.test(m.content)) m.setAttribute('content', m.content.replace(/\s*$/, '') + ', maximum-scale=1'); } if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', f); else f(); })();
+<head><meta name="ksh-ver" content="5dcd15b0ae5d"><script>(function () { function f() { var ua = navigator.userAgent, m = document.querySelector('meta[name="viewport"]'); if (m && (/iP(hone|ad|od)/.test(ua) || (/Macintosh/.test(ua) && navigator.maxTouchPoints > 1)) && !/maximum-scale/.test(m.content)) m.setAttribute('content', m.content.replace(/\s*$/, '') + ', maximum-scale=1'); } if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', f); else f(); })();
 (function () {
   var EXEC = 'https://script.google.com/macros/s/AKfycbwTfpoil9lWq372tN0cw8tndmPNp2o3q2SHFYN1ZDMYSRdO222LdOoSZGD5rB-Nu_w2GQ/exec', bad = 0, okOnce = 0;
   var Q = [], T = 0, BATCH = 1;
@@ -4094,7 +4094,7 @@ function callRewarm() { clearTimeout(CALLRWT); CALLRWT = setTimeout(() => { cons
 // ---------- load on demand (13/11/2026, speed, Dr. Gozani): the big features are not in the page any more. The OR (gear), the interns (int),
 // the academy and the residents (acad) and the PAs (pa) come from the server (ops_mods in Lazy.js) when a screen first needs them, or quietly
 // a few seconds after the home is up. A phone keeps them in IndexedDB by version (MOD_VER), so the next opening does not ask again
-const KL = { v: (() => { const v = '30fa1a817440'; return v && v.indexOf('<' + '?') !== 0 ? v : 'dev'; })(), have: {}, p: {}, q: {}, db: null, err: [] };
+const KL = { v: (() => { const v = '5dcd15b0ae5d'; return v && v.indexOf('<' + '?') !== 0 ? v : 'dev'; })(), have: {}, p: {}, q: {}, db: null, err: [] };
 const KL_VIEW = { gear: /^(gplan|gday|gweek|gprep|gcards|gequip|gor|gmsg|gpack|orplan)$/, int: /^(inhome|inppl|induty|bint|inweek|inlog|innote|inlearn|inmon|intalk)$/, acad: /^(achall|achome|acdeck|acscrub|acjc|acres|acrev|acroom|acint|acsem|acbook|rwboard|rwmen|rwhome|rwp|rwsyl|rwcrs|rwsim|simapp|rwrot|rwedu|rwext|sclib|rwbook|inlearn)$/, pa: /^(bpa|pa|pab2|pahome|pafb|pateam|pas|auto)$/, cal: /^(scplan|lpick)$/, nurse: /^(nurse|carestaff)$/ };
 const klOf = v => Object.keys(KL_VIEW).filter(g => KL_VIEW[g].test(String(v || '')));
 function klDb() { if (KL.db) return KL.db; KL.db = new Promise(res => { let done = 0; const fin = x => { if (!done) { done = 1; res(x); } }; setTimeout(() => fin(null), 1500);
@@ -5343,7 +5343,7 @@ const LANES = [
   { k: 'clinic', l: 'מרפאות', ic: 'clinic', t: 'textnames' },
   { k: 'meet', l: 'ישיבות', ic: 'meet', t: 'text' },
   { k: 'study', l: 'ישיבת לימודים', s: 'מתמחים', ic: 'book', t: 'names', def: 'b', chief: 1 },
-  { k: 'studt', l: 'לימוד סטודנטים', ic: 'grad', t: 'stud' },
+  { k: 'studt', l: 'סטודנטים', ic: 'grad', t: 'stud' },
   { k: 'preop', l: 'טרום ניתוח', s: 'מרפאה', ic: 'preop', t: 'names', def: 'b', chief: 1 },
   { k: 'day', l: 'אשפוז יום', ic: 'dayward', t: 'names', def: 'g' },
   { k: 'or', l: 'חדרי ניתוח', s: 'כחול · מתמחים', ic: 'scalpel', t: 'rooms' },
@@ -5365,7 +5365,7 @@ const AWAY_R = ['senior', 'resident', 'house'], awayPost = d => postCall(d).filt
 const awLeave = d => onLeave(d).filter(id => AWAY_R.indexOf(P(id).role) >= 0).concat(typeof lvSecs === 'function' ? lvSecs().filter(p => leaveOf(p.id, d)).map(p => p.id) : []);
 // externs are never listed as away, anywhere (Guy, 24/10)
 const absShow = (a, d) => (a || []).filter(x => P(x.id).role !== 'extern' && !(d && awayPost(d).indexOf(x.id) >= 0));
-const lanesFor = (W, dates) => LANES.filter(r => r.k !== 'er' && (r.t === 'stud' ? dates.some(d => studOn(d).length) : !r.chief || isChief() || (r.k === 'preop' && can('week')) || dates.some(d => (((W.days || {})[d] || {})[r.k] || []).length)));
+const lanesFor = (W, dates) => LANES.filter(r => r.k !== 'er' && (r.t === 'stud' ? dates.some(d => studOnWk(d).length) : !r.chief || isChief() || (r.k === 'preop' && can('week')) || dates.some(d => (((W.days || {})[d] || {})[r.k] || []).length)));
 // a resident the department head placed (operating room, consults, day ward, clinic) leaves the chief's day rows that day
 // Thursday's pre-op is a 07:30 meeting (who presents), not a clinic: a resident who works elsewhere that day still presents (14/11/2026)
 function pruneChief(D, d) {
@@ -5892,7 +5892,7 @@ async function vWeek(m) {
     if (r.t === 'rooms') return `<div class="wcell drop rooms${cls(d)}" data-d="${d}" data-k="or">${orOrd(D.or).map(([x, i]) => `<div class="room drop" data-room="${i}"><div class="rn">${esc(x.n)}${eqIcons(x)}${edit && ((x.proc || []).length || (x.ids || []).length) ? `<button class="rstf noprint" data-rstaff="${i}" title="מי בכל ניתוח: בכירים ומתמחים לפי ניתוח, או כל היום">👥 לפי ניתוח</button>` : ''}</div>${(x.proc || []).length ? `<button class="gearlk noprint" data-gearlk="${d}" title="פרטי הניתוחים ב-${GEAR.name}">${SCAL} ${x.proc.length} ניתוחים · ${GEAR.name} ›</button>` : ''}${(() => { const sq = orSeq(x), ch = id => { const y = (x.ids || []).find(z => z.id === id) || { id }; return `<span class="csw" data-cs="${i}:${id}">${wchip(y, ws2.has(id), edit && canPlace(id) ? { d, k: 'or', room: i } : null)}</span>`; };
           if (!sq.cases.length) return (x.ids || []).length ? `<div class="wcs">${(x.ids || []).map(y => ch(y.id)).join('')}</div>` : '<span class="hint sm">גררו לכאן</span>';
           return `<div class="orq">${sq.all.length ? `<div class="orqr all"><i class="orqn" title="בכל הניתוחים בחדר">כל היום</i><div class="orqp">${sq.all.map(ch).join('')}</div></div>` : ''}${sq.cases.map(c => { const a = OR_APC[pAp(c.q)]; return `<div class="orqr" title="${c.n}. ${esc(pTxt(c.q))}"><i class="orqn">${c.n}</i><div class="orqp"><span class="orqh"><span class="orqt">${esc(pName(c.q))}</span>${apxTag(pAp(c.q))}${orlTag(d, i, c.n - 1)}${edit && !isChief() ? `<button class="orqe noprint" data-cse="${i}:${c.n - 1}" title="עריכת הניתוח · סדר · העברה לחדר אחר" aria-label="עריכת הניתוח">✎</button>` : ''}</span>${c.ids.map(ch).join('')}</div></div>`; }).join('')}</div>`; })()}${noteLeft(x) ? `<div class="nt">${esc(noteLeft(x))}</div>` : ''}</div>`).join('')}${sbCards(d, !sbCan())}${edit && !isChief() ? '<button class="addroom" data-addroom="1">＋ חדר</button>' : ''}${sbMgr() && !PV_ON() ? '<button class="addroom sbadd noprint" data-sbadd="1" title="בכיר/ה בסטנדביי לניתוח משולב עם מחלקה אחרת">＋ סטנדביי</button>' : ''}</div>`;
-    if (r.t === 'stud') { const L = studOn(d); return `<div class="wcell t stdc${cls(d)}">${L.length ? L.map(x => { const w = studWho(x), au = studAud(x); return `<div class="sti${!w ? ' wait' : ''}"${seeView('scplan') ? ' data-scgo="1" title="לוח הסבב של הסטודנטים"' : ''}><span class="stt">${studHrs(x)}</span><span class="stw"><b>${esc(w || 'מחכה ל' + (x.need === 'senior' ? 'בכיר/ה' : 'מתמחה'))}</b>${x.title ? ' · ' + esc(x.title) : ''}</span>${au ? `<span class="stg">${esc(au)}</span>` : ''}</div>`; }).join('') : '<span class="hint">—</span>'}</div>`; }
+    if (r.t === 'stud') { const L = studOnWk(d); return `<div class="wcell t stdc${cls(d)}">${L.length ? L.map(x => `<div class="sti"${seeView('scplan') ? ' data-scgo="1" title="לוח הסבב של הסטודנטים"' : ''}><span class="stt">${studHrs(x)}</span><span class="stw"><b>${esc(drName(studStaff(x)))}</b></span></div>`).join('') : '<span class="hint">—</span>'}</div>`; }
     if (r.t === 'night') {
       // a tile for each role: residents' duty (ER, ward, minor trauma, Friday morning) and seniors' on-call (active, passive, half, trauma)
       const y = dutyDay(d), c = callDay(d), we = pd(d).getDay() >= 5;
@@ -6261,7 +6261,7 @@ function weekSheet(W, ws, portrait, full) {
     ['er', 'מיון', '#A3402E', 'amb', d => { const x = D(d); return (x.erlead || []).map(y => `<span class="wz lead">אחראי · ${N(y.id)}</span>`).join('') + chips(x.er); }],
     ['clinic', 'מרפאות', '#3B4C8E', 'clinic', d => clinHtml(D(d), x => `<span class="wz">${NA(x.id)}</span>`, L => chips(L))],
     ['meet', 'ישיבות', '#0C2A35', 'meet', d => meetHtml(D(d), 'meet')], ['study', 'ישיבת לימודים', '#B8863B', 'book', d => chips(D(d).study)],
-    ['studt', 'לימוד סטודנטים', '#0A7A5E', 'grad', d => studOn(d).map(x => `<div class="wsst"><b>${studHrs(x)}</b> ${esc(studWho(x) || 'מחכה למלמד/ת')}${x.title ? ' · ' + esc(x.title) : ''}</div>`).join('')],
+    ['studt', 'סטודנטים', '#0A7A5E', 'grad', d => studOnWk(d).map(x => `<div class="wsst"><b>${studHrs(x)}</b> ${esc(drName(studStaff(x)))}</div>`).join('')],
     ['preop', 'טרום ניתוח', '#6A4FB0', 'preop', d => { const pq = PREOP_DAY[pd(d).getDay()], L = D(d).preop || []; return L.length && pq ? `<div class="pqb ${pq[1]}">${pq[2]} ${pq[0]}</div>` + chips(L) : chips(L); }],
     ['day', 'אשפוז יום', '#2BA58A', 'dayward', d => chips(D(d).day)],
     ['or', 'חדרי ניתוח', '#00967D', 'scalpel', rooms]
@@ -6290,7 +6290,7 @@ function weekSheet(W, ws, portrait, full) {
 function weekA4(W, ws) {
   return weekA4Html(W, ws, { att: weekAtt(W), wing: d => wingName(wingOf(d, S.cache['duty:' + monthOf(d)])),
     away: d => awayPost(d).map(id => [id, 'אחרי תורנות']).concat(awLeave(d).map(id => [id, 'חופשה']), absShow(((W && W.days) || {})[d] && W.days[d].abs, d).map(y => [y.id, ''])),
-    stud: d => studOn(d).map(x => ({ h: studHrs(x), who: studWho(x), t: x.title })) });
+    stud: d => studOnWk(d).map(x => ({ h: studHrs(x), who: drName(studStaff(x)), t: '' })) });
 }
 // the A4 sheet is 1077x748 css px (A4 landscape less 6mm margins); the type steps down until the week fits, and only below 7px is the page scaled
 // scr: the preview on the screen (17/11/2026, Dr. Gozani: the text larger and clearer). There the sheet may run up to 30% taller than a page
@@ -11413,6 +11413,10 @@ function revNotesText(ids) { const R = revAll(), Y = sylAll(); return ids.filter
 // 13/12/2026 (Dr. Gozani): the department sees the students' sessions of a week only after the managers published it (pubOk from ops_get)
 const studPubItems = ws => { const v = S.cache['stud:' + ws] || {}; return v.pubOk === false ? [] : (v.items || []); };
 const studOn = d => ((studPubItems(sunday(d)) || []).filter(x => x.d === d && (x.from || x.title))).slice().sort((a, b) => String(a.from || '').localeCompare(String(b.from || '')));
+// 17/12/2026 (Dr. Gozani): in the weekly plan the students' row shows only the department's people at their hours, without the lectures' names;
+// a guest lecturer, a nurse, a rotating resident or a session still without a teacher is not shown there (it is in the students' own plan)
+const studStaff = x => { const p = x && x.who && typeof x.who === 'string' ? P(x.who) : null; return p && p.name !== '?' && ['senior', 'resident', 'house'].indexOf(p.role) >= 0 && !(p.rot || {}).on ? p : null; };
+const studOnWk = d => studOn(d).filter(studStaff);
 // 9/12/2026 (Dr. Gozani): the students' lecturers by their titles, as in the students' plan (scWhoNm)
 const studWho = x => scWhoNm(x) || (x.lid ? 'מרצה אורח/ת' : '');
 function studAud(x) { const R = ((S.cache['stud:rots'] || {}).list) || [], r = R.find(y => y.id === x.rot) || R.find(y => y.start && y.start <= x.d && add(y.start, (y.weeks || 6) * 7) > x.d);
@@ -16730,7 +16734,7 @@ function weekA4Html(W, ws, H) {
   const ROWS = [['ישיבת בוקר', d => lines(D(d).morning) + (pd(d).getDay() === 4 && (D(d).preop || []).length ? `<div class="wpl"><b class="wpt">07:30</b> ישיבת טרום ניתוח: ${ns(D(d).preop)}</div>` : '')],
     ['ביקור צפון', d => ns(D(d).rn) + dc(d, 'rn')], ['ביקור דרום', d => ns(D(d).rs) + dc(d, 'rs')], ['ייעוצים', d => ns(D(d).consult)], ['מיון', er],
     ['מרפאות', clin], ['ישיבות', d => lines(D(d).meet)], ['ישיבת לימודים', d => ns(D(d).study)],
-    ['לימוד סטודנטים', d => (H.stud ? H.stud(d) : []).map(x => `<div class="wpl"><b class="wpt">${x.h}</b> ${esc(x.who || 'מחכה למלמד/ת')}${x.t ? ' · ' + esc(x.t) : ''}</div>`).join('')],
+    ['סטודנטים', d => (H.stud ? H.stud(d) : []).map(x => `<div class="wpl"><b class="wpt">${x.h}</b> ${esc(x.who || '')}</div>`).join('')],
     ['טרום ניתוח', d => pd(d).getDay() === 4 ? '' : ns(D(d).preop)], ['אשפוז יום', d => ns(D(d).day)], ['חדרי ניתוח', rooms]].filter(([, f]) => wd.some(d => f(d)));
   // 27/11/2026 (Dr. Gozani): Friday and Saturday show only who is on (the night), not who is away: more room, so the whole sheet comes out larger
   // 2/12/2026 (Dr. Gozani): Friday and Saturday in two halves with a line between them; the names wrap inside their own half and the type shrinks
