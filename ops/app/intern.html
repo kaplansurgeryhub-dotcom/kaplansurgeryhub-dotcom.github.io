@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="he" dir="rtl">
-<head><meta name="ksh-ver" content="af011ece714c"><script>(function () { function f() { var ua = navigator.userAgent, m = document.querySelector('meta[name="viewport"]'); if (m && (/iP(hone|ad|od)/.test(ua) || (/Macintosh/.test(ua) && navigator.maxTouchPoints > 1)) && !/maximum-scale/.test(m.content)) m.setAttribute('content', m.content.replace(/\s*$/, '') + ', maximum-scale=1'); } if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', f); else f(); })();
+<head><meta name="ksh-ver" content="69b82164b6f9"><script>(function () { function f() { var ua = navigator.userAgent, m = document.querySelector('meta[name="viewport"]'); if (m && (/iP(hone|ad|od)/.test(ua) || (/Macintosh/.test(ua) && navigator.maxTouchPoints > 1)) && !/maximum-scale/.test(m.content)) m.setAttribute('content', m.content.replace(/\s*$/, '') + ', maximum-scale=1'); } if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', f); else f(); })();
 (function () {
   var EXEC = 'https://script.google.com/macros/s/AKfycbwTfpoil9lWq372tN0cw8tndmPNp2o3q2SHFYN1ZDMYSRdO222LdOoSZGD5rB-Nu_w2GQ/exec', bad = 0, okOnce = 0;
   var Q = [], T = 0, BATCH = 1;
@@ -2044,6 +2044,7 @@ async function boot() {
   const pf = call('ops_intMe', TOKEN, PV ? 'pv' : '').catch(e => ({ __err: e }));
   if (snap) { A = snap; start(true); }
   const fresh = await pf;
+  if (fresh && fresh.__err && /כבר לא פעיל/.test(fresh.__err.message || '')) { lss(SNAPK, ''); return fail(fresh.__err); }
   if (fresh && fresh.__err) { if (snap) { document.getElementById('rfb') && document.getElementById('rfb').classList.remove('spin'); return; } return fail(fresh.__err); }
   A = fresh; if (!PV) { try { localStorage.setItem(SNAPK, JSON.stringify({ t: TOKEN, d: A })); } catch (e) { lss(SNAPK, ''); } }
   if (snap) { if (!document.querySelector('.shbg,.wkl,#phgate') && !isTyping()) { shell(); } const r = document.getElementById('rfb'); if (r) r.classList.remove('spin'); }
@@ -2058,7 +2059,7 @@ function start(fromSnap) {
   shell(); if (fromSnap) { const r = document.getElementById('rfb'); if (r) r.classList.add('spin'); }
   if (!fromSnap) setTimeout(photoGate, 500);
 }
-function fail(e) { document.getElementById('root').innerHTML = `<div class="center"><div><img src="${EMBLEM}" alt="" style="width:72px;height:72px;border-radius:50%;border:2px solid #00967D"><h1>הקישור לא עובד</h1><p class="cap">${esc((e && e.message) || 'שגיאה')}</p><p class="cap">ייתכן שהקישור הועתק חלקית. בקשו מד״ר גיא גוזני את הקישור האישי שלכם.</p></div></div>`; }
+function fail(e) { document.getElementById('root').innerHTML = `<div class="center"><div><img src="${EMBLEM}" alt="" style="width:72px;height:72px;border-radius:50%;border:2px solid #00967D"><h1>${/כבר לא פעיל/.test((e && e.message) || '') ? 'הסבב הסתיים' : 'הקישור לא עובד'}</h1><p class="cap">${esc((e && e.message) || 'שגיאה')}</p>${/כבר לא פעיל/.test((e && e.message) || '') ? '' : '<p class="cap">ייתכן שהקישור הועתק חלקית. בקשו מד״ר גיא גוזני את הקישור האישי שלכם.</p>'}</div></div>`; }
 async function refresh() {
   const r = document.getElementById('rfb'); if (r) r.classList.add('spin');
   try { const d = await call('ops_intMe', TOKEN, PV ? 'pv' : ''); A = d; if (!PV) { try { localStorage.setItem(SNAPK, JSON.stringify({ t: TOKEN, d: A })); } catch (e) {} } if (!document.querySelector('.shbg,.wkl') && !isTyping()) keepScroll(shell); loadPhotos(); }

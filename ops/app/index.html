@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="he" dir="rtl">
-<head><meta name="ksh-ver" content="af011ece714c"><script>(function () { function f() { var ua = navigator.userAgent, m = document.querySelector('meta[name="viewport"]'); if (m && (/iP(hone|ad|od)/.test(ua) || (/Macintosh/.test(ua) && navigator.maxTouchPoints > 1)) && !/maximum-scale/.test(m.content)) m.setAttribute('content', m.content.replace(/\s*$/, '') + ', maximum-scale=1'); } if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', f); else f(); })();
+<head><meta name="ksh-ver" content="69b82164b6f9"><script>(function () { function f() { var ua = navigator.userAgent, m = document.querySelector('meta[name="viewport"]'); if (m && (/iP(hone|ad|od)/.test(ua) || (/Macintosh/.test(ua) && navigator.maxTouchPoints > 1)) && !/maximum-scale/.test(m.content)) m.setAttribute('content', m.content.replace(/\s*$/, '') + ', maximum-scale=1'); } if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', f); else f(); })();
 (function () {
   var EXEC = 'https://script.google.com/macros/s/AKfycbwTfpoil9lWq372tN0cw8tndmPNp2o3q2SHFYN1ZDMYSRdO222LdOoSZGD5rB-Nu_w2GQ/exec', bad = 0, okOnce = 0;
   var Q = [], T = 0, BATCH = 1;
@@ -3873,6 +3873,20 @@ body.nhd .nav [data-v="nurse"]{order:-1}
 :root #subnav.canE.canS .bnav.sbc.sbc{-webkit-mask-image:linear-gradient(to right,transparent 0,#000 46px,#000 calc(100% - 46px),transparent 100%);mask-image:linear-gradient(to right,transparent 0,#000 46px,#000 calc(100% - 46px),transparent 100%)}
 @media (max-width:760px),(max-height:500px) and (max-width:1000px){:root #subnav.bnw:has(.sbc)>.bnar{display:none!important}}
 @media (prefers-reduced-motion:reduce){:root #subnav .bnav.sbc.sbc>button{transition:none}:root #subnav .bnav.sbc.sbc>button:hover{transform:none}}
+/* 🔒 who may still come in (accCard, 17/12/2026) */
+.acccard .accsum{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0 6px}
+.acccard .accsum span{display:flex;align-items:baseline;gap:6px;padding:6px 12px;border-radius:12px;background:#F1F5F4;font-size:13px;color:#46514F}
+.acccard .accsum span b{font-size:20px;color:#0E5A4C;font-family:var(--serif)}
+.acccard .accsum span.w{background:#FFF4E5}.acccard .accsum span.w b{color:#A35A00}
+.acccard .accs{border-top:1px solid #E3E9E7;padding:6px 0}
+.acccard .accs summary{cursor:pointer;display:flex;align-items:center;gap:8px;padding:6px 0;list-style:none}
+.acccard .accs summary::-webkit-details-marker{display:none}
+.acccard .accn{min-width:22px;padding:1px 8px;border-radius:10px;background:#E8EEEC;font-size:12px;text-align:center}
+.acccard .accl{display:flex;flex-direction:column;gap:4px;margin:2px 0 6px}
+.acccard .accr{display:flex;flex-wrap:wrap;align-items:center;gap:4px 10px;padding:7px 10px;border-radius:10px;background:#FAFBFB}
+.acccard .accr small{color:#5D6866;font-size:12.5px}
+.acccard .accb{margin-inline-start:auto;display:flex;align-items:center;gap:6px}
+.acccard .accx{font-size:12px;color:#0E5A4C}
 </style>
 </head>
 <body>
@@ -4052,7 +4066,7 @@ const can = k => { if (S.me && S.me.role === 'chief' && /^week(:[0-9-]+)?$/.test
 const PV_BLOCK = /^ops_(sim(Set|Slot)|ns(Save|VacSet|SwapSet)|addNurseHead|sbSave|sbDel|inbSeen|pa(Save|Cfg|Add|BookSave|FbSave)|prefManual|rosterSw|caseNote|gear(Ack|Close|Clr|Post|Prep|ProtSave|Save|Seen|Send)|orRoomSave|oraSave|orTerm(Add|Set)|spSave|equipPhoto|acadDecide|acadPub|acadRevAct|scNoteDone|tosOk|food(Do|Push)|set|leaves|leaveReq(?!s$)|leaveDecide|leaveReqDel|notify|notifDel|save|person|photo(Save|Me|Mine)|pushReg|pushOff|devToken|devForget|devClear|profileMe|profileMine)/;
 // a call that may change something forgets the reads remembered by call1 (the final board's extra rows, the food, the log)
 // 14/11/2026 (night review): ops_pubState reads only; it was missing here, so every visit to the final board emptied CALL1 and the board waited for the server again
-const CALL_READ = /^ops_(?:orHere|prefsMe|lectPv|scUnitGet|scProfs|scReq|sim|simApp|resBoard|resArc|resArcMeta|resAi|rotPlan|scCal|scCalDept|scCalRec|lpGet|ltGet|scPulse|intWkPlan|inbox|fbCount|fbMine|devLogin|tokenLogin|perf|leaveReqs|paBoot|resAll|get|boot|food|log|interns|intFinal|paFinal|hrGet|finGet|finPreview|finXlsx|tos|tosList|gearBoot|gearExtGet|gearExtLog|prefsAll|resAll|intBoot|intMonitor|activity|newsFresh|newsList|needsSetup|invInfo|archIndex|archGet|pubState|oraBoot|orLive|ownerBox|intTeam|intTeamPhotos|sysNight|bankMgr|scFlip|wmGet|wmPreview)$/;
+const CALL_READ = /^ops_(?:accReport|orHere|prefsMe|lectPv|scUnitGet|scProfs|scReq|sim|simApp|resBoard|resArc|resArcMeta|resAi|rotPlan|scCal|scCalDept|scCalRec|lpGet|ltGet|scPulse|intWkPlan|inbox|fbCount|fbMine|devLogin|tokenLogin|perf|leaveReqs|paBoot|resAll|get|boot|food|log|interns|intFinal|paFinal|hrGet|finGet|finPreview|finXlsx|tos|tosList|gearBoot|gearExtGet|gearExtLog|prefsAll|resAll|intBoot|intMonitor|activity|newsFresh|newsList|needsSetup|invInfo|archIndex|archGet|pubState|oraBoot|orLive|ownerBox|intTeam|intTeamPhotos|sysNight|bankMgr|scFlip|wmGet|wmPreview)$/;
 // 13/11/2026 (speed): calls the first screen does not need wait until it is drawn (or 7 s at most), so the sign-in and the home's own data
 // are not queued behind them on a phone right after opening
 const CALL_LATER = /^ops_(?:food|log|tos|gearBoot|fbMine|newsFresh|newsList|activity)$/; let CALL_GATE = 0; const CALL_GQ = [];
@@ -4073,7 +4087,7 @@ function callRewarm() { clearTimeout(CALLRWT); CALLRWT = setTimeout(() => { cons
 // ---------- load on demand (13/11/2026, speed, Dr. Gozani): the big features are not in the page any more. The OR (gear), the interns (int),
 // the academy and the residents (acad) and the PAs (pa) come from the server (ops_mods in Lazy.js) when a screen first needs them, or quietly
 // a few seconds after the home is up. A phone keeps them in IndexedDB by version (MOD_VER), so the next opening does not ask again
-const KL = { v: (() => { const v = 'af011ece714c'; return v && v.indexOf('<' + '?') !== 0 ? v : 'dev'; })(), have: {}, p: {}, q: {}, db: null, err: [] };
+const KL = { v: (() => { const v = '69b82164b6f9'; return v && v.indexOf('<' + '?') !== 0 ? v : 'dev'; })(), have: {}, p: {}, q: {}, db: null, err: [] };
 const KL_VIEW = { gear: /^(gplan|gday|gweek|gprep|gcards|gequip|gor|gmsg|gpack|orplan)$/, int: /^(inhome|inppl|induty|bint|inweek|inlog|innote|inlearn|inmon|intalk)$/, acad: /^(achall|achome|acdeck|acscrub|acjc|acres|acrev|acroom|acint|acsem|acbook|rwboard|rwmen|rwhome|rwp|rwsyl|rwcrs|rwsim|simapp|rwrot|rwedu|rwext|sclib|rwbook|inlearn)$/, pa: /^(bpa|pa|pab2|pahome|pafb|pateam|pas|auto)$/, cal: /^(scplan|lpick)$/, nurse: /^(nurse|carestaff)$/ };
 const klOf = v => Object.keys(KL_VIEW).filter(g => KL_VIEW[g].test(String(v || '')));
 function klDb() { if (KL.db) return KL.db; KL.db = new Promise(res => { let done = 0; const fin = x => { if (!done) { done = 1; res(x); } }; setTimeout(() => fin(null), 1500);
@@ -10252,9 +10266,40 @@ function permPanel(u0, again) {
         bg.remove(); toast('ההרשאות נשמרו'); again && again(); } catch (e) { toast(e.message); } }; };
   bg.onclick = e => { if (e.target === bg) bg.remove(); }; draw(); document.body.appendChild(bg);
 }
+// ---------- who may still come in (owner, 17/12/2026, Dr. Gozani: "שלא יהיה זליגה של המערכת החוצה"). Server: Access.js ----------
+async function accCard(R) {
+  const el = document.getElementById('accCard'); if (!el) return;
+  if (!R) { try { R = await call('ops_accReport', S.code); } catch (e) { el.querySelector('.cap').textContent = e.message; return; } }
+  const dd = s => s ? s.slice(8, 10) + '/' + s.slice(5, 7) : '', ago = iso => { if (!iso) return 'לא נכנס/ה'; const n = Math.floor((Date.now() - new Date(iso).getTime()) / 864e5); return n < 1 ? 'נכנס/ה היום' : 'לפני ' + n + ' ימים'; };
+  const mo = m => { try { return new Date(+m.slice(0, 4), +m.slice(5) - 1, 1).toLocaleDateString('he-IL', { month: 'long' }); } catch (e) { return m; } };
+  const RN = Object.assign({ pa: 'עוזרי רופא' }, ROLE_NAME), RU = Object.assign({ owner: 'בעלים', viewer: 'צפייה' }, typeof ACC_ROLES === 'object' ? ACC_ROLES : {});
+  const extB = r => r.ext && r.ext >= R.today ? `<span class="accx">פתוח עד ${dd(r.ext)}</span><button class="btn sm" data-accx="${esc(r.k)}" data-n="0">לסגור</button>` : `<button class="btn sm" data-accx="${esc(r.k)}" data-n="7">לפתוח לעוד שבוע</button>`;
+  const sec = (t, n, body, open) => `<details class="accs"${open ? ' open' : ''}><summary><b>${t}</b><span class="accn">${n}</span></summary>${n ? body : '<div class="cap">אין</div>'}</details>`;
+  const rows = L => `<div class="accl">${L.join('')}</div>`, row = (a, b, c) => `<div class="accr"><b>${esc(a)}</b><small>${b}</small>${c ? `<span class="accb">${c}</span>` : ''}</div>`;
+  const intS = R.intShut.map(r => row(r.name, 'סטאז׳ר/ית · ' + esc(mo(r.month)) + ' · ' + ago(r.seen), extB(r)));
+  const stS = R.studShut.map(r => row(r.name, 'סטודנט/ית · ' + esc(r.rot) + ' · הסתיים ' + dd(r.end), extB(r)));
+  const outS = R.pplOut.map(r => row(r.name, esc(RN[r.role] || r.role) + ' · הוצא/ה מהצוות' + (r.out ? ' ' + dd(r.out) : '') + ' · הקישור האישי סגור', ''));
+  const extO = R.intShut.concat(R.studShut).filter(r => r.ext && r.ext >= R.today).length;
+  const pplQ = R.ppl.map(r => row(r.name, esc(RN[r.role] || r.role) + ' · ' + (r.seen ? 'לא נכנס/ה מאז ' + dd(r.seen) : 'לא פתח/ה את האפליקציה אף פעם'), ''));
+  const intQ = R.intOpen.filter(r => !r.seen).map(r => row(r.name, 'סטאז׳ר/ית · ' + esc(mo(r.month)) + ' · עוד לא נכנס/ה', ''));
+  const stQ = R.studOpen.filter(r => !r.seen).map(r => row(r.name, 'סטודנט/ית · ' + esc(r.rot) + ' · עוד לא נכנס/ה', ''));
+  const old = iso => !iso || Date.now() - new Date(iso).getTime() > 60 * 864e5;
+  const usQ = R.users.filter(u => u.shut || (u.seen && old(u.seen))).map(u => row(u.name, 'קוד לפורטל · ' + esc(RU[u.role] || u.role) + ' · ' + (u.shut ? 'הפרופיל מסומן "הוצא/ה מהצוות" והקוד עדיין פעיל' : 'לא נכנס/ה מאז ' + dd(u.seen)), ''));
+  const guQ = R.guests.map(g => row(g.name, 'מרצה אורח/ת · לא פתח/ה את הדף שלו/ה', ''));
+  // the interns' and students' entries are counted from 17/12/2026: until a week has passed, "not in yet" says nothing
+  const watch = pplQ.concat(R.today >= '2026-12-24' ? intQ.concat(stQ) : [], usQ, guQ);
+  el.innerHTML = `<b style="font-family:var(--serif);font-size:19px">🔒 מי עוד נכנס למערכת</b>
+  <div class="cap">נסגר לבד, בלי ללחוץ על כלום: סטאז׳רים מה-1 בחודש שאחרי הסבב שלהם, סטודנטים שבוע אחרי היום האחרון של הסבב, ומי שהוצא מהצוות (הקישור האישי ודף המרצה). קוד לפורטל יורד רק ביד, והוא מופיע כאן ברשימה לבדיקה. מי שנסגר רואה "הסבב הסתיים" והמכשיר שלו מוחק את מה ששמר. אפשר לפתוח מחדש לשבוע.</div>
+  <div class="accsum"><span><b>${R.intShut.length + R.studShut.length + R.pplOut.length}</b>נסגרו</span><span><b>${R.intOpen.length + R.studOpen.length}</b>סטאז׳רים וסטודנטים פעילים</span><span class="${watch.length ? 'w' : ''}"><b>${watch.length}</b>לבדוק</span>${extO ? `<span><b>${extO}</b>נפתחו מחדש</span>` : ''}</div>
+  ${sec('לבדוק: יש גישה ולא משתמשים בה', watch.length, rows(watch) + '<div class="cap">להוציא מהצוות: בכרטיס של האדם ("להוציא מהצוות"). להוריד קוד לפורטל: בטבלה "שמות, קישור לפרופיל וקודים" למעלה. כניסות לפורטל, של סטאז׳רים ושל סטודנטים נספרות מ-17/12/2026.</div>', false)}
+  ${sec('נסגרו: סטאז׳רים', intS.length, rows(intS))}
+  ${sec('נסגרו: סטודנטים', stS.length, rows(stS))}
+  ${sec('נסגרו: הוצאו מהצוות', outS.length, rows(outS))}`;
+  el.querySelectorAll('[data-accx]').forEach(b => b.onclick = async () => { b.disabled = true; try { accCard(await call('ops_accExt', S.code, b.dataset.accx, +b.dataset.n)); toast(+b.dataset.n ? 'נפתח לעוד שבוע' : 'נסגר'); } catch (e) { b.disabled = false; toast(e.message); } });
+}
 // ---------- settings (owner) ----------
 async function vSet(m) {
-  setTimeout(() => newsSet(m), 0);
+  setTimeout(() => newsSet(m), 0); setTimeout(() => accCard(), 0);
   const st = JSON.parse(JSON.stringify(S.data.settings)); let U = JSON.parse(JSON.stringify(S.data.users || []));
   const wd = [0, 1, 2, 3, 4];
   m.innerHTML = `<div class="hero">${ECG}${anat()}<div style="position:relative;z-index:1"><div class="kick">לבעלים בלבד</div><h1>הגדרות</h1><p>משתמשים והרשאות, דברים שחוזרים כל שבוע</p></div></div>
@@ -10264,6 +10309,7 @@ async function vSet(m) {
    <table class="t" style="margin-top:8px"><tr><th>שם</th><th>תפקיד</th><th>הפרופיל במערך</th><th>קוד</th><th></th></tr>${U.map((u, i) => `<tr data-u="${i}"><td><span class="uav">${u.pid ? av(P(u.pid)) : ''}<input class="in" data-uf="name" value="${esc(u.name)}"></span></td><td><select class="in" data-uf="role">${Object.keys(S.data.roles).map(r => `<option value="${r}" ${u.role === r ? 'selected' : ''}>${S.data.roles[r]}</option>`).join('')}</select></td><td><select class="in${u.pid || u.role === 'secretary' || u.role === 'viewer' ? '' : ' nolink'}" data-uf="pid"><option value="">${u.role === 'secretary' || u.role === 'viewer' ? '— בלי פרופיל רופא —' : '⚠ לא מקושר · לבחור'}</option>${(S.data.people || []).filter(p => p.active !== false).sort((a, b) => a.name.localeCompare(b.name, "he")).map(p => { const o = U.find((y, j) => j !== i && y.pid === p.id); return `<option value="${p.id}" ${u.pid === p.id ? 'selected' : ''}${o ? ' disabled' : ''}>${esc(drName(p))}${o ? ' · כבר של ' + esc(o.name) : ''}</option>`; }).join('')}</select></td><td><input class="in" data-uf="code" value="${esc(u.code)}" type="password" autocomplete="new-password"${u.pw ? ' placeholder="🔐 סיסמה אישית · קוד חדש מאפס"' : ''}>${u.pw ? '<small class="cap">🔐 סיסמה אישית</small>' : u.setPw ? '<small class="cap">⏳ קוד ראשון · יבחר/תבחר סיסמה</small>' : ''}${u.role === 'secretary' ? `<select class="in uwing" data-uf="wing" aria-label="האגף"><option value="">אגף…</option><option value="n" ${u.wing === 'n' ? 'selected' : ''}>אגף צפון</option><option value="s" ${u.wing === 's' ? 'selected' : ''}>אגף דרום</option></select>` : ''}</td><td>${INVITE_KIND(u) && u.id && u.code ? `<button class="btn sm" data-uinv="${i}">📨 הזמנה</button>` : ''}<button class="btn sm ghost" data-ud="${i}">הסרה</button></td></tr>`).join('')}</table></details>
    <div style="margin-top:8px;display:flex;gap:8px;flex-wrap:wrap"><button class="btn" id="uAdd">＋ משתמש</button><button class="btn" id="uSec">＋ מזכירה</button><button class="btn" id="uOrn">＋ אחראי/ת חדר ניתוח</button><button class="btn" id="uOrt">＋ צוות חדר ניתוח</button><button class="btn primary" id="uSave">שמירת משתמשים</button><button class="btn ghost" id="devClr" title="כל מי שבחר להישאר מחובר יצטרך להיכנס שוב עם הקוד">ניתוק כל המכשירים</button></div>
    <div class="cap" style="margin-top:6px">מנהל המערך: התוכנית השבועית · צ׳יף המתמחים: התורנויות · סגן מנהל המערך: הכוננויות · מזכירות: ניתוחים, חדרים, טקסטים והיעדרויות בתוכנית השבועית · צפייה: רק לראות</div></div>
+  <div class="card acccard" id="accCard" style="grid-column:1/-1"><b style="font-family:var(--serif);font-size:19px">🔒 מי עוד נכנס למערכת</b><div class="cap">טוען…</div></div>
   <div class="card"><b style="font-family:var(--serif);font-size:18px">האגף הפעיל</b><div class="cap">מתחלף כל יום. בוחרים תאריך ידוע ואת האגף שהיה פעיל בו</div>
    <label class="f">תאריך</label><input class="in" type="date" id="wsD" value="${esc((st.wingStart || {}).date || '')}"><label class="f">אגף</label><select class="in" id="wsW"><option value="א" ${(st.wingStart || {}).wing === 'א' ? 'selected' : ''}>א · דרום</option><option value="ב" ${(st.wingStart || {}).wing === 'ב' ? 'selected' : ''}>ב · צפון</option></select></div>
   ${[['morning', 'ישיבת בוקר'], ['meetings', 'ישיבות קבועות'], ['clinics', 'מרפאות קבועות']].map(([k, l]) => `<div class="card"><b style="font-family:var(--serif);font-size:18px">${l}</b><div class="cap">נכנס לבד לכל שבוע חדש</div>${wd.map(i => `<label class="f">יום ${DAYS[i]}</label><textarea class="in" data-st="${k}" data-w="${i}" style="min-height:48px">${esc((st[k] || {})[i] || '')}</textarea>`).join('')}</div>`).join('')}

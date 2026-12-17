@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="he" dir="rtl">
-<head><meta name="ksh-ver" content="af011ece714c"><script>(function () { function f() { var ua = navigator.userAgent, m = document.querySelector('meta[name="viewport"]'); if (m && (/iP(hone|ad|od)/.test(ua) || (/Macintosh/.test(ua) && navigator.maxTouchPoints > 1)) && !/maximum-scale/.test(m.content)) m.setAttribute('content', m.content.replace(/\s*$/, '') + ', maximum-scale=1'); } if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', f); else f(); })();
+<head><meta name="ksh-ver" content="69b82164b6f9"><script>(function () { function f() { var ua = navigator.userAgent, m = document.querySelector('meta[name="viewport"]'); if (m && (/iP(hone|ad|od)/.test(ua) || (/Macintosh/.test(ua) && navigator.maxTouchPoints > 1)) && !/maximum-scale/.test(m.content)) m.setAttribute('content', m.content.replace(/\s*$/, '') + ', maximum-scale=1'); } if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', f); else f(); })();
 (function () {
   var EXEC = 'https://script.google.com/macros/s/AKfycbwTfpoil9lWq372tN0cw8tndmPNp2o3q2SHFYN1ZDMYSRdO222LdOoSZGD5rB-Nu_w2GQ/exec', bad = 0, okOnce = 0;
   var Q = [], T = 0, BATCH = 1;
@@ -2117,7 +2117,7 @@ async function boot() {
   if (!TOKEN) { $('#app').innerHTML = '<div class="err"><b>חסר קישור אישי</b><p>פותחים את הקישור שקיבלתם מאחראי הסטודנטים</p></div>'; return; }
   try { const c = ls.get('snap'); if (c && !D) { const j = JSON.parse(c); if (j.tk === TOKEN) { D = j.d; draw(); } } } catch (e) {}
   try { const prev = D && D.contact; D = await call('ops_stud', TOKEN); if (prev) D.contact = prev; ls.set('snap', JSON.stringify({ tk: TOKEN, d: D })); draw(); if (ls.get('hi') !== TODAY() || !D.mine.first) { ls.set('hi', TODAY()); call('ops_studSave', TOKEN, 'hi', {}).then(m => { if (m) D.mine = m; }).catch(() => {}); } evFetch(); kfFetch(); call('ops_studContact', TOKEN).then(c => { D.contact = c; ls.set('snap', JSON.stringify({ tk: TOKEN, d: D })); if (TAB === 'talk') draw(); }).catch(() => {}); }
-  catch (e) { if (!D) $('#app').innerHTML = `<div class="err"><b>הקישור לא נפתח</b><p>${esc(e.message)}</p></div>`; }
+  catch (e) { const shut = /כבר לא פעיל/.test(e.message || ''); if (shut) { ls.set('snap', ''); D = null; } if (!D) $('#app').innerHTML = `<div class="err"><b>${shut ? 'הסבב הסתיים' : 'הקישור לא נפתח'}</b><p>${esc(e.message)}</p></div>`; }
 }
 async function put(kind, x, msg) {
   try { D.mine = await call('ops_studSave', TOKEN, kind, x); ls.set('snap', JSON.stringify({ tk: TOKEN, d: D })); if (msg) toast(msg); draw(); return true; }
