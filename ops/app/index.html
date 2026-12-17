@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="he" dir="rtl">
-<head><meta name="ksh-ver" content="43db1a444047"><script>(function () { function f() { var ua = navigator.userAgent, m = document.querySelector('meta[name="viewport"]'); if (m && (/iP(hone|ad|od)/.test(ua) || (/Macintosh/.test(ua) && navigator.maxTouchPoints > 1)) && !/maximum-scale/.test(m.content)) m.setAttribute('content', m.content.replace(/\s*$/, '') + ', maximum-scale=1'); } if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', f); else f(); })();
+<head><meta name="ksh-ver" content="db58c53cd4e9"><script>(function () { function f() { var ua = navigator.userAgent, m = document.querySelector('meta[name="viewport"]'); if (m && (/iP(hone|ad|od)/.test(ua) || (/Macintosh/.test(ua) && navigator.maxTouchPoints > 1)) && !/maximum-scale/.test(m.content)) m.setAttribute('content', m.content.replace(/\s*$/, '') + ', maximum-scale=1'); } if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', f); else f(); })();
 (function () {
   var EXEC = 'https://script.google.com/macros/s/AKfycbwTfpoil9lWq372tN0cw8tndmPNp2o3q2SHFYN1ZDMYSRdO222LdOoSZGD5rB-Nu_w2GQ/exec', bad = 0, okOnce = 0;
   var Q = [], T = 0, BATCH = 1;
@@ -4083,7 +4083,10 @@ async function call(fn, ...a) { if (!CALL_GATE && CALL_LATER.test(fn)) { await n
 // is back. The final board after an edit of the weekly plan waited 9 s; now it is ready when the manager gets there
 const CALL_RW = /^ops_(?:pubState|intFinal|paFinal|leaveReqs|hrGet|finGet|bankMgr|scUnitGet|intWkPlan|orLive|nsBoot|gearBoot|interns|ownerBox|fbCount|resBoard|lpGet|ltGet)$/;
 // 13/12/2026 (speed): for the site's request batching (dev/shell-run.js): ops_get leaves on its own beside the other reads of the same moment
-window.KSH_LANE = fn => fn === 'ops_get' ? 0 : CALL_READ.test(fn) || CALL_RW.test(fn) ? 1 : -1;
+// 17/12/2026 (speed, Dr. Gozani: "הלוגו רץ וטוען המון זמן"): the reads other than ops_get were one request, which the server runs one after the other,
+// so a screen waiting for one of them (the requests of the month for the team, the duty and on-call boards) waited for the whole warm-up batch.
+// Now they spread over three requests side by side, by the function's name (the same function always in the same lane)
+window.KSH_LANE = fn => { if (fn === 'ops_get') return 0; if (!(CALL_READ.test(fn) || CALL_RW.test(fn))) return -1; let h = 0; for (let i = 0; i < fn.length; i++) h = (h * 31 + fn.charCodeAt(i)) % 997; return 1 + h % 3; };
 let CALLRW = {}, CALLRWT = 0;
 function call1Drop() { const t = Date.now(); Object.keys(CALL1).forEach(k => { const e = CALL1[k], fn = k.slice(0, k.indexOf('|')); if (e && e.ok && CALL_RW.test(fn) && t - e.t < 600000) CALLRW[k] = 1; delete CALL1[k]; }); }
 function callRewarm() { clearTimeout(CALLRWT); CALLRWT = setTimeout(() => { const L = Object.keys(CALLRW).slice(0, 10); CALLRW = {}; if (document.hidden || !S.code || S.preview) return;
@@ -4091,7 +4094,7 @@ function callRewarm() { clearTimeout(CALLRWT); CALLRWT = setTimeout(() => { cons
 // ---------- load on demand (13/11/2026, speed, Dr. Gozani): the big features are not in the page any more. The OR (gear), the interns (int),
 // the academy and the residents (acad) and the PAs (pa) come from the server (ops_mods in Lazy.js) when a screen first needs them, or quietly
 // a few seconds after the home is up. A phone keeps them in IndexedDB by version (MOD_VER), so the next opening does not ask again
-const KL = { v: (() => { const v = '43db1a444047'; return v && v.indexOf('<' + '?') !== 0 ? v : 'dev'; })(), have: {}, p: {}, q: {}, db: null, err: [] };
+const KL = { v: (() => { const v = 'db58c53cd4e9'; return v && v.indexOf('<' + '?') !== 0 ? v : 'dev'; })(), have: {}, p: {}, q: {}, db: null, err: [] };
 const KL_VIEW = { gear: /^(gplan|gday|gweek|gprep|gcards|gequip|gor|gmsg|gpack|orplan)$/, int: /^(inhome|inppl|induty|bint|inweek|inlog|innote|inlearn|inmon|intalk)$/, acad: /^(achall|achome|acdeck|acscrub|acjc|acres|acrev|acroom|acint|acsem|acbook|rwboard|rwmen|rwhome|rwp|rwsyl|rwcrs|rwsim|simapp|rwrot|rwedu|rwext|sclib|rwbook|inlearn)$/, pa: /^(bpa|pa|pab2|pahome|pafb|pateam|pas|auto)$/, cal: /^(scplan|lpick)$/, nurse: /^(nurse|carestaff)$/ };
 const klOf = v => Object.keys(KL_VIEW).filter(g => KL_VIEW[g].test(String(v || '')));
 function klDb() { if (KL.db) return KL.db; KL.db = new Promise(res => { let done = 0; const fin = x => { if (!done) { done = 1; res(x); } }; setTimeout(() => fin(null), 1500);
@@ -4165,9 +4168,12 @@ async function warm() {
   // not at 2.5 s and after klWarm's turn (the first screen's own reads are already back by then, so they do not wait behind these)
   setTimeout(() => { if (!S.code || S.preview) return; let orOn = false; try { orOn = seeView('gweek') || seeView('gplan'); } catch (e) {}
     if (!orOn) return; call1(90000, 'ops_gearBoot', S.code, planWeek()).catch(() => {}); if (!window.__klNoWarm) kNeed1('gear').catch(() => {}); }, 300);
-  try { const mo = monthOf(today), nx = monthOf(add(mo + '-28', 7)), ws = sunday(today); await load(['week:' + ws, 'week:' + add(ws, 7), 'week:' + add(ws, -7), 'duty:' + mo, 'duty:' + nx, 'oncall:' + mo, 'oncall:' + nx, 'curr:' + mo, 'curr:' + nx,
+  // 17/12/2026 (speed): the month's requests (ops_prefsAll) right away: the team, the duty and on-call boards and "אני" wait for them, and at 2.5 s they came too late
+  try { if (can('duty') || can('oncall') || seeView('team')) { const m0 = S.month || monthOf(today), m1 = monthOf(add(m0 + '-28', 7)); prefsFor(m0).catch(() => {}); prefsFor(m1).catch(() => {}); } } catch (e) {}
+  try { const mo = monthOf(today), nx = monthOf(add(mo + '-28', 7)), ws = sunday(today), pw = planWeek(); await load([...new Set(['week:' + add(ws, 7), 'duty:' + mo, 'duty:' + nx, 'oncall:' + mo, 'oncall:' + nx, 'curr:' + mo, 'curr:' + nx,
     // 9/12/2026 (speed): the weekly plan waited ~3 s on every first visit for these four (the live measurement: "week" median 3.9 s)
-    'orsb:' + ws, 'stud:' + ws, 'simslots', 'sim']); } catch (e) {}
+    // 17/12/2026: all of the plan's keys (wkKeys), of this week and of the week the plan opens on (from Friday the next one)
+    ...wkKeys(ws), ...(pw !== ws ? wkKeys(pw) : [])])]); } catch (e) {}
   // speed stage 2: a little later, the data of the other pages this user opens (the academy, Scrub In, the OR, the requests for the boards), so they open at once
   setTimeout(() => { if (!S.code || S.preview) return; const k = [], see = v => { try { return seeView(v); } catch (e) { return false; } };
     if (see('achome')) k.push('stud:lib', 'acad:cfg', 'stud:syl', 'stud:rev');
@@ -4176,7 +4182,12 @@ async function warm() {
     // (the clash lines read them) and, on Friday and Saturday, for next week's OR board and students' week
     if (see('week')) { if (S.me.role !== 'secretary' && !(S.me.scope || []).length) k.push('stud:rots', 'stud:lect'); const pw = planWeek(); if (pw !== sunday(today)) k.push('orsb:' + pw, 'stud:' + pw); }
     if (see('interns')) call1(60000, 'ops_intTeam', S.code, monthOf(today)).catch(() => {});
+    // 17/12/2026 (speed, the live tab: the interns' home 3.6 s on every first visit, waiting for ops_intBoot): asked here, taken by inLoad
+    if (see('inhome')) call1(60000, 'ops_intBoot', S.code, '').catch(() => {});
+    if (see('lpick') && !S.preview) call1(60000, 'ops_lpGet', S.code).catch(() => {});
     const orOn = see('gweek') || see('gplan'); if (orOn) k.push('or:cards', 'or:phx', 'week:' + planWeek(), 'week:' + add(planWeek(), -7));
+    // 17/12/2026 (speed): and the seniors' OR details (or:sp:<id>), which the OR plan has waited for since 16/12 (GearUi spSrKeys)
+    if (orOn) try { people().filter(p => p.role === 'senior').forEach(p => k.push('or:sp:' + p.id)); } catch (e) {}
     preload(k);
     if (orOn) call1(90000, 'ops_gearBoot', S.code, planWeek()).catch(() => {});
     // and the final board (4-9 s): its four answers with this batch. Every manager reads the interns' nights since 10/11, not only the owner
@@ -4184,7 +4195,7 @@ async function warm() {
       // 9/12/2026 (speed): the two cards under the board (the HR report, the finance) asked the server on every visit
       if (BOSS() && !S.preview) callS(300000, 'ops_hrGet', S.code).catch(() => {}); if (['owner', 'director'].indexOf(S.me.role) >= 0 && !S.preview) callS(300000, 'ops_finGet', S.code).catch(() => {});
       if (!S.hub && !S.hubP && S.me.role !== 'chief' && accMe('intg') !== 'off') S.hubP = call1(8000, 'ops_interns', S.code).then(h => (S.hub = h)).catch(() => null).finally(() => { S.hubP = null; }); }
-    if (can('duty') || can('oncall')) prefsFor(S.month || monthOf(today)).catch(() => {}); }, 2500);
+    if (can('duty') || can('oncall')) prefsFor(S.month || monthOf(today)).catch(() => {}); }, 1000);
   // and a moment later the four pages that still asked the server on their first visit: "אני", the final board, the statistics and the interns' hub
   setTimeout(() => { if (!S.code || S.preview) return; const see = v => { try { return seeView(v); } catch (e) { return false; } }, mo = monthOf(today), nx = monthOf(add(mo + '-28', 7));
     if (see('mehome') && typeof meP === 'function' && meP()) { preload(weeksBack(9).map(w => 'week:' + w)); prefsFor(mo).catch(() => {}); prefsFor(nx).catch(() => {}); }
@@ -4210,9 +4221,10 @@ async function load(keys) {
   if (S.offline) return keys.map(k => k in S.cache ? S.cache[k] : null);
   swr(keys);
   const need = keys.filter(k => !(k in S.cache) && !INFL[k]);
-  if (need.length) { const C = S.cache, p = call('ops_get', S.code, need).then(r => { const t = Date.now(); need.forEach(k => { if (!(k in r)) r[k] = null; }); Object.keys(r).forEach(k => { LOADAT[k] = t; }); Object.assign(C, r); if (C !== S.cache) Object.keys(r).forEach(k => { if (!(k in S.cache)) S.cache[k] = r[k]; }); });
+  // 17/12/2026: the server reads at most 40 keys a call (ops_get) and the rest came back as empty; more than 40 leave in groups of 40
+  if (need.length) { const C = S.cache, p = (need.length > 40 ? Promise.all(Array.from({ length: Math.ceil(need.length / 40) }, (_, i) => call('ops_get', S.code, need.slice(i * 40, i * 40 + 40)))).then(L => Object.assign({}, ...L)) : call('ops_get', S.code, need)).then(r => { const t = Date.now(); need.forEach(k => { if (!(k in r)) r[k] = null; }); Object.keys(r).forEach(k => { LOADAT[k] = t; }); Object.assign(C, r); if (C !== S.cache) Object.keys(r).forEach(k => { if (!(k in S.cache)) S.cache[k] = r[k]; }); });
     need.forEach(k => { INFL[k] = p; }); p.then(() => {}, () => {}).then(() => need.forEach(k => { if (INFL[k] === p) delete INFL[k]; })); }
-  const w = [...new Set(keys.map(k => INFL[k]).filter(x => x && !x.swr))]; if (w.length) await Promise.all(w);
+  const w = [...new Set(keys.map(k => INFL[k]).filter(x => x && !x.swr))]; if (w.length) { if (S.navT) S.navW = (S.navW || []).concat(keys.filter(k => INFL[k] && !INFL[k].swr)); await Promise.all(w); }
   return keys.map(k => S.cache[k]);
 }
 // show at once, refresh behind it (7/11/2026, Dr. Gozani): a page whose data is older than a minute draws from the copy it has and asks
@@ -4245,7 +4257,7 @@ function snapKeep(keep) {
   old.forEach(k => { S.cache[k] = keep[k]; LOADAT[k] = 1; }); document.body.classList.add('snapold');
   // the store's keys in one ops_get; the requests of each month from ops_prefsAll (in the fast app all of these leave in one request)
   const C = S.cache, ks = old.filter(k => k.indexOf('prefs:') !== 0), pm = old.filter(k => k.indexOf('prefs:') === 0);
-  const p = Promise.all([ks.length ? call('ops_get', S.code, ks) : {}].concat(pm.map(k => call('ops_prefsAll', S.code, k.slice(6)).then(v => ({ [k]: v })))))
+  const p = Promise.all(Array.from({ length: Math.ceil(ks.length / 40) }, (_, i) => call('ops_get', S.code, ks.slice(i * 40, i * 40 + 40))).concat(pm.map(k => call('ops_prefsAll', S.code, k.slice(6)).then(v => ({ [k]: v })))))
     .then(L => Object.assign({}, ...L));
   const end = () => { document.body.classList.remove('snapold'); old.forEach(k => { if (INFL[k] === p) delete INFL[k]; }); };
   p.swr = 1; ks.forEach(k => { INFL[k] = p; });
@@ -4519,7 +4531,9 @@ const NAVT = [];
 // live tab says which call made a screen slow
 const CALLT = []; function callT(fn, t0) { CALLT.push([fn.slice(4), t0, performance.now()]); if (CALLT.length > 60) CALLT.shift(); }
 function navMark() { if (!S.navT || !S.code || S.preview) return; const t1 = performance.now(), ms = Math.round(t1 - S.navT), c = CALLT.filter(x => x[2] > S.navT && x[2] <= t1 + 5 && x[2] - x[1] >= 700).slice(-4).map(x => ' x' + x[0] + ':' + Math.round(x[2] - x[1])).join('');
-  S.navT = 0; NAVT.push(S.view + ':' + ms + c); if (NAVT.length >= 8) navSend(); }
+  // 17/12/2026: and the keys the screen waited for (the first three), so the next slow screen says what to fetch ahead
+  const kw = ms >= 700 && S.navW && S.navW.length ? ' k:' + [...new Set(S.navW)].slice(0, 3).join(',') : ''; S.navW = null;
+  S.navT = 0; NAVT.push(S.view + ':' + ms + c + kw); if (NAVT.length >= 8) navSend(); }
 function navSend() { if (!NAVT.length || !S.code) return; const nav = NAVT.splice(0).join(' ');
   try { google.script.run.withFailureHandler(() => {}).ops_perf(window.KSH_FAST ? 'nav-f' : 'nav', { path: 'nav', nav, mob: /iPhone|iPad|Android/.test(navigator.userAgent) ? 1 : 0, sa: WR.env && WR.env.standalone ? 1 : 0 }); } catch (e) {} }
 document.addEventListener('visibilitychange', () => { if (document.hidden) navSend(); });
@@ -4759,7 +4773,9 @@ function shell() {
   autoHideBar(); navMore(); myPhoto();
   // a wing secretary: her wing stands out in the weekly plan
   ['n', 's'].forEach(w => document.body.classList.toggle('secw-' + w, myWing() === w));
-  setTimeout(warm, 1500);
+  // 17/12/2026 (speed): the first screen's data comes with the sign-in (ops_boot's pre) and the reads leave side by side (KSH_LANE),
+  // so the warm-up no longer waits 1.5 s and 2.5 s more: a screen opened right after signing in waited for it
+  setTimeout(warm, 300);
   if ($('#docm')) $('#docm').onclick = docMode;
   // 13/12/2026 (Dr. Gozani): the secretaries' extra "הפרופיל שלי" button is gone, "אני" opens the same profile
   // "המדריך שלי": the role's guide and a section for each extra role; once on the first entry, always from 📘
@@ -4922,7 +4938,7 @@ function go(v) {
   if (v === 'intalk') { klAfter('int', () => { IX.lg = 'tk'; }); v = 'inlog'; }
   if (v === 'inmon') v = 'inhome';
   if (CM_OF[v]) { CM.t = CM_OF[v]; v = 'comm'; }
-  if (!seeView(v)) v = landing(); if (v !== S.view) S.navT = performance.now(); S.view = v; WK.pday = null; S.ttDone = ''; const g = groupOf(v); lastSub[g[0]] = v;
+  if (!seeView(v)) v = landing(); if (v !== S.view) { S.navT = performance.now(); S.navW = null; } S.view = v; WK.pday = null; S.ttDone = ''; const g = groupOf(v); lastSub[g[0]] = v;
   $$('.nav button[data-v]').forEach(b => b.classList.toggle('on', b.dataset.v === g[0]));
   $$('.nav button[data-ptn]').forEach(b => b.classList.toggle('on', S.view === MY_DESK[S.me.role] ? (PT[deskOnly()] || 'home') === b.dataset.ptn : b.dataset.ptn.indexOf('go:') === 0 && groupOf(b.dataset.ptn.slice(3))[0] === g[0]));
   const nmb = $('.navmore'); if (nmb) nmb.classList.toggle('on', nvTabs().some(b => b.classList.contains(PHONE() ? 'nvph' : 'nvh') && b.classList.contains('on')));
@@ -5813,6 +5829,10 @@ function fitWeek() {
   while (z < 1 && fits()) { const n = Math.min(1, +(z + 0.02).toFixed(2)); b.style.zoom = String(n); if (!fits()) { b.style.zoom = String(z); break; } z = n; }
 }
 addEventListener('resize', () => { clearTimeout(window.__fw); window.__fw = setTimeout(fitWeek, 150); });
+// 17/12/2026 (speed): the keys the weekly plan waits for, one list for the page, the warm-up after signing in and the weeks around it
+// (the warm-up lacked stud:rots and stud:lect, and the plan waited a round trip to Google on every first visit: the live median 3.5 s)
+function wkKeys(ws) { const months = [...new Set([monthOf(ws), monthOf(add(ws, 6)), monthOf(add(ws, -1))])];
+  return ['week:' + ws, 'week:' + add(ws, -7)].concat(months.map(x => 'duty:' + x), months.map(x => 'oncall:' + x), ['orsb:' + ws, 'stud:' + ws, 'simslots', 'sim']).concat(S.me && S.me.role !== 'secretary' && !(S.me.scope || []).length ? ['stud:rots', 'stud:lect'] : []); }
 async function vWeek(m) {
   // the lectures and the week come back in one round trip (they were two, one after the other)
   const curP = load([...new Set([S.week, add(S.week, 6)].map(x => 'curr:' + monthOf(x)))]).catch(() => {});
@@ -5823,7 +5843,9 @@ async function vWeek(m) {
   WK.mode = 'board';
   if (WK.drawer === undefined) { try { WK.drawer = localStorage.getItem('ops_wdrawer') || ''; } catch (e) { WK.drawer = ''; } }
   if (WK.drawer === 'proc') WK.drawer = '';
-  const [wk, prev] = await load(['week:' + ws, 'week:' + add(ws, -7)].concat(months.map(x => 'duty:' + x), months.map(x => 'oncall:' + x), ['orsb:' + ws, 'stud:' + ws, 'simslots', 'sim']).concat(S.me.role !== 'secretary' && !(S.me.scope || []).length ? ['stud:rots', 'stud:lect'] : [])); await curP;
+  const [wk, prev] = await load(wkKeys(ws)); await curP;
+  // 17/12/2026 (speed, Dr. Gozani: "הלוגו רץ וטוען המון זמן"): the weeks before and after leave behind it, so ‹ › open at once
+  if (!S.offline && !S.preview) setTimeout(() => { if (S.view !== 'week' || S.week !== ws) return; [add(ws, 7), add(ws, -7)].forEach(x => load(wkKeys(x).concat([...new Set([x, add(x, 6)].map(y => 'curr:' + monthOf(y)))])).catch(() => {})); }, 1200);
   const W = weekFill(wk || weekDefaults(ws), ws), edit = can('week');
   m.classList.toggle('ro', !edit);
   const dates = [...Array(7)].map((_, i) => add(ws, i));
