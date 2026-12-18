@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="he" dir="rtl">
-<head><meta name="ksh-ver" content="0090f1f22771"><script>(function () { function f() { var ua = navigator.userAgent, m = document.querySelector('meta[name="viewport"]'); if (m && (/iP(hone|ad|od)/.test(ua) || (/Macintosh/.test(ua) && navigator.maxTouchPoints > 1)) && !/maximum-scale/.test(m.content)) m.setAttribute('content', m.content.replace(/\s*$/, '') + ', maximum-scale=1'); } if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', f); else f(); })();
+<head><meta name="ksh-ver" content="c986c4e5c5f2"><script>(function () { function f() { var ua = navigator.userAgent, m = document.querySelector('meta[name="viewport"]'); if (m && (/iP(hone|ad|od)/.test(ua) || (/Macintosh/.test(ua) && navigator.maxTouchPoints > 1)) && !/maximum-scale/.test(m.content)) m.setAttribute('content', m.content.replace(/\s*$/, '') + ', maximum-scale=1'); } if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', f); else f(); })();
 (function () {
   var EXEC = 'https://script.google.com/macros/s/AKfycbwTfpoil9lWq372tN0cw8tndmPNp2o3q2SHFYN1ZDMYSRdO222LdOoSZGD5rB-Nu_w2GQ/exec', bad = 0, okOnce = 0;
   var Q = [], T = 0, BATCH = 1;
@@ -4094,7 +4094,7 @@ function callRewarm() { clearTimeout(CALLRWT); CALLRWT = setTimeout(() => { cons
 // ---------- load on demand (13/11/2026, speed, Dr. Gozani): the big features are not in the page any more. The OR (gear), the interns (int),
 // the academy and the residents (acad) and the PAs (pa) come from the server (ops_mods in Lazy.js) when a screen first needs them, or quietly
 // a few seconds after the home is up. A phone keeps them in IndexedDB by version (MOD_VER), so the next opening does not ask again
-const KL = { v: (() => { const v = '0090f1f22771'; return v && v.indexOf('<' + '?') !== 0 ? v : 'dev'; })(), have: {}, p: {}, q: {}, db: null, err: [] };
+const KL = { v: (() => { const v = 'c986c4e5c5f2'; return v && v.indexOf('<' + '?') !== 0 ? v : 'dev'; })(), have: {}, p: {}, q: {}, db: null, err: [] };
 const KL_VIEW = { gear: /^(gplan|gday|gweek|gprep|gcards|gequip|gor|gmsg|gpack|orplan)$/, int: /^(inhome|inppl|induty|bint|inweek|inlog|innote|inlearn|inmon|intalk)$/, acad: /^(achall|achome|acdeck|acscrub|acjc|acres|acrev|acroom|acint|acsem|acbook|rwboard|rwmen|rwhome|rwp|rwsyl|rwcrs|rwsim|simapp|rwrot|rwedu|rwext|sclib|rwbook|inlearn)$/, pa: /^(bpa|pa|pab2|pahome|pafb|pateam|pas|auto)$/, cal: /^(scplan|lpick)$/, nurse: /^(nurse|carestaff)$/ };
 const klOf = v => Object.keys(KL_VIEW).filter(g => KL_VIEW[g].test(String(v || '')));
 function klDb() { if (KL.db) return KL.db; KL.db = new Promise(res => { let done = 0; const fin = x => { if (!done) { done = 1; res(x); } }; setTimeout(() => fin(null), 1500);
@@ -18852,14 +18852,15 @@ function evForm(m, x) {
 @media (max-width:760px),(max-height:500px) and (max-width:1000px){.slh{grid-template-columns:1fr;justify-items:stretch;gap:10px}.slwk{justify-self:stretch;justify-content:space-between}.slside{align-items:stretch;justify-self:stretch}.slwg{justify-content:space-between}.slwg button{flex:1;text-align:center}.slside .slk{flex-wrap:wrap}}
 .slg .slhd .ordn{display:flex;margin:4px auto 0;justify-content:center}.slordn{margin:2px 0 8px}.sloff{display:block;text-decoration:none;font-size:9.5px;font-weight:800;color:#A3402E}
 .sloffc{background:repeating-linear-gradient(135deg,#F7EDEA 0 6px,#FBF5F2 6px 12px)!important;border-color:#E3C3BA!important}.sloffc small{color:#7A2E22;font-weight:800}
-/* the week's updates box (13/12/2026, Dr. Gozani): beside the title, who changed what in this week and who is on it now (OrFeed.js) */
+/* the week's updates box (13/12/2026, Dr. Gozani): beside the title, who changed what in this week and who is on it now (OrFeed.js)
+   18/12/2026 (Dr. Gozani): a fixed rectangle on the computer and on the phone, the list scrolls inside it (on the phone flex:1 in a column ignored the height) */
 .slh .slrt{display:flex;align-items:center;gap:14px;min-width:0}.slrt .slt{flex:0 1 230px;min-width:150px}
-.slfd{flex:1;min-width:0;max-width:470px;height:98px;display:flex;flex-direction:column;background:#fff;border-radius:14px;color:#1D3047;overflow:hidden;text-align:start;box-shadow:0 4px 14px -6px rgba(0,0,0,.35)}
+.slfd{flex:1;min-width:0;max-width:470px;height:120px;display:flex;flex-direction:column;background:#fff;border-radius:14px;color:#1D3047;overflow:hidden;text-align:start;box-shadow:0 4px 14px -6px rgba(0,0,0,.35)}
 .slfh{display:flex;align-items:center;gap:7px;padding:5px 10px;border-bottom:1px solid #EFE9DF;font-size:12px;line-height:1.3}.slfh b{font-weight:800}.slfh small{color:#8A97A3;font-size:11.5px;white-space:nowrap}
 .slfdot{flex:none;width:7px;height:7px;border-radius:50%;background:#2BB58C}
 .slfnow{font-size:11.5px;font-weight:800;color:#8A5A00;background:#FFF1CC;border-radius:999px;padding:2px 9px;white-space:nowrap;animation:slfP 2s ease-in-out infinite}
 @keyframes slfP{50%{opacity:.6}}
-.slfl{flex:1;overflow-y:auto;padding:2px 8px;scrollbar-width:thin}
+.slfl{flex:1;min-height:0;overflow-y:auto;overscroll-behavior:contain;padding:2px 8px;scrollbar-width:thin}
 .slfi{all:unset;box-sizing:border-box;cursor:pointer;display:flex;align-items:center;gap:7px;width:100%;padding:3px 2px;border-bottom:1px dashed #F0EBE2;font-size:12.5px;line-height:1.35;color:#1D3047}
 .slfi:hover{background:#F7F4EE}.slfi .av{flex:none;width:20px;height:20px;border-radius:50%;color:#fff;display:grid;place-items:center;font-size:10.5px;font-weight:800}
 .slfi .slfw{flex:1;min-width:0}.slfi .slftm{flex:none;color:#8A97A3;font-size:11px;white-space:nowrap;background:none;border:0;padding:0}
@@ -18868,7 +18869,7 @@ function evForm(m, x) {
 .slfe{padding:10px;font-size:12.5px;color:#8A97A3}
 @media (min-width:761px) and (min-height:501px),(min-width:1001px){.slh:has(.slfd){grid-template-columns:minmax(0,1.9fr) auto minmax(170px,.8fr)}}
 .slrb.slfhit,.sldc.slfhit{animation:slfN .7s ease-in-out 3}
-@media (max-width:760px),(max-height:500px) and (max-width:1000px){.slh .slrt{flex-direction:column;align-items:stretch}.slrt .slt{flex:none}.slfd{max-width:none;height:112px}}
+@media (max-width:760px),(max-height:500px) and (max-width:1000px){.slh .slrt{flex-direction:column;align-items:stretch}.slrt .slt{flex:none}.slfd{max-width:none;flex:none;height:186px}}
 </style>
 
 
