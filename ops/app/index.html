@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="he" dir="rtl">
-<head><meta name="ksh-ver" content="d25b37a24b8a"><script>(function () { function f() { var ua = navigator.userAgent, m = document.querySelector('meta[name="viewport"]'); if (m && (/iP(hone|ad|od)/.test(ua) || (/Macintosh/.test(ua) && navigator.maxTouchPoints > 1)) && !/maximum-scale/.test(m.content)) m.setAttribute('content', m.content.replace(/\s*$/, '') + ', maximum-scale=1'); } if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', f); else f(); })();
+<head><meta name="ksh-ver" content="a08f42a8a7f3"><script>(function () { function f() { var ua = navigator.userAgent, m = document.querySelector('meta[name="viewport"]'); if (m && (/iP(hone|ad|od)/.test(ua) || (/Macintosh/.test(ua) && navigator.maxTouchPoints > 1)) && !/maximum-scale/.test(m.content)) m.setAttribute('content', m.content.replace(/\s*$/, '') + ', maximum-scale=1'); } if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', f); else f(); })();
 (function () {
   var EXEC = 'https://script.google.com/macros/s/AKfycbwTfpoil9lWq372tN0cw8tndmPNp2o3q2SHFYN1ZDMYSRdO222LdOoSZGD5rB-Nu_w2GQ/exec', bad = 0, okOnce = 0;
   var Q = [], T = 0, BATCH = 1;
@@ -559,6 +559,11 @@ html.ui2 .swr.bad,html.ui2 .swq .swr.bad{background:#FBECE9;border-color:#C0574A
 html.ui2 .swr.bad em,html.ui2 .swq .swr.bad em{color:#9A2F22;font-weight:700}
 html.ui2 .swq .swp button.bad{background:#FBECE9;border-color:#C0574A;color:#9A2F22;cursor:not-allowed}
 html.ui2 .fdbad{margin:10px 0 0;padding:9px 12px;border-radius:10px;background:#FBECE9;border:1px solid #C0574A;color:#9A2F22;font-weight:700;font-size:13.5px}
+html.ui2 .fdbad b{display:block;font-size:18px;margin-bottom:4px}
+html.ui2 .fdbad span{display:block;font-size:16px;line-height:1.45}
+html.ui2 .fdbad small{display:block;margin-top:6px;font-size:13px;font-weight:500;color:#7A2A20}
+html.ui2 .fdbad:has(b){border-width:2px;padding:12px 14px}
+html.ui2 .btn.fdforce{background:#C62828;border-color:#C62828;color:#fff}
 
 
 html.ui2 .in-fil button.wn{border-color:#1F5FA8;color:#1F5FA8}
@@ -4094,7 +4099,7 @@ function callRewarm() { clearTimeout(CALLRWT); CALLRWT = setTimeout(() => { cons
 // ---------- load on demand (13/11/2026, speed, Dr. Gozani): the big features are not in the page any more. The OR (gear), the interns (int),
 // the academy and the residents (acad) and the PAs (pa) come from the server (ops_mods in Lazy.js) when a screen first needs them, or quietly
 // a few seconds after the home is up. A phone keeps them in IndexedDB by version (MOD_VER), so the next opening does not ask again
-const KL = { v: (() => { const v = 'd25b37a24b8a'; return v && v.indexOf('<' + '?') !== 0 ? v : 'dev'; })(), have: {}, p: {}, q: {}, db: null, err: [] };
+const KL = { v: (() => { const v = 'a08f42a8a7f3'; return v && v.indexOf('<' + '?') !== 0 ? v : 'dev'; })(), have: {}, p: {}, q: {}, db: null, err: [] };
 const KL_VIEW = { gear: /^(gplan|gday|gweek|gprep|gcards|gequip|gor|gmsg|gpack|orplan)$/, int: /^(inhome|inppl|induty|bint|inweek|inlog|innote|inlearn|inmon|intalk)$/, acad: /^(achall|achome|acdeck|acscrub|acjc|acres|acrev|acroom|acint|acsem|acbook|rwboard|rwmen|rwhome|rwp|rwsyl|rwcrs|rwsim|simapp|rwrot|rwedu|rwext|sclib|rwbook|inlearn)$/, pa: /^(bpa|pa|pab2|pahome|pafb|pateam|pas|auto)$/, cal: /^(scplan|lpick)$/, nurse: /^(nurse|carestaff)$/ };
 const klOf = v => Object.keys(KL_VIEW).filter(g => KL_VIEW[g].test(String(v || '')));
 function klDb() { if (KL.db) return KL.db; KL.db = new Promise(res => { let done = 0; const fin = x => { if (!done) { done = 1; res(x); } }; setTimeout(() => fin(null), 1500);
@@ -8004,14 +8009,19 @@ function finalDay(d, done) { const mo = d.slice(0, 7), DU = JSON.parse(JSON.stri
   const draw = () => { bg.innerHTML = `<div class="modal"><div class="mh"><div><b>✎ ${esc(dn)}</b><br><small>שינוי ידני בלוח${d < today ? ' · גם בדיעבד, למשל חילוף שהיה' : ''} · נשמר ונעול</small></div><button class="x" data-x="1" aria-label="סגירה">✕</button></div><div class="mb">
     <div class="fdx">${SLT.map(([k, l, b]) => { const cur = (b === 'duty' ? r : c)[k] || ''; return `<label class="fz fz-${k}"><i>${FZ.find(x => x[0] === k)[2]}</i><span>${l}</span><select class="in" data-fk="${k}" data-fb="${b}">${opts(k, cur)}</select></label>`; }).join('')}
     ${can('oncall') ? `<label class="fz fz-tr"><i>טראומה</i><span>כונן טראומה</span><input class="in" id="fdTr" maxlength="40" value="${esc(c.trauma || '')}" placeholder="שם חופשי"></label>` : ''}</div>
-    <p class="cap" style="margin-top:8px">כל הרופאים ברשימה. מי שלא בעמדה או בחופשה מסומן/ת ב-⚠. שינוי ששובר חוק ברזל (לילות רצופים, כוננות אחרי תורנות, חופשה, יום שביקש/ה לא) לא נשמר</p></div>
+    <p class="cap" style="margin-top:8px">כל הרופאים ברשימה. מי שלא בעמדה או בחופשה מסומן/ת ב-⚠. שינוי ששובר חוק ברזל (לילות רצופים, כוננות אחרי תורנות, חופשה, יום שביקש/ה לא) לא נשמר${S.me.role === 'owner' ? ', אלא אם מאשרים בלחיצה נוספת' : ''}</p></div>
     <div class="mf"><button class="btn primary" id="fdOk">שמירה</button><button class="btn" id="fdNo">ביטול</button></div></div>`;
     bg.querySelector('[data-x]').onclick = bg.querySelector('#fdNo').onclick = () => bg.remove();
     bg.querySelector('#fdOk').onclick = () => { keep(); let chD = 0, chC = 0; const D0 = (S.cache['duty:' + mo] || {}).days || {}, C0 = (S.cache['oncall:' + mo] || {}).days || {};
       const bad = ['duty', 'oncall'].map(bk => { const R2 = bk === 'duty' ? DU : CA, O = bk === 'duty' ? D0 : C0, ch = SLT.filter(([k, , b]) => b === bk && (R2.days[d] || {})[k] && (R2.days[d] || {})[k] !== (O[d] || {})[k]).map(([k]) => [d, k, R2.days[d][k]]);
         return ch.length ? swapWhy(bk, R2, ch) : ''; }).filter(Boolean).join(' · ');
       // 25/11/2026 (Dr. Gozani): a change that breaks an iron rule is not saved (it was saved on a second tap)
-      if (bad) { const e = bg.querySelector('#fdBad') || bg.querySelector('.mb').appendChild(Object.assign(document.createElement('p'), { id: 'fdBad', className: 'fdbad' })); e.textContent = '⛔ לא נשמר · שובר חוק ברזל: ' + bad; return; }
+      // 19/12/2026 (Dr. Gozani): the owner may still save it: the break is shown big in red, the button turns into "שמירה בכל זאת" and a second
+      // tap saves; the break stays red in the board's check (the board's editor fixes it). Everyone else is still refused
+      const ok = bg.querySelector('#fdOk'), force = S.me.role === 'owner';
+      if (bad && !(force && ok.dataset.force === bad)) { const e = bg.querySelector('#fdBad') || bg.querySelector('.mb').appendChild(Object.assign(document.createElement('div'), { id: 'fdBad', className: 'fdbad' }));
+        e.innerHTML = force ? `<b>⛔ שובר חוק ברזל</b><span>${esc(bad)}</span><small>אפשר לשמור בכל זאת. בבדיקת הלוח זה יישאר באדום עד שיסודר</small>` : '⛔ לא נשמר · שובר חוק ברזל: ' + esc(bad);
+        if (force) { ok.dataset.force = bad; ok.textContent = '⛔ שמירה בכל זאת'; ok.classList.add('fdforce'); } e.scrollIntoView({ block: 'nearest' }); return; }
       SLT.forEach(([k, , b]) => { const before = ((b === 'duty' ? D0 : C0)[d] || {})[k] || '', now = (b === 'duty' ? r : c)[k] || ''; if (before === now) return; const S2 = b === 'duty' ? DU : CA; S2.lock[d + '|' + k] = 1;
         if (before && now) S2.swaps = [{ at: new Date().toISOString(), by: S.me.name, a: { d, k, id: before }, b: { d, k, id: now }, manual: 1 }].concat(S2.swaps || []).slice(0, 60);
         if (before && !now) clrSet(S2, d, k);
