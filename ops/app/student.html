@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="he" dir="rtl">
-<head><meta name="ksh-ver" content="7469c3c63653"><script>(function () { function f() { var ua = navigator.userAgent, m = document.querySelector('meta[name="viewport"]'); if (m && (/iP(hone|ad|od)/.test(ua) || (/Macintosh/.test(ua) && navigator.maxTouchPoints > 1)) && !/maximum-scale/.test(m.content)) m.setAttribute('content', m.content.replace(/\s*$/, '') + ', maximum-scale=1'); } if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', f); else f(); })();
+<head><meta name="ksh-ver" content="881597d9a058"><script>(function () { function f() { var ua = navigator.userAgent, m = document.querySelector('meta[name="viewport"]'); if (m && (/iP(hone|ad|od)/.test(ua) || (/Macintosh/.test(ua) && navigator.maxTouchPoints > 1)) && !/maximum-scale/.test(m.content)) m.setAttribute('content', m.content.replace(/\s*$/, '') + ', maximum-scale=1'); } if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', f); else f(); })();
 (function () {
   var EXEC = 'https://script.google.com/macros/s/AKfycbwTfpoil9lWq372tN0cw8tndmPNp2o3q2SHFYN1ZDMYSRdO222LdOoSZGD5rB-Nu_w2GQ/exec', bad = 0, okOnce = 0;
   var Q = [], T = 0, BATCH = 1;
@@ -2175,7 +2175,8 @@ function mfSheet() {
 function vToday() {
   const t = TODAY(), w = weekOf(t), live = w >= 1 && w <= D.rot.weeks;
   let day = t; if (!live && w < 1) day = D.rot.start; else if (pd(t).getDay() > 4 && live) day = add(t, 7 - pd(t).getDay());
-  dptLoad(sunday(day)); const L = D.items.filter(x => x.d === day), nm = nowMin();
+  // 20/12/2026 (Dr. Gozani: "לא צריך שיראו את כל המרפאות, רק אם הוא משובץ אליו ספציפית"): clinics, OR, wards, pre-op and the ER only when he is in them
+  dptLoad(sunday(day)); const L = D.items.filter(x => x.d === day && (!/^(ward|er|clinic|preop|or)$/.test(x.kind) || x.as)), nm = nowMin();
   const cur = day === t ? L.find(x => mins(x.from) <= nm && nm < (mins(x.to) > 0 ? mins(x.to) : mins(x.from) + 60) && !BG[x.kind]) || L.find(x => mins(x.from) <= nm && nm < (mins(x.to) > 0 ? mins(x.to) : mins(x.from) + 60)) : null;
   const next = day === t ? L.find(x => mins(x.from) > nm) : L[0];
   const a = D.att[t];
@@ -2477,7 +2478,7 @@ function draw() {
   if (KF && KF.on) T.splice(2, 0, ['deck', 'מצגות', '<rect x="3" y="3.5" width="18" height="12.5" rx="2"/><path d="M12 16v4M8 20h8M8 8.5h8M8 12h5"/>']); else if (TAB === 'deck' && KF) TAB = 'today';
   const S2 = mbSplit(mbOrder(T.map(t => t[0]), null, MB_DEF.student)), tf = k => T.find(t => t[0] === k), dotOf = k => (k === 'talk' && unread) || (k === 'fb' && due) || (k === 'today' && rpDue()) || (k === 'plan' && !!scOpenWk());
   const nav = `<nav class="tb">${S2[0].map(tf).map(([k, l, i]) => `<button data-tab="${k}" class="${TAB === k ? 'on' : ''}${dotOf(k) ? ' dot' : ''}">${svg(i)}<span>${l}</span><u></u></button>`).join('')}${S2[1].length ? `<button data-tbmore="1" class="${S2[1].indexOf(TAB) >= 0 ? 'on' : ''}${S2[1].some(dotOf) ? ' dot' : ''}" aria-label="עוד">${MB_DOTS}<span>עוד</span><u></u></button>` : ''}</nav>`;
-  $('#app').innerHTML = topBar() + `<main class="wrap">${hero()}${({ today: () => scOpenBan() + repCard() + kfHome() + evHome() + vToday(), plan: () => scOpenBan() + scHub() + vPlan(), deck: kfTab, dept: vDept, fb: vFb, log: vLog, talk: vTalk, ev: evTab })[TAB]()}</main>${nav}`;
+  $('#app').innerHTML = topBar() + `<main class="wrap">${hero()}${({ today: () => scOpenBan() + repCard() + kfHome() + evHome() + vToday(), plan: () => scOpenBan() + vPlan() + scHub(), deck: kfTab, dept: vDept, fb: vFb, log: vLog, talk: vTalk, ev: evTab })[TAB]()}</main>${nav}`;
   kfBind();
   const goT = k => { TAB = k; draw(); scrollTo(0, 0); if (TAB === 'talk' && unread) put('seen', {}); };
   $$('[data-tab]').forEach(b => b.onclick = () => goT(b.dataset.tab));
