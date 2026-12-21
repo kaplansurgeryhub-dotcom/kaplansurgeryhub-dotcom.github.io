@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="he" dir="rtl">
-<head><meta name="ksh-ver" content="d65463448577"><script>(function () { function f() { var ua = navigator.userAgent, m = document.querySelector('meta[name="viewport"]'); if (m && (/iP(hone|ad|od)/.test(ua) || (/Macintosh/.test(ua) && navigator.maxTouchPoints > 1)) && !/maximum-scale/.test(m.content)) m.setAttribute('content', m.content.replace(/\s*$/, '') + ', maximum-scale=1'); } if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', f); else f(); })();
+<head><meta name="ksh-ver" content="18d8d2ab1bfc"><script>(function () { function f() { var ua = navigator.userAgent, m = document.querySelector('meta[name="viewport"]'); if (m && (/iP(hone|ad|od)/.test(ua) || (/Macintosh/.test(ua) && navigator.maxTouchPoints > 1)) && !/maximum-scale/.test(m.content)) m.setAttribute('content', m.content.replace(/\s*$/, '') + ', maximum-scale=1'); } if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', f); else f(); })();
 (function () {
   var EXEC = 'https://script.google.com/macros/s/AKfycbwTfpoil9lWq372tN0cw8tndmPNp2o3q2SHFYN1ZDMYSRdO222LdOoSZGD5rB-Nu_w2GQ/exec', bad = 0, okOnce = 0;
   var Q = [], T = 0, BATCH = 1;
@@ -1850,7 +1850,8 @@ function wkLand(html, title, sub, a4) {
 .td4-nr>.td4-n{flex:0 0 calc((100% - 84px) / 4);min-width:0}
 @media (max-width:760px),(max-height:500px) and (max-width:1000px){.td4-nr{grid-template-columns:50px repeat(2,minmax(0,1fr))}.td4-nl{width:auto;font-size:10px;letter-spacing:0}}
 .td4-night{margin-top:2px;padding:6px 9px 7px;border-radius:14px}.td4-nh{margin:0 2px 5px;font-size:11.5px}
-@media (max-width:760px),(max-height:500px) and (max-width:1000px){.td4-n small{overflow:hidden;text-overflow:ellipsis}}
+/* 21/12/2026 (Dr. Gozani: "תורן שליש" was cut on the phone): the slot's label shrinks like the name (ncFit), never cut */
+@media (max-width:760px),(max-height:500px) and (max-width:1000px){.td4-n small{display:block;white-space:nowrap;overflow:hidden;text-overflow:clip}}
 .td4-n a.td4-tel{width:24px;height:24px;border-radius:50%;background:rgba(46,196,140,.2);box-shadow:inset 0 0 0 1px rgba(159,217,194,.5);color:#BFF0DA;transition:background .15s,transform .15s}.td4-n a.td4-tel svg{width:13px;height:13px;fill:currentColor}.td4-n a.td4-tel:hover,.td4-n a.td4-tel:focus-visible{background:rgba(46,196,140,.42);color:#fff;transform:scale(1.06)}
 @media (max-width:760px),(max-height:500px) and (max-width:1000px){.td4-n a.td4-tel{width:22px;height:22px}}
 @media (prefers-reduced-motion:reduce){.td4-n a.td4-tel{transition:none}.td4-n a.td4-tel:hover{transform:none}}
@@ -1887,7 +1888,7 @@ function ncCard(title, n1, n2, emb, n3) {
   return `<div class="td4-night"><div class="td4-nh">${emb ? `<img class="td4-em" src="${emb}" alt="">` : ''}${ncEsc(title)}</div>${n1 || n2 || n3 ? `${n1 ? `<div class="td4-nr"><span class="td4-nl td4-nlm"><i class="td4-mo">${NC_MOON}</i>תורנים</span>${n1}</div>` : ''}${n3 ? `<div class="td4-nr n3"><span class="td4-nl">סטאז׳רים</span>${n3}</div>` : ''}${n2 ? `<div class="td4-nr n2"><span class="td4-nl">כוננים</span>${n2}</div>` : ''}` : '<span class="td4-0">הלוחות עוד לא מולאו</span>'}</div>`;
 }
 // a long name never gets cut: its text shrinks until the whole name fits in the pill (Dr. Gozani, 31/10/2026)
-function ncFit(m) { const L = Array.from((m || document).querySelectorAll('.td4-n b')); if (!L.length) return; L.forEach(b => { b.style.fontSize = ''; b.style.whiteSpace = ''; b.style.lineHeight = ''; });
+function ncFit(m) { const L = Array.from((m || document).querySelectorAll('.td4-n b, .td4-n small')); if (!L.length) return; L.forEach(b => { b.style.fontSize = ''; b.style.whiteSpace = ''; b.style.lineHeight = ''; });
   const R = L.map(b => [b.scrollWidth, b.clientWidth, parseFloat(getComputedStyle(b).fontSize) || 13]);
   L.forEach((b, i) => { const [sw, cw, f] = R[i]; if (cw > 0 && sw > cw + 1) b.style.fontSize = Math.max(9, Math.floor(f * cw / sw * 2) / 2) + 'px'; });
   // 14/12/2026 (QA: "שירה בן דו" on the phone): the letters do not shrink exactly in proportion, so keep stepping down half a point until the name fits
