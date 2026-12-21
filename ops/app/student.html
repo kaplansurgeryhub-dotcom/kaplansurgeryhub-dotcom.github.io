@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="he" dir="rtl">
-<head><meta name="ksh-ver" content="18d8d2ab1bfc"><script>(function () { function f() { var ua = navigator.userAgent, m = document.querySelector('meta[name="viewport"]'); if (m && (/iP(hone|ad|od)/.test(ua) || (/Macintosh/.test(ua) && navigator.maxTouchPoints > 1)) && !/maximum-scale/.test(m.content)) m.setAttribute('content', m.content.replace(/\s*$/, '') + ', maximum-scale=1'); } if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', f); else f(); })();
+<head><meta name="ksh-ver" content="8d46e41ab2a8"><script>(function () { function f() { var ua = navigator.userAgent, m = document.querySelector('meta[name="viewport"]'); if (m && (/iP(hone|ad|od)/.test(ua) || (/Macintosh/.test(ua) && navigator.maxTouchPoints > 1)) && !/maximum-scale/.test(m.content)) m.setAttribute('content', m.content.replace(/\s*$/, '') + ', maximum-scale=1'); } if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', f); else f(); })();
 (function () {
   var EXEC = 'https://script.google.com/macros/s/AKfycbwTfpoil9lWq372tN0cw8tndmPNp2o3q2SHFYN1ZDMYSRdO222LdOoSZGD5rB-Nu_w2GQ/exec', bad = 0, okOnce = 0;
   var Q = [], T = 0, BATCH = 1;
@@ -1652,7 +1652,9 @@ function kfOpen(x) {
 .td4-n a.td4-tel{width:24px;height:24px;border-radius:50%;background:rgba(46,196,140,.2);box-shadow:inset 0 0 0 1px rgba(159,217,194,.5);color:#BFF0DA;transition:background .15s,transform .15s}.td4-n a.td4-tel svg{width:13px;height:13px;fill:currentColor}.td4-n a.td4-tel:hover,.td4-n a.td4-tel:focus-visible{background:rgba(46,196,140,.42);color:#fff;transform:scale(1.06)}
 @media (max-width:760px),(max-height:500px) and (max-width:1000px){.td4-n a.td4-tel{width:22px;height:22px}}
 @media (prefers-reduced-motion:reduce){.td4-n a.td4-tel{transition:none}.td4-n a.td4-tel:hover{transform:none}}
-@media (max-width:380px){.td4-n a{width:24px;height:24px}.td4-n b,.td4-n small{white-space:normal;overflow-wrap:anywhere;line-height:1.15}}
+@media (max-width:380px){.td4-n a{width:24px;height:24px}}
+/* a very narrow phone (320): a pill with a call button gives up its picture, so the name has room */
+@media (max-width:359px){.td4-n:has(>a.td4-tel)>:first-child:not(span){display:none}}
 .td4-n .nc-av{background:var(--c)!important;color:#fff}
 .nc-sec{margin:0 0 12px}.nc-sec .td4-night{margin-top:0}
 .td4-n.me{box-shadow:0 0 0 2px #C9A257}
@@ -1677,7 +1679,8 @@ function ncPill(x) {
 }
 // the interns on duty that night, from the server (nightInts_): { n, full, tel, s 'dept'|'er', g 'זכר'|'נקבה' }
 function ncInts(L) {
-  return (L || []).map(x => ncPill({ c: NC_IC, k: 'nc-in', l: x.s === 'er' ? 'מיון' : 'מחלקה', n: x.n, t: x.full, tel: x.tel,
+  // 21/12/2026 (Dr. Gozani: "לא צריך שמות משפחה, שמות פרטיים מספיק"): the intern by the first name; the full name stays in the title
+  return (L || []).map(x => ncPill({ c: NC_IC, k: 'nc-in', l: x.s === 'er' ? 'מיון' : 'מחלקה', n: String(x.n || '').trim().split(/\s+/)[0], t: x.full || x.n, tel: x.tel,
     av: `<i class="nc-av2" style="--rc:${NC_IC}">${ncEsc(String(x.n || '?').trim().charAt(0))}</i>` })).join('');
 }
 // the card: the title, the duty row (n1 html), the interns' row (n3 html), the on-call row (n2 html)
@@ -1687,13 +1690,14 @@ function ncCard(title, n1, n2, emb, n3) {
 // a long name never gets cut: its text shrinks until the whole name fits in the pill (Dr. Gozani, 31/10/2026)
 function ncFit(m) { const L = Array.from((m || document).querySelectorAll('.td4-n b, .td4-n small')); if (!L.length) return; L.forEach(b => { b.style.fontSize = ''; b.style.whiteSpace = ''; b.style.lineHeight = ''; });
   const R = L.map(b => [b.scrollWidth, b.clientWidth, parseFloat(getComputedStyle(b).fontSize) || 13]);
-  L.forEach((b, i) => { const [sw, cw, f] = R[i]; if (cw > 0 && sw > cw + 1) b.style.fontSize = Math.max(9, Math.floor(f * cw / sw * 2) / 2) + 'px'; });
+  L.forEach((b, i) => { const [sw, cw, f] = R[i]; if (cw > 0 && sw > cw + 1) b.style.fontSize = Math.max(8, Math.floor(f * cw / sw * 2) / 2) + 'px'; });
   // 14/12/2026 (QA: "שירה בן דו" on the phone): the letters do not shrink exactly in proportion, so keep stepping down half a point until the name fits
-  for (let k = 0; k < 8; k++) { const R2 = L.map(b => !!b.style.fontSize && b.scrollWidth > b.clientWidth + 1); if (!R2.some(Boolean)) break;
-    L.forEach((b, i) => { if (R2[i]) { const f = parseFloat(b.style.fontSize); if (f > 9) b.style.fontSize = Math.max(9, f - 0.5) + 'px'; } }); }
+  for (let k = 0; k < 10; k++) { const R2 = L.map(b => !!b.style.fontSize && b.scrollWidth > b.clientWidth + 1); if (!R2.some(Boolean)) break;
+    L.forEach((b, i) => { if (R2[i]) { const f = parseFloat(b.style.fontSize); if (f > 8) b.style.fontSize = Math.max(8, f - 0.5) + 'px'; } }); }
   // a box too narrow even at 9px (two chips side by side on a phone): the name goes on two lines, never cut
   L.forEach(b => { b.style.whiteSpace = ''; b.style.lineHeight = ''; }); const R3 = L.map(b => b.scrollWidth > b.clientWidth + 1);
-  L.forEach((b, i) => { if (R3[i]) { b.style.whiteSpace = 'normal'; b.style.fontSize = '11px'; b.style.lineHeight = '1.15'; b.style.overflowWrap = 'anywhere'; } }); }
+  // 21/12/2026 (Dr. Gozani: "עומר חדא/ד" broke inside the word): only between words, never inside one
+  L.forEach((b, i) => { if (R3[i]) { b.style.whiteSpace = 'normal'; b.style.lineHeight = '1.15'; b.style.overflowWrap = 'normal'; } }); }
 // the card from the server's night (nightDates_/nightDocs_/nightInts_ in Interns.js: { d: { date: { y: {slot: doc}, c: {slot: doc} } }, i: { date: [interns] } }),
 // for the apps that have no boards of their own: the interns' app and Care (2/12/2026, Dr. Gozani: "exactly the same card, with the phones, everything").
 // t today (YYYY-MM-DD), hm the time now (HH:MM): until 06:00 the night that is running
