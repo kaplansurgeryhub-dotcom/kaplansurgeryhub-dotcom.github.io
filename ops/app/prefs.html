@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="he" dir="rtl">
-<head><meta name="ksh-ver" content="758b7775f55a"><script>(function () { function f() { var ua = navigator.userAgent, m = document.querySelector('meta[name="viewport"]'); if (m && (/iP(hone|ad|od)/.test(ua) || (/Macintosh/.test(ua) && navigator.maxTouchPoints > 1)) && !/maximum-scale/.test(m.content)) m.setAttribute('content', m.content.replace(/\s*$/, '') + ', maximum-scale=1'); } if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', f); else f(); })();
+<head><meta name="ksh-ver" content="d65463448577"><script>(function () { function f() { var ua = navigator.userAgent, m = document.querySelector('meta[name="viewport"]'); if (m && (/iP(hone|ad|od)/.test(ua) || (/Macintosh/.test(ua) && navigator.maxTouchPoints > 1)) && !/maximum-scale/.test(m.content)) m.setAttribute('content', m.content.replace(/\s*$/, '') + ', maximum-scale=1'); } if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', f); else f(); })();
 (function () {
   var EXEC = 'https://script.google.com/macros/s/AKfycbwTfpoil9lWq372tN0cw8tndmPNp2o3q2SHFYN1ZDMYSRdO222LdOoSZGD5rB-Nu_w2GQ/exec', bad = 0, okOnce = 0;
   var Q = [], T = 0, BATCH = 1;
@@ -4014,7 +4014,7 @@ function vFinalApp(ms, mi) {
   const ofx = b => b && !b.draft ? b.days || {} : {}, du = ofx(A.duty[RM]), ca = ofx(A.oncall[RM]), n = new Date(+RM.slice(0, 4), +RM.slice(5, 7), 0).getDate(), lead = pd(RM + '-01').getDay(), me = A.me.id, ITL = ((IFT[RM] || {}).list) || [];
   const days = [...Array(n)].map((_, i) => RM + '-' + pad(i + 1));
   // 21/12/2026 (Dr. Gozani): who reports to HR (A.finfix) taps a day that was and fixes who really did each slot (ffxOpen, FinFix.js)
-  const fx = d => !!A.finfix && d <= TODAY && ffxOk(RM), dp = (d, id) => fx(d) ? '' : ` data-p="${id}"`;
+  const fx = d => !!A.finfix && ffxOk(RM), dp = (d, id) => fx(d) ? '' : ` data-p="${id}"`;
   // 21/12/2026 (Dr. Gozani): a slot he fixed by hand carries a pencil (A.ffx, finfix:log:<m>), only in his own app
   const FL = (A.ffx || {})[RM] || {}, pen = (d, k, id, n) => { const L = Object.keys(FL).filter(x => x === d + '|' + k || (id && x === d + '|' + k + '|' + id) || (n && x.indexOf(d + '|' + k + '|') === 0 && FL[x].n === n)); return L.length ? `<i class="ffxp" title="שונה ידנית בדיעבד · ${esc(FL[L[0]].by || '')}">✏️</i>` : ''; };
   const mine = days.filter(d => FZ.some(([k]) => (du[d] || {})[k] === me || (ca[d] || {})[k] === me));
@@ -4025,8 +4025,8 @@ function vFinalApp(ms, mi) {
   const any = days.some(d => du[d] || ca[d] || ((PAF[RM] || {})[d] || []).length) || ITL.length;
   return `<section class="ph rh">${art('cardio', 'a1')}<div class="phin"><small>לוחות · לוח סופי</small>
     <div class="wnav"><button data-rm="${ms[mi - 1] || ''}" ${mi > 0 ? '' : 'disabled'}><svg class="chv" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg></button><b>${MONTHS[+RM.slice(5, 7) - 1]} ${RM.slice(0, 4)}</b><button data-rm="${ms[mi + 1] || ''}" ${mi >= 0 && mi < ms.length - 1 ? '' : 'disabled'}><svg class="chv" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M15 6l-6 6 6 6"/></svg></button>${rbCal()}</div>
-    ${rbSeg()}<div class="rsum"><span><b>${mine.length}</b>שלי החודש</span><span><b>${mine.filter(d => d < TODAY).length}</b>בוצעו</span><span><b>${mine.filter(d => d >= TODAY)[0] ? dm(mine.filter(d => d >= TODAY)[0]) : '—'}</b>הבא</span></div>${A.finfix ? `<div class="ffxt" aria-label="כלים"><button data-mv="1">📅 תצוגה חודשית</button><button data-ffpr="1">🖨 הדפסה · PDF</button><button data-ffxl="1">📊 אקסל</button></div>` : ''}</div></section>
-  ${A.finfix && ffxOk(RM) ? `<div class="ffxb"><b>✏️ תיקון בדיעבד</b><span>לוחצים על יום שכבר היה (עד היום) ומחליפים את מי שבאמת עשה: מתמחים, כוננים, חצי, שליש, סטאז׳רים ועוזרי רופא. כל שינוי נשמר בשמך, נכנס ללוח ולמייל למשאבי אנוש, ומסומן כאן ב-✏️.</span></div>` : ''}
+    ${rbSeg()}<div class="rsrow"><div class="rsum"><span><b>${mine.length}</b>שלי החודש</span><span><b>${mine.filter(d => d < TODAY).length}</b>בוצעו</span><span><b>${mine.filter(d => d >= TODAY)[0] ? dm(mine.filter(d => d >= TODAY)[0]) : '—'}</b>הבא</span></div>${A.finfix ? `<div class="ffxt" aria-label="כלים"><button data-mv="1">📅 תצוגה חודשית</button><button data-ffpr="1">🖨 הדפסה · PDF</button><button data-ffxl="1">📊 אקסל</button></div>` : ''}</div></div></section>
+  ${A.finfix && ffxOk(RM) ? `<div class="ffxb"><b>✏️ תיקון בלוח הסופי</b><span>לוחצים על כל יום, גם יום שעוד לא הגיע, ומחליפים את מי ששובץ או שבאמת עשה: מתמחים, כוננים, חצי, שליש, סטאז׳רים ועוזרי רופא. כל שינוי נשמר בשמך, נכנס ללוח ולמייל למשאבי אנוש, ומסומן כאן ב-✏️.</span></div>` : ''}
   ${any ? `<div class="flg">${FZ.map(([k, l, sh]) => `<span class="fz fz-${k}"><i>${sh}</i>${l}</span>`).join('')}<span class="fz fz-tr"><i>טראומה</i>כונן טראומה</span><span class="fz fz-pa"><i>ע״ר</i>עוזר/ת רופא · ערב במיון</span><span class="fz me"><i>★</i>את/ה</span></div>
   <section class="hcard">${wkMx(days, FZ.map(([k, l]) => ({ k, l: k === 'third' ? 'תורן שליש' : l, sep: k === 'half', opt: k === 'third' || k === 'fm' ? 1 : 0, on: k === 'fm' ? d => pd(d).getDay() === 5 : k === 'half' || k === 'third' ? d => pd(d).getDay() < 5 : null }))
       .concat([{ k: 'tr', l: 'כונן טראומה', opt: 1 }, { k: 'in-dept', l: 'סטאז׳ר', sep: 1, opt: 1 }, { k: 'in-er', l: 'סטאז׳ר מיון', opt: 1 }, { k: 'pa', l: 'עוזר/ת רופא', sep: 1, opt: 1 }]),
@@ -4048,7 +4048,7 @@ async function ffxXlsx(b) {
 
 // the fix sheet (21/12/2026): every slot of the day with a list of who may stand there; a slot that holds several (interns, PAs) gets a line each and one to add
 const FFX = { m: '', o: null };
-const ffxOk = m => { const o = [TODAY.slice(0, 7)]; for (let i = 1; i < 3; i++) o.push(add(o[i - 1] + '-01', -1).slice(0, 7)); return o.indexOf(m) >= 0; };
+const ffxOk = m => { const o = [TODAY.slice(0, 7)]; for (let i = 1; i < 3; i++) o.push(add(o[i - 1] + '-01', -1).slice(0, 7)); return o.concat([add(o[0] + '-28', 7).slice(0, 7)]).indexOf(m) >= 0; };
 const FFX_SL = [['er1', 'מיון 1'], ['er2', 'מיון 2'], ['dept', 'מחלקה'], ['minor', 'מיינור טראומה'], ['fm', 'שישי בוקר'], ['half', 'תורן חצי'], ['active', 'כונן פעיל'], ['passive', 'כונן פסיבי'], ['third', 'תורן שליש'], ['in-dept', 'סטאז׳ר · מחלקה'], ['in-er', 'סטאז׳ר · מיון'], ['in-fm', 'סטאז׳ר · שישי בוקר'], ['pa', 'עוזר/ת רופא · ערב']];
 async function ffxOpen(d) {
   const bg = document.createElement('div'); bg.className = 'sheetbg pmod'; document.body.appendChild(bg);
@@ -4060,7 +4060,7 @@ async function ffxOpen(d) {
   const sel = (k, l, cur) => `<label class="ffxr${cur ? ' on' : ''}${was(k, cur) ? ' fixd' : ''}"><span>${l}${was(k, cur) ? ' <i class="ffxp">✏️</i>' : ''}</span><select data-fk="${k}" data-fw="${esc(cur || '')}">${opt(k, cur)}</select></label>`;
   const rows = FFX_SL.filter(([k]) => k !== 'fm' && k !== 'in-fm' || pd(d).getDay() === 5 || D[k]).filter(([k]) => !['half', 'third'].includes(k) || pd(d).getDay() < 5 || D[k])
     .map(([k, l]) => { const v = D[k]; return Array.isArray(v) ? v.map(id => sel(k, l, id)).join('') + sel(k, l + ' · להוסיף', '') : sel(k, l, v || ''); }).join('');
-  bg.querySelector('.sheet').innerHTML = `<button class="pmx close" title="סגירה">✕</button><b class="ffxh">✏️ ${DAYS[pd(d).getDay()]} ${dm(d)} · תיקון בדיעבד</b><p class="cap">מי באמת עשה כל משבצת. "ריק" מוריד. נשמר בשמך, בלי הודעה לאף אחד</p><div class="ffxl">${rows}</div><div class="ffxa"><button class="ffxok" id="ffxOk">שמירה</button><button class="ffxno" id="ffxNo">ביטול</button></div>`;
+  bg.querySelector('.sheet').innerHTML = `<button class="pmx close" title="סגירה">✕</button><b class="ffxh">✏️ ${DAYS[pd(d).getDay()]} ${dm(d)} · תיקון בלוח הסופי</b><p class="cap">מי באמת עשה כל משבצת. "ריק" מוריד. נשמר בשמך, בלי הודעה לאף אחד</p><div class="ffxl">${rows}</div><div class="ffxa"><button class="ffxok" id="ffxOk">שמירה</button><button class="ffxno" id="ffxNo">ביטול</button></div>`;
   bg.querySelector('.close').onclick = bg.querySelector('#ffxNo').onclick = () => bg.remove();
   bg.querySelectorAll('select[data-fk]').forEach(s => s.onchange = () => s.closest('.ffxr').classList.toggle('ch', s.value !== s.dataset.fw));
   bg.querySelector('#ffxOk').onclick = async () => { const ch = [...bg.querySelectorAll('select[data-fk]')].filter(s => s.value !== s.dataset.fw); if (!ch.length) return bg.remove();
@@ -10824,7 +10824,7 @@ html .rbbar .calbtn{background:#256D44;color:#fff}
 @media (max-width:340px){.atb .ptrh{display:none!important}html .atb{gap:4px!important;padding-inline:6px!important}}
 /* 28/11/2026: four boards (with תורנות שליש) on a 320 screen: the labels wrap to two lines instead of pushing the page sideways */
 @media (max-width:360px){html .rbbar .rbt button{white-space:normal;font-size:12.5px;padding:8px 2px}}
-@media (min-width:900px){.ph .phin>.rbbar{order:3;flex:1 1 100%;flex-direction:row;align-items:center;flex-wrap:wrap;gap:10px}.rbbar .rbt{flex:1 1 420px}html .rbbar .calbtn{flex:0 0 auto}html .rbbar .vtg{flex:0 1 330px}.rbbar .rbx{flex-wrap:nowrap;align-items:center}.ph .phin>.rsum{order:4}}
+@media (min-width:900px){.ph .phin>.rbbar{order:3;flex:1 1 100%;flex-direction:row;align-items:center;flex-wrap:wrap;gap:10px}.rbbar .rbt{flex:1 1 420px}html .rbbar .calbtn{flex:0 0 auto}html .rbbar .vtg{flex:0 1 330px}.rbbar .rbx{flex-wrap:nowrap;align-items:center}.ph .phin>.rsum,.ph .phin>.rsrow{order:4}.rsrow{display:flex;align-items:center;gap:12px;flex:1 1 100%}.rsrow .rsum{flex:0 1 600px;grid-template-columns:repeat(3,1fr);margin-top:0}.rsrow .ffxt{margin:0 auto 0 0;flex:0 0 auto}}
 html body .mvbg{position:fixed;inset:0;z-index:300;background:#1D3047;display:flex;flex-direction:column;padding-top:env(safe-area-inset-top,0px)}
 html body .mvtb{position:absolute;top:env(safe-area-inset-top,0px);left:0;z-index:3;height:var(--hh,56px);display:flex;align-items:center;gap:6px;padding:0 8px}
 html body .mvb{all:unset;cursor:pointer;padding:7px 12px;border-radius:10px;background:#fff;color:#1D3047;font-weight:800;font-size:14px;white-space:nowrap}html body .mvxb{background:rgba(255,255,255,.16);color:#fff;width:34px;text-align:center;padding:7px 0}
