@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="he" dir="rtl">
-<head><meta name="ksh-ver" content="53c54a9daff9"><script>(function () { function f() { var ua = navigator.userAgent, m = document.querySelector('meta[name="viewport"]'); if (m && (/iP(hone|ad|od)/.test(ua) || (/Macintosh/.test(ua) && navigator.maxTouchPoints > 1)) && !/maximum-scale/.test(m.content)) m.setAttribute('content', m.content.replace(/\s*$/, '') + ', maximum-scale=1'); } if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', f); else f(); })();
+<head><meta name="ksh-ver" content="c12d40a1f256"><script>(function () { function f() { var ua = navigator.userAgent, m = document.querySelector('meta[name="viewport"]'); if (m && (/iP(hone|ad|od)/.test(ua) || (/Macintosh/.test(ua) && navigator.maxTouchPoints > 1)) && !/maximum-scale/.test(m.content)) m.setAttribute('content', m.content.replace(/\s*$/, '') + ', maximum-scale=1'); } if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', f); else f(); })();
 (function () {
   var EXEC = 'https://script.google.com/macros/s/AKfycbwTfpoil9lWq372tN0cw8tndmPNp2o3q2SHFYN1ZDMYSRdO222LdOoSZGD5rB-Nu_w2GQ/exec', bad = 0, okOnce = 0;
   var Q = [], T = 0, BATCH = 1;
@@ -4099,7 +4099,7 @@ function callRewarm() { clearTimeout(CALLRWT); CALLRWT = setTimeout(() => { cons
 // ---------- load on demand (13/11/2026, speed, Dr. Gozani): the big features are not in the page any more. The OR (gear), the interns (int),
 // the academy and the residents (acad) and the PAs (pa) come from the server (ops_mods in Lazy.js) when a screen first needs them, or quietly
 // a few seconds after the home is up. A phone keeps them in IndexedDB by version (MOD_VER), so the next opening does not ask again
-const KL = { v: (() => { const v = '53c54a9daff9'; return v && v.indexOf('<' + '?') !== 0 ? v : 'dev'; })(), have: {}, p: {}, q: {}, db: null, err: [] };
+const KL = { v: (() => { const v = 'c12d40a1f256'; return v && v.indexOf('<' + '?') !== 0 ? v : 'dev'; })(), have: {}, p: {}, q: {}, db: null, err: [] };
 const KL_VIEW = { gear: /^(gplan|gday|gweek|gprep|gcards|gequip|gor|gmsg|gpack|orplan)$/, int: /^(inhome|inppl|induty|bint|inweek|inlog|innote|inlearn|inmon|intalk)$/, acad: /^(achall|achome|acdeck|acscrub|acjc|acres|acrev|acroom|acint|acsem|acbook|rwboard|rwmen|rwhome|rwp|rwsyl|rwcrs|rwsim|simapp|rwrot|rwedu|rwext|sclib|rwbook|inlearn)$/, pa: /^(bpa|pa|pab2|pahome|pafb|pateam|pas|auto)$/, cal: /^(scplan|lpick)$/, nurse: /^(nurse|carestaff)$/ };
 const klOf = v => Object.keys(KL_VIEW).filter(g => KL_VIEW[g].test(String(v || '')));
 function klDb() { if (KL.db) return KL.db; KL.db = new Promise(res => { let done = 0; const fin = x => { if (!done) { done = 1; res(x); } }; setTimeout(() => fin(null), 1500);
@@ -4351,10 +4351,13 @@ function save(key, val, onOk) {
       if (wk) { const fin = r && r.val ? r.val : val; WBASE[key] = JSON.stringify(fin);
         if (r && r.val) { if (same) S.cache[key] = r.val; else if (S.cache[key] && typeof S.cache[key] === 'object') S.cache[key] = wkMerge3(val, S.cache[key], r.val); if (JSON.stringify(r.val) !== JSON.stringify(val)) swrPaint(swrRk()); } }
       if (same || !wk || S.timers[key] === my) delete S.dirty[key]; LOADAT[key] = Date.now(); status(true); onOk && onOk(); }
-    catch (e) { toast(e.message || 'השמירה נכשלה'); }
+    catch (e) { const msg = e.message || 'השמירה נכשלה'; toast(msg);
+      // 24/12/2026 (Lilach's SLATE): a refused save stayed on her screen and looked saved. The save mark says it, and the message waits for a tap
+      SAVEERR[key] = msg; status(); if (/^week:/.test(key)) textView('⚠ השינוי לא נשמר', msg + '\n\nמה שעל המסך שלך עוד לא הגיע לאחרים. אפשר לתקן ולשמור שוב, או לרענן את הדף כדי לראות את מה ששמור.'); }
   }, 700);
 }
-function status(saved) { const e = $('#saveSt'); if (!e) return; const d = Object.keys(S.dirty).length; e.className = 'save' + (d ? ' dirty' : ''); e.textContent = d ? '● שומר…' : saved ? '✓ נשמר' : '✓ הכול שמור'; }
+const SAVEERR = {};
+function status(saved) { const e = $('#saveSt'); if (!e) return; Object.keys(SAVEERR).forEach(k => { if (!S.dirty[k]) delete SAVEERR[k]; }); const bad = Object.keys(SAVEERR); if (bad.length) { e.className = 'save dirty'; e.textContent = '⚠ לא נשמר'; e.title = SAVEERR[bad[0]]; return; } e.title = ''; const d = Object.keys(S.dirty).length; e.className = 'save' + (d ? ' dirty' : ''); e.textContent = d ? '● שומר…' : saved ? '✓ נשמר' : '✓ הכול שמור'; }
 window.addEventListener('beforeunload', e => { if (Object.keys(S.dirty).length) { e.preventDefault(); e.returnValue = ''; } });
 
 // ---------- active wing, duty and on-call lookups ----------
