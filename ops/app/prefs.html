@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="he" dir="rtl">
-<head><meta name="ksh-ver" content="25d79b35e7d1"><script>(function () { function f() { var ua = navigator.userAgent, m = document.querySelector('meta[name="viewport"]'); if (m && (/iP(hone|ad|od)/.test(ua) || (/Macintosh/.test(ua) && navigator.maxTouchPoints > 1)) && !/maximum-scale/.test(m.content)) m.setAttribute('content', m.content.replace(/\s*$/, '') + ', maximum-scale=1'); } if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', f); else f(); })();
+<head><meta name="ksh-ver" content="f8a3df787cef"><script>(function () { function f() { var ua = navigator.userAgent, m = document.querySelector('meta[name="viewport"]'); if (m && (/iP(hone|ad|od)/.test(ua) || (/Macintosh/.test(ua) && navigator.maxTouchPoints > 1)) && !/maximum-scale/.test(m.content)) m.setAttribute('content', m.content.replace(/\s*$/, '') + ', maximum-scale=1'); } if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', f); else f(); })();
 (function () {
   var EXEC = 'https://script.google.com/macros/s/AKfycbwTfpoil9lWq372tN0cw8tndmPNp2o3q2SHFYN1ZDMYSRdO222LdOoSZGD5rB-Nu_w2GQ/exec', bad = 0, okOnce = 0;
   var Q = [], T = 0, BATCH = 1;
@@ -3726,7 +3726,7 @@ function appAtt(ws, cls) {
 const WV_SVG = { full: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="6" width="19" height="12" rx="2.5"/><path d="M7 6v12M12 6v12M17 6v12"/></svg>',
   nx: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg>', pv: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M15 6l-6 6 6 6"/></svg>' };
 function wvHero() {
-  const W = A.weeks[WS], st = !W ? ['עוד לא פורסמה', 'x'] : W.draft ? ['טיוטה · רק המנהלים רואים', 'd'] : ['פורסמה', 'ok'], a = (W || {}).att || ((W || {}).imp || {}).att || {};
+  const W = A.weeks[WS], st = !W ? ['עוד לא פורסמה', 'x'] : W.draft ? ['טיוטה · רק המנהלים רואים', 'd'] : W.resWait ? ['פורסמה · המתמחים בהמשך', 'ok'] : ['פורסמה', 'ok'], a = (W || {}).att || ((W || {}).imp || {}).att || {};
   const one = (k, l) => { const p = a[k] ? P(a[k]) : null; return p && p.name !== '?' ? `<div class="wv-at ${k}" data-p="${a[k]}">${av(p, 'xs')}<span><small>אטנדינג</small><b>${esc(drName(p))}</b></span><i>${l}</i></div>` : ''; };
   const can = k => A.weeks.hasOwnProperty(add(WS, k));
   return `<div class="wv-hero"><div class="wv-h1"><h1>תוכנית שבועית</h1><span class="wv-st ${st[1]}">${st[0]}</span><span class="wv-sp"></span><button class="wv-full" id="wkFull">${WV_SVG.full}תצוגה שבועית</button></div>
