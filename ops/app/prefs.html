@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="he" dir="rtl">
-<head><meta name="ksh-ver" content="ee3ae113180c"><script>(function () { function f() { var ua = navigator.userAgent, m = document.querySelector('meta[name="viewport"]'); if (m && (/iP(hone|ad|od)/.test(ua) || (/Macintosh/.test(ua) && navigator.maxTouchPoints > 1)) && !/maximum-scale/.test(m.content)) m.setAttribute('content', m.content.replace(/\s*$/, '') + ', maximum-scale=1'); } if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', f); else f(); })();
+<head><meta name="ksh-ver" content="bbabe6d2f3a3"><script>(function () { function f() { var ua = navigator.userAgent, m = document.querySelector('meta[name="viewport"]'); if (m && (/iP(hone|ad|od)/.test(ua) || (/Macintosh/.test(ua) && navigator.maxTouchPoints > 1)) && !/maximum-scale/.test(m.content)) m.setAttribute('content', m.content.replace(/\s*$/, '') + ', maximum-scale=1'); } if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', f); else f(); })();
 (function () {
   var EXEC = 'https://script.google.com/macros/s/AKfycbwTfpoil9lWq372tN0cw8tndmPNp2o3q2SHFYN1ZDMYSRdO222LdOoSZGD5rB-Nu_w2GQ/exec', bad = 0, okOnce = 0;
   var Q = [], T = 0, BATCH = 1;
@@ -2096,7 +2096,7 @@ html .aatw{display:grid;grid-template-columns:max-content max-content;justify-co
 .wv-more summary{cursor:pointer;font-size:12.5px;font-weight:700;color:#2F6A47;list-style:none;padding:2px 0}.wv-more summary::-webkit-details-marker{display:none}.wv-more summary:after{content:" ›"}.wv-more[open] summary{display:none}
 .wv-lc .wv-rm{margin-bottom:6px}.wv-lc .wv-rm:last-of-type{margin-bottom:0}.wv-lc .iwk{margin-top:6px}
 .wv-chg{font-style:normal;font-size:10.5px;font-weight:800;background:#FBE7C6;color:#8A5A10;border-radius:99px;padding:0 7px;display:inline-block}
-.pstu.wvme{background:#E8EEDB;border-radius:6px}.pstt{display:block;font-weight:700}.pstm summary{cursor:pointer;font-size:11.5px;font-weight:700;color:#2F6A47}
+.pstu.wvme{background:#E8EEDB;border-radius:6px}.pstm summary{cursor:pointer;font-size:11.5px;font-weight:700;color:#2F6A47}
 .gday .gg{grid-template-columns:1fr;gap:5px}.gday .gt{display:grid;grid-template-columns:86px 1fr;align-items:start;gap:4px 8px;padding:6px 9px}
 .gday .gt>small{font-weight:800;color:#3D5562;font-size:12px;padding-top:3px}.gday .gt .gns{display:flex;flex-wrap:wrap;gap:4px}.gday .gt .gpr{grid-column:2}
 .gday .gt.me{background:#F1FAF5;border-color:#9FD9BD}.gpr li.mi{font-weight:800;color:#0A6B5A}.gpr li.mi::marker{color:#0A6B5A}
@@ -2667,8 +2667,8 @@ function dueBanHtml(st, attr) {
   if (!st) return ''; const days = [];
   for (let d = st.due.slice(0, 8) + '12'; d <= st.due; d = (x => { x.setDate(x.getDate() + 1); return x.getFullYear() + '-' + ('0' + (x.getMonth() + 1)).slice(-2) + '-' + ('0' + x.getDate()).slice(-2); })(dueP(d))) days.push(d);
   const chip = d => { const t = d === st.today, x = d === st.due; return `<span class="${t ? 'on' : ''}${x ? ' x' : ''}">${t ? 'היום' : x ? 'נסגר' : DUE_D[dueP(d).getDay()]}<b>${dueDm(d)}</b></span>`; };
-  const tx = st.left === 0 ? `<b>היום יום אחרון.</b> ההגשה נסגרת הלילה בחצות, ומשם הלוח של ${st.m} נבנה בלי הבקשות שלך.`
-    : `הלוח של ${st.m} נבנה לפי הבקשות. <b>ההגשה נסגרת ביום ${DUE_D[dueP(st.due).getDay()]} ${dueDm(st.due)} בחצות</b>, ומשם הלוח נבנה בלי הבקשות שלך.`;
+  const tx = st.left === 0 ? `<b>היום יום אחרון.</b> ההגשה נסגרת הלילה בחצות ומשם הלוח של ${st.m} נבנה בלי הבקשות שלך.`
+    : `הלוח של ${st.m} נבנה לפי הבקשות. <b>ההגשה נסגרת ביום ${DUE_D[dueP(st.due).getDay()]} ${dueDm(st.due)} בחצות</b> ומשם הלוח נבנה בלי הבקשות שלך.`;
   return `<section class="dban"><div class="dbt"><div class="dbi">📝</div><h3>עוד לא הגשת בקשות ל<em>${st.what}</em> · ${st.m}</h3></div><p>${tx}</p><div class="dbc">${days.map(chip).join('')}</div><button type="button" class="dbg" ${attr || ''}>להגשה עכשיו · 2 דקות${DUE_GO}</button></section>`;
 }
 // once a day per key; never on top of another window (block: the page's own overlays), then it waits for the next opening and is not counted as shown
@@ -3714,6 +3714,9 @@ function snEdit(key) { const [ws, d, ri, j] = key.split('|'), x = myCases().find
   bg.querySelector('#snOk').onclick = async () => { const t = bg.querySelector('#snT').value.trim(); if (/\d{6,}|ת[\.״"']?ז|בן\s{0,2}\d|בת\s{0,2}\d|גיל\s{0,2}\d/.test(t)) return toast2('בלי פרטי מטופלים');
     try { const r = await call('ops_caseNoteMe', TOKEN, ws, d, +ri, +j, t, k); const R = weekOf(d).days[d].or[+ri]; R.cx = R.cx || []; while (R.cx.length <= +j) R.cx.push({}); R.cx[+j] = R.cx[+j] || {}; if (r.sn) R.cx[+j].sn = r.sn; else delete R.cx[+j].sn; bg.remove(); toast2('נשמר · צוות חדר הניתוח יראה'); show(); } catch (e) { toast2(e.message); } }; }
 // ===== the weekly plan: the whole department, my name highlighted =====
+// 17/12/2026 (Dr. Gozani): the students' teaching shows only the department's people at their hours, without the lectures' names; one list for the phone's day and the computer's table (26/12: the table still had the names)
+const studDay = d => { const me = A.me.id, stf = x => { const p = typeof x.who === 'string' && x.who ? P(x.who) : null; return !!p && p.name !== '?' && ['senior', 'resident', 'house'].indexOf(p.role) >= 0 && !(p.rot || {}).on; };
+  return (((A.stud || {})[sunday(d)] || {}).items || []).filter(x => x.d === d && (x.from || x.title) && stf(x)).sort((a, b) => (b.who === me) - (a.who === me) || String(a.from || '').localeCompare(String(b.from || ''))); };
 const PROWS = [['morning', 'ישיבת בוקר', 'tx'], ['rn', 'ביקור צפון'], ['rs', 'ביקור דרום'], ['consult', 'ייעוצים'], ['erlead', 'אחראי מיון'], ['er', 'מיון'], ['clinic', 'מרפאות'], ['meet', 'ישיבות', 'tx'], ['study', 'ישיבת לימודים'], ['studt', 'סטודנטים', 'studt'], ['preop', 'טרום ניתוח'], ['day', 'אשפוז יום'], ['or', 'חדרי ניתוח', 'or'], ['night', 'תורנים בלילה', 'night'], ['call', 'כוננים', 'call'], ['nint', 'סטאז׳רים · תורנויות', 'nint'], ['npa', 'עוזרי רופא · ערב', 'npa'], ['abs', 'לא נמצאים', 'abs']];
 function planCell(d, k) {
   const D = dayOf(d) || {}, n = id => `<span class="pn${id === A.me.id ? ' me' : ''}" data-p="${id}">${esc(P(id).name)}</span>`;
@@ -3723,9 +3726,9 @@ function planCell(d, k) {
     return (D.morning || (D.mx && 'morning' in D.mx) ? `<div class="txt2">${mxHtml(D, 'morning')}</div>` : '') + (th ? `<div class="pqm3"><b>07:30</b><span>📋 ישיבת טרום ניתוח · מציג/ה: ${D.preop.map(x => n(x.id)).join('')}</span></div>` : '')
       + cur.map(x => `<div class="pcul" style="--cc:${(P_CURT[x.type] || P_CURT.other)[1]}"><b>${esc(x.time || '')} 🎓 ${esc(x.title || (P_CURT[x.type] || P_CURT.other)[0])}</b><small>${[x.sen, x.res].filter(Boolean).map(id => n(id)).join('')}</small></div>`).join(''); }
   if (k === 'meet') return D.meet || (D.mx && 'meet' in D.mx) ? `<div class="txt2">${mxHtml(D, 'meet')}</div>` : '';
-  // 2/12/2026: three sessions a day in the table (mine first), the rest open on a click; the time and the title, the lecturer under them
-  if (k === 'studt') { const L = (((A.stud || {})[sunday(d)] || {}).items || []).filter(x => x.d === d && (x.from || x.title)).sort((a, b) => (b.who === A.me.id) - (a.who === A.me.id) || String(a.from || '').localeCompare(String(b.from || ''))), one = x => { const w = x.who ? P(x.who).name : x.by ? String(x.by) : x.lid ? 'מרצה אורח/ת' : '';
-    return `<div class="pstu${x.who === A.me.id ? ' wvme' : ''}"><bdi dir="ltr">${esc(String(x.from || '').split('–')[0])}</bdi><span><b class="pstt">${esc(x.title || 'הוראה')}</b>${x.who ? n(x.who) : `<em>${esc(w || 'מחכה למרצה')}</em>`}</span></div>`; };
+  // 2/12/2026: three sessions a day in the table (mine first), the rest open on a click; the time and the lecturer
+  if (k === 'studt') { const L = studDay(d), one = x => {
+    return `<div class="pstu${x.who === A.me.id ? ' wvme' : ''}"><bdi dir="ltr">${esc(String(x.from || '').split('–')[0])}</bdi><span>${n(x.who)}</span></div>`; };
     return L.slice(0, 3).map(one).join('') + (L.length > 3 ? `<details class="pstm"><summary>עוד ${L.length - 3}</summary>${L.slice(3).map(one).join('')}</details>` : ''); }
   if (k === 'preop' && pd(d).getDay() === 4) return '';
   if ((k === 'rn' || k === 'rs') && (D[k] || []).length) { const L = dcOf(D, k); return (D[k] || []).map(x => n(x.id)).join('') + iwkLine(d, k) + (L.length ? `<div class="pdcl">📝 שחרורים: ${esc(L.map(id => P(id).name).join(', '))}</div>` : ''); }
@@ -3844,8 +3847,7 @@ function wvDay(d) {
   lane('book', 'ישיבת לימודים', 'מתמחים', wvNs(D.study), has(D.study));
   // the students' teaching: two sessions in sight (mine first), the rest open on a tap
   // 17/12/2026 (Dr. Gozani): only the department's people at their hours, without the lectures' names (guests, nurses and rotating residents are not shown)
-  { const stf = x => { const p = typeof x.who === 'string' && x.who ? P(x.who) : null; return !!p && p.name !== '?' && ['senior', 'resident', 'house'].indexOf(p.role) >= 0 && !(p.rot || {}).on; };
-    const S = (((A.stud || {})[sunday(d)] || {}).items || []).filter(x => x.d === d && (x.from || x.title) && stf(x)).sort((a, b) => (b.who === me) - (a.who === me) || String(a.from || '').localeCompare(String(b.from || '')));
+  { const S = studDay(d);
     const one = x => `<div class="wv-stu${x.who === me ? ' wvme' : ''}"><b>${esc(x.from || '')}${x.to ? '–' + esc(x.to) : ''}</b><span><strong>${esc(P(x.who).name)}</strong></span></div>`;
     lane('grad', 'סטודנטים', '', S.length ? S.slice(0, 2).map(one).join('') + (S.length > 2 ? `<details class="wv-more"><summary>עוד ${S.length - 2} מפגשים</summary>${S.slice(2).map(one).join('')}</details>` : '') : '', S.some(x => x.who === me)); }
   if (pd(d).getDay() !== 4) lane('preop', 'טרום ניתוח', 'מרפאה', (D.preop || []).length ? wvNs(D.preop) + iwkLine(d, 'preop') : '', has(D.preop));

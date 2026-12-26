@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="he" dir="rtl">
-<head><meta name="ksh-ver" content="ee3ae113180c"><script>(function () { function f() { var ua = navigator.userAgent, m = document.querySelector('meta[name="viewport"]'); if (m && (/iP(hone|ad|od)/.test(ua) || (/Macintosh/.test(ua) && navigator.maxTouchPoints > 1)) && !/maximum-scale/.test(m.content)) m.setAttribute('content', m.content.replace(/\s*$/, '') + ', maximum-scale=1'); } if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', f); else f(); })();
+<head><meta name="ksh-ver" content="bbabe6d2f3a3"><script>(function () { function f() { var ua = navigator.userAgent, m = document.querySelector('meta[name="viewport"]'); if (m && (/iP(hone|ad|od)/.test(ua) || (/Macintosh/.test(ua) && navigator.maxTouchPoints > 1)) && !/maximum-scale/.test(m.content)) m.setAttribute('content', m.content.replace(/\s*$/, '') + ', maximum-scale=1'); } if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', f); else f(); })();
 (function () {
   var EXEC = 'https://script.google.com/macros/s/AKfycbwTfpoil9lWq372tN0cw8tndmPNp2o3q2SHFYN1ZDMYSRdO222LdOoSZGD5rB-Nu_w2GQ/exec', bad = 0, okOnce = 0;
   var Q = [], T = 0, BATCH = 1;
@@ -4135,7 +4135,7 @@ function callRewarm() { clearTimeout(CALLRWT); CALLRWT = setTimeout(() => { cons
 // ---------- load on demand (13/11/2026, speed, Dr. Gozani): the big features are not in the page any more. The OR (gear), the interns (int),
 // the academy and the residents (acad) and the PAs (pa) come from the server (ops_mods in Lazy.js) when a screen first needs them, or quietly
 // a few seconds after the home is up. A phone keeps them in IndexedDB by version (MOD_VER), so the next opening does not ask again
-const KL = { v: (() => { const v = 'ee3ae113180c'; return v && v.indexOf('<' + '?') !== 0 ? v : 'dev'; })(), have: {}, p: {}, q: {}, db: null, err: [] };
+const KL = { v: (() => { const v = 'bbabe6d2f3a3'; return v && v.indexOf('<' + '?') !== 0 ? v : 'dev'; })(), have: {}, p: {}, q: {}, db: null, err: [] };
 const KL_VIEW = { gear: /^(gplan|gday|gweek|gprep|gcards|gequip|gor|gmsg|gpack|orplan)$/, int: /^(inhome|inppl|induty|bint|inweek|inlog|innote|inlearn|inmon|intalk)$/, acad: /^(achall|achome|acdeck|acscrub|acjc|acres|acrev|acroom|acint|acsem|acbook|rwboard|rwmen|rwhome|rwp|rwsyl|rwcrs|rwsim|simapp|rwrot|rwedu|rwext|sclib|rwbook|inlearn)$/, pa: /^(bpa|pa|pab2|pahome|pafb|pateam|pas|auto)$/, cal: /^(scplan|lpick)$/, nurse: /^(nurse|carestaff)$/ };
 const klOf = v => Object.keys(KL_VIEW).filter(g => KL_VIEW[g].test(String(v || '')));
 function klDb() { if (KL.db) return KL.db; KL.db = new Promise(res => { let done = 0; const fin = x => { if (!done) { done = 1; res(x); } }; setTimeout(() => fin(null), 1500);
@@ -10353,7 +10353,7 @@ function permPanel(u0, again) {
       try { S.data.users = await call('ops_userAcc', S.code, u.id, { role: u.role, wing: u.wing || '', acc: u.acc, scope: u.scope || [] });
         if (u.pid && mg !== mgmtOf(u.pid)) { const L = mgmtList().slice(), i = L.findIndex(x => x.pid === u.pid); if (mg) { if (i >= 0) L[i] = { pid: u.pid, r: mg }; else L.push({ pid: u.pid, r: mg }); } else if (i >= 0) L.splice(i, 1); const st = Object.assign({}, S.data.settings, { mgmt: L }); await call('ops_set', S.code, 'settings', st); S.data.settings = st; }
         if (u.pid) { const p = u.pid;
-          if (cap.lect !== cap0.lect && typeof lectAll === 'function') { const A = JSON.parse(JSON.stringify(lectAll())); A.staff = A.staff || {}; A.staff[p] = Object.assign({}, A.staff[p] || {}, { on: cap.lect }); await call('ops_set', S.code, 'stud:lect', A); S.cache['stud:lect'] = A; }
+          if (cap.lect !== cap0.lect && typeof lectAll === 'function') { await freshLoad(['stud:lect']); const A = JSON.parse(JSON.stringify(lectAll())); A.staff = A.staff || {}; A.staff[p] = Object.assign({}, A.staff[p] || {}, { on: cap.lect }); await call('ops_set', S.code, 'stud:lect', A); S.cache['stud:lect'] = A; }
           if (cap.gear !== cap0.gear) { const ids = ((S.data.gear || {}).ids || []).filter(x => x !== p).concat(cap.gear ? [p] : []); const r = await call('ops_gearSave', S.code, 'cfg', { mgr: ids }); S.data.gear = Object.assign(S.data.gear || {}, { ids: r.cfg.mgr }); }
           if (cap.pa !== cap0.pa || cap.int !== cap0.int || cap.acad !== cap0.acad) { const st = Object.assign({}, S.data.settings); st.paMgr = (S.data.paMgr || []).filter(x => x !== p).concat(cap.pa ? [p] : []); st.intMgr = (st.intMgr || []).filter(x => x !== p).concat(cap.int ? [p] : []); if (cap.acad !== cap0.acad) st.acadMgr = cap.acad ? p : st.acadMgr === p ? '' : st.acadMgr || ''; await call('ops_set', S.code, 'settings', st); S.data.settings = st; S.data.paMgr = st.paMgr; } }
         bg.remove(); toast('ההרשאות נשמרו'); again && again(); } catch (e) { toast(e.message); } }; };
@@ -10382,7 +10382,7 @@ async function accCard(R) {
   // the interns' and students' entries are counted from 17/12/2026: until a week has passed, "not in yet" says nothing
   const watch = pplQ.concat(R.today >= '2026-12-24' ? intQ.concat(stQ) : [], usQ, guQ);
   el.innerHTML = `<b style="font-family:var(--serif);font-size:19px">🔒 מי עוד נכנס למערכת</b>
-  <div class="cap">נסגר לבד, בלי ללחוץ על כלום: סטאז׳רים מה-1 בחודש שאחרי הסבב שלהם, סטודנטים שבוע אחרי היום האחרון של הסבב, ומי שהוצא מהצוות (הקישור האישי ודף המרצה). קוד לפורטל יורד רק ביד, והוא מופיע כאן ברשימה לבדיקה. מי שנסגר רואה "הסבב הסתיים" והמכשיר שלו מוחק את מה ששמר. אפשר לפתוח מחדש לשבוע.</div>
+  <div class="cap">נסגר לבד, בלי ללחוץ על כלום: סטאז׳רים מה-1 בחודש שאחרי הסבב שלהם, סטודנטים שבוע אחרי היום האחרון של הסבב ומי שהוצא מהצוות (הקישור האישי ודף המרצה). קוד לפורטל יורד רק ביד והוא מופיע כאן ברשימה לבדיקה. מי שנסגר רואה "הסבב הסתיים" והמכשיר שלו מוחק את מה ששמר. אפשר לפתוח מחדש לשבוע.</div>
   <div class="accsum"><span><b>${R.intShut.length + R.studShut.length + R.pplOut.length}</b>נסגרו</span><span><b>${R.intOpen.length + R.studOpen.length}</b>סטאז׳רים וסטודנטים פעילים</span><span class="${watch.length ? 'w' : ''}"><b>${watch.length}</b>לבדוק</span>${extO ? `<span><b>${extO}</b>נפתחו מחדש</span>` : ''}</div>
   ${sec('לבדוק: יש גישה ולא משתמשים בה', watch.length, rows(watch) + '<div class="cap">להוציא מהצוות: בכרטיס של האדם ("להוציא מהצוות"). להוריד קוד לפורטל: בטבלה "שמות, קישור לפרופיל וקודים" למעלה. כניסות לפורטל, של סטאז׳רים ושל סטודנטים נספרות מ-17/12/2026.</div>', false)}
   ${sec('נסגרו: סטאז׳רים', intS.length, rows(intS))}
@@ -17241,8 +17241,8 @@ function dueBanHtml(st, attr) {
   if (!st) return ''; const days = [];
   for (let d = st.due.slice(0, 8) + '12'; d <= st.due; d = (x => { x.setDate(x.getDate() + 1); return x.getFullYear() + '-' + ('0' + (x.getMonth() + 1)).slice(-2) + '-' + ('0' + x.getDate()).slice(-2); })(dueP(d))) days.push(d);
   const chip = d => { const t = d === st.today, x = d === st.due; return `<span class="${t ? 'on' : ''}${x ? ' x' : ''}">${t ? 'היום' : x ? 'נסגר' : DUE_D[dueP(d).getDay()]}<b>${dueDm(d)}</b></span>`; };
-  const tx = st.left === 0 ? `<b>היום יום אחרון.</b> ההגשה נסגרת הלילה בחצות, ומשם הלוח של ${st.m} נבנה בלי הבקשות שלך.`
-    : `הלוח של ${st.m} נבנה לפי הבקשות. <b>ההגשה נסגרת ביום ${DUE_D[dueP(st.due).getDay()]} ${dueDm(st.due)} בחצות</b>, ומשם הלוח נבנה בלי הבקשות שלך.`;
+  const tx = st.left === 0 ? `<b>היום יום אחרון.</b> ההגשה נסגרת הלילה בחצות ומשם הלוח של ${st.m} נבנה בלי הבקשות שלך.`
+    : `הלוח של ${st.m} נבנה לפי הבקשות. <b>ההגשה נסגרת ביום ${DUE_D[dueP(st.due).getDay()]} ${dueDm(st.due)} בחצות</b> ומשם הלוח נבנה בלי הבקשות שלך.`;
   return `<section class="dban"><div class="dbt"><div class="dbi">📝</div><h3>עוד לא הגשת בקשות ל<em>${st.what}</em> · ${st.m}</h3></div><p>${tx}</p><div class="dbc">${days.map(chip).join('')}</div><button type="button" class="dbg" ${attr || ''}>להגשה עכשיו · 2 דקות${DUE_GO}</button></section>`;
 }
 // once a day per key; never on top of another window (block: the page's own overlays), then it waits for the next opening and is not counted as shown
