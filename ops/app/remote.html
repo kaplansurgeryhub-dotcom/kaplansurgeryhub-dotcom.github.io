@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="he" dir="rtl">
-<head><meta name="ksh-ver" content="949c3dafbd32"><script>(function () { function f() { var ua = navigator.userAgent, m = document.querySelector('meta[name="viewport"]'); if (m && (/iP(hone|ad|od)/.test(ua) || (/Macintosh/.test(ua) && navigator.maxTouchPoints > 1)) && !/maximum-scale/.test(m.content)) m.setAttribute('content', m.content.replace(/\s*$/, '') + ', maximum-scale=1'); } if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', f); else f(); })();
+<head><meta name="ksh-ver" content="929c6d59ade9"><script>(function () { function f() { var ua = navigator.userAgent, m = document.querySelector('meta[name="viewport"]'); if (m && (/iP(hone|ad|od)/.test(ua) || (/Macintosh/.test(ua) && navigator.maxTouchPoints > 1)) && !/maximum-scale/.test(m.content)) m.setAttribute('content', m.content.replace(/\s*$/, '') + ', maximum-scale=1'); } if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', f); else f(); })();
 (function () {
   var EXEC = 'https://script.google.com/macros/s/AKfycbwTfpoil9lWq372tN0cw8tndmPNp2o3q2SHFYN1ZDMYSRdO222LdOoSZGD5rB-Nu_w2GQ/exec', bad = 0, okOnce = 0;
   var Q = [], T = 0, BATCH = 1;
@@ -201,12 +201,12 @@ async function worldLoad(w) { const box = $('wl'); if (!box) return;
   try { const [W] = await Promise.all([S.W[w] && Date.now() - S.W[w].at < 6e4 ? S.W[w] : run('ops_hallWorld', S.key, K, w).then(x => (x.at = Date.now(), S.W[w] = x)), libLoad()]); if (S.w !== w || !$('wl')) return; worldPaint(W); }
   catch (e) { box.innerHTML = '<div class="card"><p class="hint">' + esc(e.message) + '</p></div>'; } }
 function worldPaint(W) { const t = W.today, up = W.mine.filter(x => x.d >= t), past = W.mine.filter(x => x.d < t).reverse(), lib = W.lib || libOf(W.w), f = S.f.trim(), L = f ? lib.filter(x => (x.ti + ' ' + (x.sub || '')).indexOf(f) >= 0) : lib;
-  const row = (x, i, again) => `<div class="it${x.d === t && !again && i === 0 ? ' hot' : ''}"><div class="tx"><b>${esc(x.ti)}</b><small>${x.d === t ? 'היום' : 'יום ' + wd(x.d) + ' ' + dd(x.d)}${x.t ? ' · ' + esc(x.t.slice(0, 5)) : ''}${x.deck ? '' : ' · בלי מצגת'}${x.draft ? ' · טרם אושרה' : ''}</small></div><button class="st${again || x.d !== t ? ' o' : ''}" data-st="m:${esc(x.id)}">${again ? 'שוב' : 'התחלה'}</button></div>`;
+  const row = (x, i, again) => `<div class="it${x.d === t && !again && i === 0 ? ' hot' : ''}"><div class="tx"><b>${esc(x.ti)}</b><small>${x.d === t ? 'היום' : 'יום ' + wd(x.d) + ' ' + dd(x.d)}${x.t ? ' · ' + esc(x.t.slice(0, 5)) : ''}${x.deck ? '' : ' · בלי מצגת'}${x.draft ? ' · טרם אושרה' : ''}</small></div>${W.sm && !x.deck ? '' : `<button class="st${again || x.d !== t ? ' o' : ''}" data-st="m:${esc(x.id)}">${W.sm ? 'הצגה' : again ? 'שוב' : 'התחלה'}</button>`}</div>`;
   $('wl').innerHTML = `<div class="card"><h3>ההרצאות שלי · ${WN[W.w]}</h3>${up.length ? up.map((x, i) => row(x, i)).join('') : '<p class="hint">אין הרצאות שלך בעולם הזה בחודשיים הקרובים. אפשר להציג כל מצגת מהרשימה למטה.</p>'}
       ${past.length ? `<details${S.open.past ? ' open' : ''} data-o="past" style="margin-top:8px"><summary>שהעברתי (${past.length})</summary>${past.map((x, i) => row(x, i, 1)).join('')}</details>` : ''}</div>
     <div class="card"><h3>מצגות בעולם (${lib.length})</h3>${lib.length > 8 ? `<input class="srch" id="wf" placeholder="חיפוש מצגת" value="${esc(S.f)}">` : ''}
       ${L.slice(0, 80).map((x, i) => `<div class="it"><div class="tx"><b>${esc(x.ti)}</b><small>${esc(x.sub || '')}</small></div><button class="st o" data-st="l:${lib.indexOf(x)}">הצגה</button></div>`).join('') || '<p class="hint">' + (f ? 'לא נמצאה מצגת' : 'עוד אין מצגות בעולם הזה') + '</p>'}</div>
-    <div class="card"><h3>הרצאה חופשית</h3><p class="hint">בלי מצגת מקושרת: משתפים מסך מהמחשב בחדר והשלט כאן פותח הצבעות ושאלות.</p><button class="go o" data-st="f:">התחלה בלי מצגת</button></div>`;
+    ${W.sm ? '' : `<div class="card"><h3>הרצאה חופשית</h3><p class="hint">בלי מצגת מקושרת: משתפים מסך מהמחשב בחדר והשלט כאן פותח הצבעות ושאלות.</p><button class="go o" data-st="f:">התחלה בלי מצגת</button></div>`}`;
   S.lib = lib; S.cur = W; const wf = $('wf'); if (wf) wf.oninput = () => { S.f = wf.value; const p = wf.selectionStart; worldPaint(W); const n = $('wf'); if (n) { n.focus(); try { n.setSelectionRange(p, p); } catch (e) {} } }; }
 async function startFromPhone(tag, btn) { const [k, id] = [tag.slice(0, 1), tag.slice(2)], W = S.cur || { w: S.w, mine: [] }; let it = null;
   if (k === 'm') it = W.mine.find(x => x.id === id); else if (k === 'l') { const x = (S.lib || [])[+id]; if (x) it = { w: W.w, ti: x.ti, deck: x.deck }; } else it = { w: W.w, ti: 'הרצאה · ' + WN[W.w] };
@@ -216,9 +216,9 @@ async function startFromPhone(tag, btn) { const [k, id] = [tag.slice(0, 1), tag.
 const hdH = () => { const h = document.querySelector('.hd'); if (h) document.documentElement.style.setProperty('--hdh', h.offsetHeight + 'px'); };
 function liveView(v) {
   rtWatch(v);
-  $('hT').textContent = v.ti; $('hS').textContent = (v.st === 'on' ? 'אתה מרצה עכשיו' : 'מחכים להתחלה') + ' · ' + v.joined + ' הצטרפו' + (v.pos.n ? ' · שקף ' + (v.pos.i + 1) + ' / ' + v.pos.n : '');
+  $('hT').textContent = v.ti; $('hS').textContent = (v.st === 'on' ? 'אתה מרצה עכשיו' : 'מחכים להתחלה') + (v.sm ? '' : ' · ' + v.joined + ' הצטרפו') + (v.pos.n ? ' · שקף ' + (v.pos.i + 1) + ' / ' + v.pos.n : '');
   const P = v.poll, hi = noteFor(v.ln || [], v.pos.i), sec = v.st === 'on' ? Math.max(0, Math.floor((Date.now() - new Date(v.at).getTime()) / 1000)) : 0, el = Math.floor(sec / 60), left = 45 - el;
-  if (v.st === 'on' && left <= 5 && left > 0 && !S.vib5) { S.vib5 = true; try { navigator.vibrate && navigator.vibrate([200, 100, 200]); } catch (e) {} toast('עוד 5 דקות'); }
+  if (!v.sm && v.st === 'on' && left <= 5 && left > 0 && !S.vib5) { S.vib5 = true; try { navigator.vibrate && navigator.vibrate([200, 100, 200]); } catch (e) {} toast('עוד 5 דקות'); }
   const qs = (v.qa || []), huh = v.huhAll || {}, huhNow = huh[v.pos.i] || 0, huhPrev = huh[v.pos.i - 1] || 0;
   let pollHtml = '';
   if (P) { const tot = Math.max(1, P.tot);
@@ -228,18 +228,18 @@ function liveView(v) {
       <div class="row" style="margin-top:10px">${P.k !== 'cloud' && !P.rv ? '<button class="hot" data-c="reveal">חשיפת התשובה</button>' : ''}${P.on ? '<button data-c="close">סגירה</button>' : ''}<button data-c="hide">הורדה מהמסך</button></div></div>`; }
   M.innerHTML = linkHtml() + `${v.st !== 'on' ? `<div class="card"><h3>המסך בחדר מחכה</h3><p class="hint">קוד ההצטרפות לקהל: <b style="font-family:var(--mono);letter-spacing:.15em">${esc(v.code)}</b></p><button class="go g" data-c="begin">מתחילים</button></div>` : ''}
     <div class="big"><button class="pv" data-go="-1">${AR.p}הקודם</button><button class="nx" data-go="1">הבא${AR.n}</button></div>
-    <div class="meta"><span>${v.st === 'on' ? (left > 0 ? 'עוד ' + left + ' דקות מתוך 45' : '<span class="warn">חרגת ב-' + (-left) + ' דקות</span>') : 'לא התחיל'}</span><b>${String(el).padStart(2, '0')}:${String(sec % 60).padStart(2, '0')}</b></div>
+    ${v.sm ? '' : `<div class="meta"><span>${v.st === 'on' ? (left > 0 ? 'עוד ' + left + ' דקות מתוך 45' : '<span class="warn">חרגת ב-' + (-left) + ' דקות</span>') : 'לא התחיל'}</span><b>${String(el).padStart(2, '0')}:${String(sec % 60).padStart(2, '0')}</b></div>`}
     ${(v.ln || []).length ? `<div class="ln"><b>דגשים למרצה</b>${hi >= 0 ? esc(v.ln[hi]) : esc(v.ln[0])}${v.ln.length > 1 ? `<details class="o"><summary>כל הדגשים (${v.ln.length})</summary>${v.ln.map(t => '<div style="margin-top:6px">' + esc(t) + '</div>').join('')}</details>` : ''}</div><div style="height:12px"></div>` : ''}
-    ${pollHtml}
+    ${v.sm ? '' : `${pollHtml}
     <div class="card"><h3>הצבעה חדשה</h3>
       ${(v.polls || []).length ? `<details${S.open.dp ? ' open' : ''} data-o="dp"><summary>הצבעות מוכנות למצגת (${v.polls.length})</summary>${v.polls.map(p => `<div class="lect"><b>${esc(p.q)}</b><a href="#" data-dp="${p.i}">פתיחה</a></div>`).join('')}</details>` : ''}
       <div class="row" style="margin-top:8px"><button data-quick="abcd">א · ב · ג · ד</button><button data-quick="yn">כן / לא</button><button data-quick="cloud">ענן מילים</button></div>
       <details style="margin-top:10px"${S.open.cu ? ' open' : ''} data-o="cu"><summary>שאלה משלי</summary><label for="cq">השאלה</label><input id="cq" maxlength="160"><label for="co">תשובות, שורה לכל תשובה</label><textarea id="co" rows="4"></textarea><button class="go" id="cgo">פתיחת ההצבעה</button></details></div>
     <div class="card"><h3>מהקהל</h3><div class="hint">לא הבינו את השקף הזה: <b>${huhNow}</b>${huhPrev ? ' · את הקודם: <b>' + huhPrev + '</b>' : ''}</div>
       ${qs.length ? qs.map(x => `<div class="qa">${esc(x.t)}${x.show ? '<span class="pill">על המסך</span>' : ''}<div class="row"><button data-q="${x.show ? 'qhide' : 'qshow'}" data-id="${x.id}">${x.show ? 'הורדה מהמסך' : 'הצגה על המסך'}</button><button data-q="qdel" data-id="${x.id}">מחיקה</button></div></div>`).join('') : '<p class="hint">עוד אין שאלות. הקהל שולח שאלות אנונימיות מהאפליקציה.</p>'}</div>
-    <div class="card"><details${S.open.nm ? ' open' : ''} data-o="nm"><summary>מי הצטרף (${v.names.length})</summary><div class="names">${v.names.map(n => `<div>${esc(n.n)} <small>${esc(({ stud: 'סטודנט/ית', int: 'סטאז׳ר/ית', res: 'מתמחה', sen: 'בכיר/ה', anon: 'אורח/ת' })[n.g] || '')}</small></div>`).join('') || '<div class="hint">עוד אף אחד</div>'}</div><p class="hint">השמות רק כאן ואצל אחראי/ת העולם. על המסך בחדר רואים רק את המספר.</p></details></div>
+    <div class="card"><details${S.open.nm ? ' open' : ''} data-o="nm"><summary>מי הצטרף (${v.names.length})</summary><div class="names">${v.names.map(n => `<div>${esc(n.n)} <small>${esc(({ stud: 'סטודנט/ית', int: 'סטאז׳ר/ית', res: 'מתמחה', sen: 'בכיר/ה', anon: 'אורח/ת' })[n.g] || '')}</small></div>`).join('') || '<div class="hint">עוד אף אחד</div>'}</div><p class="hint">השמות רק כאן ואצל אחראי/ת העולם. על המסך בחדר רואים רק את המספר.</p></details></div>`}
     <div class="card"><h3>הערה לשקף הזה</h3><input id="nt" maxlength="300" placeholder="למשל: לתקן את התרשים"><button class="go o" id="ntgo">שמירה</button><p class="hint">נשמר בסיכום ההרצאה, לשיפור המצגת.</p></div>
-    <button class="go r" id="end">סיום ההרצאה</button>`;
+    <button class="go r" id="end">${v.sm ? 'סגירת המצגת' : 'סיום ההרצאה'}</button>`;
 }
 // the fast channel (21/11/2026): next / previous / a slide go straight to the room, then to the server for the record (the room skips the repeat by its id)
 let RTP = null, RTPU = '';
