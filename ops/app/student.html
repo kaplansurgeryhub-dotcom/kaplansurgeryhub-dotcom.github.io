@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="he" dir="rtl">
-<head><meta name="ksh-ver" content="d92fe240f478"><script>(function () { function f() { var ua = navigator.userAgent, m = document.querySelector('meta[name="viewport"]'); if (m && (/iP(hone|ad|od)/.test(ua) || (/Macintosh/.test(ua) && navigator.maxTouchPoints > 1)) && !/maximum-scale/.test(m.content)) m.setAttribute('content', m.content.replace(/\s*$/, '') + ', maximum-scale=1'); } if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', f); else f(); })();
+<head><meta name="ksh-ver" content="d2c7d18ae7cd"><script>(function () { function f() { var ua = navigator.userAgent, m = document.querySelector('meta[name="viewport"]'); if (m && (/iP(hone|ad|od)/.test(ua) || (/Macintosh/.test(ua) && navigator.maxTouchPoints > 1)) && !/maximum-scale/.test(m.content)) m.setAttribute('content', m.content.replace(/\s*$/, '') + ', maximum-scale=1'); } if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', f); else f(); })();
 (function () {
   var EXEC = 'https://script.google.com/macros/s/AKfycbwTfpoil9lWq372tN0cw8tndmPNp2o3q2SHFYN1ZDMYSRdO222LdOoSZGD5rB-Nu_w2GQ/exec', bad = 0, okOnce = 0;
   var Q = [], T = 0, BATCH = 1;
@@ -1430,7 +1430,7 @@ function evHome() {
   const nx = M.find(x => x.d > t && x.d <= add(t, 3));
   // no evenings yet and not enough offered: the coordinator builds the board from what they offer
   const W = EVD.want || [], need = Math.max(5, (EVD.per || 5) + 3);
-  if (EVD.self && M.length < (EVD.per || 5) && (EVD.days || []).some(d => d > t)) return `<div class="card evc"><span class="t">🌙 משמרות ערב במיון</span><b class="h">${M.length ? ((EVD.per || 5) - M.length === 1 ? 'עוד משמרת אחת לבחור' : 'עוד ' + ((EVD.per || 5) - M.length) + ' משמרות לבחור') : 'בוחרים את משמרות הערב שלך'}</b><p>${esc(EVD.cfg.from)} במיון, עד ${EVD.cap || 4} סטודנטים בערב${(EVD.mate || []).length ? ', יחד עם הבלוק שלך' : ''}. ${M.length ? 'יש לך ' + M.length + ' מתוך ' + (EVD.per || 5) : (EVD.per || 5) + ' משמרות בסבב'}</p><div class="evb"><button class="go g" data-tab="ev">ללוח המשמרות</button></div></div>`;
+  if (EVD.self && M.length < (EVD.per || 5) && (EVD.days || []).some(d => d > t)) return `<div class="card evc"><span class="t">🌙 משמרות ערב במיון</span><b class="h">${M.length ? ((EVD.per || 5) - M.length === 1 ? 'עוד משמרת אחת לבחור' : 'עוד ' + ((EVD.per || 5) - M.length) + ' משמרות לבחור') : 'בוחרים את משמרות הערב שלך'}</b><p>${esc(EVD.cfg.from)} במיון, עד ${EVD.cap || 4} סטודנטים בערב. ${M.length ? 'יש לך ' + M.length + ' מתוך ' + (EVD.per || 5) : (EVD.per || 5) + ' משמרות בסבב'}</p><div class="evb"><button class="go g" data-tab="ev">ללוח המשמרות</button></div></div>`;
   if (!M.length && W.length < need) return `<div class="card evc"><span class="t">🌙 משמרות ערב במיון</span><b class="h">באילו ערבים נוח לך?</b><p>בוחרים לפחות ${need} ערבים שנוחים לך מתוך הסבב. אחראי/ת הסבב בוחר/ת מתוכם את המשמרות שלך${W.length ? ` · בחרת ${W.length}` : ''}</p><div class="evb"><button class="go" data-tab="ev">לבחירת הערבים</button></div></div>`;
   return nx ? `<div class="card"><h2>🌙 משמרת הערב הבאה</h2><p class="cap" style="margin:0">${DAYS[pd(nx.d).getDay()]} ${dm(nx.d)} · <bdi dir="ltr">${esc(c.from)}–${esc(c.to)}</bdi>${nx.res ? ' · ' + esc(nx.res.name) : ''}</p><button class="go lt" data-tab="ev">כל המשמרות שלי</button></div>` : '';
 }
@@ -1453,10 +1453,10 @@ function evTab() {
    <div class="card evbk"><h2>📘 ספרון כיס למשמרת</h2><p class="cap">הדברים החשובים לסטודנט/ית במיון בערב. קצר ומעשי. לפי Sabiston 22</p>${EV_BOOK.map(([h, L, src]) => `<details><summary>${h}</summary><ul>${L.map(x => `<li>${x}</li>`).join('')}</ul>${src ? `<div class="src">${src}</div>` : ''}</details>`).join('')}
     <div class="evnb">בלי פרטי מטופלים בטלפון, בצילומים או בפנקס. הספרון הוא הכוונה ללמידה ולא נוהל של בית החולים</div></div>`;
 }
-// 13/12/2026 (Dr. Gozani: "להסתכל על השיבוץ... ולשבץ את עצמם"): every evening of the rotation with how full it is; a pair takes one, up to cap
-function evBoard() { const per = EVD.cap || 4, F = EVD.fill || {}, M = EVD.mine || [], t = TODAY(), cap = EVD.per || 5, left = Math.max(0, cap - M.length), mate = (EVD.mate || []).join(' ו');
+// 13/12/2026 (Dr. Gozani: "להסתכל על השיבוץ... ולשבץ את עצמם"): every evening of the rotation with how full it is; each student takes his own, up to cap (27/12: never by block)
+function evBoard() { const per = EVD.cap || 4, F = EVD.fill || {}, M = EVD.mine || [], t = TODAY(), cap = EVD.per || 5, left = Math.max(0, cap - M.length);
   const L = (EVD.days || []).filter(d => d > t);
-  return `<div class="card evwc"><h2>🗓️ לוח משמרות הערב</h2><p class="cap">${mate ? `נרשמים יחד עם ${esc(mate)} (הבלוק שלך). ` : ''}עד ${per} סטודנטים בערב, עד ${cap} משמרות לכל אחד/ת. ${left ? `נשארו לך ${left}` : 'לקחת את כל המשמרות שלך ✓'}. ביטול עד יום לפני</p>
+  return `<div class="card evwc"><h2>🗓️ לוח משמרות הערב</h2><p class="cap">ההרשמה אישית. עד ${per} סטודנטים בערב, עד ${cap} משמרות לכל אחד/ת. ${left ? `נשארו לך ${left}` : 'לקחת את כל המשמרות שלך ✓'}. ביטול עד יום לפני</p>
     <div class="evbd">${L.map(d => { const n = F[d] || 0, me = M.some(x => x.d === d), full = n >= per;
       return `<div class="evbr${me ? ' me' : full ? ' full' : ''}"><span class="d"><b>${DS[pd(d).getDay()]}</b> ${dm(d)}</span><span class="n"><i style="width:${Math.min(100, n / per * 100)}%"></i></span><small>${n}/${per}</small><span class="a">${me ? `<em>✓ שלך</em><button data-evdrop="${d}">ביטול</button>` : full ? '<em>מלא</em>' : left ? `<button class="tk" data-evtake="${d}">לקחת</button>` : ''}</span></div>`; }).join('') || '<p class="empty">אין עוד ערבים בסבב</p>'}</div></div>`; }
 function evBind() {
@@ -1467,8 +1467,8 @@ function evBind() {
   if ($('#evWGo')) $('#evWGo').onclick = async () => { const dates = $$('#evW button.on').map(b => b.dataset.d);
     try { EVD = await call('ops_studShiftSave', TOKEN, 'want', { dates }); ls.set('ev', JSON.stringify({ tk: TOKEN, d: EVD })); toast('נשמר. תודה!'); draw(); } catch (e) { toast(e.message); } };
   const evAct = async (kind, d, q) => { if (q && !confirm(q)) return; try { const r = await call('ops_studShiftSave', TOKEN, kind, { d }); if (!r) return; EVD = r; ls.set('ev', JSON.stringify({ tk: TOKEN, d: EVD })); toast(kind === 'take' ? '🌙 נרשמת למשמרת' : 'המשמרת בוטלה'); draw(); } catch (e) { toast(e.message); } };
-  $$('[data-evtake]').forEach(b => b.onclick = () => evAct('take', b.dataset.evtake, (EVD.mate || []).length ? 'לרשום אותך ואת ' + EVD.mate.join(' ו') + ' למשמרת של ' + dm(b.dataset.evtake) + '?' : ''));
-  $$('[data-evdrop]').forEach(b => b.onclick = () => evAct('drop', b.dataset.evdrop, 'לבטל את המשמרת של ' + dm(b.dataset.evdrop) + (EVD.mate && EVD.mate.length ? ' (גם לבלוק שלך)' : '') + '?'));
+  $$('[data-evtake]').forEach(b => b.onclick = () => evAct('take', b.dataset.evtake, ''));
+  $$('[data-evdrop]').forEach(b => b.onclick = () => evAct('drop', b.dataset.evdrop, 'לבטל את המשמרת של ' + dm(b.dataset.evdrop) + '?'));
   $$('#evUn button').forEach(b => b.onclick = () => b.classList.toggle('on'));
   if ($('#evUnGo')) $('#evUnGo').onclick = async () => { const keep = (EVD.unav || []).filter(d => !$(`#evUn [data-d="${d}"]`)), dates = $$('#evUn button.on').map(b => b.dataset.d).concat(keep);
     try { EVD = await call('ops_studShiftSave', TOKEN, 'unav', { dates }); ls.set('ev', JSON.stringify({ tk: TOKEN, d: EVD })); toast('נשמר. תודה!'); draw(); } catch (e) { toast(e.message); } };
@@ -2341,7 +2341,7 @@ function pfSheet() { const p = myPf(); let ph = p.ph || '';
 function liaCard() { const L = D.lia, Q = D.pair; if (!L && !(Q && Q.with && Q.with.length)) return '';
   const wa = L && L.phone ? (() => { const d = String(L.phone).replace(/\D/g, ''); return 'https:' + '/' + '/wa.me/' + (/^0/.test(d) ? '972' + d.slice(1) : d); })() : '';
   return `<div class="card lia">${L ? (L.me ? `<span class="t">⭐ סטודנט/ית קשר</span><h2>את/ה סטודנט/ית הקשר של הסבב</h2><p class="cap">דרכך עוברים רוב העבודה והתקשורת בין הסבב לצוות. כל שאלה של הסטודנטים מגיעה אליך ואת/ה מעביר/ה לאחראי הסטודנטים</p>`
-    : `<span class="t">⭐ סטודנט/ית הקשר של הסבב</span><h2>${esc(L.name)}</h2><p class="cap">שאלות, עדכונים ובקשות של הסטודנטים עוברים דרכו/ה${wa ? ` · <a href="${esc(wa)}" target="_blank" rel="noopener">💬 וואטסאפ</a>` : ''}</p>`) : ''}${Q && Q.with && Q.with.length ? `<p class="cap" style="margin:${L ? '6px' : '0'} 0 0">👥 ${esc(Q.name || 'הזוג שלך')}: את/ה ו${esc(Q.with.join(', '))}. משובצים יחד למיון, למרפאות, למחלקה ולחדר הניתוח</p>` : ''}</div>`; }
+    : `<span class="t">⭐ סטודנט/ית הקשר של הסבב</span><h2>${esc(L.name)}</h2><p class="cap">שאלות, עדכונים ובקשות של הסטודנטים עוברים דרכו/ה${wa ? ` · <a href="${esc(wa)}" target="_blank" rel="noopener">💬 וואטסאפ</a>` : ''}</p>`) : ''}${Q && Q.with && Q.with.length ? `<p class="cap" style="margin:${L ? '6px' : '0'} 0 0">👥 ${esc(Q.name || 'הזוג שלך')}: את/ה ו${esc(Q.with.join(', '))} עם אותו/ה טיוטור/ית. לכל השאר נרשמים בנפרד</p>` : ''}</div>`; }
 // ---------- the department's day inside the student's schedule (1/11/2026, Dr. Gozani): the lectures lead, the department's meetings
 // run behind them (faded, marked when they clash with a lecture), and a card with who leads the rounds and the ER and the operating rooms ----------
 const DPT = {};
@@ -2599,7 +2599,7 @@ function vTalk() {
   const rc = `<div class="card rcon"><small>אחראי/ת הסבב · לכל שאלה ביום-יום</small>${K.phone ? `<b>${esc(K.name || 'אחראי/ת הסבב')}</b><a class="rph" href="tel:${esc(tel)}" dir="ltr">${esc(K.phone)}</a><div class="rbt"><a class="go" href="tel:${esc(tel)}">📞 חיוג</a><a class="go g" href="${wa(K.phone)}" target="_blank" rel="noopener">💬 וואטסאפ</a></div>` : '<p>הטלפון של אחראי/ת הסבב יימסר בתחילת הסבב</p>'}</div>`;
   // 13/12/2026 (Dr. Gozani: "תקשורת, טיוטר"): my tutor and my pair, the people of my day-to-day, before the team
   const T = D.tut || {}, Q = D.pair, tut = T.name ? `<div class="who"><i>🧑‍🏫</i><div><b>${esc(T.name)}</b><small>הטיוטור/ית שלי · המקבלות, הסמינר ושאלות על הלמידה</small></div>${T.phone ? `<a class="go sm lt" href="tel:${esc(String(T.phone).replace(/[^\d+]/g, ''))}">חיוג</a><a class="go sm lt" href="${wa(T.phone)}" target="_blank" rel="noopener">וואטסאפ</a>` : ''}</div>` : '';
-  const mine = tut || (Q && Q.with && Q.with.length) ? `<div class="card"><h2>שלי בסבב</h2>${tut || '<p class="cap">הטיוטור/ית ייקבע/תיקבע בתחילת הסבב</p>'}${Q && Q.with && Q.with.length ? `<div class="who"><i>👥</i><div><b>${Q.with.map(x => esc(x.name || x)).join(' ו')}</b><small>${esc(Q.name || 'הבלוק שלי')} · יחד במיון, במרפאות, במחלקה ובחדר הניתוח</small></div></div>` : ''}</div>` : '';
+  const mine = tut || (Q && Q.with && Q.with.length) ? `<div class="card"><h2>שלי בסבב</h2>${tut || '<p class="cap">הטיוטור/ית ייקבע/תיקבע בתחילת הסבב</p>'}${Q && Q.with && Q.with.length ? `<div class="who"><i>👥</i><div><b>${Q.with.map(x => esc(x.name || x)).join(' ו')}</b><small>${esc(Q.name || 'הבלוק שלי')} · אותו/ה טיוטור/ית</small></div></div>` : ''}</div>` : '';
   return rc + mine + `<div class="card"><h2>הצוות שלנו</h2>${C.map(p => `<div class="who"><i>${esc(first(p.name.replace(/^(ד["״']?ר|פרופ['׳]?)\s*/, '')).slice(0, 1))}</i><div><b>${esc(p.name)}</b><small>${esc(p.title || '')}</small></div>${p.phone ? `<a class="go sm lt" href="${wa(p.phone)}" target="_blank" rel="noopener">וואטסאפ</a>` : ''}</div>`).join('')}</div>
    <div class="card"><h2>הודעה לצוות</h2><p class="cap">שאלה, בקשה או משהו שחשוב שנדע. התשובה תופיע כאן</p><div class="msgs" id="msgs">${M.map(x => `<div class="msg ${x.from}">${esc(x.t)}<small>${x.from === 'm' ? esc(x.by || 'הצוות') + ' · ' : ''}${dm(x.at.slice(0, 10))} ${x.at.slice(11, 16)}</small></div>`).join('') || '<p class="empty">עוד אין הודעות</p>'}</div>
     <textarea id="msgT" placeholder="כתבו כאן…"></textarea><button class="go" id="msgGo">שליחה</button></div>
