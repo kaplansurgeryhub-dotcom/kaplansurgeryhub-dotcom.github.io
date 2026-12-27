@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="he" dir="rtl">
-<head><meta name="ksh-ver" content="5e9f07af1bcd"><script>(function () { function f() { var ua = navigator.userAgent, m = document.querySelector('meta[name="viewport"]'); if (m && (/iP(hone|ad|od)/.test(ua) || (/Macintosh/.test(ua) && navigator.maxTouchPoints > 1)) && !/maximum-scale/.test(m.content)) m.setAttribute('content', m.content.replace(/\s*$/, '') + ', maximum-scale=1'); } if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', f); else f(); })();
+<head><meta name="ksh-ver" content="3caca3ee3a1a"><script>(function () { function f() { var ua = navigator.userAgent, m = document.querySelector('meta[name="viewport"]'); if (m && (/iP(hone|ad|od)/.test(ua) || (/Macintosh/.test(ua) && navigator.maxTouchPoints > 1)) && !/maximum-scale/.test(m.content)) m.setAttribute('content', m.content.replace(/\s*$/, '') + ', maximum-scale=1'); } if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', f); else f(); })();
 (function () {
   var EXEC = 'https://script.google.com/macros/s/AKfycbwTfpoil9lWq372tN0cw8tndmPNp2o3q2SHFYN1ZDMYSRdO222LdOoSZGD5rB-Nu_w2GQ/exec', bad = 0, okOnce = 0;
   var Q = [], T = 0, BATCH = 1;
@@ -204,6 +204,7 @@ button{font:inherit;color:inherit;cursor:pointer}
 .play{border:0;border-radius:18px;padding:17px 24px;background:var(--green);color:#fff;font:800 21px var(--sans);display:flex;align-items:center;justify-content:center;gap:10px;white-space:nowrap}.play svg{width:22px;height:22px}
 .play.sec{background:#fff;color:var(--ink);border:1.5px solid var(--line);font-size:18px;padding:13px 18px}
 .empty{padding:36px;border-radius:22px;border:2px dashed var(--line);text-align:center;font:600 21px/1.5 var(--sans);color:var(--muted)}
+#sWorld.one .wbody{grid-template-columns:minmax(0,1300px);justify-content:center}#sWorld.one .wbody .col+.col,#sWorld.one .who{display:none}
 .panel{background:#fff;border:1.5px solid var(--line);border-radius:26px;padding:26px 28px}.panel h5{margin:0 0 16px;font:800 23px var(--sans)}
 .deck{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
 .dk{all:unset;cursor:pointer;border-radius:16px;overflow:hidden;border:1.5px solid var(--line);background:var(--paper)}.dk:hover{border-color:var(--gold)}
@@ -261,12 +262,12 @@ button{font:inherit;color:inherit;cursor:pointer}
 <div id="stage"><div class="flash"></div>
 <section class="scr dark" id="sLand">
   <div class="art l" style="background-image:url(https://kaplansurgeryhub-dotcom.github.io/ops/art/cardio.webp)"></div><div class="art r" style="background-image:url(https://kaplansurgeryhub-dotcom.github.io/ops/art/vessels.webp)"></div><div class="grain"></div>
-  <div class="top"><div class="clock"><b class="clk"></b><span class="dte"></span></div><div class="logos"><span>המערך הכירורגי</span><i class="d"></i><span>המרכז הרפואי קפלן</span></div></div>
+  <div class="top"><div class="clock"><b class="clk"></b><span class="dte"></span></div><div class="logos"><span>המערך לכירורגיה כללית</span><i class="d"></i><span>המרכז הרפואי קפלן</span></div></div>
   <div class="mid top">
     <div class="emb sm"><img src="https://kaplansurgeryhub-dotcom.github.io/ops/art/emblem.webp" alt=""></div>
     <div class="kick">KAPLAN SURGICAL HUB · LECTURE HALL</div>
     <h1 class="hh">ברוכים הבאים</h1>
-    <div class="subl">חדר ההרצאות של המערך הכירורגי<i>·</i>מתמחים<i>·</i>סטאז׳רים<i>·</i>סטודנטים<i>·</i>המערך</div>
+    <div class="subl">חדר ההרצאות של המערך לכירורגיה כללית<i>·</i>מתמחים<i>·</i>סטאז׳רים<i>·</i>סטודנטים<i>·</i>המערך</div>
     <div class="worlds lw" id="lWorlds"></div>
     <div class="enter"><button class="btn gh" id="bEnter"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>כניסת מרצים</button></div>
   </div>
@@ -305,7 +306,7 @@ button{font:inherit;color:inherit;cursor:pointer}
 <section class="scr light" id="sWorld">
   <div class="band"><div class="art" id="wArt"></div>
     <div class="top" style="top:40px"><div class="clock"><b class="clk"></b><span class="dte"></span></div><button class="who" data-act="out"><i class="ini"></i><div><span class="nm"></span><small>יציאה</small></div></button></div>
-    <div class="tt"><button class="crumb" data-go="worlds">העולמות שלי ‹ <b id="wName"></b></button><h2>ההרצאות שלי</h2></div>
+    <div class="tt"><button class="crumb" data-go="worlds"><span id="crT">העולמות שלי</span> · <b id="wName"></b></button><h2>ההרצאות שלי</h2></div>
     <div class="stats" id="wStats"></div>
   </div>
   <div class="wbody">
@@ -317,7 +318,7 @@ button{font:inherit;color:inherit;cursor:pointer}
 
 <section class="scr dark" id="sWait">
   <div class="art l" style="background-image:url(https://kaplansurgeryhub-dotcom.github.io/ops/art/torso.webp);opacity:.13"></div><div class="art r" style="background-image:url(https://kaplansurgeryhub-dotcom.github.io/ops/art/cavity.webp)"></div><div class="grain"></div>
-  <div class="top"><div class="clock"><b class="clk"></b><span class="dte"></span></div><div class="logos"><span id="waitW"></span><i class="d"></i><span>המערך הכירורגי · קפלן</span></div></div>
+  <div class="top"><div class="clock"><b class="clk"></b><span class="dte"></span></div><div class="logos"><span id="waitW"></span><i class="d"></i><span>המערך לכירורגיה כללית · קפלן</span></div></div>
   <div class="mid"><div class="kick" id="waitK"></div><h1 class="hh" id="waitT"></h1><div class="lect"><i class="ini2"></i><span id="waitBy"></span></div><div class="cd" id="cd"></div>
     <div class="start"><button class="btn" id="bBegin"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M7 4l13 8-13 8z"/></svg>מתחילים</button> <button class="btn gh" id="bCancel">ביטול</button></div></div>
   <div class="joinbox"><div class="qr" id="joinQr"></div><div><b>מצטרפים להרצאה</b><span>מהאפליקציה שלכם: ההרצאה מופיעה למעלה. בלי אפליקציה: סורקים ומקלידים את הקוד</span><code id="joinCode"></code></div></div>
@@ -354,7 +355,7 @@ const ico = w => '<svg viewBox="0 0 48 48" fill="none" stroke="currentColor" str
 const $ = id => document.getElementById(id), esc = s => String(s == null ? '' : s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
 const run = (fn, ...a) => new Promise((ok, no) => { const t = setTimeout(() => no(new Error('השרת לא עונה. בודקים את החיבור ומנסים שוב')), 25000); google.script.run.withSuccessHandler(r => { clearTimeout(t); ok(r); }).withFailureHandler(e => { clearTimeout(t); no(new Error((e && e.message) || 'שגיאה')); })[fn](...a); });
 const ss = { get: k => { try { return sessionStorage.getItem(k) || ''; } catch (e) { return ''; } }, set: (k, v) => { try { v ? sessionStorage.setItem(k, v) : sessionStorage.removeItem(k); } catch (e) {} } };
-const S = { after: null, key: ss.get('hall_k'), me: null, w: '', world: null, tab: 'mine', live: null, pos: { i: 0, n: 0 }, seq: 0, began: 0, view: 'land', lastAct: Date.now(), pair: null, bridge: false };
+const S = { only: K ? '' : 'stud', after: null, key: ss.get('hall_k'), me: null, w: '', world: null, tab: 'mine', live: null, pos: { i: 0, n: 0 }, seq: 0, began: 0, view: 'land', lastAct: Date.now(), pair: null, bridge: false };
 const toast = t => { const e = $('toast'); e.textContent = t; e.style.display = 'block'; clearTimeout(toast.t); toast.t = setTimeout(() => { e.style.display = 'none'; }, 3500); };
 const ini = n => String(n || '').replace(/^ד["״']?ר\s*/, '').split(/\s+/).filter(Boolean).slice(0, 2).map(x => x[0]).join('״') || '·';
 const dd = d => { const x = new Date(d + 'T12:00:00'); return x.getDate() + '/' + (x.getMonth() + 1); };
@@ -376,7 +377,8 @@ document.addEventListener('mousemove', curShow, { passive: true }); document.add
 function show(v) { S.view = v; if (v === 'show') curShow(); else { clearTimeout(curT); document.body.classList.remove('nocur'); const h = document.getElementById('cHide'); if (h) h.style.display = 'none'; } ['land', 'log', 'worlds', 'world', 'wait', 'show', 'end'].forEach(x => { const id = 's' + x[0].toUpperCase() + x.slice(1); $(id).classList.toggle('on', x === v); }); }
 
 // ---------- the landing page ----------
-async function land() { show('land'); if (S.key && S.me) return worlds(); const g = $('lWorlds'); if (!g.innerHTML) { g.innerHTML = gateCards(); } g.classList.remove('fly'); void g.offsetWidth; g.classList.add('fly'); try { const T = await run('ops_hallToday', K); const now = fT.format(new Date());
+async function land() { show('land'); if (S.key && S.me) return worlds(); const g = $('lWorlds'); if (!g.innerHTML) { g.innerHTML = gateCards(); } $('bEnter').style.display = S.only ? 'none' : ''; g.classList.remove('fly'); void g.offsetWidth; g.classList.add('fly'); try { const T = await run('ops_hallToday', K); const now = fT.format(new Date());
+  if ((T.only || '') !== S.only) { S.only = T.only || ''; g.innerHTML = gateCards(); $('bEnter').style.display = S.only ? 'none' : ''; } if (S.only) { $('today').innerHTML = ''; return; }
   $('today').innerHTML = '<h3>היום בחדר</h3>' + (T.items.length ? T.items.slice(0, 4).map(x => { const hot = x.t && x.t.slice(0, 5) >= now && x.t.slice(0, 5) <= addMin(now, 40);
     return `<div class="tcard${hot ? ' now' : ''}"><b>${esc(x.t ? x.t.slice(0, 5) : '·')}</b><div><p>${esc(x.ti)}</p><small>${esc(WI[x.w] ? WI[x.w][1] : '')}</small></div>${hot ? '<span class="live">בקרוב</span>' : ''}</div>`; }).join('') : '<span class="tnone">היום אין הרצאות בלוח</span>');
   if (T.live) $('today').insertAdjacentHTML('beforeend', `<div class="tcard now"><b>עכשיו</b><div><p>${esc(T.live.ti)}</p><small>${esc(T.live.by)}</small></div><span class="live">${T.live.st === 'on' ? 'בהרצאה' : 'מתחיל'}</span></div>`);
@@ -419,7 +421,7 @@ function worlds() { if (!S.me) return land(); show('worlds'); document.querySele
       <div class="wcount">${W.n ? `<i>${W.n === 1 ? 'הרצאה אחת שלך' : W.n + ' הרצאות שלך'}</i>` : ''}${W.past ? `<i>${W.past} שהעברת</i>` : ''}${!W.n && !W.past ? '<i>מצגות לצפייה</i>' : ''}</div>
       ${w === 'dept' ? '<span class="wopen">פתוח לכולם</span>' : ''}${nx ? `<div class="wnext${hot ? ' hot' : ''}"><em>${hot ? 'היום' : 'ההרצאה הבאה שלך'}</em><b>${esc(nx.ti)}</b><span>${hot ? '' : 'יום ' + wd(nx.d) + ' ' + dd(nx.d) + ' · '}${esc(nx.t || '')}</span></div>` : ''}</button>`; }).join(''); }
 document.addEventListener('click', e => { const t = e.target.closest('[data-w],[data-go],[data-act],[data-start],[data-open],[data-tab],[data-solo]'); if (!t) return; S.lastAct = Date.now();
-  if (t.dataset.w) { if (!S.key) { if (t.dataset.w === 'dept') return pubWorld(); S.after = { w: t.dataset.w }; return login(); } return world(t.dataset.w); }
+  if (t.dataset.w) { if (!S.key) { if (S.only) return t.dataset.w === S.only ? studPub() : toast('העולם הזה ייפתח בהמשך'); if (t.dataset.w === 'dept') return pubWorld(); S.after = { w: t.dataset.w }; return login(); } return world(t.dataset.w); }
   if (t.dataset.solo) return solo(JSON.parse(t.dataset.solo));
   if (t.dataset.go) { if (t.dataset.go === 'back') { S.after = null; return S.key ? worlds() : land(); } return t.dataset.go === 'land' ? land() : t.dataset.go === 'worlds' ? (S.key ? worlds() : land()) : null; }
   if (t.dataset.act === 'out') return out();
@@ -430,7 +432,11 @@ document.addEventListener('click', e => { const t = e.target.closest('[data-w],[
 
 
 // nobody signed in: the department is open, the other worlds are locked behind the lecturers' entry (18/11/2026, Dr. Gozani)
-function gateCards() { return WO.map(w => { const I = WI[w], open = w === 'dept';
+// 27/12/2026 (Dr. Gozani): while the hall is closed only the students' approved decks are open (S.only = 'stud'), the other worlds wait
+function gateCards() { if (S.only) return WO.map(w => { const I = WI[w], open = w === S.only;
+    return `<button class="wcard${open ? ' mine' : ' locked'}" data-w="${w}" style="--art:url(${SITE}ops/art/${I[4]}.webp)">${open ? '<span class="wopen">פתוח</span>' : `<span class="wlock">${LOCK}בקרוב</span>`}<div class="wic" style="--c:${I[3]}">${ico(w)}</div><small>${I[0]}</small><h3>${I[1]}</h3><p>${I[2]}</p>
+      <div class="wnext"><em>${open ? 'נכנסים בלחיצה' : 'עוד לא פתוח'}</em><b>${open ? 'המצגות שאושרו להרצאה' : 'ייפתח בהמשך'}</b></div></button>`; }).join('');
+  return WO.map(w => { const I = WI[w], open = w === 'dept';
     return `<button class="wcard${open ? ' mine' : ' locked'}" data-w="${w}" style="--art:url(${SITE}ops/art/${I[4]}.webp)">${open ? '<span class="wopen">כניסה חופשית</span>' : `<span class="wlock">${LOCK}למרצים</span>`}<div class="wic" style="--c:${I[3]}">${ico(w)}</div><small>${I[0]}</small><h3>${I[1]}</h3><p>${I[2]}</p>
       <div class="wnext"><em>${open ? 'נכנסים בלחיצה' : 'כניסה עם מייל וסיסמה'}</em><b>${open ? 'הישיבות, ההרצאות והמצגות של המערך' : 'ההרצאות שלך, השלט בטלפון וההצבעות'}</b></div></button>`; }).join(''); }
 function gateW() { if (!S.key) return land(); show('worlds'); $('hello').textContent = 'חדר ההרצאות של המערך';
@@ -445,7 +451,7 @@ function flyIn() { const g = $('worlds'); g.classList.remove('fly'); void g.offs
 // the door: the emblem opens the hall with a short animation
 function door() { if (document.body.classList.contains('opening')) return; document.body.classList.add('opening'); setTimeout(() => { document.body.classList.remove('opening'); worlds(); flyIn(); }, 950); }
 // the department without a password: this month's sessions with their decks, and every deck of the department
-async function pubWorld() { S.w = 'dept'; show('world'); $('wName').textContent = WI.dept[1]; $('wArt').style.backgroundImage = 'url(' + SITE + 'ops/art/' + WI.dept[4] + '.webp)';
+async function pubWorld() { S.w = 'dept'; show('world'); $('sWorld').classList.remove('one'); $('wName').textContent = WI.dept[1]; $('wArt').style.backgroundImage = 'url(' + SITE + 'ops/art/' + WI.dept[4] + '.webp)';
   document.querySelector('#sWorld h2').textContent = 'הישיבות וההרצאות'; document.querySelectorAll('#sWorld .who').forEach(b => { b.dataset.act = 'login'; b.querySelector('.nm').textContent = 'כניסת מרצים'; b.querySelector('small').textContent = 'לשלט ולהצבעות'; b.querySelector('.ini').innerHTML = LOCK; });
   $('wList').innerHTML = '<div class="empty">טוען…</div>'; $('wTabs').innerHTML = ''; $('wDecks').innerHTML = ''; $('wRest').innerHTML = '';
   try { const [P] = await Promise.all([run('ops_hallPub', K), libLoad()]); S.world = { mine: P.items, rest: [], today: P.today, pub: 1 }; pubPaint(); } catch (e) { $('wList').innerHTML = '<div class="empty">' + esc(e.message) + '</div>'; } }
@@ -457,6 +463,15 @@ function pubPaint() { const W = S.world, t = W.today, up = W.mine.filter(x => x.
       <div class="acts">${x.deck ? `<button class="play${hot ? '' : ' sec'}" data-solo="${esc(JSON.stringify({ ti: x.ti, deck: x.deck }))}"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M7 4l13 8-13 8z"/></svg>הצגה</button>` : ''}<button class="play sec" data-start="${x.id}">עם השלט וההצבעות</button></div></div>`; }).join('') : '<div class="empty">אין ישיבות בלוח בחודש הקרוב. המצגות של המערך משמאל.</div>';
   $('dkHead').textContent = 'מצגות המערך';
   $('wDecks').innerHTML = lib.length ? lib.slice(0, 60).map(x => `<button class="dk" data-solo="${esc(JSON.stringify({ ti: x.ti, deck: x.deck }))}"><div class="th">${esc(x.sub || '').slice(0, 30)}</div><b>${esc(x.ti)}</b><span>להצגה</span></button>`).join('') : '<div class="empty" style="grid-column:1/-1">עוד אין מצגות בעולם המערך. מצגות שמתמחים מגישים מהאפליקציה ומאושרות מופיעות ברשימה מימין.</div>'; }
+// the students' world while the hall is closed: the approved decks only, presented with the keyboard or a clicker
+async function studPub() { S.w = 'stud'; show('world'); $('sWorld').classList.add('one'); $('wName').textContent = WI.stud[1]; $('wArt').style.backgroundImage = 'url(' + SITE + 'ops/art/' + WI.stud[4] + '.webp)';
+  document.querySelector('#sWorld h2').textContent = 'המצגות שאושרו'; $('crT').textContent = 'חדר ההרצאות'; $('wTabs').innerHTML = ''; $('wDecks').innerHTML = ''; $('wRest').innerHTML = ''; $('wStats').innerHTML = ''; $('wList').innerHTML = '<div class="empty">טוען…</div>';
+  try { const P = await run('ops_hallStud', K), t = P.today; S.world = { mine: [], rest: [], today: t, pub: 1 };
+    $('wStats').innerHTML = `<div class="st"><b>${P.items.length}</b><span>${P.items.length === 1 ? 'מצגת מאושרת' : 'מצגות מאושרות'}</span></div>`;
+    $('wList').innerHTML = P.items.length ? P.items.map(x => { const hot = x.d === t;
+      return `<div class="lec${hot ? ' hot' : ''}"><div class="dt"><b>${x.d ? (hot ? esc(x.t || 'היום') : dd(x.d)) : '✓'}</b><span>${x.d ? (hot ? 'היום' : 'יום ' + wd(x.d) + (x.t ? ' · ' + esc(x.t) : '')) : 'מאושרת'}</span></div>
+      <div><h4>${esc(x.ti)}</h4><div class="chips">${x.d ? '<span class="chip g">✓ אושרה</span>' : ''}${x.k ? `<span class="chip">${x.k === 'sem' ? 'מצגת סמינר' : 'מצגת למידה בבית'}</span>` : ''}</div></div>
+      <div class="acts"><button class="play" data-solo="${esc(JSON.stringify({ ti: x.ti, deck: x.deck }))}"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M7 4l13 8-13 8z"/></svg>הצגה</button></div></div>`; }).join('') : '<div class="empty">עוד אין מצגות שאושרו. מצגת מופיעה כאן ברגע שהמרצה מאשר אותה.</div>'; } catch (e) { $('wList').innerHTML = '<div class="empty">' + esc(e.message) + '</div>'; } }
 const addDay = (d, n) => { const x = new Date(d + 'T12:00:00'); x.setDate(x.getDate() + n); return x.toLocaleDateString('sv'); };
 // presenting without a session: the deck alone, the keyboard or a USB clicker moves it
 function solo(o) { S.solo = 1; S.live = null; show('show'); $('sShow').classList.add('solo'); const fr = $('frame'), dk = /^(localhost|127\.0\.0\.1)$/.test(location.hostname) ? String(o.deck).replace(SITE + 'scrub/', '/dev/scrub-drafts/out/scrub/') : o.deck;
@@ -471,7 +486,7 @@ function libOf(w) { const A = (LHL || []).find(a => LHW[a.key] === w), out = [];
   const add = (it, sec) => { if (it.deck && DK[it.deck]) out.push({ ti: DK[it.deck].t, sub: sec, deck: SITE + 'scrub/' + it.deck }); else if (it.type === 'pdf' && it.img && it.pages) out.push({ ti: it.t, sub: it.sub || sec, deck: SITE + 'ops/hall/slides.html?d=' + encodeURIComponent(it.img) + '&n=' + it.pages + '&t=' + encodeURIComponent(it.t) }); else if (it.src && (it.type === 'pdf' || it.type === 'page')) out.push({ ti: it.t, sub: it.sub || sec, deck: SITE + 'lectures/' + it.src }); };
   (A.sections || []).forEach(s => { if (s.type === 'decks') Object.keys(DK).sort((a, b) => (DK[a].o || 0) - (DK[b].o || 0)).forEach(f => out.push({ ti: DK[f].t, sub: 'סטודנטים', deck: SITE + 'scrub/' + f })); (s.items || []).forEach(it => add(it, s.t)); (s.groups || []).forEach(g => (g.items || []).forEach(it => add(it, g.t))); });
   const seen = {}; return out.filter(x => !seen[x.deck] && (seen[x.deck] = 1)); }
-async function world(w) { if (!S.key) return w === 'dept' ? pubWorld() : login(); S.w = w; S.tab = 'mine'; show('world'); document.querySelector('#sWorld h2').textContent = 'ההרצאות שלי'; document.querySelectorAll('#sWorld .who').forEach(b => { b.dataset.act = 'out'; b.querySelector('.nm').textContent = S.me.name; b.querySelector('small').textContent = 'יציאה'; b.querySelector('.ini').textContent = ini(S.me.name); }); $('wName').textContent = WI[w][1]; $('wArt').style.backgroundImage = 'url(' + SITE + 'ops/art/' + WI[w][4] + '.webp)';
+async function world(w) { if (!S.key) return w === 'dept' ? pubWorld() : login(); S.w = w; S.tab = 'mine'; show('world'); $('sWorld').classList.remove('one'); document.querySelector('#sWorld h2').textContent = 'ההרצאות שלי'; document.querySelectorAll('#sWorld .who').forEach(b => { b.dataset.act = 'out'; b.querySelector('.nm').textContent = S.me.name; b.querySelector('small').textContent = 'יציאה'; b.querySelector('.ini').textContent = ini(S.me.name); }); $('wName').textContent = WI[w][1]; $('wArt').style.backgroundImage = 'url(' + SITE + 'ops/art/' + WI[w][4] + '.webp)';
   $('wList').innerHTML = '<div class="empty">טוען…</div>'; $('wDecks').innerHTML = ''; $('wRest').innerHTML = '';
   try { const [W] = await Promise.all([run('ops_hallWorld', S.key, K, w), libLoad()]); S.world = W; worldPaint(); } catch (e) { $('wList').innerHTML = '<div class="empty">' + esc(e.message) + '</div>'; } }
 function worldPaint() { const W = S.world, t = W.today, up = W.mine.filter(x => x.d >= t), past = W.mine.filter(x => x.d < t).reverse(), lib = libOf(S.w);
@@ -496,7 +511,7 @@ function cdPaint() { const v = S.live; if (!v) return; const e = $('cd'); if (!v
 $('bBegin').onclick = () => cmd('begin');
 $('bCancel').onclick = async () => { await cmd('end'); worlds(); };
 $('bEnd').onclick = () => { const b = $('bEnd'); if (!b.dataset.arm) { b.dataset.arm = 1; b.textContent = 'לסיים? לחיצה נוספת'; setTimeout(() => { delete b.dataset.arm; b.textContent = 'סיום ההרצאה'; }, 4000); return; } cmd('end'); };
-$('bHome').onclick = () => { if (S.solo) { S.solo = 0; $('sShow').classList.remove('solo'); $('frame').src = 'about:blank'; delete $('frame').dataset.src; return S.key ? world(S.w || 'dept') : pubWorld(); } S.key ? worlds() : land(); };
+$('bHome').onclick = () => { if (S.solo) { S.solo = 0; $('sShow').classList.remove('solo'); $('frame').src = 'about:blank'; delete $('frame').dataset.src; return S.key ? world(S.w || 'dept') : S.only ? studPub() : pubWorld(); } S.key ? worlds() : land(); };
 async function cmd(op, x) { try { const r = await run('ops_hallCmd', S.key, K, op, Object.assign({ room: 1 }, x || {})); if (r.end) return ended(); S.live = r; apply(r); } catch (e) { toast(e.message); } }
 function present() { const v = S.live; S.solo = 0; $('sShow').classList.remove('solo'); show('show'); S.began = new Date(v.at).getTime();
   const fr = $('frame'), dk = /^(localhost|127\.0\.0\.1)$/.test(location.hostname) ? String(v.deck).replace(SITE + 'scrub/', '/dev/scrub-drafts/out/scrub/') : v.deck; if (v.deck) { if (fr.dataset.src !== dk) { fr.dataset.src = dk; fr.src = dk; S.bridge = false; } fr.style.display = ''; $('noDeck').style.display = 'none'; } else { fr.style.display = 'none'; $('noDeck').style.display = ''; $('ndK').textContent = WI[v.w][0]; $('ndT').textContent = v.ti; }
