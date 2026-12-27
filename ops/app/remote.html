@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="he" dir="rtl">
-<head><meta name="ksh-ver" content="3caca3ee3a1a"><script>(function () { function f() { var ua = navigator.userAgent, m = document.querySelector('meta[name="viewport"]'); if (m && (/iP(hone|ad|od)/.test(ua) || (/Macintosh/.test(ua) && navigator.maxTouchPoints > 1)) && !/maximum-scale/.test(m.content)) m.setAttribute('content', m.content.replace(/\s*$/, '') + ', maximum-scale=1'); } if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', f); else f(); })();
+<head><meta name="ksh-ver" content="949c3dafbd32"><script>(function () { function f() { var ua = navigator.userAgent, m = document.querySelector('meta[name="viewport"]'); if (m && (/iP(hone|ad|od)/.test(ua) || (/Macintosh/.test(ua) && navigator.maxTouchPoints > 1)) && !/maximum-scale/.test(m.content)) m.setAttribute('content', m.content.replace(/\s*$/, '') + ', maximum-scale=1'); } if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', f); else f(); })();
 (function () {
   var EXEC = 'https://script.google.com/macros/s/AKfycbwTfpoil9lWq372tN0cw8tndmPNp2o3q2SHFYN1ZDMYSRdO222LdOoSZGD5rB-Nu_w2GQ/exec', bad = 0, okOnce = 0;
   var Q = [], T = 0, BATCH = 1;
@@ -200,7 +200,7 @@ const WI_OK = w => WO.indexOf(w) >= 0;
 async function worldLoad(w) { const box = $('wl'); if (!box) return;
   try { const [W] = await Promise.all([S.W[w] && Date.now() - S.W[w].at < 6e4 ? S.W[w] : run('ops_hallWorld', S.key, K, w).then(x => (x.at = Date.now(), S.W[w] = x)), libLoad()]); if (S.w !== w || !$('wl')) return; worldPaint(W); }
   catch (e) { box.innerHTML = '<div class="card"><p class="hint">' + esc(e.message) + '</p></div>'; } }
-function worldPaint(W) { const t = W.today, up = W.mine.filter(x => x.d >= t), past = W.mine.filter(x => x.d < t).reverse(), lib = libOf(W.w), f = S.f.trim(), L = f ? lib.filter(x => (x.ti + ' ' + (x.sub || '')).indexOf(f) >= 0) : lib;
+function worldPaint(W) { const t = W.today, up = W.mine.filter(x => x.d >= t), past = W.mine.filter(x => x.d < t).reverse(), lib = W.lib || libOf(W.w), f = S.f.trim(), L = f ? lib.filter(x => (x.ti + ' ' + (x.sub || '')).indexOf(f) >= 0) : lib;
   const row = (x, i, again) => `<div class="it${x.d === t && !again && i === 0 ? ' hot' : ''}"><div class="tx"><b>${esc(x.ti)}</b><small>${x.d === t ? 'היום' : 'יום ' + wd(x.d) + ' ' + dd(x.d)}${x.t ? ' · ' + esc(x.t.slice(0, 5)) : ''}${x.deck ? '' : ' · בלי מצגת'}${x.draft ? ' · טרם אושרה' : ''}</small></div><button class="st${again || x.d !== t ? ' o' : ''}" data-st="m:${esc(x.id)}">${again ? 'שוב' : 'התחלה'}</button></div>`;
   $('wl').innerHTML = `<div class="card"><h3>ההרצאות שלי · ${WN[W.w]}</h3>${up.length ? up.map((x, i) => row(x, i)).join('') : '<p class="hint">אין הרצאות שלך בעולם הזה בחודשיים הקרובים. אפשר להציג כל מצגת מהרשימה למטה.</p>'}
       ${past.length ? `<details${S.open.past ? ' open' : ''} data-o="past" style="margin-top:8px"><summary>שהעברתי (${past.length})</summary>${past.map((x, i) => row(x, i, 1)).join('')}</details>` : ''}</div>

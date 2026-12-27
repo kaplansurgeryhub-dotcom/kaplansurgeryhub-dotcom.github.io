@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="he" dir="rtl">
-<head><meta name="ksh-ver" content="3caca3ee3a1a"><script>(function () { function f() { var ua = navigator.userAgent, m = document.querySelector('meta[name="viewport"]'); if (m && (/iP(hone|ad|od)/.test(ua) || (/Macintosh/.test(ua) && navigator.maxTouchPoints > 1)) && !/maximum-scale/.test(m.content)) m.setAttribute('content', m.content.replace(/\s*$/, '') + ', maximum-scale=1'); } if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', f); else f(); })();
+<head><meta name="ksh-ver" content="949c3dafbd32"><script>(function () { function f() { var ua = navigator.userAgent, m = document.querySelector('meta[name="viewport"]'); if (m && (/iP(hone|ad|od)/.test(ua) || (/Macintosh/.test(ua) && navigator.maxTouchPoints > 1)) && !/maximum-scale/.test(m.content)) m.setAttribute('content', m.content.replace(/\s*$/, '') + ', maximum-scale=1'); } if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', f); else f(); })();
 (function () {
   var EXEC = 'https://script.google.com/macros/s/AKfycbwTfpoil9lWq372tN0cw8tndmPNp2o3q2SHFYN1ZDMYSRdO222LdOoSZGD5rB-Nu_w2GQ/exec', bad = 0, okOnce = 0;
   var Q = [], T = 0, BATCH = 1;
@@ -489,7 +489,7 @@ function libOf(w) { const A = (LHL || []).find(a => LHW[a.key] === w), out = [];
 async function world(w) { if (!S.key) return w === 'dept' ? pubWorld() : login(); S.w = w; S.tab = 'mine'; show('world'); $('sWorld').classList.remove('one'); document.querySelector('#sWorld h2').textContent = 'ההרצאות שלי'; document.querySelectorAll('#sWorld .who').forEach(b => { b.dataset.act = 'out'; b.querySelector('.nm').textContent = S.me.name; b.querySelector('small').textContent = 'יציאה'; b.querySelector('.ini').textContent = ini(S.me.name); }); $('wName').textContent = WI[w][1]; $('wArt').style.backgroundImage = 'url(' + SITE + 'ops/art/' + WI[w][4] + '.webp)';
   $('wList').innerHTML = '<div class="empty">טוען…</div>'; $('wDecks').innerHTML = ''; $('wRest').innerHTML = '';
   try { const [W] = await Promise.all([run('ops_hallWorld', S.key, K, w), libLoad()]); S.world = W; worldPaint(); } catch (e) { $('wList').innerHTML = '<div class="empty">' + esc(e.message) + '</div>'; } }
-function worldPaint() { const W = S.world, t = W.today, up = W.mine.filter(x => x.d >= t), past = W.mine.filter(x => x.d < t).reverse(), lib = libOf(S.w);
+function worldPaint() { const W = S.world, t = W.today, up = W.mine.filter(x => x.d >= t), past = W.mine.filter(x => x.d < t).reverse(), lib = W.lib || libOf(S.w);
   $('wStats').innerHTML = `<div class="st"><b>${up.length}</b><span>הרצאות קרובות</span></div><div class="st"><b>${past.length}</b><span>ב-30 הימים האחרונים</span></div>` + (W.rot ? `<div class="st"><b>${W.rot.n}</b><span>${esc(W.rot.name || 'בסבב')}</span></div>` : `<div class="st"><b>${lib.length}</b><span>מצגות בעולם</span></div>`);
   $('wTabs').innerHTML = [['mine', 'ההרצאות שלי'], ['past', 'שהעברתי'], ['free', 'הרצאה חופשית']].map(x => `<button data-tab="${x[0]}" class="${S.tab === x[0] ? 'on' : ''}">${x[1]}</button>`).join('');
   const row = (x, i) => { const hot = x.d === t, ln = x.deck ? '' : '<span class="chip w">בלי מצגת מקושרת · שיתוף מסך</span>';
