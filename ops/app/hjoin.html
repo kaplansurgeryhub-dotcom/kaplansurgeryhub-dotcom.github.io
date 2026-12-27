@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="he" dir="rtl">
-<head><meta name="ksh-ver" content="5a9eeb922edf"><script>(function () { function f() { var ua = navigator.userAgent, m = document.querySelector('meta[name="viewport"]'); if (m && (/iP(hone|ad|od)/.test(ua) || (/Macintosh/.test(ua) && navigator.maxTouchPoints > 1)) && !/maximum-scale/.test(m.content)) m.setAttribute('content', m.content.replace(/\s*$/, '') + ', maximum-scale=1'); } if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', f); else f(); })();
+<head><meta name="ksh-ver" content="648b767df927"><script>(function () { function f() { var ua = navigator.userAgent, m = document.querySelector('meta[name="viewport"]'); if (m && (/iP(hone|ad|od)/.test(ua) || (/Macintosh/.test(ua) && navigator.maxTouchPoints > 1)) && !/maximum-scale/.test(m.content)) m.setAttribute('content', m.content.replace(/\s*$/, '') + ', maximum-scale=1'); } if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', f); else f(); })();
 (function () {
   var EXEC = 'https://script.google.com/macros/s/AKfycbwTfpoil9lWq372tN0cw8tndmPNp2o3q2SHFYN1ZDMYSRdO222LdOoSZGD5rB-Nu_w2GQ/exec', bad = 0, okOnce = 0;
   var Q = [], T = 0, BATCH = 1;
@@ -110,7 +110,7 @@ const $ = id => document.getElementById(id), esc = s => String(s == null ? '' : 
 const run = (fn, ...a) => new Promise((ok, no) => google.script.run.withSuccessHandler(ok).withFailureHandler(e => no(new Error((e && e.message) || 'שגיאה')))[fn](...a));
 let DEV = ''; try { DEV = localStorage.getItem('hall_dev') || ''; if (!DEV) { DEV = Array.from(crypto.getRandomValues(new Uint8Array(12)), b => b.toString(16).padStart(2, '0')).join(''); localStorage.setItem('hall_dev', DEV); } } catch (e) { DEV = DEV || String(Math.random()).slice(2) + String(Date.now()); }
 const M = $('m'); let V = null, word = '';
-function codeView(er) { M.innerHTML = `<div class="k">KAPLAN SURGICAL HUB</div><h1>הצטרפות להרצאה</h1><div class="card"><input class="code" id="c" inputmode="numeric" maxlength="4" placeholder="····"><button class="go" id="g">כניסה</button><div class="er">${esc(er || '')}</div><p class="hint">הקוד מופיע על המסך בחדר. יש לך את האפליקציה של המערך? ההרצאה מופיעה בה למעלה, ושם גם נרשמת ההשתתפות שלך.</p></div>`;
+function codeView(er) { M.innerHTML = `<div class="k">KAPLAN SURGICAL HUB</div><h1>הצטרפות להרצאה</h1><div class="card"><input class="code" id="c" inputmode="numeric" maxlength="4" placeholder="····"><button class="go" id="g">כניסה</button><div class="er">${esc(er || '')}</div><p class="hint">הקוד מופיע על המסך בחדר. יש לך את האפליקציה של המערך? ההרצאה מופיעה בה למעלה ושם גם נרשמת ההשתתפות שלך.</p></div>`;
   $('g').onclick = () => { CODE = $('c').value.replace(/\D/g, ''); loop(); }; }
 function paint() { const v = V, P = v.poll;
   const typing = document.activeElement && document.activeElement.tagName === 'INPUT'; if (typing) return;

@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="he" dir="rtl">
-<head><meta name="ksh-ver" content="5a9eeb922edf"><script>(function () { function f() { var ua = navigator.userAgent, m = document.querySelector('meta[name="viewport"]'); if (m && (/iP(hone|ad|od)/.test(ua) || (/Macintosh/.test(ua) && navigator.maxTouchPoints > 1)) && !/maximum-scale/.test(m.content)) m.setAttribute('content', m.content.replace(/\s*$/, '') + ', maximum-scale=1'); } if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', f); else f(); })();
+<head><meta name="ksh-ver" content="648b767df927"><script>(function () { function f() { var ua = navigator.userAgent, m = document.querySelector('meta[name="viewport"]'); if (m && (/iP(hone|ad|od)/.test(ua) || (/Macintosh/.test(ua) && navigator.maxTouchPoints > 1)) && !/maximum-scale/.test(m.content)) m.setAttribute('content', m.content.replace(/\s*$/, '') + ', maximum-scale=1'); } if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', f); else f(); })();
 (function () {
   var EXEC = 'https://script.google.com/macros/s/AKfycbwTfpoil9lWq372tN0cw8tndmPNp2o3q2SHFYN1ZDMYSRdO222LdOoSZGD5rB-Nu_w2GQ/exec', bad = 0, okOnce = 0;
   var Q = [], T = 0, BATCH = 1;
@@ -170,7 +170,7 @@ async function pairView() {
   let ok = true; try { ok = (await run('ops_hallPairInfo', PAIR, K)).ok; } catch (e) { ok = false; }
   if (!ok) { M.innerHTML = '<div class="card"><h3>הקוד כבר לא תקף</h3><p class="hint">הקוד במסך של החדר מתחלף כל כמה דקות. סורקים שוב את הקוד שמוצג עכשיו.</p></div>'; return remoteLoop(); }
   if (!S.key) return loginView(pairView);
-  M.innerHTML = `<div class="card"><h3>לפתוח את חדר ההרצאות?</h3><p class="hint">המסך בחדר ייפתח עם העולמות וההרצאות שלך, והטלפון הזה יהיה השלט.</p><button class="go g" id="ok">כן, לפתוח את החדר</button><button class="go o" id="no">לא עכשיו</button><div class="er" id="er"></div></div>`;
+  M.innerHTML = `<div class="card"><h3>לפתוח את חדר ההרצאות?</h3><p class="hint">המסך בחדר ייפתח עם העולמות וההרצאות שלך והטלפון הזה יהיה השלט.</p><button class="go g" id="ok">כן, לפתוח את החדר</button><button class="go o" id="no">לא עכשיו</button><div class="er" id="er"></div></div>`;
   $('ok').onclick = async () => { try { await run('ops_hallPairOk', PAIR, S.key, K); toast('החדר נפתח'); history.replaceState(null, '', location.pathname); S.idle = 0; remoteLoop(); } catch (x) { if (/להיכנס שוב/.test(x.message)) { S.key = ''; ls.set('hall_pk', ''); return loginView(pairView); } $('er').textContent = x.message; } };
   $('no').onclick = () => remoteLoop();
 }
@@ -206,7 +206,7 @@ function worldPaint(W) { const t = W.today, up = W.mine.filter(x => x.d >= t), p
       ${past.length ? `<details${S.open.past ? ' open' : ''} data-o="past" style="margin-top:8px"><summary>שהעברתי (${past.length})</summary>${past.map((x, i) => row(x, i, 1)).join('')}</details>` : ''}</div>
     <div class="card"><h3>מצגות בעולם (${lib.length})</h3>${lib.length > 8 ? `<input class="srch" id="wf" placeholder="חיפוש מצגת" value="${esc(S.f)}">` : ''}
       ${L.slice(0, 80).map((x, i) => `<div class="it"><div class="tx"><b>${esc(x.ti)}</b><small>${esc(x.sub || '')}</small></div><button class="st o" data-st="l:${lib.indexOf(x)}">הצגה</button></div>`).join('') || '<p class="hint">' + (f ? 'לא נמצאה מצגת' : 'עוד אין מצגות בעולם הזה') + '</p>'}</div>
-    <div class="card"><h3>הרצאה חופשית</h3><p class="hint">בלי מצגת מקושרת: משתפים מסך מהמחשב בחדר, והשלט כאן פותח הצבעות ושאלות.</p><button class="go o" data-st="f:">התחלה בלי מצגת</button></div>`;
+    <div class="card"><h3>הרצאה חופשית</h3><p class="hint">בלי מצגת מקושרת: משתפים מסך מהמחשב בחדר והשלט כאן פותח הצבעות ושאלות.</p><button class="go o" data-st="f:">התחלה בלי מצגת</button></div>`;
   S.lib = lib; S.cur = W; const wf = $('wf'); if (wf) wf.oninput = () => { S.f = wf.value; const p = wf.selectionStart; worldPaint(W); const n = $('wf'); if (n) { n.focus(); try { n.setSelectionRange(p, p); } catch (e) {} } }; }
 async function startFromPhone(tag, btn) { const [k, id] = [tag.slice(0, 1), tag.slice(2)], W = S.cur || { w: S.w, mine: [] }; let it = null;
   if (k === 'm') it = W.mine.find(x => x.id === id); else if (k === 'l') { const x = (S.lib || [])[+id]; if (x) it = { w: W.w, ti: x.ti, deck: x.deck }; } else it = { w: W.w, ti: 'הרצאה · ' + WN[W.w] };
