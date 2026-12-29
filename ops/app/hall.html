@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="he" dir="rtl">
-<head><meta name="ksh-ver" content="4a4551f6484b"><script>(function () { function f() { var ua = navigator.userAgent, m = document.querySelector('meta[name="viewport"]'); if (m && (/iP(hone|ad|od)/.test(ua) || (/Macintosh/.test(ua) && navigator.maxTouchPoints > 1)) && !/maximum-scale/.test(m.content)) m.setAttribute('content', m.content.replace(/\s*$/, '') + ', maximum-scale=1'); } if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', f); else f(); })();
+<head><meta name="ksh-ver" content="115cc67ecae9"><script>(function () { function f() { var ua = navigator.userAgent, m = document.querySelector('meta[name="viewport"]'); if (m && (/iP(hone|ad|od)/.test(ua) || (/Macintosh/.test(ua) && navigator.maxTouchPoints > 1)) && !/maximum-scale/.test(m.content)) m.setAttribute('content', m.content.replace(/\s*$/, '') + ', maximum-scale=1'); } if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', f); else f(); })();
 (function () {
   var EXEC = 'https://script.google.com/macros/s/AKfycbwTfpoil9lWq372tN0cw8tndmPNp2o3q2SHFYN1ZDMYSRdO222LdOoSZGD5rB-Nu_w2GQ/exec', bad = 0, okOnce = 0;
   var Q = [], T = 0, BATCH = 1;
@@ -201,6 +201,7 @@ button{font:inherit;color:inherit;cursor:pointer}
 .lec.hot{border:2.5px solid var(--gold);box-shadow:0 14px 40px rgba(201,162,87,.25)}.lec.hot .dt{background:var(--navy2);color:#fff}.lec.hot .dt span{color:var(--gold2)}
 .lec.past{opacity:.62}
 .acts{display:flex;flex-direction:column;gap:10px}
+.acts.row{flex-direction:row;align-items:center}.wgrp{margin:26px 4px 12px;font:800 24px var(--serif);color:var(--navy2)}.wgrp:first-child{margin-top:4px}
 .play{border:0;border-radius:18px;padding:17px 24px;background:var(--green);color:#fff;font:800 21px var(--sans);display:flex;align-items:center;justify-content:center;gap:10px;white-space:nowrap}.play svg{width:22px;height:22px}
 .play.sec{background:#fff;color:var(--ink);border:1.5px solid var(--line);font-size:18px;padding:13px 18px}
 .empty{padding:36px;border-radius:22px;border:2px dashed var(--line);text-align:center;font:600 21px/1.5 var(--sans);color:var(--muted)}
@@ -356,7 +357,7 @@ const ico = w => '<svg viewBox="0 0 48 48" fill="none" stroke="currentColor" str
 const $ = id => document.getElementById(id), esc = s => String(s == null ? '' : s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
 const run = (fn, ...a) => new Promise((ok, no) => { const t = setTimeout(() => no(new Error('השרת לא עונה. בודקים את החיבור ומנסים שוב')), 25000); google.script.run.withSuccessHandler(r => { clearTimeout(t); ok(r); }).withFailureHandler(e => { clearTimeout(t); no(new Error((e && e.message) || 'שגיאה')); })[fn](...a); });
 const ss = { get: k => { try { return sessionStorage.getItem(k) || ''; } catch (e) { return ''; } }, set: (k, v) => { try { v ? sessionStorage.setItem(k, v) : sessionStorage.removeItem(k); } catch (e) {} } };
-const S = { simple: true, W: {}, only: K ? '' : 'stud', after: null, key: ss.get('hall_k'), me: null, w: '', world: null, tab: 'mine', live: null, pos: { i: 0, n: 0 }, seq: 0, began: 0, view: 'land', lastAct: Date.now(), pair: null, bridge: false };
+const S = { simple: true, W: {}, only: 'int,stud', after: null, key: ss.get('hall_k'), me: null, w: '', world: null, tab: 'mine', live: null, pos: { i: 0, n: 0 }, seq: 0, began: 0, view: 'land', lastAct: Date.now(), pair: null, bridge: false };
 const toast = t => { const e = $('toast'); e.textContent = t; e.style.display = 'block'; clearTimeout(toast.t); toast.t = setTimeout(() => { e.style.display = 'none'; }, 3500); };
 const ini = n => String(n || '').replace(/^ד["״']?ר\s*/, '').split(/\s+/).filter(Boolean).slice(0, 2).map(x => x[0]).join('״') || '·';
 const dd = d => { const x = new Date(d + 'T12:00:00'); return x.getDate() + '/' + (x.getMonth() + 1); };
@@ -432,11 +433,12 @@ function worlds() { if (!S.me) return land(); show('worlds'); document.querySele
       <div class="wcount">${W.n ? `<i>${W.n === 1 ? 'הרצאה אחת שלך' : W.n + ' הרצאות שלך'}</i>` : ''}${W.past ? `<i>${W.past} שהעברת</i>` : ''}${!W.n && !W.past ? '<i>מצגות לצפייה</i>' : ''}</div>
       ${w === 'dept' ? '<span class="wopen">פתוח לכולם</span>' : ''}${nx ? `<div class="wnext${hot ? ' hot' : ''}"><em>${hot ? 'היום' : 'ההרצאה הבאה שלך'}</em><b>${esc(nx.ti)}</b><span>${hot ? '' : 'יום ' + wd(nx.d) + ' ' + dd(nx.d) + ' · '}${esc(nx.t || '')}</span></div>` : ''}</button>`; }).join(''); }
 document.addEventListener('click', e => { const t = e.target.closest('[data-w],[data-go],[data-act],[data-start],[data-open],[data-tab],[data-solo]'); if (!t) return; S.lastAct = Date.now();
-  if (t.dataset.w) { if (!S.key) { if (S.only) return t.dataset.w === S.only ? studPub() : toast('העולם הזה ייפתח בהמשך'); if (t.dataset.w === 'dept') return pubWorld(); S.after = { w: t.dataset.w }; return login(); } return world(t.dataset.w); }
+  if (t.dataset.w) { if (!S.key) { if (S.only) return S.only.split(',').indexOf(t.dataset.w) < 0 ? toast('העולם הזה נעול כרגע') : t.dataset.w === 'int' ? intPub() : studPub(); if (t.dataset.w === 'dept') return pubWorld(); if (t.dataset.w === 'stud') return studPub(); S.after = { w: t.dataset.w }; return login(); } return world(t.dataset.w); }
   if (t.dataset.solo) return solo(JSON.parse(t.dataset.solo));
   if (t.dataset.go) { if (t.dataset.go === 'back') { S.after = null; return S.key ? worlds() : land(); } return t.dataset.go === 'land' ? land() : t.dataset.go === 'worlds' ? (S.key ? worlds() : land()) : null; }
   if (t.dataset.act === 'out') return out();
   if (t.dataset.act === 'login') return login();
+  if (t.dataset.tab === 'wk' || t.dataset.tab === 'tp') { S.sg = t.dataset.tab; return studPaint(); }
   if (t.dataset.tab) { S.tab = t.dataset.tab; return worldPaint(); }
   if (t.dataset.start) { const it = (S.world.mine || []).find(x => x.id === t.dataset.start); if (!S.key) { S.after = { start: it }; return login(); } return start(it); }
   if (t.dataset.open) { const o = JSON.parse(t.dataset.open); return start(o); } });
@@ -444,18 +446,18 @@ document.addEventListener('click', e => { const t = e.target.closest('[data-w],[
 
 // nobody signed in: the department is open, the other worlds are locked behind the lecturers' entry (18/11/2026, Dr. Gozani)
 // 27/12/2026 (Dr. Gozani): while the hall is closed only the students' approved decks are open (S.only = 'stud'), the other worlds wait
-function gateCards() { if (S.only) return WO.map(w => { const I = WI[w], open = w === S.only;
-    return `<button class="wcard${open ? ' mine' : ' locked'}" data-w="${w}" style="--art:url(${SITE}ops/art/s/${I[4]}.webp)">${open ? '<span class="wopen">פתוח</span>' : `<span class="wlock">${LOCK}בקרוב</span>`}<div class="wic" style="--c:${I[3]}">${ico(w)}</div><small>${I[0]}</small><h3>${I[1]}</h3><p>${I[2]}</p>
-      <div class="wnext"><em>${open ? 'נכנסים בלחיצה' : 'עוד לא פתוח'}</em><b>${open ? 'המצגות שאושרו להרצאה' : 'ייפתח בהמשך'}</b></div></button>`; }).join('');
-  return WO.map(w => { const I = WI[w], open = w === 'dept';
+function gateCards() { if (S.only) return WO.map(w => { const I = WI[w], open = S.only.split(',').indexOf(w) >= 0;
+    return `<button class="wcard${open ? ' mine' : ' locked'}" data-w="${w}" style="--art:url(${SITE}ops/art/s/${I[4]}.webp)">${open ? '<span class="wopen">פתוח</span>' : `<span class="wlock">${LOCK}נעול</span>`}<div class="wic" style="--c:${I[3]}">${ico(w)}</div><small>${I[0]}</small><h3>${I[1]}</h3><p>${I[2]}</p>
+      <div class="wnext"><em>${open ? 'נכנסים בלחיצה' : 'נעול'}</em><b>${open ? (w === 'int' ? 'הסמינרים, הספרון והנהלים' : 'ההרצאות לפי שבועות ולפי נושאים') : 'ייפתח בהמשך'}</b></div></button>`; }).join('');
+  return WO.map(w => { const I = WI[w], open = w === 'dept' || w === 'stud';
     return `<button class="wcard${open ? ' mine' : ' locked'}" data-w="${w}" style="--art:url(${SITE}ops/art/s/${I[4]}.webp)">${open ? '<span class="wopen">כניסה חופשית</span>' : `<span class="wlock">${LOCK}למרצים</span>`}<div class="wic" style="--c:${I[3]}">${ico(w)}</div><small>${I[0]}</small><h3>${I[1]}</h3><p>${I[2]}</p>
-      <div class="wnext"><em>${open ? 'נכנסים בלחיצה' : 'כניסה עם מייל וסיסמה'}</em><b>${open ? 'הישיבות, ההרצאות והמצגות של המערך' : 'ההרצאות והמצגות שלך'}</b></div></button>`; }).join(''); }
+      <div class="wnext"><em>${open ? 'נכנסים בלחיצה' : 'כניסה עם מייל וסיסמה'}</em><b>${open ? w === 'stud' ? 'ההרצאות לפי שבועות ולפי נושאים' : 'הישיבות, ההרצאות והמצגות של המערך' : 'ההרצאות והמצגות שלך'}</b></div></button>`; }).join(''); }
 function gateW() { if (!S.key) return land(); show('worlds'); $('hello').textContent = 'חדר ההרצאות של המערך';
-  $('helloSub').textContent = 'עולם המערך פתוח לכולם: הישיבות, הסמינרים, ה-M&M והמצגות. לשאר העולמות נכנסים כמרצים.';
+  $('helloSub').textContent = 'עולם המערך ועולם הסטודנטים פתוחים לכולם. לשאר העולמות נכנסים כמרצים.';
   document.querySelectorAll('#sWorlds .who').forEach(b => { b.dataset.act = 'login'; b.querySelector('.nm').textContent = 'כניסת מרצים'; b.querySelector('small').textContent = 'מייל וסיסמה או סריקה'; b.querySelector('.ini').innerHTML = LOCK; });
-  $('worlds').innerHTML = WO.map(w => { const I = WI[w], open = w === 'dept';
+  $('worlds').innerHTML = WO.map(w => { const I = WI[w], open = w === 'dept' || w === 'stud';
     return `<button class="wcard${open ? ' mine' : ' locked'}" data-w="${w}" style="--art:url(${SITE}ops/art/s/${I[4]}.webp)">${open ? '<span class="wopen">כניסה חופשית</span>' : `<span class="wlock">${LOCK}למרצים</span>`}<div class="wic" style="--c:${I[3]}">${ico(w)}</div><small>${I[0]}</small><h3>${I[1]}</h3><p>${I[2]}</p>
-      <div class="wnext"><em>${open ? 'נכנסים בלחיצה' : 'כניסה עם מייל וסיסמה'}</em><b>${open ? 'הישיבות, ההרצאות והמצגות של המערך' : 'ההרצאות שלך, השלט בטלפון וההצבעות'}</b></div></button>`; }).join('');
+      <div class="wnext"><em>${open ? 'נכנסים בלחיצה' : 'כניסה עם מייל וסיסמה'}</em><b>${open ? w === 'stud' ? 'ההרצאות לפי שבועות ולפי נושאים' : 'הישיבות, ההרצאות והמצגות של המערך' : 'ההרצאות שלך, השלט בטלפון וההצבעות'}</b></div></button>`; }).join('');
   flyIn(); }
 const LOCK = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>';
 function flyIn() { const g = $('worlds'); g.classList.remove('fly'); void g.offsetWidth; g.classList.add('fly'); }
@@ -476,13 +478,27 @@ function pubPaint() { const W = S.world, t = W.today, up = W.mine.filter(x => x.
   $('wDecks').innerHTML = lib.length ? lib.slice(0, 60).map(x => `<button class="dk" data-solo="${esc(JSON.stringify({ ti: x.ti, deck: x.deck }))}"><div class="th">${esc(x.sub || '').slice(0, 30)}</div><b>${esc(x.ti)}</b><span>להצגה</span></button>`).join('') : '<div class="empty" style="grid-column:1/-1">עוד אין מצגות בעולם המערך. מצגות שמתמחים מגישים מהאפליקציה ומאושרות מופיעות ברשימה מימין.</div>'; }
 // the students' world while the hall is closed: the approved decks only, presented with the keyboard or a clicker
 async function studPub() { S.w = 'stud'; show('world'); $('sWorld').classList.add('one'); $('wName').textContent = WI.stud[1]; $('wArt').style.backgroundImage = 'url(' + SITE + 'ops/art/s/' + WI.stud[4] + '.webp)';
-  document.querySelector('#sWorld h2').textContent = 'המצגות שאושרו'; $('crT').textContent = 'חדר ההרצאות'; $('wTabs').innerHTML = ''; $('wDecks').innerHTML = ''; $('wRest').innerHTML = ''; $('wStats').innerHTML = ''; $('wList').innerHTML = '<div class="empty">טוען…</div>';
-  try { const P = await studGet(), t = P.today; deckWarm(P.items); S.world = { mine: [], rest: [], today: t, pub: 1 };
-    $('wStats').innerHTML = `<div class="st"><b>${P.items.length}</b><span>${P.items.length === 1 ? 'מצגת מאושרת' : 'מצגות מאושרות'}</span></div>`;
-    $('wList').innerHTML = P.items.length ? P.items.map(x => { const hot = x.d === t;
-      return `<div class="lec${hot ? ' hot' : ''}"><div class="dt"><b>${x.d ? (hot ? esc(x.t || 'היום') : dd(x.d)) : '✓'}</b><span>${x.d ? (hot ? 'היום' : 'יום ' + wd(x.d) + (x.t ? ' · ' + esc(x.t) : '')) : 'מאושרת'}</span></div>
-      <div><h4>${esc(x.ti)}</h4><div class="chips">${x.d ? '<span class="chip g">✓ אושרה</span>' : ''}${x.k ? `<span class="chip">${x.k === 'sem' ? 'מצגת סמינר' : 'מצגת למידה בבית'}</span>` : ''}</div></div>
-      <div class="acts"><button class="play" data-solo="${esc(JSON.stringify({ ti: x.ti, deck: x.deck }))}"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M7 4l13 8-13 8z"/></svg>הצגה</button></div></div>`; }).join('') : '<div class="empty">עוד אין מצגות שאושרו. מצגת מופיעה כאן ברגע שהמרצה מאשר אותה.</div>'; } catch (e) { $('wList').innerHTML = '<div class="empty">' + esc(e.message) + '</div>'; } }
+  document.querySelector('#sWorld h2').textContent = 'ההרצאות לסטודנטים'; $('crT').textContent = 'חדר ההרצאות'; $('wTabs').innerHTML = ''; $('wDecks').innerHTML = ''; $('wRest').innerHTML = ''; $('wStats').innerHTML = ''; $('wList').innerHTML = '<div class="empty">טוען…</div>';
+  try { const P = await studGet(); deckWarm(P.items); S.world = { mine: [], rest: [], today: P.today, pub: 1, st: P.items }; studPaint(); } catch (e) { $('wList').innerHTML = '<div class="empty">' + esc(e.message) + '</div>'; } }
+// 29/12/2026 (Dr. Gozani: "בלי סיסמה... לפי נושא, לפי שבועות"): one row per lesson; what is presented in class first, the home deck beside it
+function studPaint() { const t = S.world.today, g = S.sg || 'wk', M = {}, solo = x => esc(JSON.stringify({ ti: x.ti, deck: x.deck }));
+  S.world.st.forEach(x => { const h = x.le || x.ti, m = M[h] || (M[h] = { ti: h, d: x.d, t: x.t, w: x.w || 99, tp: x.tp || 'נושאים נוספים', A: [] }); m.A.push(x); });
+  const L = Object.values(M).sort((a, b) => a.w - b.w || (a.d || '9').localeCompare(b.d || '9') || a.ti.localeCompare(b.ti, 'he')), G = {}, hd = m => g === 'wk' ? (m.w === 99 ? 'נושאים נוספים' : 'שבוע ' + m.w) : m.tp;
+  L.forEach(m => { const k = hd(m); (G[k] = G[k] || []).push(m); }); const K = Object.keys(G); if (g === 'tp') K.sort((a, b) => a.localeCompare(b, 'he'));
+  $('wStats').innerHTML = `<div class="st"><b>${L.length}</b><span>${L.length === 1 ? 'הרצאה' : 'הרצאות'}</span></div>`;
+  $('wTabs').innerHTML = [['wk', 'לפי שבועות'], ['tp', 'לפי נושאים']].map(x => `<button data-tab="${x[0]}" class="${g === x[0] ? 'on' : ''}">${x[1]}</button>`).join('');
+  $('wList').innerHTML = L.length ? K.map(k => `<h3 class="wgrp">${esc(k)}</h3>` + G[k].map(m => { const hot = m.d && m.d === t, cls = m.A.find(x => x.k === 'sem'), home = m.A.find(x => x.k !== 'sem'), main = cls || home, le = m.A.some(x => x.le);
+      return `<div class="lec${hot ? ' hot' : ''}"><div class="dt"><b>${m.d ? (hot ? esc(m.t || 'היום') : dd(m.d)) : m.w === 99 ? '✓' : m.w}</b><span>${m.d ? (hot ? 'היום' : 'יום ' + wd(m.d) + (m.t ? ' · ' + esc(m.t) : '')) : m.w === 99 ? 'מאושרת' : 'שבוע'}</span></div>
+      <div><h4>${esc(m.ti)}</h4><p>${g === 'wk' ? esc(m.tp) : m.w === 99 ? '' : 'שבוע ' + m.w}</p></div>
+      <div class="acts row">${le ? m.A.map(x => `<button class="play" data-solo="${solo(x)}"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M7 4l13 8-13 8z"/></svg>${esc(x.ti.replace(/\s*\(.*/, ''))}</button>`).join('') + '</div></div>' : ''}${le ? '' : `${cls && home ? `<button class="play sec" data-solo="${solo(home)}">מצגת הבית</button>` : ''}<button class="play" data-solo="${solo(main)}"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M7 4l13 8-13 8z"/></svg>הצגה</button></div></div>`}`; }).join('')).join('') : '<div class="empty">עוד אין מצגות שאושרו. מצגת מופיעה כאן ברגע שהמרצה מאשר אותה.</div>'; }
+// 29/12/2026 (Dr. Gozani: "עולם הסטאז׳רים פתוח עם המצגות שלהם"): their own seminars, booklet and procedures from the site's content file; the students' decks are not repeated here
+async function intPub() { S.w = 'int'; show('world'); $('sWorld').classList.add('one'); $('wName').textContent = WI.int[1]; $('wArt').style.backgroundImage = 'url(' + SITE + 'ops/art/s/' + WI.int[4] + '.webp)';
+  document.querySelector('#sWorld h2').textContent = 'ההרצאות לסטאז׳רים'; $('crT').textContent = 'חדר ההרצאות'; ['wTabs', 'wDecks', 'wRest', 'wStats'].forEach(x => { $(x).innerHTML = ''; }); $('wList').innerHTML = '<div class="empty">טוען…</div>';
+  await libLoad(); if (S.w !== 'int' || S.view !== 'world') return; const A = (LHL || []).find(a => a.key === 'i'), G = [];
+  ((A || {}).sections || []).forEach(s => (s.groups || [{ t: s.t, items: s.items }]).forEach(g => { const L = (g.items || []).filter(x => !x.deck && x.type).map(x => ({ x: x, u: x.type === 'pdf' && x.img && x.pages ? SITE + 'ops/hall/slides.html?d=' + encodeURIComponent(x.img) + '&n=' + x.pages + '&t=' + encodeURIComponent(x.t) : SITE + 'lectures/' + x.src })); if (L.length) G.push({ t: g.t, L: L }); }));
+  $('wList').innerHTML = G.length ? G.map(g => `<h3 class="wgrp">${esc(g.t)}</h3>` + g.L.map(({ x, u }, i) => `<div class="lec"><div class="dt"><b>${x.no || i + 1}</b><span>${esc(String(x.kind || '').replace(/\s*\d+$/, ''))}</span></div>
+      <div><h4>${esc(x.t)}</h4>${x.sub ? `<p>${esc(x.sub)}</p>` : x.pages ? `<p>${x.pages} שקפים</p>` : ''}</div>
+      <div class="acts"><button class="play" data-solo="${esc(JSON.stringify({ ti: x.t, deck: u }))}"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M7 4l13 8-13 8z"/></svg>הצגה</button></div></div>`).join('')).join('') : '<div class="empty">המצגות לא נטענו. בודקים את החיבור ומנסים שוב.</div>'; }
 // the open world is asked for while the landing page is still up, and its decks are fetched before the click
 let studP = null, studAt = 0; function studGet() { if (studP && Date.now() - studAt < 6e4) return studP; studAt = Date.now(); studP = run('ops_hallStud', K); studP.catch(() => { studP = null; }); return studP; }
 function deckWarm(L) { (L || []).filter(x => x.deck && x.deck.indexOf(SITE) === 0).slice(0, 4).forEach(x => { if (document.querySelector('link[href="' + x.deck + '"]')) return; const l = document.createElement('link'); l.rel = 'prefetch'; l.href = x.deck; document.head.appendChild(l); }); }
@@ -500,7 +516,7 @@ function libOf(w) { const A = (LHL || []).find(a => LHW[a.key] === w), out = [];
   const add = (it, sec) => { if (it.deck && DK[it.deck]) out.push({ ti: DK[it.deck].t, sub: sec, deck: SITE + 'scrub/' + it.deck }); else if (it.type === 'pdf' && it.img && it.pages) out.push({ ti: it.t, sub: it.sub || sec, deck: SITE + 'ops/hall/slides.html?d=' + encodeURIComponent(it.img) + '&n=' + it.pages + '&t=' + encodeURIComponent(it.t) }); else if (it.src && (it.type === 'pdf' || it.type === 'page')) out.push({ ti: it.t, sub: it.sub || sec, deck: SITE + 'lectures/' + it.src }); };
   (A.sections || []).forEach(s => { if (s.type === 'decks') Object.keys(DK).sort((a, b) => (DK[a].o || 0) - (DK[b].o || 0)).forEach(f => out.push({ ti: DK[f].t, sub: 'סטודנטים', deck: SITE + 'scrub/' + f })); (s.items || []).forEach(it => add(it, s.t)); (s.groups || []).forEach(g => (g.items || []).forEach(it => add(it, g.t))); });
   const seen = {}; return out.filter(x => !seen[x.deck] && (seen[x.deck] = 1)); }
-async function world(w) { if (!S.key) return w === 'dept' ? pubWorld() : login(); S.w = w; S.tab = 'mine'; show('world'); $('sWorld').classList.remove('one'); document.querySelector('#sWorld h2').textContent = 'ההרצאות שלי'; document.querySelectorAll('#sWorld .who').forEach(b => { b.dataset.act = 'out'; b.querySelector('.nm').textContent = S.me.name; b.querySelector('small').textContent = 'יציאה'; b.querySelector('.ini').textContent = ini(S.me.name); }); $('wName').textContent = WI[w][1]; $('wArt').style.backgroundImage = 'url(' + SITE + 'ops/art/s/' + WI[w][4] + '.webp)';
+async function world(w) { if (!S.key) return w === 'dept' ? pubWorld() : w === 'stud' ? studPub() : login(); S.w = w; S.tab = 'mine'; show('world'); $('sWorld').classList.remove('one'); document.querySelector('#sWorld h2').textContent = 'ההרצאות שלי'; document.querySelectorAll('#sWorld .who').forEach(b => { b.dataset.act = 'out'; b.querySelector('.nm').textContent = S.me.name; b.querySelector('small').textContent = 'יציאה'; b.querySelector('.ini').textContent = ini(S.me.name); }); $('wName').textContent = WI[w][1]; $('wArt').style.backgroundImage = 'url(' + SITE + 'ops/art/s/' + WI[w][4] + '.webp)';
   const put = W => { if (S.w !== w || S.view !== 'world' || !W) return; S.world = W; simple(W); worldPaint(); deckWarm(W.mine.filter(x => x.d >= W.today).concat(W.lib || [])); };
   if (S.W[w]) { put(S.W[w]); if (!LHL) libLoad().then(() => put(S.W[w])); if (Date.now() - allAt > 6e4) allLoad().then(r => put(r.ws[w])).catch(() => {}); return; }
   $('wList').innerHTML = '<div class="empty">טוען…</div>'; $('wDecks').innerHTML = ''; $('wRest').innerHTML = '';
@@ -527,7 +543,7 @@ function cdPaint() { const v = S.live; if (!v) return; const e = $('cd'); if (!v
 $('bBegin').onclick = () => cmd('begin');
 $('bCancel').onclick = async () => { await cmd('end'); worlds(); };
 $('bEnd').onclick = () => { const b = $('bEnd'); if (!b.dataset.arm) { b.dataset.arm = 1; b.textContent = 'לסיים? לחיצה נוספת'; setTimeout(() => { delete b.dataset.arm; b.textContent = 'סיום ההרצאה'; }, 4000); return; } cmd('end'); };
-$('bHome').onclick = () => { if (S.solo) { S.solo = 0; $('sShow').classList.remove('solo'); $('frame').src = 'about:blank'; delete $('frame').dataset.src; return S.key ? world(S.w || 'dept') : S.only ? studPub() : pubWorld(); } if (S.simple && S.live) { run('ops_hallCmd', S.key, K, 'end', { room: 1 }).catch(() => {}); return ended(); } S.key ? worlds() : land(); };
+$('bHome').onclick = () => { if (S.solo) { S.solo = 0; $('sShow').classList.remove('solo'); $('frame').src = 'about:blank'; delete $('frame').dataset.src; return S.key ? world(S.w || 'dept') : S.w === 'int' ? intPub() : S.only || S.w === 'stud' ? studPub() : pubWorld(); } if (S.simple && S.live) { run('ops_hallCmd', S.key, K, 'end', { room: 1 }).catch(() => {}); return ended(); } S.key ? worlds() : land(); };
 async function cmd(op, x) { try { const r = await run('ops_hallCmd', S.key, K, op, Object.assign({ room: 1 }, x || {})); if (r.end) return ended(); S.live = r; apply(r); } catch (e) { toast(e.message); } }
 function present() { const v = S.live; S.solo = 0; ss.set('hall_live', v.id); $('sShow').classList.remove('solo'); show('show'); S.began = new Date(v.at).getTime();
   const fr = $('frame'), dk = /^(localhost|127\.0\.0\.1)$/.test(location.hostname) ? String(v.deck).replace(SITE + 'scrub/', '/dev/scrub-drafts/out/scrub/') : v.deck; if (v.deck) { if (fr.dataset.src !== dk) { fr.dataset.src = dk; fr.src = dk; S.bridge = false; } fr.style.display = ''; $('noDeck').style.display = 'none'; } else { fr.style.display = 'none'; $('noDeck').style.display = ''; $('ndK').textContent = WI[v.w][0]; $('ndT').textContent = v.ti; }
