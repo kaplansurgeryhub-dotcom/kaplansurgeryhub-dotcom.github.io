@@ -172,6 +172,7 @@ body.bg-3 .s:not(.cover)::after{background:url(../ops/art/organs.webp) no-repeat
 </head>
 <body>
 <div class="brandbar" aria-hidden="true"><img class="em" src="brand/emblem.jpg" alt=""><i></i><img src="brand/logo_k.webp" alt=""><img src="brand/logo_c.webp" alt=""></div>
+<script>var __kgo = function (s, sm) { (window.__kgo2 = window.__kgo2 || (function(){var d=document.getElementById('deck');return function(s,sm){var i=[].indexOf.call(d.children,s);d.scrollTo({left:(getComputedStyle(d).direction==='rtl'?-1:1)*i*d.clientWidth,behavior:sm?'smooth':'auto'});};})())(s, sm); };</script>
 <main class="deck" id="deck">
 
 <section class="s cover"><div class="card">
@@ -382,7 +383,7 @@ document.querySelectorAll('.hotw').forEach(function(w){w.querySelectorAll('.hz')
   var deck = document.getElementById('deck'), S = [].slice.call(deck.children), dots = document.getElementById('dots'), n = S.length;
   S.forEach(function (_, k) { var i = document.createElement('i'); i.onclick = function () { go(k); }; dots.appendChild(i); });
   function idx() { return Math.round(Math.abs(deck.scrollLeft) / deck.clientWidth); }
-  function go(k) { k = Math.max(0, Math.min(n - 1, k)); S[k].scrollIntoView({ behavior: 'smooth', inline: 'start', block: 'nearest' }); }
+  function go(k) { k = Math.max(0, Math.min(n - 1, k)); __kgo(S[k], 1); }
   function sync() { var k = idx(); [].forEach.call(dots.children, function (d, j) { d.className = j === k ? 'on' : ''; }); document.getElementById('count').textContent = (k + 1) + '/' + n; document.getElementById('prev').disabled = k === 0; document.getElementById('next').disabled = k === n - 1; }
   deck.addEventListener('scroll', function () { clearTimeout(sync.t); sync.t = setTimeout(sync, 60); }, { passive: true });
   document.getElementById('next').onclick = function () { go(idx() + 1); };
@@ -422,7 +423,7 @@ document.querySelectorAll('.hotw').forEach(function(w){w.querySelectorAll('.hz')
     });
     [].forEach.call(svg.querySelectorAll('.hzb circle:not(.hzbhit)'), function (c) { var r = c.cloneNode(false); r.setAttribute('class', 'hzbr'); r.removeAttribute('style'); c.parentNode.insertBefore(r, c); });
   });
-  function snap() { hitSize(); if (!deck) return; if (want !== null) { cur = want; want = null; } var s = deck.children[cur]; if (s && Math.abs(Math.abs(deck.scrollLeft) - cur * deck.clientWidth) > 4) s.scrollIntoView({ inline: 'start', block: 'nearest' }); }
+  function snap() { hitSize(); if (!deck) return; if (want !== null) { cur = want; want = null; } var s = deck.children[cur]; if (s && Math.abs(Math.abs(deck.scrollLeft) - cur * deck.clientWidth) > 4) __kgo(s, 0); }
   function hitSize() {
     [].forEach.call(document.querySelectorAll('.hoti svg'), function (svg) {
       var vb = svg.viewBox && svg.viewBox.baseVal, w = svg.getBoundingClientRect().width; if (!vb || !vb.width || !w) return; var sc = w / vb.width;
@@ -470,7 +471,7 @@ document.querySelectorAll('.hotw').forEach(function(w){w.querySelectorAll('.hz')
   function rep() { if (!P) return; try { P.postMessage({ ksh: 'hallpos', i: idx(), n: S().length }, '*'); } catch (e) {} }
   addEventListener('message', function (e) { var d = e.data || {}; if (d.ksh !== 'hall') return; P = e.source;
     if (d.op === 'go') document.dispatchEvent(new KeyboardEvent('keydown', { key: d.d > 0 ? 'ArrowLeft' : 'ArrowRight', bubbles: true }));
-    if (d.op === 'to') { var s = S()[Math.max(0, Math.min(S().length - 1, +d.n || 0))]; if (s) s.scrollIntoView({ behavior: 'smooth', inline: 'start', block: 'nearest' }); }
+    if (d.op === 'to') { var s = S()[Math.max(0, Math.min(S().length - 1, +d.n || 0))]; if (s) __kgo(s, 1); }
     setTimeout(rep, 700); });
   var t = 0; addEventListener('scroll', function () { clearTimeout(t); t = setTimeout(rep, 350); }, true);
   if (window.parent !== window) setTimeout(function () { P = window.parent; rep(); }, 1200);
@@ -483,13 +484,21 @@ document.querySelectorAll('.hotw').forEach(function(w){w.querySelectorAll('.hz')
     var W = innerWidth, H = innerHeight, L = cards(); L.forEach(function (c) { c.style.zoom = ''; }); if (W < 1100 || H < 600) return;
     L.forEach(function (c) { var s = c.closest('.s'), cs = s ? getComputedStyle(s) : null, w = c.offsetWidth, h = c.scrollHeight; if (!w || !h) return;
       var ph = H - (cs ? parseFloat(cs.paddingTop) + parseFloat(cs.paddingBottom) : 150) - 24, pw = W - 140, z = Math.min(pw / w, ph / h, 1.9);
-      if (z > 1.04) c.style.zoom = z.toFixed(3); });
+      if (z > 1.04 || z < 0.98) c.style.zoom = Math.max(z, 0.7).toFixed(3); });
   }
   addEventListener('resize', function () { clearTimeout(t); t = setTimeout(fit, 150); });
   if (document.readyState === 'complete') setTimeout(fit, 60); else addEventListener('load', function () { setTimeout(fit, 60); });
   if (document.fonts && document.fonts.ready) document.fonts.ready.then(function () { setTimeout(fit, 60); });
   setTimeout(fit, 1500);
   document.addEventListener('load', function (e) { if (e.target && e.target.tagName === 'IMG') { clearTimeout(t); t = setTimeout(fit, 150); } }, true);
+})();
+</script>
+<script>
+(function () { var d = document.getElementById('deck'), moved = false; if (!d) return;
+  ['pointerdown', 'keydown', 'touchstart', 'wheel'].forEach(function (t) { addEventListener(t, function () { moved = true; }, { capture: true, passive: true }); });
+  addEventListener('message', function (e) { if (e.data && e.data.ksh === 'hall') moved = true; });
+  function z() { if (!moved && d.scrollLeft !== 0) d.scrollTo({ left: 0, behavior: 'auto' }); }
+  z(); addEventListener('load', function () { setTimeout(z, 0); setTimeout(z, 400); });
 })();
 </script>
 </body>
