@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="he" dir="rtl">
-<head><meta name="ksh-ver" content="115cc67ecae9"><script>(function () { function f() { var ua = navigator.userAgent, m = document.querySelector('meta[name="viewport"]'); if (m && (/iP(hone|ad|od)/.test(ua) || (/Macintosh/.test(ua) && navigator.maxTouchPoints > 1)) && !/maximum-scale/.test(m.content)) m.setAttribute('content', m.content.replace(/\s*$/, '') + ', maximum-scale=1'); } if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', f); else f(); })();
+<head><meta name="ksh-ver" content="2d74565c4b45"><script>(function () { function f() { var ua = navigator.userAgent, m = document.querySelector('meta[name="viewport"]'); if (m && (/iP(hone|ad|od)/.test(ua) || (/Macintosh/.test(ua) && navigator.maxTouchPoints > 1)) && !/maximum-scale/.test(m.content)) m.setAttribute('content', m.content.replace(/\s*$/, '') + ', maximum-scale=1'); } if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', f); else f(); })();
 (function () {
   var EXEC = 'https://script.google.com/macros/s/AKfycbwTfpoil9lWq372tN0cw8tndmPNp2o3q2SHFYN1ZDMYSRdO222LdOoSZGD5rB-Nu_w2GQ/exec', bad = 0, okOnce = 0;
   var Q = [], T = 0, BATCH = 1;
@@ -225,7 +225,7 @@ button{font:inherit;color:inherit;cursor:pointer}
 .counter{position:absolute;right:64px;bottom:60px;z-index:2;text-align:right}.counter b{font:800 86px var(--sans)}.counter span{display:block;font:600 22px var(--sans);color:#C9D3DE}.counter small{display:block;margin-top:6px;font:500 17px var(--sans);color:#8FA0B3}
 /* presenting */
 #sShow{background:#0D1828}
-#cHide{position:absolute;inset:0;z-index:40;cursor:none;background:transparent;display:none}body.nocur,body.nocur *{cursor:none!important}
+/* not over the bar: a click on its buttons after the cursor hid used to be lost (29/12) */#cHide{position:absolute;inset:0 0 76px;z-index:40;cursor:none;background:transparent;display:none}body.nocur,body.nocur *{cursor:none!important}
 #frame{position:absolute;top:0;right:0;left:0;bottom:76px;width:100%;height:calc(100% - 76px);border:0;background:#fff}
 .nodeck{position:absolute;inset:0 0 76px 0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:16px;background:radial-gradient(120% 90% at 50% 0%,#24405F,#0D1828)}
 .nodeck h2{margin:0;font:900 80px var(--serif)}.nodeck p{margin:0;font:600 26px var(--sans);color:#C9D3DE;max-width:1100px}
@@ -257,6 +257,11 @@ button{font:inherit;color:inherit;cursor:pointer}
 .sum{display:flex;gap:22px;margin-top:40px}.sum div{min-width:220px;padding:24px 30px;border-radius:24px;background:rgba(255,255,255,.07);border:1px solid rgba(226,198,138,.35)}.sum b{display:block;font:800 64px var(--sans)}.sum span{font:600 21px var(--sans);color:#C9D3DE}
 #sEnd p{font:600 24px var(--sans);color:#C9D3DE;margin-top:30px}
 .toast{position:fixed;bottom:30px;left:50%;transform:translateX(-50%);z-index:99;padding:14px 26px;border-radius:999px;background:#1D3047;color:#fff;font:700 18px Heebo,Arial;box-shadow:0 10px 30px rgba(0,0,0,.4);border:1px solid rgba(226,198,138,.5);display:none}
+/* 29/12/2026 (Dr. Gozani, from the seminar room): no blue text selection on the screen, and a clear way back everywhere */
+body{user-select:none;-webkit-user-select:none}input{user-select:text;-webkit-user-select:text}
+.hnav{all:unset;cursor:pointer;display:inline-flex;align-items:center;gap:12px;padding:15px 28px;border-radius:999px;background:var(--gold);color:var(--navy);font:800 23px var(--sans);margin-inline-start:auto}.hnav+.who{margin-inline-start:18px}
+.hnav svg{width:26px;height:26px}.hnav:hover,.hud .hb.nv:hover{background:#D8B66C}.hnav:focus-visible,.hud .hb:focus-visible{outline:3px solid #fff;outline-offset:2px}
+.hud .hb.nv{display:inline-flex;align-items:center;gap:9px;padding:11px 22px;border-color:var(--gold);background:var(--gold);color:var(--navy);font-size:20px;font-weight:800}.hud .hb.nv svg{width:22px;height:22px}#sShow:not(.solo) #bHub{display:none}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
 </head>
@@ -307,7 +312,7 @@ button{font:inherit;color:inherit;cursor:pointer}
 
 <section class="scr light" id="sWorld">
   <div class="band"><div class="art" id="wArt"></div>
-    <div class="top" style="top:40px"><div class="clock"><b class="clk"></b><span class="dte"></span></div><button class="who" data-act="out"><i class="ini"></i><div><span class="nm"></span><small>יציאה</small></div></button></div>
+    <div class="top" style="top:40px"><div class="clock"><b class="clk"></b><span class="dte"></span></div><button class="hnav" data-go="home"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 11l8-7 8 7"/><path d="M6 9.5V20h12V9.5"/></svg>חזרה למסך הבית</button><button class="who" data-act="out"><i class="ini"></i><div><span class="nm"></span><small>יציאה</small></div></button></div>
     <div class="tt"><button class="crumb" data-go="worlds"><span id="crT">העולמות שלי</span> · <b id="wName"></b></button><h2>ההרצאות שלי</h2></div>
     <div class="stats" id="wStats"></div>
   </div>
@@ -333,7 +338,7 @@ button{font:inherit;color:inherit;cursor:pointer}
   <div id="pollBox"></div><div class="qbox" id="qBox"></div>
   <div class="prog" id="prog" style="width:0"></div>
   <div class="hud"><span class="pg" id="pg"></span><span class="rc" id="rc"></span><span id="pst"></span><span class="sp"></span>
-    <button class="hb" id="bHome">לעולם</button><button class="hb end" id="bEnd">סיום ההרצאה</button>
+    <button class="hb nv" id="bHome"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg><span id="bHomeT">חזרה לרשימה</span></button><button class="hb nv" id="bHub"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 11l8-7 8 7"/><path d="M6 9.5V20h12V9.5"/></svg>מסך הבית</button><button class="hb end" id="bEnd">סיום ההרצאה</button>
     <span class="mq"><span class="qr" id="hudQr"></span><span>הצטרפות <code id="hudCode"></code></span></span><span class="tm" id="tm">00:00</span></div>
 </section>
 
@@ -435,7 +440,7 @@ function worlds() { if (!S.me) return land(); show('worlds'); document.querySele
 document.addEventListener('click', e => { const t = e.target.closest('[data-w],[data-go],[data-act],[data-start],[data-open],[data-tab],[data-solo]'); if (!t) return; S.lastAct = Date.now();
   if (t.dataset.w) { if (!S.key) { if (S.only) return S.only.split(',').indexOf(t.dataset.w) < 0 ? toast('העולם הזה נעול כרגע') : t.dataset.w === 'int' ? intPub() : studPub(); if (t.dataset.w === 'dept') return pubWorld(); if (t.dataset.w === 'stud') return studPub(); S.after = { w: t.dataset.w }; return login(); } return world(t.dataset.w); }
   if (t.dataset.solo) return solo(JSON.parse(t.dataset.solo));
-  if (t.dataset.go) { if (t.dataset.go === 'back') { S.after = null; return S.key ? worlds() : land(); } return t.dataset.go === 'land' ? land() : t.dataset.go === 'worlds' ? (S.key ? worlds() : land()) : null; }
+  if (t.dataset.go) { if (t.dataset.go === 'back') { S.after = null; return S.key ? worlds() : land(); } return t.dataset.go === 'land' ? land() : t.dataset.go === 'worlds' || t.dataset.go === 'home' ? (S.key ? worlds() : land()) : null; }
   if (t.dataset.act === 'out') return out();
   if (t.dataset.act === 'login') return login();
   if (t.dataset.tab === 'wk' || t.dataset.tab === 'tp') { S.sg = t.dataset.tab; return studPaint(); }
@@ -504,7 +509,7 @@ let studP = null, studAt = 0; function studGet() { if (studP && Date.now() - stu
 function deckWarm(L) { (L || []).filter(x => x.deck && x.deck.indexOf(SITE) === 0).slice(0, 4).forEach(x => { if (document.querySelector('link[href="' + x.deck + '"]')) return; const l = document.createElement('link'); l.rel = 'prefetch'; l.href = x.deck; document.head.appendChild(l); }); }
 const addDay = (d, n) => { const x = new Date(d + 'T12:00:00'); x.setDate(x.getDate() + n); return x.toLocaleDateString('sv'); };
 // presenting without a session: the deck alone, the keyboard or a USB clicker moves it
-function solo(o) { S.solo = 1; S.live = null; show('show'); $('sShow').classList.add('solo'); const fr = $('frame'), dk = /^(localhost|127\.0\.0\.1)$/.test(location.hostname) ? String(o.deck).replace(SITE + 'scrub/', '/dev/scrub-drafts/out/scrub/') : o.deck;
+function solo(o) { S.solo = 1; S.live = null; $('bHomeT').textContent = 'חזרה לרשימה'; show('show'); $('sShow').classList.add('solo'); const fr = $('frame'), dk = /^(localhost|127\.0\.0\.1)$/.test(location.hostname) ? String(o.deck).replace(SITE + 'scrub/', '/dev/scrub-drafts/out/scrub/') : o.deck;
   fr.style.display = ''; $('noDeck').style.display = 'none'; fr.dataset.src = dk; fr.src = dk; $('pollBox').innerHTML = ''; $('qBox').innerHTML = ''; S.pos = { i: 0, n: 0 }; posPaint(); S.began = Date.now(); }
 
 // ---------- a world ----------
@@ -543,9 +548,13 @@ function cdPaint() { const v = S.live; if (!v) return; const e = $('cd'); if (!v
 $('bBegin').onclick = () => cmd('begin');
 $('bCancel').onclick = async () => { await cmd('end'); worlds(); };
 $('bEnd').onclick = () => { const b = $('bEnd'); if (!b.dataset.arm) { b.dataset.arm = 1; b.textContent = 'לסיים? לחיצה נוספת'; setTimeout(() => { delete b.dataset.arm; b.textContent = 'סיום ההרצאה'; }, 4000); return; } cmd('end'); };
-$('bHome').onclick = () => { if (S.solo) { S.solo = 0; $('sShow').classList.remove('solo'); $('frame').src = 'about:blank'; delete $('frame').dataset.src; return S.key ? world(S.w || 'dept') : S.w === 'int' ? intPub() : S.only || S.w === 'stud' ? studPub() : pubWorld(); } if (S.simple && S.live) { run('ops_hallCmd', S.key, K, 'end', { room: 1 }).catch(() => {}); return ended(); } S.key ? worlds() : land(); };
+// the deck's own page is on the same site: no selection there either while it is on the room's screen (at home the students still copy text)
+$('frame').addEventListener('load', () => { try { const D = $('frame').contentDocument, c = D.createElement('style'); c.textContent = 'body{user-select:none;-webkit-user-select:none}'; D.head.appendChild(c); } catch (e) {} });
+const soloOff = () => { S.solo = 0; $('sShow').classList.remove('solo'); $('frame').src = 'about:blank'; delete $('frame').dataset.src; };
+$('bHub').onclick = () => { soloOff(); S.key ? worlds() : land(); };
+$('bHome').onclick = () => { if (S.solo) { soloOff(); return S.key ? world(S.w || 'dept') : S.w === 'int' ? intPub() : S.only || S.w === 'stud' ? studPub() : pubWorld(); } if (S.simple && S.live) { run('ops_hallCmd', S.key, K, 'end', { room: 1 }).catch(() => {}); return ended(); } S.key ? worlds() : land(); };
 async function cmd(op, x) { try { const r = await run('ops_hallCmd', S.key, K, op, Object.assign({ room: 1 }, x || {})); if (r.end) return ended(); S.live = r; apply(r); } catch (e) { toast(e.message); } }
-function present() { const v = S.live; S.solo = 0; ss.set('hall_live', v.id); $('sShow').classList.remove('solo'); show('show'); S.began = new Date(v.at).getTime();
+function present() { const v = S.live; S.solo = 0; $('bHomeT').textContent = 'חזרה לעולמות'; ss.set('hall_live', v.id); $('sShow').classList.remove('solo'); show('show'); S.began = new Date(v.at).getTime();
   const fr = $('frame'), dk = /^(localhost|127\.0\.0\.1)$/.test(location.hostname) ? String(v.deck).replace(SITE + 'scrub/', '/dev/scrub-drafts/out/scrub/') : v.deck; if (v.deck) { if (fr.dataset.src !== dk) { fr.dataset.src = dk; fr.src = dk; S.bridge = false; } fr.style.display = ''; $('noDeck').style.display = 'none'; } else { fr.style.display = 'none'; $('noDeck').style.display = ''; $('ndK').textContent = WI[v.w][0]; $('ndT').textContent = v.ti; }
   $('hudCode').textContent = v.code; qr($('hudQr'), v.url); apply(v); poll(); }
 // the deck's own position comes from the bridge inside the deck (dev/scrub-drafts/build.py adds it); without it the keys still work in the frame
