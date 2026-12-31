@@ -357,7 +357,9 @@ html.below .stc{display:none!important}html.below iframe{top:0!important}
       // once instead of waiting 4-5 s for ops_route first. Only which page to open: the page itself checks the link on the server as always.
       // The answer still comes behind it; if the kind changed since the link was sent (a doctor who became a manager), the right page opens
       var HK = { d: 'doc', i: 'int', m: 'mgr' }[String(PQ.get('k') || '').slice(0, 1)] || '';
-      if (known) { go(page(known)); setTimeout(function () { ask().catch(function () {}); }, 6000); }
+      // 31/12/2026: a manager who went back to a plain doctor: the device still remembered "mgr" and his own link opened the portal's
+      // password screen, where he has no user any more. A remembered manager is asked about at once, and the right page opens by itself
+      if (known) { go(page(known)); setTimeout(function () { ask().then(function (k) { if (known === 'mgr' && k && page(k) !== page(known) && !LEG) $('app').src = 'app/' + page(k) + '.html' + SRC; }, function () {}); }, known === 'mgr' ? 300 : 6000); }
       else if (HK && page(HK)) { go(page(HK)); setTimeout(function () { ask().then(function (k) { if (k && page(k) && page(k) !== page(HK) && !LEG) $('app').src = 'app/' + page(k) + '.html' + SRC; }, function () {}); }, 1500); }
       else ask().then(function (k) { go(page(k)); }, function () { legacy(); });
     }
