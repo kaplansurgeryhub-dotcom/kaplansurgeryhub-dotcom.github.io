@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="he" dir="rtl">
-<head><meta name="ksh-ver" content="5d9d9da78756"><script>(function () { function f() { var ua = navigator.userAgent, m = document.querySelector('meta[name="viewport"]'); if (m && (/iP(hone|ad|od)/.test(ua) || (/Macintosh/.test(ua) && navigator.maxTouchPoints > 1)) && !/maximum-scale/.test(m.content)) m.setAttribute('content', m.content.replace(/\s*$/, '') + ', maximum-scale=1'); } if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', f); else f(); })();
+<head><meta name="ksh-ver" content="23ace64ae993"><script>(function () { function f() { var ua = navigator.userAgent, m = document.querySelector('meta[name="viewport"]'); if (m && (/iP(hone|ad|od)/.test(ua) || (/Macintosh/.test(ua) && navigator.maxTouchPoints > 1)) && !/maximum-scale/.test(m.content)) m.setAttribute('content', m.content.replace(/\s*$/, '') + ', maximum-scale=1'); } if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', f); else f(); })();
 (function () {
   var EXEC = 'https://script.google.com/macros/s/AKfycbwTfpoil9lWq372tN0cw8tndmPNp2o3q2SHFYN1ZDMYSRdO222LdOoSZGD5rB-Nu_w2GQ/exec', bad = 0, okOnce = 0;
   var Q = [], T = 0, BATCH = 1;
@@ -3275,7 +3275,7 @@ async function boot() {
   shell(); photos(); setTimeout(pfGate, 700); if (EMB) { fitSafe(); return; } setTimeout(tosGate, 400);
   // a link that came for a task (the monthly requests, a chat) opens on that task: the guide waits for an ordinary visit
   if (!/[?&](tab|chat)=/.test(QS_)) guideAuto(myGuides(), drName(A.me), () => A && A.me && !profBlocked(A.me));
-  KSRS.auto({ key: TOKEN, pv: PV, wait: '.pfgate,.tosbg,.sheetbg', ready: () => A && A.me && !profBlocked(A.me) });
+  { const sv = () => { if (window.KSRS) KSRS.auto({ key: TOKEN, pv: PV, wait: '.pfgate,.tosbg,.sheetbg', ready: () => A && A.me && !profBlocked(A.me) }); }; if (window.KSRS) sv(); else window.addEventListener('load', sv); }
   // warm-up: the interns' summary and the drawings of the other tabs, so the tabs open at once
   setTimeout(() => { if (!IN) inLoad(); Object.values(BGART).forEach((k, i) => setTimeout(() => { const im = new Image(); im.src = ART_B + k + '.webp'; }, 300 * i)); }, 2500);
   if (!WR.env) { WR.env = ((await wrap('env', '', null, 1500)) || {}).v || null; if (WR.env && WR.env.ptok) pushReg(WR.env.ptok); }
@@ -7981,7 +7981,7 @@ function paFbGate() { const F = PAD && PAD.fb; if (PAFB_ASKED || !F || F.intake 
   document.body.appendChild(bg);
   bg.querySelector('[data-gy]').onclick = () => { bg.remove(); paFbOpen('intake'); };
   bg.querySelector('[data-gn]').onclick = () => bg.remove(); }
-const paShiftsOf = id => { const L = []; Object.keys((PAD && PAD.months) || {}).forEach(m => Object.keys(PAD.months[m].days || {}).forEach(d => { if (PAD.months[m].days[d].indexOf(id) >= 0) L.push(d); })); return L.sort(); };
+const paShiftsOf = id => { const L = ((PAD && PAD.past) || []).slice(); Object.keys((PAD && PAD.months) || {}).forEach(m => Object.keys(PAD.months[m].days || {}).forEach(d => { if (PAD.months[m].days[d].indexOf(id) >= 0) L.push(d); })); return L.sort(); };
 const paOn = d => { for (const m of Object.keys((PAD && PAD.months) || {})) { const x = PAD.months[m].days || {}; if (x[d]) return x[d]; } return []; };
 const paTel = p => String((p && p.phone) || '').replace(/\D/g, '');
 function paTeamOf(d) { const y = dutyDay(d), c = callDay(d), D = dayOf(d) || {}, out = [];

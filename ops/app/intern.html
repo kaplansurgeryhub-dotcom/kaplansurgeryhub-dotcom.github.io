@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="he" dir="rtl">
-<head><meta name="ksh-ver" content="5d9d9da78756"><script>(function () { function f() { var ua = navigator.userAgent, m = document.querySelector('meta[name="viewport"]'); if (m && (/iP(hone|ad|od)/.test(ua) || (/Macintosh/.test(ua) && navigator.maxTouchPoints > 1)) && !/maximum-scale/.test(m.content)) m.setAttribute('content', m.content.replace(/\s*$/, '') + ', maximum-scale=1'); } if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', f); else f(); })();
+<head><meta name="ksh-ver" content="23ace64ae993"><script>(function () { function f() { var ua = navigator.userAgent, m = document.querySelector('meta[name="viewport"]'); if (m && (/iP(hone|ad|od)/.test(ua) || (/Macintosh/.test(ua) && navigator.maxTouchPoints > 1)) && !/maximum-scale/.test(m.content)) m.setAttribute('content', m.content.replace(/\s*$/, '') + ', maximum-scale=1'); } if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', f); else f(); })();
 (function () {
   var EXEC = 'https://script.google.com/macros/s/AKfycbwTfpoil9lWq372tN0cw8tndmPNp2o3q2SHFYN1ZDMYSRdO222LdOoSZGD5rB-Nu_w2GQ/exec', bad = 0, okOnce = 0;
   var Q = [], T = 0, BATCH = 1;
@@ -2186,7 +2186,7 @@ async function boot() {
   if (snap) { if (!document.querySelector('.shbg,.wkl,#phgate') && !isTyping()) { shell(); } const r = document.getElementById('rfb'); if (r) r.classList.remove('spin'); }
   else start(false);
   loadPhotos(); trkStart(); wrapStart(); setTimeout(ackNag, 1200);
-  KSRS.auto({ key: TOKEN, pv: PV, wait: '#phgate,.shbg', ready: () => A && A.me });
+  { const sv = () => { if (window.KSRS) KSRS.auto({ key: TOKEN, pv: PV, wait: '#phgate,.shbg', ready: () => A && A.me }); }; if (window.KSRS) sv(); else window.addEventListener('load', sv); }
 }
 function start(fromSnap) {
   // a fresh open always starts at home, like the doctors' app (a link may name a tab: &tab=duty)
